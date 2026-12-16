@@ -1,22 +1,28 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark" data-palette="amethyst">
+<html lang="en" data-theme="dark" data-palette="amber">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Shaun's Personal Dashboard v3.1.7</title>
+<title>Shaun's Personal Dashboard v5.0.8</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#161616">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Dashboard">
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=Inter:wght@300;400;500;600&family=Nunito:wght@300;400;500;600&family=Plus+Jakarta+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 /* ── PALETTE ACCENTS ─────────────────────────────── */
 :root {
-  --acc:#7C6FE8; --acc2:#A89FF5; --acc3:rgba(124,111,232,0.13); --acc-b:rgba(124,111,232,0.3);
-  --nav-bg:#080f19; --nav-border:rgba(255,255,255,0.09);
+  --acc:#C9713C; --acc2:#E2A06B; --acc3:rgba(201,113,60,0.14); --acc-b:rgba(201,113,60,0.35);
+  --nav-bg:#1B1B1B; --nav-border:rgba(255,255,255,0.09);
   --gold:#C9A84C;
-  --custom-header-bg:#080f19;
-  --custom-body-bg:#161d28;
-  --custom-card-bg:#192436;
+  --custom-header-bg:#1B1B1B;
+  --custom-body-bg:#161616;
+  --custom-card-bg:#202020;
   --body-font:'DM Sans',sans-serif;
   --body-weight:300;
-  --moment-color:#A89FF5;
+  --moment-color:#E2A06B;
   --moment-size:17px;
   --aff-page-size:14px;
   /* Typography customization */
@@ -26,29 +32,35 @@
   --p-size:13px;
   --logo-name-size:19px;
   --logo-sub-size:10px;
+  --page-title-size:23px;
+  --goal-text-size:15px;
   --header-padding-h:22px;
   --logo-padding-v:10px;
   --main-padding:18px 22px;
+  --list-item-bg:var(--bg3);
 }
 [data-palette="blue"]    {--acc:#4F80E8;--acc2:#82AAFF;--acc3:rgba(79,128,232,0.13);--acc-b:rgba(79,128,232,0.3);}
 [data-palette="emerald"] {--acc:#3DAD7A;--acc2:#68D4A0;--acc3:rgba(61,173,122,0.13);--acc-b:rgba(61,173,122,0.3);}
 [data-palette="rose"]    {--acc:#D4608A;--acc2:#F092B2;--acc3:rgba(212,96,138,0.13);--acc-b:rgba(212,96,138,0.3);}
 [data-palette="gold"]    {--acc:#C89B3C;--acc2:#ECC86E;--acc3:rgba(200,155,60,0.13); --acc-b:rgba(200,155,60,0.3);}
 [data-palette="arctic"]  {--acc:#40B4CC;--acc2:#80D8EC;--acc3:rgba(64,180,204,0.13); --acc-b:rgba(64,180,204,0.3);}
+[data-palette="amber"]   {--acc:#C9713C;--acc2:#E2A06B;--acc3:rgba(201,113,60,0.14); --acc-b:rgba(201,113,60,0.35);}
 
 [data-theme="dark"] {
-  --bg:var(--custom-body-bg); --bg2:#1a2540; --bg3:#1e2d45; --bg4:#243558;
-  --border:rgba(255,255,255,0.09); --border2:rgba(255,255,255,0.15);
-  --text:#F7F5F0; --muted:#7A8AA0; --muted2:#A0B8CC;
-  --card-bg:var(--custom-card-bg); --card-border:rgba(255,255,255,0.09);
-  --input-bg:#111a28; --row-hover:rgba(255,255,255,0.03);
+  --bg:var(--custom-body-bg); --bg2:#202020; --bg3:#232323; --bg4:#2b2b2b;
+  --border:rgba(255,255,255,0.08); --border2:rgba(255,255,255,0.14);
+  --text:#EDEDED; --muted:#8F8F8F; --muted2:#B5B5B5;
+  --card-bg:var(--custom-card-bg); --card-border:rgba(255,255,255,0.08);
+  --input-bg:#1a1a1a; --row-hover:rgba(255,255,255,0.03);
+  --sidebar-bg:var(--custom-header-bg);
 }
 [data-theme="light"] {
-  --bg:#F0F4FA; --bg2:#FFFFFF; --bg3:#E8EDF5; --bg4:#D8E0EC;
-  --border:rgba(0,0,0,0.08); --border2:rgba(0,0,0,0.14);
-  --text:#1A2535; --muted:#7A8AA0; --muted2:#4A5A70;
-  --card-bg:#FFFFFF; --card-border:rgba(0,0,0,0.09);
-  --input-bg:#FFFFFF; --row-hover:rgba(0,0,0,0.02);
+  --bg:#FAF6F0; --bg2:#FFFFFF; --bg3:#F2EDE4; --bg4:#EAE1D2;
+  --border:rgba(43,33,24,0.08); --border2:rgba(43,33,24,0.14);
+  --text:#2B2118; --muted:#8A7A68; --muted2:#5A4C3C;
+  --card-bg:#FFFFFF; --card-border:rgba(43,33,24,0.09);
+  --input-bg:#FFFFFF; --row-hover:rgba(43,33,24,0.02);
+  --sidebar-bg:#F2EDE4;
 }
 
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
@@ -60,38 +72,58 @@ p{font-size:var(--p-size);}
 ::-webkit-scrollbar-track{background:transparent;}
 ::-webkit-scrollbar-thumb{background:var(--bg4);border-radius:99px;}
 
-/* ── HEADER ─────────────────────────────────────── */
-.header-wrap{position:sticky;top:0;z-index:300;}
-header{
-  min-height:62px;background:var(--custom-header-bg);border-bottom:2px solid var(--acc);
-  padding:0 var(--header-padding-h);display:flex;align-items:center;justify-content:space-between;
-}
-.logo-block{padding:var(--logo-padding-v) 0;}
-.logo-name{font-family:var(--body-font);font-size:var(--logo-name-size);font-weight:600;color:#E8E0D0;letter-spacing:.5px;}
-.logo-sub{font-size:var(--logo-sub-size);color:var(--acc2);letter-spacing:2px;text-transform:uppercase;margin-top:1px;}
-.hdr-right{display:flex;align-items:center;gap:14px;}
-.theme-toggle{background:none;border:1px solid rgba(255,255,255,.12);border-radius:6px;padding:4px 9px;color:#A0B0C0;font-size:11px;cursor:pointer;font-family:var(--body-font);transition:all .15s;}
-.theme-toggle:hover{border-color:var(--acc2);color:var(--acc2);}
+/* ── APP SHELL / SIDEBAR ────────────────────────── */
+.app-shell{display:flex;min-height:100vh;}
+.main-col{flex:1;min-width:0;display:flex;flex-direction:column;}
+.sidebar{width:222px;flex-shrink:0;background:var(--sidebar-bg);border-right:1px solid var(--border);display:flex;flex-direction:column;padding:16px var(--header-padding-h);transition:width .18s;position:sticky;top:0;height:100vh;overflow-y:auto;}
+.sidebar.collapsed{width:66px;padding-left:10px;padding-right:10px;}
+.sidebar.collapsed .sb-logo-text,.sidebar.collapsed .nav-lbl,.sidebar.collapsed .nbadge{display:none;}
+.sidebar.collapsed .nav-tab{justify-content:center;gap:0;}
+.sidebar.collapsed .sb-logo-row{justify-content:center;}
+.sidebar.collapsed .sb-toprow-btns{flex-direction:column;align-items:center;}
+.sb-logo-row{display:flex;align-items:center;gap:9px;padding:var(--logo-padding-v) 4px 14px 4px;}
+.sb-logo-mark{width:24px;height:24px;border-radius:7px;background:var(--acc);flex-shrink:0;display:flex;align-items:center;justify-content:center;color:#fff;}
+.logo-name{font-family:var(--body-font);font-size:13.5px;font-weight:600;color:var(--text);letter-spacing:.3px;line-height:1.25;}
+.logo-sub{font-size:9.5px;color:var(--acc2);letter-spacing:1.5px;text-transform:uppercase;margin-top:1px;}
+.sb-toprow-btns{display:flex;gap:4px;padding:0 4px 12px;}
+.sb-icon-btn{background:none;border:none;border-radius:6px;width:24px;height:24px;display:flex;align-items:center;justify-content:center;color:var(--muted);cursor:pointer;transition:all .14s;}
+.sb-icon-btn:hover{color:var(--acc2);background:var(--acc3);}
+.sb-spacer{flex:1;}
+
 .undo-redo{display:flex;gap:4px;}
-.ur-btn{background:none;border:1px solid rgba(255,255,255,.1);border-radius:6px;width:28px;height:28px;display:flex;align-items:center;justify-content:center;color:#7A8AA0;cursor:pointer;font-size:13px;transition:all .14s;}
+.ur-btn{background:none;border:1px solid var(--border2);border-radius:6px;width:28px;height:28px;display:flex;align-items:center;justify-content:center;color:var(--muted);cursor:pointer;font-size:13px;transition:all .14s;}
 .ur-btn:hover{border-color:var(--acc2);color:var(--acc2);}
 .ur-btn:disabled{opacity:.3;cursor:default;}
+.theme-toggle{background:none;border:1px solid var(--border2);border-radius:6px;padding:4px 9px;color:var(--muted);font-size:11px;cursor:pointer;font-family:var(--body-font);transition:all .15s;}
+.theme-toggle:hover{border-color:var(--acc2);color:var(--acc2);}
 
 /* SYNC STATUS DOT */
 .sync-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0;transition:background .3s;}
 .sync-dot.synced{background:#4CAF78;}
 .sync-dot.saving{background:#C9A84C;animation:pulse .8s infinite;}
 .sync-dot.error{background:#D06060;}
-.sync-dot.offline{background:#7A8AA0;}
+.sync-dot.offline{background:var(--muted);}
 @keyframes pulse{0%,100%{opacity:1;}50%{opacity:.4;}}
-.sync-label{font-size:10px;color:#5A6A80;font-family:'DM Mono',monospace;}
+.sync-label{font-size:10px;color:var(--muted);font-family:'DM Mono',monospace;}
 
-/* ── NAV ────────────────────────────────────────── */
-.nav{background:var(--custom-header-bg);border-bottom:1px solid rgba(255,255,255,0.07);padding:0 22px;display:flex;overflow-x:auto;}
-.nav-tab{padding:11px 15px;font-size:13px;font-weight:500;color:#6A7A90;border:none;background:none;cursor:pointer;border-bottom:2px solid transparent;transition:all .14s;white-space:nowrap;font-family:var(--body-font);display:flex;align-items:center;gap:5px;}
-.nav-tab:hover{color:#C0D0E0;}
-.nav-tab.active{color:#E8E0D0;border-bottom-color:var(--acc);}
-.nbadge{background:rgba(201,168,76,.15);color:var(--gold);font-size:10px;padding:1px 6px;border-radius:99px;font-family:'DM Mono',monospace;}
+/* ── NAV (now vertical, inside sidebar) ──────────── */
+.nav{display:flex;flex-direction:column;gap:2px;}
+.nav-tab{padding:8px 10px;font-size:13px;font-weight:500;color:var(--muted);border:none;background:none;cursor:pointer;border-radius:8px;transition:all .13s;white-space:nowrap;font-family:var(--body-font);display:flex;align-items:center;gap:10px;text-align:left;width:100%;}
+.nav-ic{flex-shrink:0;opacity:.85;}
+.nav-tab:hover{color:var(--text);background:var(--row-hover);}
+.nav-tab.active{color:var(--text);background:var(--acc3);}
+.nbadge{margin-left:auto;background:rgba(201,168,76,.15);color:var(--gold);font-size:10px;padding:1px 6px;border-radius:99px;font-family:'DM Mono',monospace;}
+
+/* ── HEADER (slim top bar over main content only) ── */
+.sb-status{padding:12px 4px;margin:4px 0 8px;border-top:1px solid var(--border);border-bottom:1px solid var(--border);display:flex;flex-direction:column;gap:9px;}
+.sb-status-row{display:flex;align-items:center;justify-content:center;gap:6px;}
+.sb-status-actions{gap:5px;}
+.sb-status-actions .ur-btn{width:24px;height:24px;font-size:11px;}
+.sb-status-clock{line-height:1.55;}
+.sidebar.collapsed .sb-status{align-items:center;padding:12px 0;}
+.sidebar.collapsed .sync-label,.sidebar.collapsed .sb-status-clock{display:none;}
+.sidebar.collapsed .sb-status-actions{flex-direction:column;}
+.hdr-right{display:flex;align-items:center;gap:14px;}
 
 /* ── MAIN ───────────────────────────────────────── */
 main{padding:var(--main-padding);max-width:1400px;margin:0 auto;}
@@ -143,30 +175,25 @@ input[type=date]{color-scheme:dark;}
 
 /* light theme fixes */
 [data-theme="light"] .tbl-wrap{background:#fff;}
-[data-theme="light"] .srch input{background:#f0f4fa;color:#1A2535;}
-[data-theme="light"] .fsel{background:#f0f4fa;color:#1A2535;}
-[data-theme="light"] .vtog{background:#e8edf5;}
-[data-theme="light"] .kb-card{background:#f0f4fa;}
-[data-theme="light"] .aff-add-input{background:#f0f4fa;color:#1A2535;}
+[data-theme="light"] .srch input{background:#F2EDE4;color:#2B2118;}
+[data-theme="light"] .fsel{background:#F2EDE4;color:#2B2118;}
+[data-theme="light"] .vtog{background:#F2EDE4;}
+[data-theme="light"] .aff-add-input{background:#F2EDE4;color:#2B2118;}
 [data-theme="light"] .int-add-input{background:#fff;}
-[data-theme="light"] .int-list-row{background:#fff;}
-[data-theme="light"] .th-row{background:#edf0f7;}
-[data-theme="light"] .ct-row{background:#edf0f7;}
-[data-theme="light"] .ma-row{background:#edf0f7;}
-[data-theme="light"] .quote-block{background:#edf0f7;}
-[data-theme="light"] #stickyBoard{background:#f8f9fc;}
+[data-theme="light"] .quote-block{background:#F2EDE4;}
+[data-theme="light"] #stickyBoard{background:#F7F3EA;}
 [data-theme="light"] .note-pop{background:#fff;border-color:var(--acc);}
-[data-theme="light"] .note-pop textarea{background:#f0f4fa;color:#1A2535;}
+[data-theme="light"] .note-pop textarea{background:#F2EDE4;color:#2B2118;}
 [data-theme="light"] .modal{background:#fff;}
-[data-theme="light"] .mhdr h2{color:#1A2535;}
+[data-theme="light"] .mhdr h2{color:#2B2118;}
 [data-theme="light"] .mhdr{border-bottom-color:rgba(0,0,0,.1);}
 [data-theme="light"] .mfoot{border-top-color:rgba(0,0,0,.1);}
 [data-theme="light"] .close-btn{color:#888;}
-[data-theme="light"] .close-btn:hover{color:#1A2535;}
+[data-theme="light"] .close-btn:hover{color:#2B2118;}
 [data-theme="light"] .reminder-box{background:#fff;border-color:var(--acc);}
 [data-theme="light"] .blocker-card{background:rgba(200,80,40,.04);}
 [data-theme="light"] .stat-chip{background:#fff;}
-[data-theme="light"] .daily-item{background:#f0f4fa;}
+[data-theme="light"] .daily-item{background:#F2EDE4;}
 
 /* ── MODAL ──────────────────────────────────────── */
 .overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.65);backdrop-filter:blur(4px);z-index:900;align-items:center;justify-content:center;}
@@ -191,12 +218,15 @@ input[type=date]{color-scheme:dark;}
 .home-bot{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
 @media(max-width:960px){.home-top,.home-mid,.home-bot{grid-template-columns:1fr;}}
 
+.welcome-block{margin-bottom:16px;}
+.welcome-greeting{font-size:21px;font-weight:600;color:var(--text);margin-bottom:2px;}
+.welcome-sub{font-size:12.5px;color:var(--muted);}
 .stat-row{display:flex;gap:10px;margin-bottom:14px;flex-wrap:wrap;}
 .stat-chip{background:var(--card-bg);border:1px solid var(--card-border);border-radius:10px;padding:11px 15px;flex:1;min-width:90px;}
 .sv{font-size:24px;font-weight:700;color:var(--acc2);line-height:1;font-family:'DM Mono',monospace;}
 .sl{font-size:10px;text-transform:uppercase;letter-spacing:1.2px;color:var(--muted);margin-top:2px;}
 
-.th-row{display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:8px;background:var(--bg3);border:1px solid var(--border);margin-bottom:5px;transition:border-color .15s;user-select:none;}
+.th-row{display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:8px;background:var(--list-item-bg);border:1px solid var(--border);margin-bottom:5px;transition:border-color .15s;user-select:none;}
 .th-row:hover{border-color:var(--border2);}
 .th-dot{width:7px;height:7px;border-radius:50%;flex-shrink:0;}
 .th-name{flex:1;font-size:var(--th-name-size);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
@@ -207,15 +237,17 @@ input[type=date]{color-scheme:dark;}
 .b-block{background:rgba(200,100,50,.12);color:#D08050;border:1px solid rgba(200,100,50,.2);}
 .th-due{font-size:10.5px;color:var(--muted);font-family:'DM Mono',monospace;flex-shrink:0;}
 
-.ma-row{display:flex;align-items:center;gap:8px;padding:7px 10px;background:var(--bg3);border-radius:7px;border:1px solid var(--border);margin-bottom:5px;}
+.ma-row{display:flex;align-items:center;gap:8px;padding:7px 10px;background:var(--list-item-bg);border-radius:7px;border:1px solid var(--border);margin-bottom:5px;}
 .ma-check{color:#5CC896;font-size:14px;}
 .ma-name{flex:1;font-size:var(--p-size);color:var(--muted2);text-decoration:line-through;}
 .ma-time{font-size:10px;color:var(--muted);font-family:'DM Mono',monospace;}
 
-.quote-block{padding:16px 18px;background:var(--bg3);border-radius:10px;border-left:3px solid var(--acc);}
+.quote-block{padding:var(--moment-pad,16px) calc(var(--moment-pad,16px) + 2px);background:var(--bg3);border-radius:10px;border-left:3px solid var(--acc);}
 .quote-text{font-size:var(--moment-size);line-height:1.7;color:var(--moment-color);}
 .quote-author{font-size:10.5px;color:var(--muted);margin-top:7px;text-transform:uppercase;letter-spacing:1px;}
 .aff-moment{font-size:var(--moment-size);line-height:1.8;color:var(--moment-color);padding:12px 0;}
+.hero{margin-bottom:16px;}
+.hero-quote{margin-top:16px;margin-bottom:0;}
 
 .int-row{display:flex;align-items:center;gap:8px;padding:8px 10px;background:var(--bg3);border-radius:7px;border:1px solid var(--border);margin-bottom:5px;}
 .int-cb{width:14px;height:14px;cursor:pointer;accent-color:var(--acc);flex-shrink:0;}
@@ -230,8 +262,8 @@ input[type=date]{color-scheme:dark;}
 .blocker-name{flex:1;font-size:var(--blocker-name-size);}
 .blocker-by{font-size:11px;color:var(--muted);flex-shrink:0;}
 
-.hdr-date{font-family:'DM Mono',monospace;font-size:10px;color:#5A6A80;letter-spacing:.8px;text-align:right;margin-bottom:1px;}
-.hdr-clock{font-family:'DM Mono',monospace;font-size:12px;color:#7A8AA0;letter-spacing:1px;}
+.hdr-date{font-family:'DM Mono',monospace;font-size:10px;color:var(--muted);letter-spacing:.8px;text-align:center;margin-bottom:1px;}
+.hdr-clock{font-family:'DM Mono',monospace;font-size:12px;color:var(--acc2);letter-spacing:1px;text-align:center;}
 
 .aff-cat-pill{display:inline-block;padding:1px 8px;border-radius:99px;font-size:10.5px;background:var(--acc3);color:var(--acc2);border:1px solid var(--acc-b);margin:1px 2px;cursor:pointer;transition:all .13s;}
 .aff-cat-pill:hover{background:var(--acc);color:#fff;}
@@ -247,7 +279,7 @@ input[type=date]{color-scheme:dark;}
 .tag-suggest-item{padding:6px 12px;font-size:12px;cursor:pointer;color:var(--text);transition:background .1s;}
 .tag-suggest-item:hover{background:var(--acc3);color:var(--acc2);}
 
-.ct-row{display:flex;align-items:center;gap:8px;padding:7px 10px;background:var(--bg3);border-radius:7px;border:1px solid var(--border);margin-bottom:5px;transition:border-color .13s;}
+.ct-row{display:flex;align-items:center;gap:8px;padding:7px 10px;background:var(--list-item-bg);border-radius:7px;border:1px solid var(--border);margin-bottom:5px;transition:border-color .13s;}
 .ct-cb{width:14px;height:14px;cursor:pointer;accent-color:var(--acc);flex-shrink:0;}
 .ct-name{flex:1;font-size:var(--p-size);}
 .ct-name.done{text-decoration:line-through;color:var(--muted);}
@@ -416,7 +448,13 @@ tr.sub-add-row td{background:rgba(124,111,232,0.03);}
 .int-add-area{display:flex;gap:8px;margin-bottom:14px;}
 .int-add-input{flex:1;padding:9px 13px;background:var(--bg3);border:1px solid var(--border2);border-radius:8px;color:var(--text);font-family:var(--body-font);font-size:13px;outline:none;transition:border-color .14s;}
 .int-add-input:focus{border-color:var(--acc);}
-.int-list-row{display:flex;align-items:center;gap:9px;padding:9px 12px;background:var(--bg3);border:1px solid var(--border);border-radius:8px;margin-bottom:6px;}
+.int-list-row{display:flex;align-items:center;gap:9px;padding:9px 12px;background:var(--list-item-bg);border:1px solid var(--border);border-radius:8px;margin-bottom:6px;}
+.goal-section{margin-bottom:32px;}
+.goal-section-title{font-size:14px;font-weight:600;margin-bottom:10px;}
+.goal-txt{flex:1;font-size:var(--goal-text-size,15px);}
+.goal-txt.done{text-decoration:line-through;color:var(--muted);}
+.goal-row{display:flex;align-items:center;gap:9px;padding:8px 2px;border-bottom:1px solid var(--border);}
+.goal-row:last-child{border-bottom:none;}
 .int-cb2{width:14px;height:14px;cursor:pointer;accent-color:var(--acc);flex-shrink:0;}
 .int-txt{flex:1;font-size:var(--p-size);}
 .int-txt.done{text-decoration:line-through;color:var(--muted);}
@@ -427,7 +465,7 @@ tr.sub-add-row td{background:rgba(124,111,232,0.03);}
 /* ══════════════════════════════════════════════════
    SCREENSAVER
 ══════════════════════════════════════════════════ */
-#iam-overlay{display:none;position:fixed;inset:0;background:#080f19;z-index:9990;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:40px;}
+#iam-overlay{display:none;position:fixed;inset:0;background:#1B1B1B;z-index:9990;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:40px;}
 #iam-overlay.open{display:flex;}
 .iam-text{font-size:clamp(18px,3.5vw,32px);line-height:1.8;color:#D8D4E8;max-width:720px;transition:opacity .7s;font-weight:300;}
 .iam-text strong{font-weight:600;color:var(--acc2);}
@@ -440,6 +478,11 @@ tr.sub-add-row td{background:rgba(124,111,232,0.03);}
    SETTINGS
 ══════════════════════════════════════════════════ */
 .settings-grid{display:grid;grid-template-columns:1fr 1fr;gap:15px;}
+.set-subhead{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:1.2px;color:var(--acc2);border-top:1px solid var(--border);margin:22px 0 13px;padding-top:16px;}
+.page-title{font-size:var(--page-title-size,23px);font-weight:600;color:var(--acc2);margin-bottom:16px;}
+.card > .set-subhead:first-of-type{margin-top:16px;}
+.live-preview{position:sticky;top:10px;z-index:5;background:var(--bg3);border:1px solid var(--border2);border-radius:10px;padding:14px 16px;margin-bottom:6px;}
+.live-preview-label{font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:1.2px;color:var(--muted);margin-bottom:10px;}
 @media(max-width:720px){.settings-grid{grid-template-columns:1fr;}}
 .palette-grid{display:flex;gap:7px;flex-wrap:wrap;margin-top:4px;}
 .pal-chip{display:flex;align-items:center;gap:6px;padding:7px 13px;border-radius:8px;border:1px solid var(--border);background:var(--bg3);cursor:pointer;font-size:12.5px;transition:all .13s;}
@@ -494,67 +537,90 @@ tr.sub-add-row td{background:rgba(124,111,232,0.03);}
 <!-- SAVED FLASH -->
 <div id="savedFlash">Saved</div>
 
-<!-- HEADER -->
-<div class="header-wrap">
-<header>
-  <div class="logo-block">
-    <div class="logo-name" id="logoName">Shaun's Personal Dashboard <span style="font-size:11px;color:var(--muted);font-weight:400">v3.1.4</span></div>
-    <div class="logo-sub" id="logoSub">Get Shit Done</div>
+<div class="app-shell">
+<!-- SIDEBAR -->
+<aside class="sidebar" id="sidebar">
+  <div class="sb-top">
+    <div class="sb-logo-row">
+      <div class="sb-logo-text">
+        <div class="logo-name" id="logoName">Shaun's Personal Dashboard <span style="font-size:11px;color:var(--muted);font-weight:400">v5.0.8</span></div>
+        <div class="logo-sub" id="logoSub">Get Shit Done</div>
+      </div>
+    </div>
+    <div class="sb-toprow-btns">
+      <button class="sb-icon-btn" onclick="toggleTheme()" id="themeBtn" title="Toggle day/night"></button>
+      <button class="sb-icon-btn" onclick="toggleSidebar()" id="sidebarToggleBtn" title="Collapse sidebar"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 6 9 12 15 18"/></svg></button>
+    </div>
   </div>
-  <div class="hdr-right">
-    <div style="display:flex;align-items:center;gap:6px">
+  <nav class="nav">
+    <button class="nav-tab active" data-page="home" onclick="goPage('home',this)"><svg class="nav-ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 11l9-7 9 7"/><path d="M5 10v9h5v-6h4v6h5v-9"/></svg><span class="nav-lbl">Home</span></button>
+    <button class="nav-tab" data-page="goals" onclick="goPage('goals',this)"><svg class="nav-ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 3v18"/><path d="M5 4h12l-3 4 3 4H5"/></svg><span class="nav-lbl">Goals</span></button>
+    <button class="nav-tab" data-page="tasks" onclick="goPage('tasks',this)"><svg class="nav-ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="5" height="16" rx="1.5"/><rect x="10" y="4" width="5" height="10" rx="1.5"/><rect x="17" y="4" width="5" height="13" rx="1.5"/></svg><span class="nav-lbl">Workflow</span><span class="nbadge" id="taskBadge">0</span></button>
+    <button class="nav-tab" data-page="notes" onclick="goPage('notes',this)"><svg class="nav-ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="3" width="16" height="18" rx="2"/><line x1="8" y1="8" x2="16" y2="8"/><line x1="8" y1="12" x2="16" y2="12"/><line x1="8" y1="16" x2="12" y2="16"/></svg><span class="nav-lbl">Notes</span><span class="nbadge" id="notesBadge">0</span></button>
+    <button class="nav-tab" data-page="affirmations" onclick="goPage('affirmations',this)"><svg class="nav-ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2l1.8 6.2L20 10l-6.2 1.8L12 18l-1.8-6.2L4 10l6.2-1.8z"/></svg><span class="nav-lbl">Affirmations</span></button>
+    <button class="nav-tab" data-page="intentions" onclick="goPage('intentions',this)"><svg class="nav-ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/></svg><span class="nav-lbl">Intentions</span></button>
+    <button class="nav-tab" data-page="quotes" onclick="goPage('quotes',this)"><svg class="nav-ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 8c0-2 1.5-3 3-3M7 8v4c0 1.5 1 2.5 2.5 2.5"/><path d="M15 8c0-2 1.5-3 3-3M15 8v4c0 1.5 1 2.5 2.5 2.5"/></svg><span class="nav-lbl">Quotes</span></button>
+    <button class="nav-tab" data-page="iam" onclick="openIAM()"><svg class="nav-ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="12" rx="2"/><line x1="8" y1="20" x2="16" y2="20"/><line x1="12" y1="16" x2="12" y2="20"/></svg><span class="nav-lbl">Screensaver</span></button>
+  </nav>
+  <div class="sb-spacer"></div>
+  <div class="sb-status">
+    <div class="sb-status-row">
       <div class="sync-dot offline" id="syncDot"></div>
       <span class="sync-label" id="syncLabel">Connecting</span>
     </div>
-    <div class="undo-redo">
+    <div class="sb-status-row sb-status-actions">
       <button class="ur-btn" id="undoBtn" onclick="doUndo()" title="Undo" disabled>↩</button>
       <button class="ur-btn" id="redoBtn" onclick="doRedo()" title="Redo" disabled>↪</button>
+      <button class="ur-btn" onclick="toggleBrowserFullscreen()" id="fsBtn" title="Toggle fullscreen">⛶</button>
     </div>
-    <button class="theme-toggle" onclick="toggleBrowserFullscreen()" id="fsBtn" title="Toggle fullscreen">⛶</button>
-    <button class="theme-toggle" onclick="toggleTheme()" id="themeBtn">☀ Light</button>
-    <button class="theme-toggle" onclick="goPage('settings',document.querySelector('.nav-tab[data-page=settings]'))">⚙ Settings</button>
-    <div style="text-align:right">
+    <div class="sb-status-clock">
       <div class="hdr-date" id="hdrDate">--/--/--</div>
       <div class="hdr-clock" id="hdrClock">--:--:-- --</div>
     </div>
   </div>
-</header>
-<!-- NAV -->
-<nav class="nav">
-  <button class="nav-tab active" data-page="home" onclick="goPage('home',this)">Home</button>
-  <button class="nav-tab" data-page="tasks" onclick="goPage('tasks',this)">Workflow <span class="nbadge" id="taskBadge">0</span></button>
-  <button class="nav-tab" data-page="notes" onclick="goPage('notes',this)">Notes <span class="nbadge" id="notesBadge">0</span></button>
-  <button class="nav-tab" data-page="affirmations" onclick="goPage('affirmations',this)">Affirmations</button>
-  <button class="nav-tab" data-page="intentions" onclick="goPage('intentions',this)">Intentions</button>
-  <button class="nav-tab" data-page="quotes" onclick="goPage('quotes',this)">Quotes</button>
-  <button class="nav-tab" data-page="iam" onclick="openIAM()">Screensaver</button>
-  <button class="nav-tab" data-page="settings" onclick="goPage('settings',this)" style="display:none">Settings</button>
-</nav>
-</div>
+  <nav class="nav">
+    <button class="nav-tab" data-page="settings" onclick="goPage('settings',this)"><svg class="nav-ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M19.4 13a7.97 7.97 0 000-2l2-1.6-2-3.4-2.4 1a8 8 0 00-1.7-1L15 3h-6l-.3 2.4a8 8 0 00-1.7 1l-2.4-1-2 3.4L4.6 11a7.97 7.97 0 000 2l-2 1.6 2 3.4 2.4-1a8 8 0 001.7 1L9 21h6l.3-2.4a8 8 0 001.7-1l2.4 1 2-3.4z"/></svg><span class="nav-lbl">Settings</span></button>
+  </nav>
+</aside>
 
+<div class="main-col">
 <main id="mainWrap">
 
 <!-- ══ HOME ══════════════════════════════════════ -->
 <div id="page-home" class="page active">
-  <div class="stat-row" id="homeStats"></div>
+  <div class="welcome-block">
+    <div class="welcome-greeting" id="welcomeGreeting">Welcome back</div>
+    <div class="welcome-sub" id="welcomeSub">&nbsp;</div>
+  </div>
+  <div class="hero">
+    <div class="card-title" style="margin-bottom:8px">Affirmation of the Moment
+      <div style="display:flex;gap:5px">
+        <button class="btn btn-ghost btn-xs" onclick="openQuickAddAff()" title="Add affirmation">＋</button>
+        <button class="btn btn-ghost btn-xs" onclick="drawMoment()">↺</button>
+      </div>
+    </div>
+    <div class="quote-block">
+      <div class="aff-moment" id="momentAff">Loading…</div>
+    </div>
+  </div>
   <div class="home-top">
     <div class="card">
-      <div class="card-title">⚡ To-Do Today
+      <div class="card-title">To-Do Today
         <button class="btn btn-ghost btn-xs" onclick="openTaskModalForHome('today')">＋</button>
       </div>
       <div id="homeTodayList" ondragover="homeCardDragOver(event)" ondragleave="homeCardDragLeave(event)" ondrop="homeCardDrop(event,'today')" style="min-height:30px;border-radius:7px;transition:box-shadow .15s"><p style="font-size:12px;color:var(--muted)">Flag tasks with "T" in the Workflow tab.</p></div>
     </div>
     <div class="card">
-      <div class="card-title">📅 To-Do Tomorrow
+      <div class="card-title">To-Do Tomorrow
         <button class="btn btn-ghost btn-xs" onclick="openTaskModalForHome('tomorrow')">＋</button>
       </div>
       <div id="homeTmrwList" ondragover="homeCardDragOver(event)" ondragleave="homeCardDragLeave(event)" ondrop="homeCardDrop(event,'tomorrow')" style="min-height:30px;border-radius:7px;transition:box-shadow .15s"><p style="font-size:12px;color:var(--muted)">Flag tasks with "M" in the Workflow tab.</p></div>
     </div>
     <div class="card">
-      <div class="card-title"><span id="homeIntentionsTitle">🎯 Today's Intentions</span>
+      <div class="card-title"><span id="homeIntentionsTitle">Today's Intentions</span>
         <div style="display:flex;gap:5px">
           <button class="btn btn-ghost btn-xs" onclick="openQuickAddIntention()">＋</button>
-          <button class="btn btn-ghost btn-xs" onclick="goPage('intentions',document.querySelectorAll('.nav-tab')[4])">Manage</button>
+          <button class="btn btn-ghost btn-xs" onclick="goPage('intentions',document.querySelector('.nav-tab[data-page=intentions]'))">Manage</button>
         </div>
       </div>
       <div id="homeIntentions"><p style="font-size:12px;color:var(--muted)">No intentions set. Visit the Intentions tab.</p></div>
@@ -562,17 +628,17 @@ tr.sub-add-row td{background:rgba(124,111,232,0.03);}
   </div>
   <div class="home-mid">
     <div class="card">
-      <div class="card-title">🔜 Up Next (Queue)
+      <div class="card-title">Up Next (Queue)
         <button class="btn btn-ghost btn-xs" onclick="openTaskModalForHome('queue')">＋</button>
       </div>
       <div id="homeQueueList" ondragover="homeCardDragOver(event)" ondragleave="homeCardDragLeave(event)" ondrop="homeCardDrop(event,'queue')" style="min-height:30px;border-radius:7px;transition:box-shadow .15s"><p style="font-size:12px;color:var(--muted)">No tasks in the queue.</p></div>
     </div>
     <div class="card">
-      <div class="card-title">🙏 Did you Pray Today?</div>
+      <div class="card-title">Did you Pray Today?</div>
       <div id="homePrayers"><p style="font-size:12px;color:var(--muted)">No prayers set. Visit the Intentions tab.</p></div>
     </div>
     <div class="card">
-      <div class="card-title">✅ Completed Today
+      <div class="card-title">Completed Today
         <div style="display:flex;gap:5px;align-items:center">
           <input type="date" id="maDate" style="padding:3px 8px;background:var(--bg3);border:1px solid var(--border2);border-radius:6px;color:var(--text);font-family:'DM Sans',sans-serif;font-size:11px;outline:none" onchange="renderCompletedToday();renderHomeIntentions();">
           <button class="btn btn-ghost btn-xs" onclick="setMaToday()">Today</button>
@@ -581,35 +647,23 @@ tr.sub-add-row td{background:rgba(124,111,232,0.03);}
       <div id="massiveActions" ondragover="homeCardDragOver(event)" ondragleave="homeCardDragLeave(event)" ondrop="homeCardDrop(event,'completed')" style="min-height:48px;border-radius:7px;transition:box-shadow .15s;border:1.5px dashed transparent;"></div>
     </div>
   </div>
-  <div class="home-bot">
-    <div class="card">
-      <div class="card-title">✦ Affirmation of the Moment
-        <div style="display:flex;gap:5px">
-          <button class="btn btn-ghost btn-xs" onclick="openQuickAddAff()" title="Add affirmation">＋</button>
-          <button class="btn btn-ghost btn-xs" onclick="drawMoment()">↺</button>
-        </div>
-      </div>
-      <div class="quote-block">
-        <div class="aff-moment" id="momentAff">Loading…</div>
+  <div class="hero hero-quote">
+    <div class="card-title" style="margin-bottom:8px">Quote of the Moment
+      <div style="display:flex;gap:5px">
+        <button class="btn btn-ghost btn-xs" onclick="openQuickAddQuote()" title="Add quote">＋</button>
+        <button class="btn btn-ghost btn-xs" onclick="drawQuote()">↺</button>
       </div>
     </div>
-    <div class="card">
-      <div class="card-title">💬 Quote of the Moment
-        <div style="display:flex;gap:5px">
-          <button class="btn btn-ghost btn-xs" onclick="openQuickAddQuote()" title="Add quote">＋</button>
-          <button class="btn btn-ghost btn-xs" onclick="drawQuote()">↺</button>
-        </div>
-      </div>
-      <div class="quote-block">
-        <div class="quote-text" id="quoteText">Loading…</div>
-        <div class="quote-author" id="quoteAuthor"></div>
-      </div>
+    <div class="quote-block">
+      <div class="quote-text" id="quoteText">Loading…</div>
+      <div class="quote-author" id="quoteAuthor"></div>
     </div>
   </div>
 </div>
 
 <!-- ══ TASKS ══════════════════════════════════════ -->
 <div id="page-tasks" class="page">
+  <h2 class="page-title">Workflow</h2>
   <div class="proj-tabs" id="projTabs"></div>
   <div class="task-toolbar">
     <div class="srch" style="position:relative"><span class="si">🔍</span><input type="text" id="taskSearch" placeholder="Search tasks…" oninput="renderTasks();document.getElementById('taskSearchClear').style.display=this.value?'flex':'none'"><button id="taskSearchClear" onclick="document.getElementById('taskSearch').value='';document.getElementById('taskSearchClear').style.display='none';renderTasks()" style="display:none;position:absolute;right:7px;top:50%;transform:translateY(-50%);background:none;border:none;cursor:pointer;color:var(--muted);font-size:14px;line-height:1;padding:2px">×</button></div>
@@ -663,6 +717,7 @@ tr.sub-add-row td{background:rgba(124,111,232,0.03);}
 
 <!-- ══ NOTES ══════════════════════════════════════ -->
 <div id="page-notes" class="page">
+  <h2 class="page-title">Notes</h2>
   <div class="notes-toolbar">
     <div class="srch" style="max-width:260px"><span class="si">🔍</span><input type="text" id="noteSearch" placeholder="Search notes…" oninput="renderStickies();renderNotesTable()" style="width:100%;padding:7px 10px 7px 30px;background:var(--bg3);border:1px solid var(--border2);border-radius:8px;color:var(--text);font-family:var(--body-font);font-size:13px;outline:none"></div>
     <div class="vtog" style="margin-left:4px">
@@ -692,8 +747,8 @@ tr.sub-add-row td{background:rgba(124,111,232,0.03);}
 
 <!-- ══ AFFIRMATIONS ════════════════════════════════ -->
 <div id="page-affirmations" class="page">
+  <h2 class="page-title">Affirmations</h2>
   <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px;flex-wrap:wrap">
-    <h2 style="font-size:17px;font-weight:600">Affirmations</h2>
     <div class="srch" style="flex:1;max-width:320px"><span class="si">🔍</span><input type="text" id="affSearch" placeholder="Search affirmations…" oninput="renderAffPage()" style="width:100%;padding:7px 10px 7px 30px;background:var(--card-bg);border:1px solid var(--border2);border-radius:8px;color:var(--text);font-family:'DM Sans',sans-serif;font-size:13px;outline:none"></div>
     <button class="btn btn-ghost btn-sm" onclick="shuffleAffDay()">↺ Refresh</button>
   </div>
@@ -703,7 +758,7 @@ tr.sub-add-row td{background:rgba(124,111,232,0.03);}
 <!-- ══ INTENTIONS ══════════════════════════════════ -->
 <div id="page-intentions" class="page">
   <div class="intentions-page">
-    <h2 style="font-size:17px;font-weight:600;margin-bottom:4px">Intentions</h2>
+    <h2 class="page-title" style="margin-bottom:4px">Intentions</h2>
     <p style="font-size:12px;color:var(--muted);margin-bottom:16px">Set intentions each night. They display on the Home tab. Completed intentions clear from Home the next day.</p>
     <div class="int-add-area">
       <input type="text" class="int-add-input" id="intInput" placeholder="Set an intention for tomorrow…" onkeydown="if(event.key==='Enter')addIntention()">
@@ -723,12 +778,37 @@ tr.sub-add-row td{background:rgba(124,111,232,0.03);}
   </div>
 </div>
 
+<!-- ══ GOALS ═════════════════════════════════════════ -->
+<div id="page-goals" class="page">
+  <div style="max-width:860px;margin:0 auto">
+    <h2 class="page-title">Goals</h2>
+    <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px;flex-wrap:wrap">
+      <p style="font-size:12px;color:var(--muted)">Standing goals that don't reset — check one off when it's actually achieved. ❤ marks a priority goal.</p>
+    </div>
+    <div style="display:flex;gap:8px;margin-bottom:20px">
+      <input type="text" id="newGoalText" placeholder="Goal…" style="flex:2;padding:8px 11px;background:var(--card-bg);border:1px solid var(--border2);border-radius:8px;color:var(--text);font-family:var(--body-font);font-size:13px;outline:none" onkeydown="if(event.key==='Enter')addGoal()">
+      <select id="newGoalTerm" style="flex:1;padding:8px 11px;background:var(--card-bg);border:1px solid var(--border2);border-radius:8px;color:var(--text);font-family:var(--body-font);font-size:13px;outline:none">
+        <option value="short">Short Term</option>
+        <option value="mid">Mid-Term</option>
+        <option value="long">Long Term</option>
+      </select>
+      <button class="btn btn-acc" onclick="addGoal()">Add</button>
+    </div>
+
+    <h3 class="goal-section-title">Short Term Goals</h3>
+    <div id="goalList-short"></div>
+    <h3 class="goal-section-title" style="margin-top:44px;padding-top:22px;border-top:1px solid var(--border)">Mid-Term Goals</h3>
+    <div id="goalList-mid"></div>
+    <h3 class="goal-section-title" style="margin-top:44px;padding-top:22px;border-top:1px solid var(--border)">Long Term Goals</h3>
+    <div id="goalList-long"></div>
+  </div>
+</div>
+
 <!-- ══ QUOTES ══════════════════════════════════════ -->
 <div id="page-quotes" class="page">
   <div style="max-width:860px;margin:0 auto">
+    <h2 class="page-title">Quotes</h2>
     <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px;flex-wrap:wrap">
-      <h2 style="font-size:17px;font-weight:600">Quotes</h2>
-
       <div class="srch" style="flex:1;max-width:280px" id="qSearchWrap"><span class="si">🔍</span><input type="text" id="quoteSearch" placeholder="Search quotes…" oninput="renderQuotesList()" style="width:100%;padding:7px 10px 7px 30px;background:var(--card-bg);border:1px solid var(--border2);border-radius:8px;color:var(--text);font-family:var(--body-font);font-size:13px;outline:none"></div>
       <p style="font-size:12px;color:var(--muted)" id="qSubtext">Quotes rotate on the Home page. ❤ marks display more often.</p>
     </div>
@@ -755,6 +835,14 @@ tr.sub-add-row td{background:rgba(124,111,232,0.03);}
   <div style="margin-bottom:15px"><h2 style="font-size:17px;font-weight:600">Settings</h2></div>
   <div class="settings-grid">
     <div class="card">
+      <div class="card-title">Install as App</div>
+      <p style="font-size:12px;color:var(--muted);margin-bottom:12px">Open the dashboard in its own window, no browser toolbar or address bar.</p>
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+        <button class="btn btn-acc btn-sm" id="installAppBtn" onclick="installApp()">Install App</button>
+        <span id="installAppStatus" style="font-size:11.5px;color:var(--muted)">Checking availability…</span>
+      </div>
+    </div>
+    <div class="card">
       <div class="card-title">Identity</div>
       <div style="display:flex;flex-direction:column;gap:11px">
         <div class="field"><label>Dashboard Name</label><input type="text" id="setName" placeholder="Shaun's Personal Dashboard"></div>
@@ -766,16 +854,35 @@ tr.sub-add-row td{background:rgba(124,111,232,0.03);}
     <div class="card">
       <div class="card-title">Color Palette</div>
       <div class="palette-grid" id="palGrid">
-        <div class="pal-chip sel" data-p="amethyst" onclick="setPalette('amethyst',this)"><div class="pal-dot" style="background:#7C6FE8"></div>Amethyst</div>
+        <div class="pal-chip" data-p="amethyst" onclick="setPalette('amethyst',this)"><div class="pal-dot" style="background:#7C6FE8"></div>Amethyst</div>
         <div class="pal-chip" data-p="blue" onclick="setPalette('blue',this)"><div class="pal-dot" style="background:#4F80E8"></div>Midnight Blue</div>
         <div class="pal-chip" data-p="emerald" onclick="setPalette('emerald',this)"><div class="pal-dot" style="background:#3DAD7A"></div>Emerald</div>
         <div class="pal-chip" data-p="rose" onclick="setPalette('rose',this)"><div class="pal-dot" style="background:#D4608A"></div>Rose Gold</div>
         <div class="pal-chip" data-p="gold" onclick="setPalette('gold',this)"><div class="pal-dot" style="background:#C89B3C"></div>Solar Gold</div>
         <div class="pal-chip" data-p="arctic" onclick="setPalette('arctic',this)"><div class="pal-dot" style="background:#40B4CC"></div>Arctic</div>
+        <div class="pal-chip sel" data-p="amber" onclick="setPalette('amber',this)"><div class="pal-dot" style="background:#C9713C"></div>Amber</div>
       </div>
     </div>
-    <div class="card">
+    <div class="card" style="grid-column:span 2">
       <div class="card-title">Appearance</div>
+
+      <div class="live-preview">
+        <div class="live-preview-label">Live Preview</div>
+        <div class="th-row" style="margin-bottom:6px">
+          <input type="checkbox" checked style="accent-color:var(--acc);width:14px;height:14px;flex-shrink:0">
+          <span style="font-size:var(--th-name-size);color:var(--muted);text-decoration:line-through">Completed sample item</span>
+        </div>
+        <div class="th-row">
+          <input type="checkbox" style="accent-color:var(--acc);width:14px;height:14px;flex-shrink:0">
+          <span style="font-size:var(--th-name-size)">An open task, styled live</span>
+        </div>
+        <p style="margin-top:10px">This is body paragraph text, like task notes.</p>
+        <div class="quote-block" style="margin-top:10px">
+          <div class="aff-moment" style="padding:0">A sample affirmation — this is exactly how Moment text will look.</div>
+        </div>
+      </div>
+
+      <div class="set-subhead">Typography</div>
       <div style="display:flex;flex-direction:column;gap:13px">
         <div class="field">
           <label>Font Family</label>
@@ -786,109 +893,126 @@ tr.sub-add-row td{background:rgba(124,111,232,0.03);}
             <button class="pal-chip" id="font-jakarta" onclick="setFont('Plus Jakarta Sans',this)"><span style="font-family:'Plus Jakarta Sans'">Plus Jakarta</span></button>
           </div>
         </div>
-        <div class="field">
-          <label>Font Weight <span id="fontWeightVal" style="color:var(--acc2);font-weight:400;font-size:11px;margin-left:6px">300</span></label>
-          <input type="range" id="fontWeightRange" min="200" max="500" step="25" value="300" oninput="setFontWeight(this.value)" style="width:100%;accent-color:var(--acc);margin-top:4px">
-          <div style="display:flex;justify-content:space-between;font-size:10px;color:var(--muted);margin-top:2px"><span>200 Light</span><span>300</span><span>400 Regular</span><span>500 Medium</span></div>
-        </div>
-        <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:13px">
           <div class="field">
-            <label>Header BG</label>
-            <div style="display:flex;align-items:center;gap:7px;margin-top:2px">
-              <input type="color" id="colorHeader" value="#080f19" oninput="applyCustomColors()" style="width:36px;height:30px;border:none;background:none;cursor:pointer;border-radius:5px;padding:0">
-              <input type="text" id="colorHeaderHex" value="#080f19" oninput="syncColorFromText('colorHeader','colorHeaderHex')" style="flex:1;padding:5px 8px;background:var(--input-bg);border:1px solid var(--border2);border-radius:6px;color:var(--text);font-family:'DM Mono',monospace;font-size:11px;outline:none">
-            </div>
+            <label>Font Weight <span id="fontWeightVal" style="color:var(--acc2);font-weight:400;font-size:11px;margin-left:6px">300</span></label>
+            <input type="range" id="fontWeightRange" min="200" max="500" step="25" value="300" oninput="setFontWeight(this.value)" style="width:100%;accent-color:var(--acc);margin-top:4px">
           </div>
           <div class="field">
-            <label>Body BG</label>
-            <div style="display:flex;align-items:center;gap:7px;margin-top:2px">
-              <input type="color" id="colorBody" value="#161d28" oninput="applyCustomColors()" style="width:36px;height:30px;border:none;background:none;cursor:pointer;border-radius:5px;padding:0">
-              <input type="text" id="colorBodyHex" value="#161d28" oninput="syncColorFromText('colorBody','colorBodyHex')" style="flex:1;padding:5px 8px;background:var(--input-bg);border:1px solid var(--border2);border-radius:6px;color:var(--text);font-family:'DM Mono',monospace;font-size:11px;outline:none">
-            </div>
+            <label>Body / Base Size <span id="bodyFontSizeVal" style="color:var(--acc2);font-weight:400;font-size:11px;margin-left:6px">14px</span></label>
+            <input type="range" id="bodyFontSizeRange" min="11" max="18" step="1" value="14" oninput="setBodyFontSize(this.value)" style="width:100%;accent-color:var(--acc);margin-top:4px">
           </div>
           <div class="field">
-            <label>Card BG</label>
-            <div style="display:flex;align-items:center;gap:7px;margin-top:2px">
-              <input type="color" id="colorCard" value="#192436" oninput="applyCustomColors()" style="width:36px;height:30px;border:none;background:none;cursor:pointer;border-radius:5px;padding:0">
-              <input type="text" id="colorCardHex" value="#192436" oninput="syncColorFromText('colorCard','colorCardHex')" style="flex:1;padding:5px 8px;background:var(--input-bg);border:1px solid var(--border2);border-radius:6px;color:var(--text);font-family:'DM Mono',monospace;font-size:11px;outline:none">
-            </div>
-          </div>
-        </div>
-        <button class="btn btn-ghost btn-sm" style="align-self:flex-start" onclick="resetCustomColors()">Reset Colors</button>
-        <div style="border-top:1px solid var(--border);padding-top:13px;margin-top:2px;display:flex;flex-direction:column;gap:11px">
-          <div class="field">
-            <label>Moment Text Color <span style="font-size:10px;color:var(--muted);font-weight:400">(Affirmation &amp; Quote of the Moment)</span></label>
-            <div style="display:flex;align-items:center;gap:7px;margin-top:2px">
-              <input type="color" id="colorMoment" value="#A89FF5" oninput="setMomentColor(this.value)" style="width:36px;height:30px;border:none;background:none;cursor:pointer;border-radius:5px;padding:0">
-              <input type="text" id="colorMomentHex" value="#A89FF5" oninput="syncColorFromText('colorMoment','colorMomentHex');setMomentColor(document.getElementById('colorMoment').value)" style="width:90px;padding:5px 8px;background:var(--input-bg);border:1px solid var(--border2);border-radius:6px;color:var(--text);font-family:'DM Mono',monospace;font-size:11px;outline:none">
-            </div>
+            <label>Task Name Size <span id="thNameSizeVal" style="color:var(--acc2);font-weight:400;font-size:11px;margin-left:6px">13px</span></label>
+            <input type="range" id="thNameSizeRange" min="10" max="17" step="1" value="13" oninput="setThNameSize(this.value)" style="width:100%;accent-color:var(--acc);margin-top:4px">
           </div>
           <div class="field">
-            <label>Moment Font Size <span id="momentSizeVal" style="color:var(--acc2);font-weight:400;font-size:11px;margin-left:6px">17px</span></label>
-            <input type="range" id="momentSizeRange" min="13" max="28" step="1" value="17" oninput="setMomentSize(this.value)" style="width:100%;accent-color:var(--acc);margin-top:4px">
-            <div style="display:flex;justify-content:space-between;font-size:10px;color:var(--muted);margin-top:2px"><span>13</span><span>17</span><span>22</span><span>28</span></div>
+            <label>Paragraph Text Size <span id="pSizeVal" style="color:var(--acc2);font-weight:400;font-size:11px;margin-left:6px">13px</span></label>
+            <input type="range" id="pSizeRange" min="10" max="17" step="1" value="13" oninput="setPSize(this.value)" style="width:100%;accent-color:var(--acc);margin-top:4px">
           </div>
           <div class="field">
-            <label>Affirmations Page Font Size <span id="affSizeVal" style="color:var(--acc2);font-weight:400;font-size:11px;margin-left:6px">14px</span></label>
+            <label>Blocker Name Size <span id="blockerNameSizeVal" style="color:var(--acc2);font-weight:400;font-size:11px;margin-left:6px">12.5px</span></label>
+            <input type="range" id="blockerNameSizeRange" min="10" max="16" step="0.5" value="12.5" oninput="setBlockerNameSize(this.value)" style="width:100%;accent-color:var(--acc);margin-top:4px">
+          </div>
+          <div class="field">
+            <label>Affirmations Page Size <span id="affSizeVal" style="color:var(--acc2);font-weight:400;font-size:11px;margin-left:6px">14px</span></label>
             <input type="range" id="affSizeRange" min="12" max="22" step="1" value="14" oninput="setAffPageSize(this.value)" style="width:100%;accent-color:var(--acc);margin-top:4px">
-            <div style="display:flex;justify-content:space-between;font-size:10px;color:var(--muted);margin-top:2px"><span>12</span><span>14</span><span>18</span><span>22</span></div>
           </div>
-        </div>
-      </div>
-    </div>
-    <!-- TYPOGRAPHY SETTINGS CARD -->
-    <div class="card">
-      <div class="card-title">Typography</div>
-      <div style="display:flex;flex-direction:column;gap:13px">
-        <div class="field">
-          <label>Body / Base Font Size <span id="bodyFontSizeVal" style="color:var(--acc2);font-weight:400;font-size:11px;margin-left:6px">14px</span></label>
-          <input type="range" id="bodyFontSizeRange" min="11" max="18" step="1" value="14" oninput="setBodyFontSize(this.value)" style="width:100%;accent-color:var(--acc);margin-top:4px">
-          <div style="display:flex;justify-content:space-between;font-size:10px;color:var(--muted);margin-top:2px"><span>11</span><span>14</span><span>16</span><span>18</span></div>
-        </div>
-        <div class="field">
-          <label>Task Name Size <span id="thNameSizeVal" style="color:var(--acc2);font-weight:400;font-size:11px;margin-left:6px">13px</span></label>
-          <input type="range" id="thNameSizeRange" min="10" max="17" step="1" value="13" oninput="setThNameSize(this.value)" style="width:100%;accent-color:var(--acc);margin-top:4px">
-          <div style="display:flex;justify-content:space-between;font-size:10px;color:var(--muted);margin-top:2px"><span>10</span><span>13</span><span>15</span><span>17</span></div>
-        </div>
-        <div class="field">
-          <label>Blocker Name Size <span id="blockerNameSizeVal" style="color:var(--acc2);font-weight:400;font-size:11px;margin-left:6px">12.5px</span></label>
-          <input type="range" id="blockerNameSizeRange" min="10" max="16" step="0.5" value="12.5" oninput="setBlockerNameSize(this.value)" style="width:100%;accent-color:var(--acc);margin-top:4px">
-          <div style="display:flex;justify-content:space-between;font-size:10px;color:var(--muted);margin-top:2px"><span>10</span><span>12.5</span><span>14</span><span>16</span></div>
-        </div>
-        <div class="field">
-          <label>Paragraph Text Size <span id="pSizeVal" style="color:var(--acc2);font-weight:400;font-size:11px;margin-left:6px">13px</span></label>
-          <input type="range" id="pSizeRange" min="10" max="17" step="1" value="13" oninput="setPSize(this.value)" style="width:100%;accent-color:var(--acc);margin-top:4px">
-          <div style="display:flex;justify-content:space-between;font-size:10px;color:var(--muted);margin-top:2px"><span>10</span><span>13</span><span>15</span><span>17</span></div>
-        </div>
-        <div style="border-top:1px solid var(--border);padding-top:12px;display:flex;flex-direction:column;gap:11px">
           <div class="field">
             <label>Dashboard Title Size <span id="logoNameSizeVal" style="color:var(--acc2);font-weight:400;font-size:11px;margin-left:6px">19px</span></label>
             <input type="range" id="logoNameSizeRange" min="14" max="28" step="1" value="19" oninput="setLogoNameSize(this.value)" style="width:100%;accent-color:var(--acc);margin-top:4px">
-            <div style="display:flex;justify-content:space-between;font-size:10px;color:var(--muted);margin-top:2px"><span>14</span><span>19</span><span>24</span><span>28</span></div>
           </div>
           <div class="field">
-            <label>Subtitle ("Get Shit Done") Size <span id="logoSubSizeVal" style="color:var(--acc2);font-weight:400;font-size:11px;margin-left:6px">10px</span></label>
+            <label>Subtitle Size <span id="logoSubSizeVal" style="color:var(--acc2);font-weight:400;font-size:11px;margin-left:6px">10px</span></label>
             <input type="range" id="logoSubSizeRange" min="8" max="16" step="1" value="10" oninput="setLogoSubSize(this.value)" style="width:100%;accent-color:var(--acc);margin-top:4px">
-            <div style="display:flex;justify-content:space-between;font-size:10px;color:var(--muted);margin-top:2px"><span>8</span><span>10</span><span>13</span><span>16</span></div>
           </div>
           <div class="field">
-            <label>Header Horizontal Padding <span id="headerPadVal" style="color:var(--acc2);font-weight:400;font-size:11px;margin-left:6px">22px</span></label>
-            <input type="range" id="headerPadRange" min="0" max="60" step="2" value="22" oninput="setHeaderPad(this.value)" style="width:100%;accent-color:var(--acc);margin-top:4px">
-            <div style="display:flex;justify-content:space-between;font-size:10px;color:var(--muted);margin-top:2px"><span>0</span><span>22</span><span>40</span><span>60</span></div>
+            <label>Page Title Size <span id="pageTitleSizeVal" style="color:var(--acc2);font-weight:400;font-size:11px;margin-left:6px">23px</span></label>
+            <input type="range" id="pageTitleSizeRange" min="16" max="32" step="1" value="23" oninput="setPageTitleSize(this.value)" style="width:100%;accent-color:var(--acc);margin-top:4px">
           </div>
           <div class="field">
-            <label>Header Title Vertical Padding <span id="logoPadVVal" style="color:var(--acc2);font-weight:400;font-size:11px;margin-left:6px">10px</span></label>
-            <input type="range" id="logoPadVRange" min="0" max="28" step="2" value="10" oninput="setLogoPadV(this.value)" style="width:100%;accent-color:var(--acc);margin-top:4px">
-            <div style="display:flex;justify-content:space-between;font-size:10px;color:var(--muted);margin-top:2px"><span>0</span><span>10</span><span>20</span><span>28</span></div>
-          </div>
-
-          <div class="field">
-            <label>Main Content Padding <span id="mainPadVal" style="color:var(--acc2);font-weight:400;font-size:11px;margin-left:6px">18px</span></label>
-            <input type="range" id="mainPadRange" min="10" max="40" step="2" value="18" oninput="setMainPad(this.value)" style="width:100%;accent-color:var(--acc);margin-top:4px">
-            <div style="display:flex;justify-content:space-between;font-size:10px;color:var(--muted);margin-top:2px"><span>10</span><span>18</span><span>28</span><span>40</span></div>
+            <label>Goals Text Size <span id="goalTextSizeVal" style="color:var(--acc2);font-weight:400;font-size:11px;margin-left:6px">15px</span></label>
+            <input type="range" id="goalTextSizeRange" min="12" max="22" step="1" value="15" oninput="setGoalTextSize(this.value)" style="width:100%;accent-color:var(--acc);margin-top:4px">
           </div>
         </div>
         <button class="btn btn-ghost btn-sm" style="align-self:flex-start" onclick="resetTypography()">Reset Typography</button>
+      </div>
+
+      <div class="set-subhead">Surface Colors <span style="font-size:10px;color:var(--muted);font-weight:400;text-transform:none;letter-spacing:0">(night theme)</span></div>
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px">
+        <div class="field">
+          <label>Sidebar BG</label>
+          <div style="display:flex;align-items:center;gap:7px;margin-top:2px">
+            <input type="color" id="colorHeader" value="#1B1B1B" oninput="applyCustomColors()" style="width:36px;height:30px;border:none;background:none;cursor:pointer;border-radius:5px;padding:0">
+            <input type="text" id="colorHeaderHex" value="#1B1B1B" oninput="syncColorFromText('colorHeader','colorHeaderHex')" style="flex:1;padding:5px 8px;background:var(--input-bg);border:1px solid var(--border2);border-radius:6px;color:var(--text);font-family:'DM Mono',monospace;font-size:11px;outline:none">
+          </div>
+        </div>
+        <div class="field">
+          <label>Body BG</label>
+          <div style="display:flex;align-items:center;gap:7px;margin-top:2px">
+            <input type="color" id="colorBody" value="#161616" oninput="applyCustomColors()" style="width:36px;height:30px;border:none;background:none;cursor:pointer;border-radius:5px;padding:0">
+            <input type="text" id="colorBodyHex" value="#161616" oninput="syncColorFromText('colorBody','colorBodyHex')" style="flex:1;padding:5px 8px;background:var(--input-bg);border:1px solid var(--border2);border-radius:6px;color:var(--text);font-family:'DM Mono',monospace;font-size:11px;outline:none">
+          </div>
+        </div>
+        <div class="field">
+          <label>Card BG</label>
+          <div style="display:flex;align-items:center;gap:7px;margin-top:2px">
+            <input type="color" id="colorCard" value="#202020" oninput="applyCustomColors()" style="width:36px;height:30px;border:none;background:none;cursor:pointer;border-radius:5px;padding:0">
+            <input type="text" id="colorCardHex" value="#202020" oninput="syncColorFromText('colorCard','colorCardHex')" style="flex:1;padding:5px 8px;background:var(--input-bg);border:1px solid var(--border2);border-radius:6px;color:var(--text);font-family:'DM Mono',monospace;font-size:11px;outline:none">
+          </div>
+        </div>
+        <div class="field">
+          <label>List Item BG <span style="font-size:10px;color:var(--muted);font-weight:400">— Day</span></label>
+          <div style="display:flex;align-items:center;gap:7px;margin-top:2px">
+            <input type="color" id="listBgDay" value="#F2EDE4" oninput="setListBgDay(this.value)" style="width:36px;height:30px;border:none;background:none;cursor:pointer;border-radius:5px;padding:0">
+            <input type="text" id="listBgDayHex" value="#F2EDE4" oninput="if(/^#[0-9a-fA-F]{6}$/.test(this.value))setListBgDay(this.value)" style="flex:1;padding:5px 8px;background:var(--input-bg);border:1px solid var(--border2);border-radius:6px;color:var(--text);font-family:'DM Mono',monospace;font-size:11px;outline:none">
+          </div>
+        </div>
+        <div class="field">
+          <label>List Item BG <span style="font-size:10px;color:var(--muted);font-weight:400">— Night</span></label>
+          <div style="display:flex;align-items:center;gap:7px;margin-top:2px">
+            <input type="color" id="listBgNight" value="#232323" oninput="setListBgNight(this.value)" style="width:36px;height:30px;border:none;background:none;cursor:pointer;border-radius:5px;padding:0">
+            <input type="text" id="listBgNightHex" value="#232323" oninput="if(/^#[0-9a-fA-F]{6}$/.test(this.value))setListBgNight(this.value)" style="flex:1;padding:5px 8px;background:var(--input-bg);border:1px solid var(--border2);border-radius:6px;color:var(--text);font-family:'DM Mono',monospace;font-size:11px;outline:none">
+          </div>
+        </div>
+      </div>
+      <button class="btn btn-ghost btn-sm" style="align-self:flex-start;margin-top:10px" onclick="resetCustomColors()">Reset Colors</button>
+
+      <div class="set-subhead">Moment Styling <span style="font-size:10px;color:var(--muted);font-weight:400;text-transform:none;letter-spacing:0">(Affirmation &amp; Quote of the Moment)</span></div>
+      <div style="display:flex;flex-direction:column;gap:11px">
+        <div class="field">
+          <label>Moment Text Color</label>
+          <div style="display:flex;align-items:center;gap:7px;margin-top:2px">
+            <input type="color" id="colorMoment" value="#E2A06B" oninput="setMomentColor(this.value)" style="width:36px;height:30px;border:none;background:none;cursor:pointer;border-radius:5px;padding:0">
+            <input type="text" id="colorMomentHex" value="#E2A06B" oninput="syncColorFromText('colorMoment','colorMomentHex');setMomentColor(document.getElementById('colorMoment').value)" style="width:90px;padding:5px 8px;background:var(--input-bg);border:1px solid var(--border2);border-radius:6px;color:var(--text);font-family:'DM Mono',monospace;font-size:11px;outline:none">
+          </div>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:13px">
+          <div class="field">
+            <label>Font Size <span id="momentSizeVal" style="color:var(--acc2);font-weight:400;font-size:11px;margin-left:6px">17px</span></label>
+            <input type="range" id="momentSizeRange" min="13" max="28" step="1" value="17" oninput="setMomentSize(this.value)" style="width:100%;accent-color:var(--acc);margin-top:4px">
+          </div>
+          <div class="field">
+            <label>Block Padding <span id="momentPadVal" style="color:var(--acc2);font-weight:400;font-size:11px;margin-left:6px">16px</span></label>
+            <input type="range" id="momentPadRange" min="6" max="32" step="2" value="16" oninput="setMomentPad(this.value)" style="width:100%;accent-color:var(--acc);margin-top:4px">
+          </div>
+        </div>
+      </div>
+
+      <div class="set-subhead">Layout &amp; Spacing</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:13px">
+        <div class="field">
+          <label>Sidebar Padding <span id="headerPadVal" style="color:var(--acc2);font-weight:400;font-size:11px;margin-left:6px">22px</span></label>
+          <input type="range" id="headerPadRange" min="0" max="60" step="2" value="22" oninput="setHeaderPad(this.value)" style="width:100%;accent-color:var(--acc);margin-top:4px">
+        </div>
+        <div class="field">
+          <label>Logo Vertical Padding <span id="logoPadVVal" style="color:var(--acc2);font-weight:400;font-size:11px;margin-left:6px">10px</span></label>
+          <input type="range" id="logoPadVRange" min="0" max="28" step="2" value="10" oninput="setLogoPadV(this.value)" style="width:100%;accent-color:var(--acc);margin-top:4px">
+        </div>
+        <div class="field">
+          <label>Main Content Padding <span id="mainPadVal" style="color:var(--acc2);font-weight:400;font-size:11px;margin-left:6px">18px</span></label>
+          <input type="range" id="mainPadRange" min="10" max="40" step="2" value="18" oninput="setMainPad(this.value)" style="width:100%;accent-color:var(--acc);margin-top:4px">
+        </div>
       </div>
     </div>
     <div class="card">
@@ -989,6 +1113,8 @@ tr.sub-add-row td{background:rgba(124,111,232,0.03);}
 </div>
 
 </main>
+</div>
+</div>
 
 <!-- I AM OVERLAY -->
 <div id="iam-overlay">
@@ -1094,6 +1220,7 @@ tr.sub-add-row td{background:rgba(124,111,232,0.03);}
       <div class="field"><label>Notes</label><textarea id="fNote" rows="3" placeholder="Context, links, blockers…"></textarea></div>
     </div>
     <div class="mfoot">
+      <button class="btn btn-danger" id="taskDeleteBtn" onclick="deleteTaskFromModal()" style="display:none;margin-right:auto">Delete</button>
       <button class="btn btn-ghost" onclick="closeModal('taskModal')">Cancel</button>
       <button class="btn btn-acc" id="taskSaveBtn" onclick="saveTask()">Save Task</button>
     </div>
@@ -1221,6 +1348,49 @@ tr.sub-add-row td{background:rgba(124,111,232,0.03);}
 <input type="file" id="importFile" accept=".json" style="display:none" onchange="handleImportFile()">
 
 <script>
+// ══════════════════════════════════════════════════
+// PWA INSTALL PROMPT
+// ══════════════════════════════════════════════════
+let deferredInstallPrompt = null;
+window.addEventListener('beforeinstallprompt', (e) => {
+  e.preventDefault();
+  deferredInstallPrompt = e;
+  const btn = document.getElementById('installAppBtn');
+  if(btn){ btn.disabled=false; btn.textContent='Install App'; }
+  const status = document.getElementById('installAppStatus');
+  if(status) status.textContent = 'Ready to install.';
+});
+window.addEventListener('appinstalled', () => {
+  deferredInstallPrompt = null;
+  const btn = document.getElementById('installAppBtn');
+  if(btn){ btn.disabled=true; btn.textContent='Installed ✓'; }
+  const status = document.getElementById('installAppStatus');
+  if(status) status.textContent = 'Installed — find it as its own app from now on.';
+});
+async function installApp(){
+  if(!deferredInstallPrompt){
+    alert("Your browser hasn't offered an install prompt yet. In Chrome, try the ⊕/monitor icon at the right end of the address bar, or the ⋮ menu → \"Install Shaun's Dashboard…\". If you just uploaded new files, give GitHub Pages a minute or two and hard-refresh first.");
+    return;
+  }
+  deferredInstallPrompt.prompt();
+  const choice = await deferredInstallPrompt.userChoice;
+  const status = document.getElementById('installAppStatus');
+  if(status) status.textContent = choice.outcome==='accepted' ? 'Installing…' : 'Install dismissed — click again anytime.';
+  deferredInstallPrompt = null;
+}
+if(window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone===true){
+  window.addEventListener('DOMContentLoaded', () => {
+    const btn=document.getElementById('installAppBtn'), status=document.getElementById('installAppStatus');
+    if(btn){btn.disabled=true;btn.textContent='Installed ✓';}
+    if(status) status.textContent="You're already running the installed app.";
+  });
+} else {
+  setTimeout(() => {
+    const status = document.getElementById('installAppStatus');
+    if(status && !deferredInstallPrompt) status.textContent = "No automatic prompt yet — click Install App for manual steps.";
+  }, 2500);
+}
+
 // ══════════════════════════════════════════════════
 // SVG ICONS (Solitude style)
 // ══════════════════════════════════════════════════
@@ -1359,7 +1529,7 @@ function flashSaved(){
 // ══════════════════════════════════════════════════
 // DATA — in-memory state (backed by Supabase + localStorage cache)
 // ══════════════════════════════════════════════════
-let cfg      = ls.get('gsd_cfg',  {name:"Shaun's Personal Dashboard",user:'Shaun Adams',birth:'1978-02-23',palette:'amethyst',theme:'dark',apiKey:'',headerBg:'#080f19',bodyBg:'#161d28',cardBg:'#192436',fontFamily:'DM Sans',fontWeight:300,momentColor:'#A89FF5',momentSize:17,affPageSize:14,bodyFontSize:14,thNameSize:13,blockerNameSize:12.5,pSize:13,logoNameSize:19,logoSubSize:10,headerPad:22,mainPad:18,dayRollover:3});
+let cfg      = ls.get('gsd_cfg',  {name:"Shaun's Personal Dashboard",user:'Shaun Adams',birth:'1978-02-23',palette:'amber',theme:'dark',apiKey:'',headerBg:'#1B1B1B',bodyBg:'#161616',cardBg:'#202020',fontFamily:'DM Sans',fontWeight:300,momentColor:'#E2A06B',momentSize:17,momentPad:16,affPageSize:14,listBgDay:'#F2EDE4',listBgNight:'#232323',bodyFontSize:14,thNameSize:13,blockerNameSize:12.5,pSize:13,logoNameSize:19,logoSubSize:10,pageTitleSize:23,goalTextSize:15,headerPad:22,mainPad:18,dayRollover:3});
 let projects = ls.get('gsd_proj', ['Personal','Shaun the AI Guy','ISC','Creative','Health']);
 let tasks    = ls.get('gsd_tasks', []);
 let notes    = ls.get('gsd_notes', []);
@@ -1367,6 +1537,8 @@ let affPools = ls.get('gsd_affs',  seedAffs());
 let quotes   = ls.get('gsd_quotes', []);
 let intentions = ls.get('gsd_ints', []);
 let prayers  = ls.get('gsd_prayers', []);
+let goals = ls.get('gsd_goals', []);
+let goalSeq = ls.get('gsd_gseq', 1);
 let taskSeq  = ls.get('gsd_tseq', 200);
 
 // undo/redo
@@ -1424,12 +1596,13 @@ async function loadFromSupabase(){
   setSyncStatus('saving');
   try {
     // Load all tables in parallel
-    const [sbTasks, sbNotes, sbAffs, sbQuotes, sbIntentions, sbProjects, sbCfg] = await Promise.all([
+    const [sbTasks, sbNotes, sbAffs, sbQuotes, sbIntentions, sbGoals, sbProjects, sbCfg] = await Promise.all([
       sb.query('tasks','*','created_at.asc').catch(()=>null),
       sb.query('notes','*','created_at.asc').catch(()=>null),
       sb.query('affirmations','*','created_at.asc').catch(()=>null),
       sb.query('quotes','*','created_at.asc').catch(()=>null),
       sb.query('intentions','*','created_at.asc').catch(()=>null),
+      sb.query('goals','*','created_at.asc').catch(()=>null),
       sb.query('projects','*','position.asc').catch(()=>null),
       sb.query('cfg').catch(()=>null),
     ]);
@@ -1536,6 +1709,17 @@ async function loadFromSupabase(){
         created: i.created_at
       }));
       ls.set('gsd_ints', intentions);
+    }
+
+    // Goals
+    if(sbGoals !== null){
+      goals = sbGoals.map(g=>({
+        id: g.id,
+        _sbid: g.id,
+        text: g.text, term: g.term||'short', done: g.checked||false, fav: g.fav||false,
+        created: g.created_at
+      }));
+      ls.set('gsd_goals', goals);
     }
 
 
@@ -1795,11 +1979,36 @@ async function deleteIntentionFromSB(i){
   }
 }
 
+async function saveGoals(){
+  ls.set('gsd_goals', goals);
+  setSyncStatus('saving');
+  try {
+    for(const g of goals){
+      const row = {text:g.text, term:g.term, checked:g.done||false, fav:g.fav||false};
+      if(!g._sbid){
+        const ins = await sb.insert('goals',[row]);
+        if(ins[0]) g._sbid = ins[0].id;
+      } else {
+        await sb.update('goals', g._sbid, row);
+      }
+    }
+    setSyncStatus('synced'); flashSaved();
+  } catch(e){ console.error(e); setSyncStatus('error'); }
+}
+
+async function deleteGoalFromSB(g){
+  if(g._sbid){
+    setSyncStatus('saving');
+    try { await sb.delete('goals', g._sbid); setSyncStatus('synced'); flashSaved(); }
+    catch(e){ console.error(e); setSyncStatus('error'); }
+  }
+}
+
 
 
 async function syncCfgToSupabase(){
   try {
-    const keys = ['name','user','birth','palette','theme','headerBg','bodyBg','cardBg','fontFamily','fontWeight','momentColor','momentSize','affPageSize','bodyFontSize','thNameSize','blockerNameSize','pSize','logoNameSize','logoSubSize','headerPad','mainPad','dayRollover','logoPadV','ssvDuration','ssvFont','ssvSize','ssvIncludeQuotes'];
+    const keys = ['name','user','birth','palette','theme','headerBg','bodyBg','cardBg','fontFamily','fontWeight','momentColor','momentSize','momentPad','affPageSize','listBgDay','listBgNight','bodyFontSize','thNameSize','blockerNameSize','pSize','logoNameSize','logoSubSize','pageTitleSize','goalTextSize','headerPad','mainPad','dayRollover','logoPadV','ssvDuration','ssvFont','ssvSize','ssvIncludeQuotes','retheme35'];
     for(const k of keys){
       if(cfg[k] !== undefined) await sb.setCfg(k, cfg[k]);
     }
@@ -1825,6 +2034,43 @@ sb.query = async function(table, select='*', order=null, filter=null){
 };
 
 // ══════════════════════════════════════════════════
+// WELCOME BANNER — live greeting + real zodiac season
+// ══════════════════════════════════════════════════
+const ZODIAC_SEASONS=[
+  {sign:'Capricorn', from:[12,22], to:[1,19]},
+  {sign:'Aquarius',  from:[1,20],  to:[2,18]},
+  {sign:'Pisces',    from:[2,19],  to:[3,20]},
+  {sign:'Aries',     from:[3,21],  to:[4,19]},
+  {sign:'Taurus',    from:[4,20],  to:[5,20]},
+  {sign:'Gemini',    from:[5,21],  to:[6,20]},
+  {sign:'Cancer',    from:[6,21],  to:[7,22]},
+  {sign:'Leo',       from:[7,23],  to:[8,22]},
+  {sign:'Virgo',     from:[8,23],  to:[9,22]},
+  {sign:'Libra',     from:[9,23],  to:[10,22]},
+  {sign:'Scorpio',   from:[10,23], to:[11,21]},
+  {sign:'Sagittarius',from:[11,22],to:[12,21]},
+];
+function getZodiacSeason(d){
+  const val=(d.getMonth()+1)*100+d.getDate();
+  for(const z of ZODIAC_SEASONS){
+    const fromVal=z.from[0]*100+z.from[1], toVal=z.to[0]*100+z.to[1];
+    if(fromVal<=toVal){ if(val>=fromVal && val<=toVal) return z.sign; }
+    else { if(val>=fromVal || val<=toVal) return z.sign; } // Capricorn wraps New Year
+  }
+  return 'Capricorn';
+}
+function updateWelcomeBanner(n){
+  const g=document.getElementById('welcomeGreeting'), s=document.getElementById('welcomeSub');
+  if(!g||!s) return;
+  const now=n||new Date();
+  const h=now.getHours();
+  const part=h<12?'morning':h<17?'afternoon':'evening';
+  const first=(cfg.user||cfg.name||'there').trim().split(' ')[0];
+  g.textContent=`Good ${part}, ${first}`;
+  s.textContent=`${getZodiacSeason(now)} season. Here's where things stand today.`;
+}
+
+// ══════════════════════════════════════════════════
 // CLOCK
 // ══════════════════════════════════════════════════
 function tick(){
@@ -1836,24 +2082,28 @@ function tick(){
   checkReminder(n);
   // Check once per minute if prayers need to be unchecked for the new day
   if(s===0) uncheckPrayersForNewDay();
+  if(s===0 || !window._welcomePainted){ updateWelcomeBanner(n); window._welcomePainted=true; }
 }
 setInterval(tick,1000);tick();
 
 // ══════════════════════════════════════════════════
 // THEME & APPEARANCE
 // ══════════════════════════════════════════════════
+const SUN_ICON='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg>';
+const MOON_ICON='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 14.5A8.5 8.5 0 019.5 4a8.5 8.5 0 1010.5 10.5z"/></svg>';
 function applyTheme(t){
   document.documentElement.dataset.theme=t;
-  document.getElementById('themeBtn').textContent=t==='dark'?'☀ Light':'🌙 Dark';
+  const btn=document.getElementById('themeBtn');
+  if(btn){btn.innerHTML=t==='dark'?SUN_ICON:MOON_ICON;btn.title=t==='dark'?'Switch to day':'Switch to night';}
 }
-function toggleTheme(){const t=document.documentElement.dataset.theme==='dark'?'light':'dark';cfg.theme=t;saveCfg();applyTheme(t);}
+function toggleTheme(){const t=document.documentElement.dataset.theme==='dark'?'light':'dark';cfg.theme=t;saveCfg();applyTheme(t);applyAppearance();}
 
 function applyAppearance(){
   const r=document.documentElement.style;
   if(document.documentElement.dataset.theme==='dark'){
-    r.setProperty('--custom-header-bg', cfg.headerBg||'#080f19');
-    r.setProperty('--custom-body-bg',   cfg.bodyBg||'#161d28');
-    r.setProperty('--custom-card-bg',   cfg.cardBg||'#192436');
+    r.setProperty('--custom-header-bg', cfg.headerBg||'#1B1B1B');
+    r.setProperty('--custom-body-bg',   cfg.bodyBg||'#161616');
+    r.setProperty('--custom-card-bg',   cfg.cardBg||'#202020');
   } else {
     r.removeProperty('--custom-header-bg');
     r.removeProperty('--custom-body-bg');
@@ -1863,8 +2113,10 @@ function applyAppearance(){
   const weight=cfg.fontWeight||300;
   r.setProperty('--body-font', `'${font}',sans-serif`);
   r.setProperty('--body-weight', weight);
-  r.setProperty('--moment-color', cfg.momentColor||'#A89FF5');
+  r.setProperty('--moment-color', cfg.momentColor||'#E2A06B');
   r.setProperty('--moment-size', (cfg.momentSize||17)+'px');
+  r.setProperty('--moment-pad', (cfg.momentPad||16)+'px');
+  r.setProperty('--list-item-bg', document.documentElement.dataset.theme==='dark' ? (cfg.listBgNight||'#232323') : (cfg.listBgDay||'#F2EDE4'));
   r.setProperty('--aff-page-size', (cfg.affPageSize||14)+'px');
   // Typography vars
   r.setProperty('--body-font-size', (cfg.bodyFontSize||14)+'px');
@@ -1873,6 +2125,8 @@ function applyAppearance(){
   r.setProperty('--p-size', (cfg.pSize||13)+'px');
   r.setProperty('--logo-name-size', (cfg.logoNameSize||19)+'px');
   r.setProperty('--logo-sub-size', (cfg.logoSubSize||10)+'px');
+  r.setProperty('--page-title-size', (cfg.pageTitleSize||23)+'px');
+  r.setProperty('--goal-text-size', (cfg.goalTextSize||15)+'px');
   r.setProperty('--header-padding-h', (cfg.headerPad||22)+'px');
   r.setProperty('--logo-padding-v', (cfg.logoPadV||10)+'px');
   r.setProperty('--iam-font-size',(cfg.ssvSize||32)+'px');
@@ -1887,9 +2141,9 @@ function setFont(family, btn){
 }
 function setFontWeight(val){cfg.fontWeight=parseInt(val);saveCfg();document.getElementById('fontWeightVal').textContent=val;applyAppearance();}
 function applyCustomColors(){
-  const h=document.getElementById('colorHeader')?.value||'#080f19';
-  const b=document.getElementById('colorBody')?.value||'#161d28';
-  const c=document.getElementById('colorCard')?.value||'#192436';
+  const h=document.getElementById('colorHeader')?.value||'#1B1B1B';
+  const b=document.getElementById('colorBody')?.value||'#161616';
+  const c=document.getElementById('colorCard')?.value||'#202020';
   document.getElementById('colorHeaderHex').value=h;
   document.getElementById('colorBodyHex').value=b;
   document.getElementById('colorCardHex').value=c;
@@ -1902,12 +2156,17 @@ function syncColorFromText(colorId, hexId){
 }
 function setMomentColor(val){cfg.momentColor=val;saveCfg();document.getElementById('colorMomentHex').value=val;applyAppearance();}
 function setMomentSize(val){cfg.momentSize=parseInt(val);saveCfg();document.getElementById('momentSizeVal').textContent=val+'px';applyAppearance();}
+function setMomentPad(val){cfg.momentPad=parseInt(val);saveCfg();document.getElementById('momentPadVal').textContent=val+'px';applyAppearance();}
+function setListBgDay(val){cfg.listBgDay=val;document.getElementById('listBgDayHex').value=val;document.getElementById('listBgDay').value=val;saveCfg();applyAppearance();}
+function setListBgNight(val){cfg.listBgNight=val;document.getElementById('listBgNightHex').value=val;document.getElementById('listBgNight').value=val;saveCfg();applyAppearance();}
 function setAffPageSize(val){cfg.affPageSize=parseInt(val);saveCfg();document.getElementById('affSizeVal').textContent=val+'px';applyAppearance();}
 function resetCustomColors(){
-  cfg.headerBg='#080f19';cfg.bodyBg='#161d28';cfg.cardBg='#192436';saveCfg();
-  document.getElementById('colorHeader').value='#080f19';document.getElementById('colorHeaderHex').value='#080f19';
-  document.getElementById('colorBody').value='#161d28';document.getElementById('colorBodyHex').value='#161d28';
-  document.getElementById('colorCard').value='#192436';document.getElementById('colorCardHex').value='#192436';
+  cfg.headerBg='#1B1B1B';cfg.bodyBg='#161616';cfg.cardBg='#202020';cfg.listBgDay='#F2EDE4';cfg.listBgNight='#232323';saveCfg();
+  document.getElementById('colorHeader').value='#1B1B1B';document.getElementById('colorHeaderHex').value='#1B1B1B';
+  document.getElementById('colorBody').value='#161616';document.getElementById('colorBodyHex').value='#161616';
+  document.getElementById('colorCard').value='#202020';document.getElementById('colorCardHex').value='#202020';
+  document.getElementById('listBgDay').value='#F2EDE4';document.getElementById('listBgDayHex').value='#F2EDE4';
+  document.getElementById('listBgNight').value='#232323';document.getElementById('listBgNightHex').value='#232323';
   applyAppearance();
 }
 
@@ -1918,6 +2177,8 @@ function setBlockerNameSize(val){cfg.blockerNameSize=parseFloat(val);saveCfg();d
 function setPSize(val){cfg.pSize=parseInt(val);saveCfg();document.getElementById('pSizeVal').textContent=val+'px';applyAppearance();}
 function setLogoNameSize(val){cfg.logoNameSize=parseInt(val);saveCfg();document.getElementById('logoNameSizeVal').textContent=val+'px';applyAppearance();}
 function setLogoSubSize(val){cfg.logoSubSize=parseInt(val);saveCfg();document.getElementById('logoSubSizeVal').textContent=val+'px';applyAppearance();}
+function setPageTitleSize(val){cfg.pageTitleSize=parseInt(val);saveCfg();document.getElementById('pageTitleSizeVal').textContent=val+'px';applyAppearance();}
+function setGoalTextSize(val){cfg.goalTextSize=parseInt(val);saveCfg();document.getElementById('goalTextSizeVal').textContent=val+'px';applyAppearance();}
 function setHeaderPad(val){cfg.headerPad=parseInt(val);saveCfg();document.getElementById('headerPadVal').textContent=val+'px';applyAppearance();}
 function setLogoPadV(val){cfg.logoPadV=parseInt(val);saveCfg();document.getElementById('logoPadVVal').textContent=val+'px';applyAppearance();}
 function setHeaderPadV(val){cfg.headerPadV=parseInt(val);saveCfg();document.getElementById('headerPadVVal').textContent=val+'px';applyAppearance();}
@@ -1928,7 +2189,7 @@ function setDayRollover(val){
   document.getElementById('rolloverVal').textContent=h===0?'12:00 AM':`${h}:00 AM`;
 }
 function resetTypography(){
-  Object.assign(cfg,{bodyFontSize:14,thNameSize:13,blockerNameSize:12.5,pSize:13,logoNameSize:19,logoSubSize:10,headerPad:22,logoPadV:10,mainPad:18});
+  Object.assign(cfg,{bodyFontSize:14,thNameSize:13,blockerNameSize:12.5,pSize:13,logoNameSize:19,logoSubSize:10,pageTitleSize:23,goalTextSize:15,headerPad:22,logoPadV:10,mainPad:18});
   saveCfg();renderSettings();applyAppearance();
 }
 
@@ -1944,6 +2205,7 @@ function goPage(id,btn){
   if(id==='settings') renderSettings();
   if(id==='notes') renderStickies();
   if(id==='intentions') { renderIntentions(); renderPrayerList(); }
+  if(id==='goals') { renderGoals(); }
   if(id==='quotes') renderQuotesList();
 }
 function openModal(id){document.getElementById(id).classList.add('open');}
@@ -1954,25 +2216,25 @@ document.querySelectorAll('.overlay').forEach(o=>o.addEventListener('click',e=>{
 // UNDO / REDO
 // ══════════════════════════════════════════════════
 function pushUndo(){
-  undoStack.push({tasks:JSON.stringify(tasks),notes:JSON.stringify(notes),intentions:JSON.stringify(intentions)});
+  undoStack.push({tasks:JSON.stringify(tasks),notes:JSON.stringify(notes),intentions:JSON.stringify(intentions),goals:JSON.stringify(goals)});
   if(undoStack.length>40)undoStack.shift();
   redoStack=[];updateUndoBtn();
 }
 function doUndo(){
   if(!undoStack.length)return;
-  redoStack.push({tasks:JSON.stringify(tasks),notes:JSON.stringify(notes),intentions:JSON.stringify(intentions)});
+  redoStack.push({tasks:JSON.stringify(tasks),notes:JSON.stringify(notes),intentions:JSON.stringify(intentions),goals:JSON.stringify(goals)});
   const s=undoStack.pop();
-  tasks=JSON.parse(s.tasks);notes=JSON.parse(s.notes);intentions=JSON.parse(s.intentions);
-  saveTasks();saveNotes();saveIntentions();
-  renderTasks();renderStickies();renderIntentions();renderHome();updateUndoBtn();
+  tasks=JSON.parse(s.tasks);notes=JSON.parse(s.notes);intentions=JSON.parse(s.intentions);goals=s.goals?JSON.parse(s.goals):goals;
+  saveTasks();saveNotes();saveIntentions();saveGoals();
+  renderTasks();renderStickies();renderIntentions();renderGoals();renderHome();updateUndoBtn();
 }
 function doRedo(){
   if(!redoStack.length)return;
-  undoStack.push({tasks:JSON.stringify(tasks),notes:JSON.stringify(notes),intentions:JSON.stringify(intentions)});
+  undoStack.push({tasks:JSON.stringify(tasks),notes:JSON.stringify(notes),intentions:JSON.stringify(intentions),goals:JSON.stringify(goals)});
   const s=redoStack.pop();
-  tasks=JSON.parse(s.tasks);notes=JSON.parse(s.notes);intentions=JSON.parse(s.intentions);
-  saveTasks();saveNotes();saveIntentions();
-  renderTasks();renderStickies();renderIntentions();renderHome();updateUndoBtn();
+  tasks=JSON.parse(s.tasks);notes=JSON.parse(s.notes);intentions=JSON.parse(s.intentions);goals=s.goals?JSON.parse(s.goals):goals;
+  saveTasks();saveNotes();saveIntentions();saveGoals();
+  renderTasks();renderStickies();renderIntentions();renderGoals();renderHome();updateUndoBtn();
 }
 function updateUndoBtn(){
   document.getElementById('undoBtn').disabled=!undoStack.length;
@@ -2076,13 +2338,6 @@ function renderHome(){
   const overdue=tasks.filter(t=>t.dueDate&&t.status!=='Complete'&&t.dueDate<effectiveToday());
   const blocked=tasks.filter(t=>t.blockedBy&&String(t.blockedBy).trim()!==''&&t.status!=='Complete');
 
-  document.getElementById('homeStats').innerHTML=`
-    <div class="stat-chip"><div class="sv">${active.length}</div><div class="sl">Active</div></div>
-    <div class="stat-chip"><div class="sv">${tasks.filter(t=>t.status==='In Progress').length}</div><div class="sl">In Progress</div></div>
-    <div class="stat-chip"><div class="sv">${tasks.filter(t=>t.status==='Queue').length}</div><div class="sl">Queue</div></div>
-    <div class="stat-chip"><div class="sv" style="color:${overdue.length?'#D07070':'var(--acc2)'}">${overdue.length}</div><div class="sl">Overdue</div></div>
-    <div class="stat-chip"><div class="sv">${doneToday.length}</div><div class="sl">Done Today</div></div>`;
-
   // Today -- includes subtasks flagged for today
   const todayTasks=tasks.filter(t=>t.flagToday&&t.status!=='Complete');
   document.getElementById('homeTodayList').innerHTML=todayTasks.length
@@ -2141,7 +2396,7 @@ function setFocusTask(id){
 function renderHomeIntentions(){
   const d=document.getElementById('maDate')?.value||effectiveToday();
   const titleEl=document.getElementById('homeIntentionsTitle');
-  if(titleEl) titleEl.textContent=`🎯 Intentions — ${fmt(d)}`;
+  if(titleEl) titleEl.textContent=`Intentions — ${fmt(d)}`;
 
   // Always show ALL incomplete intentions (persist until done)
   const incomplete=intentions.filter(i=>!i.done);
@@ -2428,6 +2683,13 @@ function deleteTask(id){
   renderTasks();renderHome();
 }
 
+function deleteTaskFromModal(){
+  const id=parseInt(document.getElementById('editId').value);
+  if(!id) return;
+  deleteTask(id);
+  closeModal('taskModal');
+}
+
 function inlineSaveText(id,field,el){
   const t=tasks.find(x=>x.id===id);if(!t)return;
   const val=el.textContent.trim();
@@ -2477,6 +2739,7 @@ function openSubtaskModal(parentId){
   document.getElementById('fParentId').value=parentId;
   document.getElementById('taskModalTitle').textContent=`Add Subtask — ${parent.task.slice(0,40)}`;
   setTaskModalLock(false);
+  document.getElementById('taskDeleteBtn').style.display='none';
   openModal('taskModal');
 }
 
@@ -2517,6 +2780,7 @@ function openTaskModal(id){
   document.getElementById('fDue').value='';document.getElementById('fPct').value=0;
   document.getElementById('taskModalTitle').textContent='Add Task';
   setTaskModalLock(false);
+  document.getElementById('taskDeleteBtn').style.display='none';
   // Pre-select active project tab
   if(activeProjTab!=='All'&&projects.includes(activeProjTab))fp.value=activeProjTab;
   if(typeof id==='number'){
@@ -2528,6 +2792,7 @@ function openTaskModal(id){
     document.getElementById('fNote').value=t.note||'';document.getElementById('fBlockedBy').value=t.blockedBy||'';
     document.getElementById('fParentId').value=t.parentId||'';
     document.getElementById('taskModalTitle').textContent=t.parentId?'Edit Subtask':'Edit Task';
+    document.getElementById('taskDeleteBtn').style.display='';
     // Lock fields if task is Complete — only Status is editable
     setTaskModalLock(t.status==='Complete');
   }
@@ -2999,6 +3264,78 @@ function saveIntInline(id, el){
 }
 
 // ══════════════════════════════════════════════════
+// GOALS
+// ══════════════════════════════════════════════════
+function addGoal(){
+  const inp=document.getElementById('newGoalText');
+  const term=document.getElementById('newGoalTerm')?.value||'short';
+  const text=inp?.value.trim();
+  if(!text)return;
+  pushUndo();
+  const newG={id:goalSeq++,_sbid:null,text,term,done:false,fav:false,created:new Date().toISOString()};
+  goals.push(newG);
+  ls.set('gsd_gseq',goalSeq);
+  inp.value='';
+  renderGoals();
+  saveGoals();
+}
+
+function toggleGoal(id,cb){
+  const g=goals.find(x=>x.id===id);if(!g)return;
+  pushUndo();g.done=cb.checked;
+  saveGoals();renderGoals();
+}
+
+function toggleGoalFav(id){
+  const g=goals.find(x=>x.id===id);if(!g)return;
+  g.fav=!g.fav;saveGoals();renderGoals();
+}
+
+function deleteGoal(id){
+  if(!confirm('Delete this goal?'))return;pushUndo();
+  const g=goals.find(x=>x.id===id);
+  goals=goals.filter(x=>x.id!==id);
+  if(g) deleteGoalFromSB(g);
+  ls.set('gsd_goals',goals);renderGoals();
+}
+
+function saveGoalInline(id, el){
+  const text=el.textContent.trim();
+  const g=goals.find(x=>x.id===id);if(!g)return;
+  if(!text){el.textContent=g.text;return;}
+  if(text===g.text)return;
+  g.text=text;
+  saveGoals();
+}
+
+function renderGoalSection(term){
+  const el=document.getElementById('goalList-'+term);if(!el)return;
+  const items=goals.filter(g=>g.term===term);
+  if(!items.length){el.innerHTML=`<p style="font-size:12px;color:var(--muted);padding:8px 0">No goals yet.</p>`;return;}
+  const sorted=[...items].sort((a,b)=>a.done===b.done?0:a.done?1:-1);
+  el.innerHTML=`<div style="border-top:1px solid var(--border)">`+sorted.map(g=>`
+    <div style="display:flex;align-items:center;gap:10px;padding:10px 4px;border-bottom:1px solid var(--border);transition:background .12s" onmouseenter="this.style.background='var(--row-hover)'" onmouseleave="this.style.background=''">
+      <input type="checkbox" class="int-cb2" ${g.done?'checked':''} onchange="toggleGoal(${g.id},this)" style="flex-shrink:0">
+      <span class="goal-txt${g.done?' done':''}"
+        contenteditable="${g.done?'false':'true'}"
+        spellcheck="false"
+        style="outline:none;border-radius:4px;padding:1px 3px;cursor:${g.done?'default':'text'}"
+        onfocus="this.style.background='var(--bg4)';this.style.outline='1px solid var(--acc)'"
+        onblur="this.style.background='';this.style.outline='';saveGoalInline(${g.id},this)"
+        onkeydown="if(event.key==='Enter'){event.preventDefault();this.blur();}"
+      >${esc(g.text)}</span>
+      <button onclick="toggleGoalFav(${g.id})" style="background:none;border:none;cursor:pointer;font-size:14px;color:${g.fav?'#D07070':'var(--muted)'};padding:2px 0;flex-shrink:0;transition:color .13s">❤</button>
+      <button class="icon-btn delete" onclick="deleteGoal(${g.id})" title="Delete goal">${SVG_TRASH}</button>
+    </div>`).join('')+`</div>`;
+}
+
+function renderGoals(){
+  renderGoalSection('short');
+  renderGoalSection('mid');
+  renderGoalSection('long');
+}
+
+// ══════════════════════════════════════════════════
 // PRAYERS
 // ══════════════════════════════════════════════════
 let prayerSeq = ls.get('gsd_pseq', 1);
@@ -3270,19 +3607,23 @@ function renderSettings(){
   document.getElementById('setUser').value=cfg.user||'';
   document.getElementById('setBirth').value=cfg.birth||'';
   document.getElementById('setApiKey').value=cfg.apiKey||'';
-  const hb=cfg.headerBg||'#080f19',bb=cfg.bodyBg||'#161d28',cb=cfg.cardBg||'#192436';
+  const hb=cfg.headerBg||'#1B1B1B',bb=cfg.bodyBg||'#161616',cb=cfg.cardBg||'#202020';
   document.getElementById('colorHeader').value=hb;document.getElementById('colorHeaderHex').value=hb;
   document.getElementById('colorBody').value=bb;document.getElementById('colorBodyHex').value=bb;
   document.getElementById('colorCard').value=cb;document.getElementById('colorCardHex').value=cb;
-  const mc=cfg.momentColor||'#A89FF5';
+  const mc=cfg.momentColor||'#E2A06B';
   document.getElementById('colorMoment').value=mc;document.getElementById('colorMomentHex').value=mc;
+  const lbd=cfg.listBgDay||'#F2EDE4',lbn=cfg.listBgNight||'#232323';
+  document.getElementById('listBgDay').value=lbd;document.getElementById('listBgDayHex').value=lbd;
+  document.getElementById('listBgNight').value=lbn;document.getElementById('listBgNightHex').value=lbn;
   const fw=cfg.fontWeight||300;document.getElementById('fontWeightRange').value=fw;document.getElementById('fontWeightVal').textContent=fw;
   const ms=cfg.momentSize||17;document.getElementById('momentSizeRange').value=ms;document.getElementById('momentSizeVal').textContent=ms+'px';
+  const mmp=cfg.momentPad||16;document.getElementById('momentPadRange').value=mmp;document.getElementById('momentPadVal').textContent=mmp+'px';
   const as=cfg.affPageSize||14;document.getElementById('affSizeRange').value=as;document.getElementById('affSizeVal').textContent=as+'px';
   const fontMap={'DM Sans':'font-dmsans','Inter':'font-inter','Nunito':'font-nunito','Plus Jakarta Sans':'font-jakarta'};
   document.querySelectorAll('#page-settings .pal-chip[id^="font-"]').forEach(b=>b.classList.remove('sel'));
   const activeFont=fontMap[cfg.fontFamily||'DM Sans'];if(activeFont)document.getElementById(activeFont)?.classList.add('sel');
-  document.querySelectorAll('.pal-chip[data-p]').forEach(c=>c.classList.toggle('sel',c.dataset.p===(cfg.palette||'amethyst')));
+  document.querySelectorAll('.pal-chip[data-p]').forEach(c=>c.classList.toggle('sel',c.dataset.p===(cfg.palette||'amber')));
   // Typography
   const bfs=cfg.bodyFontSize||14;document.getElementById('bodyFontSizeRange').value=bfs;document.getElementById('bodyFontSizeVal').textContent=bfs+'px';
   const tns=cfg.thNameSize||13;document.getElementById('thNameSizeRange').value=tns;document.getElementById('thNameSizeVal').textContent=tns+'px';
@@ -3290,6 +3631,8 @@ function renderSettings(){
   const ps=cfg.pSize||13;document.getElementById('pSizeRange').value=ps;document.getElementById('pSizeVal').textContent=ps+'px';
   const lns=cfg.logoNameSize||19;document.getElementById('logoNameSizeRange').value=lns;document.getElementById('logoNameSizeVal').textContent=lns+'px';
   const lss=cfg.logoSubSize||10;document.getElementById('logoSubSizeRange').value=lss;document.getElementById('logoSubSizeVal').textContent=lss+'px';
+  const pts=cfg.pageTitleSize||23;document.getElementById('pageTitleSizeRange').value=pts;document.getElementById('pageTitleSizeVal').textContent=pts+'px';
+  const gts=cfg.goalTextSize||15;document.getElementById('goalTextSizeRange').value=gts;document.getElementById('goalTextSizeVal').textContent=gts+'px';
   const hp=cfg.headerPad||22;document.getElementById('headerPadRange').value=hp;document.getElementById('headerPadVal').textContent=hp+'px';
   const lpv=cfg.logoPadV??10;document.getElementById('logoPadVRange').value=lpv;document.getElementById('logoPadVVal').textContent=lpv+'px';
   const mp=cfg.mainPad||18;document.getElementById('mainPadRange').value=mp;document.getElementById('mainPadVal').textContent=mp+'px';
@@ -3310,7 +3653,7 @@ function saveIdentity(){
   cfg.user=document.getElementById('setUser').value.trim()||'';
   cfg.birth=document.getElementById('setBirth').value||'';
   saveCfg();
-  document.querySelector('.logo-name').innerHTML=`${esc(cfg.name)} <span style="font-size:11px;color:var(--muted);font-weight:400">v3.1.6</span>`;
+  document.querySelector('.logo-name').innerHTML=`${esc(cfg.name)} <span style="font-size:11px;color:var(--muted);font-weight:400">v5.0.8</span>`;
   alert('Saved!');
 }
 function saveApiKey(){cfg.apiKey=document.getElementById('setApiKey').value.trim();saveCfg();alert('API key saved.');}
@@ -3377,9 +3720,31 @@ async function saveProjRename(){
 }
 
 // SANITATION
-function sanitizeAll(){if(!confirm('Delete ALL completed tasks permanently?'))return;tasks=tasks.filter(t=>t.status!=='Complete');saveTasks();renderTasks();renderHome();alert('Done.');}
-function sanitizeIntentions(){if(!confirm('Delete all completed intentions?'))return;intentions=intentions.filter(i=>!i.done);saveIntentions();renderIntentions();renderHome();alert('Done.');}
-function sanitizeBefore(){const d=document.getElementById('sanDate').value;if(!d)return alert('Pick a date.');if(!confirm(`Delete completed tasks before ${d}?`))return;tasks=tasks.filter(t=>!(t.status==='Complete'&&t.completedAt&&taskCompletedDate(t)<d));saveTasks();renderTasks();renderHome();alert('Done.');}
+async function sanitizeAll(){
+  if(!confirm('Delete ALL completed tasks permanently?'))return;
+  const toDelete=tasks.filter(t=>t.status==='Complete');
+  await Promise.all(toDelete.map(t=>deleteTaskFromSB(t)));
+  tasks=tasks.filter(t=>t.status!=='Complete');
+  ls.set('gsd_tasks',tasks);
+  renderTasks();renderHome();alert('Done.');
+}
+async function sanitizeIntentions(){
+  if(!confirm('Delete all completed intentions?'))return;
+  const toDelete=intentions.filter(i=>i.done);
+  await Promise.all(toDelete.map(i=>deleteIntentionFromSB(i)));
+  intentions=intentions.filter(i=>!i.done);
+  ls.set('gsd_ints',intentions);
+  renderIntentions();renderHome();alert('Done.');
+}
+async function sanitizeBefore(){
+  const d=document.getElementById('sanDate').value;if(!d)return alert('Pick a date.');
+  if(!confirm(`Delete completed tasks before ${d}?`))return;
+  const toDelete=tasks.filter(t=>t.status==='Complete'&&t.completedAt&&taskCompletedDate(t)<d);
+  await Promise.all(toDelete.map(t=>deleteTaskFromSB(t)));
+  tasks=tasks.filter(t=>!(t.status==='Complete'&&t.completedAt&&taskCompletedDate(t)<d));
+  ls.set('gsd_tasks',tasks);
+  renderTasks();renderHome();alert('Done.');
+}
 
 // IMPORT / EXPORT
 function exportData(){
@@ -3527,6 +3892,26 @@ function openQuickAddIntention(){
 }
 
 // ══════════════════════════════════════════════════
+// SIDEBAR COLLAPSE
+// ══════════════════════════════════════════════════
+const CHEVRON_LEFT='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 6 9 12 15 18"/></svg>';
+const CHEVRON_RIGHT='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 6 15 12 9 18"/></svg>';
+function toggleSidebar(){
+  const sb=document.getElementById('sidebar');
+  const collapsed=sb.classList.toggle('collapsed');
+  const btn=document.getElementById('sidebarToggleBtn');
+  if(btn){btn.innerHTML=collapsed?CHEVRON_RIGHT:CHEVRON_LEFT;btn.title=collapsed?'Expand sidebar':'Collapse sidebar';}
+  ls.set('gsd_sidebar_collapsed', collapsed);
+}
+(function initSidebarState(){
+  if(ls.get('gsd_sidebar_collapsed', false)){
+    document.getElementById('sidebar').classList.add('collapsed');
+    const btn=document.getElementById('sidebarToggleBtn');
+    if(btn) btn.innerHTML=CHEVRON_RIGHT;
+  }
+})();
+
+// ══════════════════════════════════════════════════
 // BROWSER FULLSCREEN
 // ══════════════════════════════════════════════════
 function toggleBrowserFullscreen(){
@@ -3571,9 +3956,9 @@ function setSsvIncludeQuotes(val){
 async function init(){
   // Apply saved appearance immediately from localStorage cache
   document.documentElement.dataset.theme=cfg.theme||'dark';
-  document.documentElement.dataset.palette=cfg.palette||'amethyst';
-  document.getElementById('themeBtn').textContent=(cfg.theme||'dark')==='light'?'🌙 Dark':'☀ Light';
-  document.querySelector('.logo-name').innerHTML=`${esc(cfg.name||"Shaun's Personal Dashboard")} <span style="font-size:11px;color:var(--muted);font-weight:400">v3.1.7</span>`;
+  document.documentElement.dataset.palette=cfg.palette||'amber';
+  applyTheme(cfg.theme||'dark');
+  document.querySelector('.logo-name').innerHTML=`${esc(cfg.name||"Shaun's Personal Dashboard")} <span style="font-size:11px;color:var(--muted);font-weight:400">v5.0.8</span>`;
   applyAppearance();
 
   document.getElementById('maDate').value=effectiveToday();
@@ -3583,13 +3968,25 @@ async function init(){
   renderHome();renderTasks();renderStickies();
   document.getElementById('notesBadge').textContent=notes.length;
   updateUndoBtn();
-  document.querySelectorAll('.pal-chip[data-p]').forEach(c=>c.classList.toggle('sel',c.dataset.p===(cfg.palette||'amethyst')));
+  document.querySelectorAll('.pal-chip[data-p]').forEach(c=>c.classList.toggle('sel',c.dataset.p===(cfg.palette||'amber')));
 
   // Check prayers on startup (uncheck if they belong to a previous day)
   uncheckPrayersForNewDay();
 
   // Then load fresh from Supabase
   await loadFromSupabase();
+
+  // One-time migration to the v5.0 retheme (amber accent, charcoal night / cream day).
+  // Unchanged in v5.0.8 — that release only added new, independent settings.
+  // Runs once per account since existing saved cfg (local or Supabase) would otherwise
+  // keep overriding these with the old amethyst/navy values forever.
+  if(!cfg.retheme35){
+    cfg.palette='amber';cfg.headerBg='#1B1B1B';cfg.bodyBg='#161616';cfg.cardBg='#202020';cfg.momentColor='#E2A06B';cfg.retheme35=true;
+    document.documentElement.dataset.palette='amber';
+    applyAppearance();
+    document.querySelectorAll('.pal-chip[data-p]').forEach(c=>c.classList.toggle('sel',c.dataset.p==='amber'));
+    await saveCfg();
+  }
 
   // Re-render with fresh Supabase data
   renderHome();renderTasks();renderStickies();
