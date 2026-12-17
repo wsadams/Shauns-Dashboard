@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Shaun's Personal Dashboard v5.0.8</title>
+<title>Shaun's Personal Dashboard v5.0.91</title>
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#161616">
 <link rel="icon" href="icon-192.png">
@@ -161,6 +161,8 @@ main{padding:var(--main-padding);max-width:1400px;margin:0 auto;}
 .card{background:var(--card-bg);border:1px solid var(--card-border);border-radius:12px;padding:16px;}
 [data-theme="light"] .card{background:#FFFFFF;border-color:rgba(0,0,0,0.09);}
 .card-title{font-size:10.5px;font-weight:600;text-transform:uppercase;letter-spacing:1.5px;color:var(--muted);margin-bottom:12px;display:flex;align-items:center;justify-content:space-between;}
+#page-home .card-title{color:var(--acc2);}
+#page-home .card-title .btn{color:var(--muted2);}
 
 /* ── FIELDS ─────────────────────────────────────── */
 .field{display:flex;flex-direction:column;gap:5px;}
@@ -218,7 +220,7 @@ input[type=date]{color-scheme:dark;}
 .home-bot{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
 @media(max-width:960px){.home-top,.home-mid,.home-bot{grid-template-columns:1fr;}}
 
-.welcome-block{margin-bottom:16px;}
+.welcome-block{margin-bottom:30px;}
 .welcome-greeting{font-size:21px;font-weight:600;color:var(--text);margin-bottom:2px;}
 .welcome-sub{font-size:12.5px;color:var(--muted);}
 .stat-row{display:flex;gap:10px;margin-bottom:14px;flex-wrap:wrap;}
@@ -543,7 +545,7 @@ tr.sub-add-row td{background:rgba(124,111,232,0.03);}
   <div class="sb-top">
     <div class="sb-logo-row">
       <div class="sb-logo-text">
-        <div class="logo-name" id="logoName">Shaun's Personal Dashboard <span style="font-size:11px;color:var(--muted);font-weight:400">v5.0.8</span></div>
+        <div class="logo-name" id="logoName">Shaun's Personal Dashboard <span style="font-size:11px;color:var(--muted);font-weight:400">v5.0.91</span></div>
         <div class="logo-sub" id="logoSub">Get Shit Done</div>
       </div>
     </div>
@@ -592,17 +594,6 @@ tr.sub-add-row td{background:rgba(124,111,232,0.03);}
     <div class="welcome-greeting" id="welcomeGreeting">Welcome back</div>
     <div class="welcome-sub" id="welcomeSub">&nbsp;</div>
   </div>
-  <div class="hero">
-    <div class="card-title" style="margin-bottom:8px">Affirmation of the Moment
-      <div style="display:flex;gap:5px">
-        <button class="btn btn-ghost btn-xs" onclick="openQuickAddAff()" title="Add affirmation">＋</button>
-        <button class="btn btn-ghost btn-xs" onclick="drawMoment()">↺</button>
-      </div>
-    </div>
-    <div class="quote-block">
-      <div class="aff-moment" id="momentAff">Loading…</div>
-    </div>
-  </div>
   <div class="home-top">
     <div class="card">
       <div class="card-title">To-Do Today
@@ -648,10 +639,11 @@ tr.sub-add-row td{background:rgba(124,111,232,0.03);}
     </div>
   </div>
   <div class="hero hero-quote">
-    <div class="card-title" style="margin-bottom:8px">Quote of the Moment
+    <div class="card-title" style="margin-bottom:8px">Of the Moment
       <div style="display:flex;gap:5px">
-        <button class="btn btn-ghost btn-xs" onclick="openQuickAddQuote()" title="Add quote">＋</button>
-        <button class="btn btn-ghost btn-xs" onclick="drawQuote()">↺</button>
+        <button class="btn btn-ghost btn-xs" onclick="openQuickAddAff()" title="Add affirmation">＋ Affirmation</button>
+        <button class="btn btn-ghost btn-xs" onclick="openQuickAddQuote()" title="Add quote">＋ Quote</button>
+        <button class="btn btn-ghost btn-xs" onclick="drawMoment()" title="Show another">↺</button>
       </div>
     </div>
     <div class="quote-block">
@@ -878,7 +870,7 @@ tr.sub-add-row td{background:rgba(124,111,232,0.03);}
         </div>
         <p style="margin-top:10px">This is body paragraph text, like task notes.</p>
         <div class="quote-block" style="margin-top:10px">
-          <div class="aff-moment" style="padding:0">A sample affirmation — this is exactly how Moment text will look.</div>
+          <div class="aff-moment" style="padding:0">A sample affirmation. This is exactly how Moment text will look.</div>
         </div>
       </div>
 
@@ -978,7 +970,7 @@ tr.sub-add-row td{background:rgba(124,111,232,0.03);}
       </div>
       <button class="btn btn-ghost btn-sm" style="align-self:flex-start;margin-top:10px" onclick="resetCustomColors()">Reset Colors</button>
 
-      <div class="set-subhead">Moment Styling <span style="font-size:10px;color:var(--muted);font-weight:400;text-transform:none;letter-spacing:0">(Affirmation &amp; Quote of the Moment)</span></div>
+      <div class="set-subhead">Moment Styling <span style="font-size:10px;color:var(--muted);font-weight:400;text-transform:none;letter-spacing:0">(Of the Moment)</span></div>
       <div style="display:flex;flex-direction:column;gap:11px">
         <div class="field">
           <label>Moment Text Color</label>
@@ -1292,40 +1284,6 @@ tr.sub-add-row td{background:rgba(124,111,232,0.03);}
     <div class="mfoot">
       <button class="btn btn-ghost" onclick="closeModal('importModal')">Cancel</button>
       <button class="btn btn-danger" onclick="triggerImport()">Confirm & Select File</button>
-    </div>
-  </div>
-</div>
-
-<!-- PRAYER NOTE MODAL -->
-<div class="overlay" id="prayerNoteModal">
-  <div class="modal modal-sm">
-    <div class="mhdr">
-      <h2 id="prayerNoteTitle">Prayer Notes</h2>
-      <button class="close-btn" onclick="closeModal('prayerNoteModal')">×</button>
-    </div>
-    <div class="mbody">
-      <input type="hidden" id="prayerNoteId">
-      <p id="prayerNoteSubtitle" style="font-size:12px;color:var(--muted);margin-bottom:8px;line-height:1.5"></p>
-      <div class="field">
-        <label>Notes</label>
-        <div style="border:1px solid var(--border2);border-radius:8px;overflow:hidden">
-          <div style="display:flex;gap:2px;padding:5px 7px;background:var(--bg3);border-bottom:1px solid var(--border)">
-            <button type="button" class="rte-btn" onclick="prayerRteCmd('bold')" title="Bold"><b>B</b></button>
-            <button type="button" class="rte-btn" onclick="prayerRteCmd('italic')" title="Italic"><i>I</i></button>
-            <button type="button" class="rte-btn" onclick="prayerRteCmd('underline')" title="Underline"><u>U</u></button>
-            <span style="width:1px;background:var(--border);margin:0 3px"></span>
-            <button type="button" class="rte-btn" onclick="prayerRteCmd('insertUnorderedList')" title="Bullets">•≡</button>
-            <button type="button" class="rte-btn" onclick="prayerRteCmd('insertOrderedList')" title="Numbered">1≡</button>
-          </div>
-          <div id="prayerNoteBody" contenteditable="true" spellcheck="true"
-            style="min-height:140px;padding:9px 11px;background:var(--input-bg);color:var(--text);font-family:var(--body-font);font-size:13px;outline:none;line-height:1.6">
-          </div>
-        </div>
-      </div>
-    </div>
-    <div class="mfoot">
-      <button class="btn btn-ghost" onclick="closeModal('prayerNoteModal')">Cancel</button>
-      <button class="btn btn-acc" onclick="savePrayerNote()">Save Note</button>
     </div>
   </div>
 </div>
@@ -1734,6 +1692,7 @@ async function loadFromSupabase(){
             const sbPrayers = JSON.parse(cfgMap.prayers);
             if(Array.isArray(sbPrayers)){
               prayers = sbPrayers;
+              if(repairPrayerIds()) savePrayers();
               ls.set('gsd_prayers', prayers);
             }
           } catch(e){ console.warn('prayers parse error', e); }
@@ -2368,7 +2327,6 @@ function renderHome(){
   renderHomeIntentions();
   renderHomePrayers();
   drawMoment();
-  drawQuote();
 }
 
 function taskRow(t, section){
@@ -2440,7 +2398,6 @@ function renderHomePrayers(){
   el.innerHTML=prayers.map(p=>`<div style="display:flex;align-items:center;gap:8px;padding:5px 0;">
     <input type="checkbox" class="prayer-cb" ${p.checkedToday?'checked':''} onchange="togglePrayerHome('${p.id}',this)">
     <span style="flex:1;font-size:var(--p-size);${p.checkedToday?'text-decoration:line-through;color:var(--muted)':''}">${esc(p.text)}</span>
-    <button class="icon-btn note-dim${p.note?' note-active':''}" onclick="openPrayerNote('${p.id}')" title="${p.note?'View/edit note':'Add note'}" style="flex-shrink:0">${SVG_EDIT}</button>
   </div>`).join('')+`<div style="height:4px"></div>`;
 }
 
@@ -2497,17 +2454,34 @@ function buildPool(){
   (affPools.main?.items||[]).forEach(item=>{const w=item.liked?3:1;for(let i=0;i<w;i++)arr.push(item.text);});
   return arr;
 }
+// "Of the Moment": one random item pulled from Affirmations AND Quotes combined.
+// Hearted items (either kind) show up 3x as often.
+let _lastMomentText=null;
 function drawMoment(){
-  const p=buildPool();if(!p.length)return;
-  document.getElementById('momentAff').textContent=p[Math.floor(Math.random()*p.length)];
+  const tEl=document.getElementById('quoteText'), aEl=document.getElementById('quoteAuthor');
+  if(!tEl||!aEl)return;
+  const pool=[];
+  (affPools.main?.items||[]).forEach(item=>{
+    if(!item.text)return;
+    const w=item.liked?3:1;for(let i=0;i<w;i++)pool.push({text:item.text,author:''});
+  });
+  quotes.forEach(q=>{
+    if(!q.text)return;
+    const w=q.liked?3:1;for(let i=0;i<w;i++)pool.push({text:q.text,author:q.author||''});
+  });
+  if(!pool.length){tEl.textContent='Add an affirmation or quote to see it here.';aEl.textContent='';return;}
+  // Avoid showing the same item twice in a row when there's more than one choice
+  let pick=pool[Math.floor(Math.random()*pool.length)];
+  const distinct=new Set(pool.map(x=>x.text)).size;
+  for(let tries=0;distinct>1&&pick.text===_lastMomentText&&tries<10;tries++){
+    pick=pool[Math.floor(Math.random()*pool.length)];
+  }
+  _lastMomentText=pick.text;
+  tEl.textContent=pick.text;
+  aEl.textContent=pick.author?'— '+pick.author:'';
 }
-function drawQuote(){
-  if(!quotes.length)return;
-  const pool=[];quotes.forEach(q=>{const w=q.liked?3:1;for(let i=0;i<w;i++)pool.push(q);});
-  const q=pool[Math.floor(Math.random()*pool.length)];
-  document.getElementById('quoteText').textContent=q.text;
-  document.getElementById('quoteAuthor').textContent='— '+q.author;
-}
+// Kept so any older call sites still work; it now draws from the combined pool
+function drawQuote(){drawMoment();}
 
 // ══════════════════════════════════════════════════
 // TASKS
@@ -3352,18 +3326,37 @@ async function savePrayers(){
 function addPrayer(){
   const inp=document.getElementById('prayerInput');
   const text=inp?.value.trim();if(!text)return;
-  const newP={id:'p'+prayerSeq++,text,checkedToday:false,checkedDate:null,created:new Date().toISOString()};
+  const newP={id:newPrayerId(),text,checkedToday:false,checkedDate:null,created:new Date().toISOString()};
   prayers.push(newP);
-  ls.set('gsd_pseq',prayerSeq);
   inp.value='';
   savePrayers();
   renderPrayerList();
   renderHomePrayers();
 }
 
-function deletePrayer(id){
+// Prayer ids used to be 'p1','p2'... from a per-browser counter, so a prayer added on
+// one device could get the same id as one added on another. Deleting by id then wiped
+// every prayer sharing it. Now ids are unique, old duplicates get repaired on load,
+// and delete removes exactly one row by its position.
+function newPrayerId(){
+  let id;
+  do{ id='p'+Date.now().toString(36)+Math.random().toString(36).slice(2,8); }
+  while(prayers.some(x=>String(x.id)===id));
+  return id;
+}
+function repairPrayerIds(){
+  const seen=new Set();let changed=false;
+  prayers.forEach(p=>{
+    if(p.id==null||seen.has(String(p.id))){p.id=newPrayerId();changed=true;}
+    seen.add(String(p.id));
+  });
+  return changed;
+}
+function deletePrayer(idx){
+  idx=parseInt(idx);
+  if(isNaN(idx)||idx<0||idx>=prayers.length)return;
   if(!confirm('Remove this prayer?'))return;
-  prayers=prayers.filter(x=>String(x.id)!==String(id));
+  prayers.splice(idx,1);
   savePrayers();renderPrayerList();renderHomePrayers();
 }
 
@@ -3419,8 +3412,7 @@ function renderPrayerList(){
         onblur="this.style.background='';this.style.outline='';savePrayerInline('${p.id}',this)"
         onkeydown="if(event.key==='Enter'){event.preventDefault();this.blur();}"
       >${esc(p.text)}</span>
-      <button class="icon-btn note-dim${p.note?' note-active':''}" onclick="openPrayerNote('${p.id}')" title="${p.note?'Edit note':'Add note'}">${SVG_EDIT}</button>
-      <button class="icon-btn delete" onclick="deletePrayer('${p.id}')" title="Delete prayer">${SVG_TRASH}</button>
+      <button class="icon-btn delete" onclick="deletePrayer(${idx})" title="Delete prayer">${SVG_TRASH}</button>
     </div>`).join('');
 }
 
@@ -3431,29 +3423,6 @@ function savePrayerInline(id, el){
   if(text===p.text)return;
   p.text=text;
   savePrayers();
-}
-
-// ── PRAYER NOTE MODAL ─────────────────────────────
-function prayerRteCmd(cmd){ document.getElementById('prayerNoteBody').focus(); document.execCommand(cmd,false,null); }
-
-function openPrayerNote(id){
-  const p=prayers.find(x=>String(x.id)===String(id));if(!p)return;
-  document.getElementById('prayerNoteId').value=String(id);
-  document.getElementById('prayerNoteTitle').textContent='Prayer Notes';
-  document.getElementById('prayerNoteSubtitle').textContent=p.text;
-  document.getElementById('prayerNoteBody').innerHTML=p.note||'';
-  openModal('prayerNoteModal');
-  setTimeout(()=>document.getElementById('prayerNoteBody').focus(),120);
-}
-
-function savePrayerNote(){
-  const id=document.getElementById('prayerNoteId').value;
-  const p=prayers.find(x=>String(x.id)===String(id));if(!p)return;
-  p.note=document.getElementById('prayerNoteBody').innerHTML.trim();
-  savePrayers();
-  renderPrayerList();
-  renderHomePrayers();
-  closeModal('prayerNoteModal');
 }
 
 // ══════════════════════════════════════════════════
@@ -3653,7 +3622,7 @@ function saveIdentity(){
   cfg.user=document.getElementById('setUser').value.trim()||'';
   cfg.birth=document.getElementById('setBirth').value||'';
   saveCfg();
-  document.querySelector('.logo-name').innerHTML=`${esc(cfg.name)} <span style="font-size:11px;color:var(--muted);font-weight:400">v5.0.8</span>`;
+  document.querySelector('.logo-name').innerHTML=`${esc(cfg.name)} <span style="font-size:11px;color:var(--muted);font-weight:400">v5.0.91</span>`;
   alert('Saved!');
 }
 function saveApiKey(){cfg.apiKey=document.getElementById('setApiKey').value.trim();saveCfg();alert('API key saved.');}
@@ -3958,7 +3927,7 @@ async function init(){
   document.documentElement.dataset.theme=cfg.theme||'dark';
   document.documentElement.dataset.palette=cfg.palette||'amber';
   applyTheme(cfg.theme||'dark');
-  document.querySelector('.logo-name').innerHTML=`${esc(cfg.name||"Shaun's Personal Dashboard")} <span style="font-size:11px;color:var(--muted);font-weight:400">v5.0.8</span>`;
+  document.querySelector('.logo-name').innerHTML=`${esc(cfg.name||"Shaun's Personal Dashboard")} <span style="font-size:11px;color:var(--muted);font-weight:400">v5.0.91</span>`;
   applyAppearance();
 
   document.getElementById('maDate').value=effectiveToday();
@@ -3970,6 +3939,8 @@ async function init(){
   updateUndoBtn();
   document.querySelectorAll('.pal-chip[data-p]').forEach(c=>c.classList.toggle('sel',c.dataset.p===(cfg.palette||'amber')));
 
+  // Fix any duplicate prayer ids left over from older versions
+  if(repairPrayerIds()) ls.set('gsd_prayers', prayers);
   // Check prayers on startup (uncheck if they belong to a previous day)
   uncheckPrayersForNewDay();
 
@@ -3977,7 +3948,7 @@ async function init(){
   await loadFromSupabase();
 
   // One-time migration to the v5.0 retheme (amber accent, charcoal night / cream day).
-  // Unchanged in v5.0.8 — that release only added new, independent settings.
+  // Unchanged since; later releases only added new, independent settings.
   // Runs once per account since existing saved cfg (local or Supabase) would otherwise
   // keep overriding these with the old amethyst/navy values forever.
   if(!cfg.retheme35){
