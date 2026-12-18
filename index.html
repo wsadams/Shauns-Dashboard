@@ -811,18 +811,6 @@ th{font-size:12.5px;text-transform:none;letter-spacing:0;}
     </aside>
   </div>
 
-  <section class="home-moment hero hero-quote">
-    <div class="quote-block">
-      <div class="quote-text" id="quoteText">Loading…</div>
-      <div class="quote-author" id="quoteAuthor"></div>
-    </div>
-    <div class="home-moment-label">Of the moment</div>
-    <div class="home-moment-acts">
-      <button class="home-pill" onclick="openQuickAddAff()" title="Add affirmation">Add affirmation</button>
-      <button class="home-pill" onclick="openQuickAddQuote()" title="Add quote">Add quote</button>
-      <button class="home-pill home-pill-icon" onclick="drawMoment()" title="Show another" aria-label="Show another"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M20 11a8 8 0 10-2.3 5.7M20 4v7h-7"/></svg></button>
-    </div>
-  </section>
 </div>
 
 <!-- ══ TASKS ══════════════════════════════════════ -->
@@ -1221,7 +1209,7 @@ th{font-size:12.5px;text-transform:none;letter-spacing:0;}
     </div>
     <div class="card">
       <div class="card-title">Highlight Words</div>
-      <p class="setting-sub" style="margin-bottom:12px">Shown in your highlight colour whenever an affirmation or quote appears on Home or in the screensaver. Matching is case-sensitive, so "I AM" won't change "I am".</p>
+      <p class="setting-sub" style="margin-bottom:12px">Shown in your highlight colour whenever an affirmation or quote appears in the screensaver. Matching is case-sensitive, so "I AM" won't change "I am".</p>
       <div id="hlWordList"></div>
       <div class="aff-add-row">
         <input type="text" class="aff-add-input" id="hlWordInput" placeholder="Add a word or phrase…" onkeydown="if(event.key==='Enter')addHighlightWord()">
