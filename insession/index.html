@@ -444,6 +444,12 @@ h1,h2,.brand b,.st-preview b,.sp-title,.tile b,.num b,.greet,.ccard h3,.iecard h
 .who-list button small{color:var(--mute);font-size:12.5px}.who-list .who-sub{padding-left:28px}.who-list .who-add{color:var(--acc)}.who-list .who-add .i{width:14px;height:14px;align-self:center}.who-more{padding:7px 10px;font-size:12.5px;color:var(--mute)}
 .crop{display:grid;place-items:center;margin:10px 0}.crop canvas{border-radius:50%;background:var(--panel);cursor:grab;touch-action:none;box-shadow:0 0 0 1px var(--line)}.crop canvas:active{cursor:grabbing}
 .crop-z{display:flex;align-items:center;gap:10px;color:var(--mute)}.crop-z input{flex:1;accent-color:var(--acc)}
+.crop-tools{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.crop-tools .crop-z{flex:1 1 160px}
+.fam-del{margin-top:28px;padding-top:18px;border-top:1px solid var(--line)}
+.cmp-bar{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin:6px 0 22px}.cmp-tabs{margin:0;flex:1}
+.cmp-bg{display:grid;place-items:center;padding:10px 0}.cmp-bg .bodygraph{width:min(260px,100%)}
+.cmp-3 td:last-child{color:var(--acc);font-weight:600;white-space:nowrap}.cmp-notes{margin:0;padding-left:18px;display:grid;gap:6px}
+.fam-del .dangerbtn{background:light-dark(#b3261e,#f28b82);color:light-dark(#fff,#2b0f0d)}
 
 </style>
 </head>
@@ -765,11 +771,8 @@ const PHASE_MEANING = {
   'Balsamic':'The mystic, also called the dark moon. Wise, intuitive, completing a cycle and seeding the next.'
 };
 // Phase from the Sun to Moon angle when both degrees are known; otherwise use the one typed in
-function moonPhase(c){
-  const s = place(c,'Sun'), m = place(c,'Moon');
-  if (hasDeg(s) && hasDeg(m)) { const a = (lon(m) - lon(s) + 360) % 360; return {phase: PHASES[Math.floor(a/45)], calc:true, angle:Math.round(a)}; }
-  return {phase: c.birth.phase || '', calc:false};
-}
+// Moon phase is only what was picked or imported; it is never worked out from the degrees
+function moonPhase(c){ return {phase: (c.birth && c.birth.phase) || '', calc:false}; }
 function stelliums(c){
   const out = [], pl = PLANETS10.map(b => place(c,b)).filter(p => p && SIGNS.includes(p[1]));
   const bySign = {}; pl.forEach(p => (bySign[p[1]] ||= []).push(p[0]));
@@ -789,7 +792,6 @@ function chartNotes(c){
   const n = [], name = c.nick || displayName(c).split(' ')[0];
   const mp = moonPhase(c);
   if (mp.phase) n.push({k:'Moon phase', v:phaseName(mp.phase), tip:PHASE_MEANING[mp.phase], g:PHASE_GLYPH[mp.phase]});
-  else n.push({k:'Moon phase', v:'Not added yet', muted:true});
   stelliums(c).forEach(s => n.push({k:'Stellium', v:`${s.bodies.length} planets in ${s.where}: ${s.bodies.join(', ')}`, tip:`A stellium is three or more planets in one ${s.kind}. It concentrates a lot of energy in ${s.kind==='sign'?'the qualities of '+s.where:'the life area of the '+s.where+', '+HOUSE_THEME[parseInt(s.where)-1]}.`, strong:true}));
   if (!stelliums(c).length && c.placements.length) n.push({k:'Stellium', v:'None', muted:true});
   const hz = horizon(c), present = PLANETS10.filter(b => place(c,b)).length;
@@ -1316,7 +1318,7 @@ function setFavicon(){
   l.href = 'data:image/svg+xml,' + encodeURIComponent(iconSVG(64));
 }
 function brandHTML(cls='brand'){ return `<a class="${cls}" href="#settings" title="Change the name in Settings"><b data-brand="appName">${esc(SETTINGS.appName)}</b><span class="brand-sub"><span data-brand="subtitle">${esc(SETTINGS.subtitle)}</span> <span class="ver">${APP_VERSION}</span></span></a>`; }
-const APP_VERSION = 'v1.7';
+const APP_VERSION = 'v1.8';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; });
@@ -1637,7 +1639,7 @@ const MEDIUM_ENUM = m => ({'In person':'in_person','Call':'call','FaceTime':'fac
 const rateNum = r => { const m = String(r||'').replace(/,/g,'').match(/\d+(\.\d+)?/); return m ? +m[0] : null; };
 function sqlForClient(c, o = {}){
   const pid = personId(c), cid = clientRowId(c), N = numerology(c), b = c.birth||{}, h = c.hd||{};
-  const mp = moonPhase(c).phase || b.phase;
+  const mp = b.phase;
   const out = [`-- ${displayName(c)}`];
   out.push(`insert into clidash_people (id, full_name, nickname, dob, birth_time, birth_time_unknown, birth_place, moon_phase)\nvalues (${[pid, displayName(c), c.nick, b.date, b.time, !!b.timeUnknown, b.place, mp].map(q).join(', ')})\non conflict (id) do update set full_name = excluded.full_name, nickname = excluded.nickname, dob = excluded.dob, birth_time = excluded.birth_time, birth_time_unknown = excluded.birth_time_unknown, birth_place = excluded.birth_place, moon_phase = excluded.moon_phase;`);
   if (o.familyOf) out.push(`insert into clidash_family (person_id, client_id, app_id, relationship, notes)\nvalues (${[pid, clientRowId(o.familyOf), c.id, c.relation, c.notes].map(q).join(', ')})\non conflict (person_id) do update set client_id = excluded.client_id, app_id = excluded.app_id, relationship = excluded.relationship, notes = excluded.notes;`);
@@ -1780,7 +1782,7 @@ const DB = {
   rowsFor(c){
     const pid = personId(c), cid = clientRowId(c), b = c.birth||{}, h = c.hd||{}, N = numerology(c);
     return {
-      person: {id:pid, full_name: displayName(c) || 'Unnamed client', nickname:nn(c.nick), dob:nn(b.date), birth_time:nn(b.time), birth_time_unknown:!!b.timeUnknown, birth_place:nn(b.place), moon_phase:nn(moonPhase(c).phase || b.phase), photo:nn(c.photo)},
+      person: {id:pid, full_name: displayName(c) || 'Unnamed client', nickname:nn(c.nick), dob:nn(b.date), birth_time:nn(b.time), birth_time_unknown:!!b.timeUnknown, birth_place:nn(b.place), moon_phase:nn(b.phase), photo:nn(c.photo)},
       client: {id:cid, person_id:pid, app_id:c.id, kind:(c.kind||'Client').toLowerCase(), email:nn(c.email), phone:nn(c.phone), preferred_contact:nn(c.contact), service_types:c.services||[], status:(c.status||'Prospect').toLowerCase(), start_date:nn(c.start), referral_source:nn(c.referral), rate:nn(c.rate), billing_frequency:nn(c.billing), goals:nn(c.goals), wins:c.wins||[]},
       placements: chartBodies(c).map(p => ({person_id:pid, body:p[0], sign:p[1], degree:hasDeg(p)?p[2]:null, minute:hasDeg(p)?(p[3]??0):null, house:houseOf(c,p), retrograde:!!p[4]})),
       cusps: Object.entries(c.cusps||{}).map(([k,v]) => ({person_id:pid, house:+k, sign:v.sign, degree:v.deg, minute:v.min??0})),
@@ -2108,6 +2110,13 @@ function rail(r){
 
 // ---------- Changelog ----------
 const CHANGELOG = [
+  {v:'v1.8', date:'2026-12-22', title:'Compare Human Design and numerology', items:[
+    'Compare Charts has Astrology, Human Design and Numerology views for the same two people. Human Design shows both bodygraphs, every field side by side, which centers each defines, shared gates, and channels the two complete together. Matching values are highlighted.',
+    'Photos can be rotated as well as zoomed and moved before saving.',
+    'Moon phase only shows when you pick or import one. It is no longer worked out from the Sun and Moon degrees.',
+    'A family member\u2019s Details tab has a red Delete button below Compare, with space between them.',
+    'More space below Swap sides on Compare Charts.'
+  ]},
   {v:'v1.7', date:'2026-12-22', title:'Bodygraph meanings, city suggestions and photo cropping', items:[
     'Human Design bodygraph: hover any center to see what it does, what defined or open means for them, and their gates there. Hover a line to see the channels between two centers, with theirs marked.',
     'Birth place suggests cities as you type, using Photon (OpenStreetMap). Only the typed text is sent. You can still type any place by hand.',
@@ -2254,7 +2263,7 @@ function famDetails(c, f){
      <label class="wide">Notes<textarea name="notes" rows="4">${esc(f.notes||'')}</textarea></label></div></section>${formBtns()}</form>`; }
   return `<div class="panehead"><span></span>${editBtn('fam','Edit details')}</div>
    <dl class="pdl"><dt>Name</dt><dd>${esc(f.name)}</dd><dt>Goes by</dt><dd>${esc(f.nick)||dash}</dd><dt>Relationship</dt><dd>${esc(f.relation)||dash}</dd><dt>Born</dt><dd>${bornLine(f)}</dd><dt>Notes</dt><dd class="pre">${esc(f.notes)||dash}</dd></dl>
-   <div class="fbtns"><button type="button" class="btn ghost dangerline" data-famdel>${icon('trash')}Delete ${esc(f.name||'family member')}</button></div>`;
+`;
 }
 function familyPage(cid, fid){
   const c = byId(cid), f = fById(cid, fid), tabs = familyTabs(); if (!tabs.includes(V.ftab)) V.ftab = tabs[0];
@@ -2268,6 +2277,7 @@ function familyPage(cid, fid){
   <section class="c-right"><div class="ctabs" role="tablist">${tabs.map(t=>`<button role="tab" aria-selected="${t===V.ftab}" data-ftab="${t}">${t}</button>`).join('')}</div>
    <div class="cpane">${V.ftab==='Details' ? famDetails(c, f) : pane(f, V.ftab)}</div>
    ${astro&&!f.isNew?`<div class="fbtns cmp-with"><label>Compare ${esc(f.nick||f.name)}\u2019s chart with<select data-cmpwith="f:${c.id}~${f.id}">${[`c:${c.id}|${esc(displayName(c))} (client)`, ...(c.family||[]).filter(x=>x.id!==f.id).map(x=>`f:${c.id}~${x.id}|${esc(x.name)}${x.relation?' ('+esc(x.relation)+')':''}`)].map(o=>{const [v,l]=o.split('|');return `<option value="${v}">${l}</option>`;}).join('')}</select></label><button type="button" class="btn ghost sm" data-cmpgo>Compare</button></div>`:''}
+   ${V.ftab==='Details' && !f.isNew ? `<div class="fam-del"><button type="button" class="btn dangerbtn sm" data-famdel>${icon('trash')}Delete ${esc(f.name||'family member')}</button></div>` : ''}
   </section></div>`;
 }
 
@@ -2275,13 +2285,44 @@ function familyPage(cid, fid){
 const personOf = k => { if (!k) return null; if (k.startsWith('c:')) return byId(k.slice(2)) || null; const [cid, fid] = k.slice(2).split('~'); return fById(cid, fid) || null; };
 const posTxt = (x, p) => p ? `<span class="sym">${SIGN_GLYPH[p[1]]}${VS}</span> ${esc(p[1])}${hasTime(x)&&hasDeg(p)?` ${p[2]}\u00b0${String(p[3]||0).padStart(2,'0')}\u2032`:''}${p[4]?' <span class="rx">\u211e</span>':''}` : dash;
 const cmpBackLabel = () => { const h = (V.cmpFrom||'').slice(1); if (h.startsWith('client-') && byId(h.slice(7))) return 'Back to ' + displayName(byId(h.slice(7))); if (h.startsWith('family-')){ const [cid, fid] = h.slice(7).split('~'), f = fById(cid, fid); if (f) return 'Back to ' + (f.name || 'family member'); } return 'All clients'; };
+// Side-by-side tables for Human Design and numerology. Only what was entered; nothing is calculated.
+const cmpRow = (label, a, z, tipA, tipZ) => { const same = a && z && String(a) === String(z); return `<tr class="${same?'same':''}"><th scope="row">${label}</th><td>${a ? (tipA ? tip(esc(a), tipA) : esc(a)) : dash}</td><td>${z ? (tipZ ? tip(esc(z), tipZ) : esc(z)) : dash}</td><td>${same?'Same':''}</td></tr>`; };
+function cmpHD(P){
+  if (!P[0] || !P[1]) return '';
+  const A = P[0].hd||{}, Z = P[1].hd||{}, head = `<thead><tr><th></th><th>${esc(displayName(P[0]))}</th><th>${esc(displayName(P[1]))}</th><th></th></tr></thead>`;
+  const keys = ['type','strategy','authority','profile','definition','cross','notSelf','signature','digestion','sense','environment'];
+  const list = v => (v||[]).join(', ');
+  const rows = keys.map(k => cmpRow(tip(esc(HD_LABEL[k][0]), HD_LABEL[k][0]+': '+HD_LABEL[k][1]), A[k], Z[k], A[k]&&hdTip(k,A[k]), Z[k]&&hdTip(k,Z[k]))).join('')
+    + cmpRow('Defined centers', list(A.defined), list(Z.defined)) + cmpRow('Channels', list(A.channels), list(Z.channels));
+  // Centers and channels compared, and channels the two complete together (one has each gate), when gates were imported
+  const ga = new Set((A.gates||[]).map(g=>+String(g).match(/\d+/))), gz = new Set((Z.gates||[]).map(g=>+String(g).match(/\d+/)));
+  const both = (A.defined||[]).filter(n => (Z.defined||[]).includes(n)), onlyA = CENTERS.map(x=>x[0]).filter(n => (A.defined||[]).includes(n) && !(Z.defined||[]).includes(n)), onlyZ = CENTERS.map(x=>x[0]).filter(n => (Z.defined||[]).includes(n) && !(A.defined||[]).includes(n));
+  const together = ga.size && gz.size ? Object.keys(CHANNEL).filter(k => { const [x,y] = k.split('-').map(Number); return (ga.has(x) && gz.has(y) && !ga.has(y) && !gz.has(x)) || (ga.has(y) && gz.has(x) && !ga.has(x) && !gz.has(y)); }) : [];
+  const sharedGates = [...ga].filter(g => gz.has(g)).sort((a,b)=>a-b);
+  const nm = x => esc(x.nick || displayName(x).split(' ')[0]);
+  const centers = (A.defined||Z.defined) ? `<ul class="cmp-notes">
+    <li><b>Both defined:</b> ${both.length ? both.map(n=>tip(esc(n), HD_CENTER_TIP(n))).join(', ') : 'none'}</li>
+    <li><b>Defined only for ${nm(P[0])}:</b> ${onlyA.length ? onlyA.join(', ') + `. ${nm(P[1])} is open here and feels this energy from them.` : 'none'}</li>
+    <li><b>Defined only for ${nm(P[1])}:</b> ${onlyZ.length ? onlyZ.join(', ') + `. ${nm(P[0])} is open here and feels this energy from them.` : 'none'}</li>
+    ${ga.size && gz.size ? `<li><b>Shared gates:</b> ${sharedGates.length ? sharedGates.map(g=>tip(String(g), gateTip(g))).join(', ') : 'none'}</li>
+    <li><b>Channels they complete together:</b> ${together.length ? together.map(k=>tip(`${k} ${esc(CHANNEL[k][0])}`, channelTip(k))).join(', ') + '. One has each gate, so together they light up the whole channel, a strong pull between them.' : 'none'}</li>` : ''}</ul>` : '';
+  return `<h2 class="cmp-h">Human Design</h2><div class="tablewrap"><table class="table compact cmp-t cmp-3">${head}<tbody>${rows}</tbody></table></div>${centers ? `<h2 class="cmp-h">Together</h2>${centers}` : ''}`;
+}
+function cmpNum(P){
+  if (!P[0] || !P[1]) return '';
+  const A = numerology(P[0]), Z = numerology(P[1]), keys = NUM_KEYS.filter(k => A[k]!=null || Z[k]!=null);
+  if (!keys.length) return '<p class="mute">Neither has numbers added yet.</p>';
+  const head = `<thead><tr><th></th><th>${esc(displayName(P[0]))}</th><th>${esc(displayName(P[1]))}</th><th></th></tr></thead>`;
+  return `<h2 class="cmp-h">Numerology</h2><p class="mute small">Pythagorean numbers as entered. Matching numbers are highlighted.</p><div class="tablewrap"><table class="table compact cmp-t cmp-3">${head}<tbody>${keys.map(k => cmpRow(tip(esc(NUM_LABEL[k][0]), NUM_LABEL[k][0]+': '+NUM_LABEL[k][1]), A[k], Z[k], A[k]!=null&&numTip(k,A[k]), Z[k]!=null&&numTip(k,Z[k]))).join('')}</tbody></table></div>`;
+}
 function comparePage(){
   if (!V.cmp || !V.cmp.every(personOf)){ const c = CLIENTS.find(x => (x.family||[]).length) || CLIENTS[0]; V.cmp = c ? [`c:${c.id}`, (c.family||[]).length ? `f:${c.id}~${c.family[0].id}` : `c:${(CLIENTS[1]||c).id}`] : [null, null]; }
   const opts = cur => CLIENTS.map(c => `<optgroup label="${esc(displayName(c))}"><option value="c:${c.id}" ${cur===`c:${c.id}`?'selected':''}>${esc(displayName(c))} (client)</option>${(c.family||[]).map(f => `<option value="f:${c.id}~${f.id}" ${cur===`f:${c.id}~${f.id}`?'selected':''}>${esc(f.name||'Unnamed')}${f.relation?` (${esc(f.relation)})`:''}</option>`).join('')}</optgroup>`).join('');
   const P = V.cmp.map(personOf);
   const sub = x => { if (!x) return ''; const o = ownerOf(x); return o ? `${esc(x.relation||'Family')} of ${esc(o.nick||displayName(o))}` : 'Client'; };
+  const cv = V.cmpView || 'Astrology';
   const col = (x, i) => `<section class="cmp-col"><label class="flab">Chart ${i+1}<select data-cmp="${i}">${opts(V.cmp[i])}</select></label>
-    ${x ? `<h2>${esc(displayName(x))}</h2><p class="mute">${sub(x)}</p><p class="born small">${bornLine(x)}</p><div class="cmp-wheel">${wheelSVG(x,{size:380})}</div>${x.placements.length?notesHTML(x):''}` : '<p class="mute">Pick a chart.</p>'}</section>`;
+    ${x ? `<h2>${esc(displayName(x))}</h2><p class="mute">${sub(x)}</p><p class="born small">${bornLine(x)}</p>${cv==='Astrology' ? `<div class="cmp-wheel">${wheelSVG(x,{size:380})}</div>${x.placements.length?notesHTML(x):''}` : cv==='Human Design' ? (x.hd&&x.hd.type ? `<div class="cmp-bg">${bodygraphSVG(x)}</div>` : '<p class="mute">No Human Design added yet.</p>') : ''}` : '<p class="mute">Pick a chart.</p>'}</section>`;
   const bodies = [...BODIES_ALL.slice(0, -1), 'South Node', 'MC'];
   const rows = P[0] && P[1] ? bodies.map(b => { const a = chartBodies(P[0]).find(p=>p[0]===b), z = chartBodies(P[1]).find(p=>p[0]===b); if (!a && !z) return ''; const same = a && z && a[1]===z[1];
     const ha = a && hasTime(P[0]) ? houseOf(P[0],a) : null, hz = z && hasTime(P[1]) ? houseOf(P[1],z) : null;
@@ -2289,8 +2330,8 @@ function comparePage(){
   const elems = x => { const n = {fire:0, earth:0, air:0, water:0}; PLANETS10.forEach(b => { const p = place(x,b); if (p && ELEMENT[p[1]]) n[ELEMENT[p[1]]]++; }); return n; };
   const el = P[0] && P[1] ? (() => { const a = elems(P[0]), z = elems(P[1]); return `<table class="table compact cmp-el"><thead><tr><th>Element (10 planets)</th><th>${esc(displayName(P[0]))}</th><th>${esc(displayName(P[1]))}</th></tr></thead><tbody>${['fire','earth','air','water'].map(k=>`<tr><th scope="row">${k[0].toUpperCase()+k.slice(1)}</th><td>${a[k]}</td><td>${z[k]}</td></tr>`).join('')}</tbody></table>`; })() : '';
   return `<nav class="sp-crumbs"><a href="${V.cmpFrom||'#clients'}">${icon('arrow','i sp-back')}${esc(cmpBackLabel())}</a></nav><div class="pagehead"><div><h1>Compare Charts</h1><p>Two charts side by side. Either side can be anyone: a client or any family member, so you can compare two family members too.</p></div></div>
-   ${CLIENTS.length ? `<div class="fbtns"><button type="button" class="btn ghost sm" data-cmpswap>Swap sides</button></div><div class="cmp">${col(P[0],0)}${col(P[1],1)}</div>
-   ${rows?`<h2 class="cmp-h">Placements</h2><div class="tablewrap"><table class="table compact cmp-t"><thead><tr><th>Body</th><th>${esc(displayName(P[0]))}</th><th>House</th><th>${esc(displayName(P[1]))}</th><th>House</th><th></th></tr></thead><tbody>${rows}</tbody></table></div>${el}`:''}`
+   ${CLIENTS.length ? `<div class="cmp-bar"><div class="ctabs cmp-tabs" role="tablist">${['Astrology','Human Design','Numerology'].map(t=>`<button role="tab" aria-selected="${t===cv}" data-cmpview="${t}">${t}</button>`).join('')}</div><button type="button" class="btn ghost sm" data-cmpswap>Swap sides</button></div><div class="cmp">${col(P[0],0)}${col(P[1],1)}</div>
+   ${cv==='Human Design' ? cmpHD(P) : cv==='Numerology' ? cmpNum(P) : rows?`<h2 class="cmp-h">Placements</h2><div class="tablewrap"><table class="table compact cmp-t"><thead><tr><th>Body</th><th>${esc(displayName(P[0]))}</th><th>House</th><th>${esc(displayName(P[1]))}</th><th>House</th><th></th></tr></thead><tbody>${rows}</tbody></table></div>${el}`:''}`
    : '<p class="mute">Add a client first.</p>'}`;
 }
 
@@ -2352,7 +2393,7 @@ function chartForm(c){
     <label>Birth date<input type="date" name="bdate" value="${esc(b.date||'')}"></label>
     ${timeField(b)}
     <label>Birth place<input name="bplace" value="${esc(b.place||'')}" placeholder="City, state or country"></label>
-    <label>Moon phase<select name="phase">${phaseOpts(b.phase, 'Not sure')}</select><small>Only used when the Sun or Moon degree is missing. Otherwise it is calculated.</small></label>
+    <label>Moon phase<select name="phase">${phaseOpts(b.phase, 'Not sure')}</select><small>Shows only when you pick one.</small></label>
    </div>
    <p class="notice" data-notime ${t?'hidden':''}>${icon('info')}<span>No birth time, so degrees, the Ascendant and the MC are switched off. Add a time above to fill them in.</span></p>
    <table class="ptab edit"><thead><tr><th>Body</th><th>Sign</th><th>Degree</th><th>Minute</th><th>Retrograde</th></tr></thead><tbody>
@@ -2553,7 +2594,7 @@ function reviewHTML(){
    ${flags.length?`<ul class="rv-flags">${flags.map(x=>`<li>${icon('info')}<span>${esc(x)}</span></li>`).join('')}</ul>`:''}
    <h3>Birth details</h3>
    <div class="fgrid">${impBase() ? `<p class="small mute wide">Updating ${esc(impBase().name||'this person')}: their name and birth details stay as saved.</p>` : `${f('name','Name',R.name || (impBase()?impBase().name:''), 'text', !!R.name)}${(V.impWho||'').startsWith('newfam:')?`<label>Relationship to ${esc(impOwner().nick||impOwner().name)}<input name="relation" list="rel-list" placeholder="Mother, son, partner\u2026"><datalist id="rel-list">${RELATIONS.map(r=>`<option value="${r}">`).join('')}</datalist></label>`:''}${f('date','Birth date',R.date,'date')}${timeField({time:R.time||'', timeUnknown:!!R.timeUnknown}, 'time')}${f('place','Birth place',R.place)}`}
-    <label>Moon phase ${chipOk(!!R.phase, R.phase?'Found':'Not found, it will be calculated if the Sun and Moon have degrees')}<select name="phase">${phaseOpts(R.phase, '\u2014')}</select></label></div>
+    <label>Moon phase ${chipOk(!!R.phase, R.phase?'Found':'Not found, so none will show')}<select name="phase">${phaseOpts(R.phase, '\u2014')}</select></label></div>
    <h3>Placements</h3>
    <div class="tscroll"><table class="ptab edit"><thead><tr><th>Body</th><th></th><th>Sign</th><th>Degree</th><th>Minute</th><th>House</th><th>\u211e</th></tr></thead><tbody>
    ${bodies.map(b => { const p = P[b] || {}; return `<tr data-row="${esc(b)}" class="${P[b]?'':'missrow'}"><td>${esc(b)}</td><td>${P[b]?`<span class="chip2 ok" data-tip="${esc('Read from: '+p.line)}" tabindex="0">${icon('check')}Found</span>`:chipOk(false)}</td><td><select name="sign" aria-label="${esc(b)} sign">${optList(SIGNS, p.sign, '\u2014')}</select></td><td><input type="number" name="deg" min="0" max="29" value="${p.deg??''}" aria-label="${esc(b)} degree"></td><td><input type="number" name="min" min="0" max="59" value="${p.min??''}" aria-label="${esc(b)} minute"></td><td><input type="number" name="house" min="1" max="12" value="${p.house??''}" aria-label="${esc(b)} house"></td><td><input type="checkbox" name="rx" ${p.rx?'checked':''} aria-label="${esc(b)} retrograde"></td></tr>`; }).join('')}
@@ -2658,21 +2699,24 @@ function dialog(html, buttons, onPick, label='Confirm'){
 function cropPhoto(file, done){
   const img = new Image(), url = URL.createObjectURL(file);
   img.onload = () => {
-    const V_ = 300, OUT = 320; let z = 1, ox = 0, oy = 0;
-    const base = Math.max(V_/img.width, V_/img.height);
-    dialog(`<p><b>Position the photo</b></p><p class="mute small">Drag to move. Use the slider or scroll to zoom.</p>
+    const V_ = 300, OUT = 320; let z = 1, ox = 0, oy = 0, rot = 0, src = img, base = 1;
+    // Rotating redraws the picture onto a turned canvas and re-centers it
+    const turn = () => { if (!rot) { src = img; } else { const c = document.createElement('canvas'), q = rot % 180 !== 0; c.width = q ? img.height : img.width; c.height = q ? img.width : img.height; const x = c.getContext('2d'); x.translate(c.width/2, c.height/2); x.rotate(rot * Math.PI/180); x.drawImage(img, -img.width/2, -img.height/2); src = c; } base = Math.max(V_/src.width, V_/src.height); z = 1; ox = (V_ - src.width*base)/2; oy = (V_ - src.height*base)/2; };
+    turn();
+    dialog(`<p><b>Position the photo</b></p><p class="mute small">Drag to move. Use the slider or scroll to zoom, and the arrows to rotate.</p>
       <div class="crop"><canvas width="${V_*2}" height="${V_*2}" data-crop style="width:${V_}px;height:${V_}px"></canvas></div>
-      <label class="crop-z">${icon('search')}<input type="range" min="1" max="4" step="0.01" value="1" data-cropz aria-label="Zoom"></label>`,
+      <div class="crop-tools"><label class="crop-z">${icon('search')}<input type="range" min="1" max="4" step="0.01" value="1" data-cropz aria-label="Zoom"></label><button type="button" class="btn ghost sm" data-croprot="-90" aria-label="Rotate left">\u21ba Rotate left</button><button type="button" class="btn ghost sm" data-croprot="90" aria-label="Rotate right">Rotate right \u21bb</button></div>`,
       [['Save photo','save',''],['Cancel','no','ghost']], (v, d) => {
         if (v === 'save'){ const o = document.createElement('canvas'); o.width = o.height = OUT; draw(o.getContext('2d'), OUT / V_); done(o.toDataURL('image/jpeg', .88)); }
         URL.revokeObjectURL(url);
       }, 'Position the photo');
     const cv = document.querySelector('[data-crop]'), ctx = cv.getContext('2d'), zr = document.querySelector('[data-cropz]');
-    const clamp = () => { const w = img.width*base*z, h = img.height*base*z; ox = Math.min(0, Math.max(V_ - w, ox)); oy = Math.min(0, Math.max(V_ - h, oy)); };
-    function draw(c, k){ c.clearRect(0,0,V_*k,V_*k); c.drawImage(img, ox*k, oy*k, img.width*base*z*k, img.height*base*z*k); }
+    const clamp = () => { const w = src.width*base*z, h = src.height*base*z; ox = Math.min(0, Math.max(V_ - w, ox)); oy = Math.min(0, Math.max(V_ - h, oy)); };
+    function draw(c, k){ c.clearRect(0,0,V_*k,V_*k); c.drawImage(src, ox*k, oy*k, src.width*base*z*k, src.height*base*z*k); }
     const paint = () => { clamp(); draw(ctx, 2); };
     const zoomTo = (nz, cx = V_/2, cy = V_/2) => { nz = Math.min(4, Math.max(1, nz)); ox = cx - (cx - ox) * nz / z; oy = cy - (cy - oy) * nz / z; z = nz; zr.value = z; paint(); };
-    ox = (V_ - img.width*base)/2; oy = (V_ - img.height*base)/2; paint();
+    paint();
+    document.querySelectorAll('[data-croprot]').forEach(b => b.addEventListener('click', () => { rot = (rot + +b.dataset.croprot + 360) % 360; turn(); zr.value = 1; paint(); }));
     zr.addEventListener('input', () => zoomTo(+zr.value));
     cv.addEventListener('wheel', e => { e.preventDefault(); const r = cv.getBoundingClientRect(); zoomTo(z * (e.deltaY < 0 ? 1.08 : 1/1.08), e.clientX - r.left, e.clientY - r.top); }, {passive:false});
     let drag = null;
@@ -2733,6 +2777,7 @@ document.addEventListener('click', e => {
     dialog(`<p><b>Delete ${esc(f.name||'this family member')}?</b></p><p class="mute">Their chart and details are removed for good. ${esc(displayName(o))} and their sessions stay.</p>`, [['Yes, delete','yes','dangerbtn'],['Cancel','no','ghost']], v => { if (v!=='yes') return; o.family = (o.family||[]).filter(x => x.id !== r.fid); saveClient(o); V.tab = 'Family'; location.hash = 'client-'+o.id; }, 'Delete family member');
     return; }
   if (e.target.closest('[data-cmpgo]')){ const s = e.target.closest('.cmp-with').querySelector('[data-cmpwith]'); V.cmp = [s.dataset.cmpwith, s.value]; V.cmpFrom = location.hash; location.hash = 'compare'; return; }
+  const cvb = e.target.closest('[data-cmpview]'); if (cvb){ V.cmpView = cvb.dataset.cmpview; render(); return; }
   if (e.target.closest('[data-cmpswap]')){ V.cmp = [V.cmp[1], V.cmp[0]]; render(); return; }
   const cp = e.target.closest('[data-compare]'); if (cp){ V.cmp = cp.dataset.compare.split('|'); if (location.hash !== '#compare') V.cmpFrom = location.hash; if (location.hash === '#compare') render(); else location.hash = 'compare'; return; }
   const t = e.target.closest('[data-tab]'); if (t){ V.tab = t.dataset.tab; V.edit = null; render(); document.querySelector(`[data-tab="${V.tab}"]`)?.focus(); return; }
