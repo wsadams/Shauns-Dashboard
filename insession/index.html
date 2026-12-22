@@ -74,6 +74,7 @@ dt{color:var(--mute)}dd{margin:0;font-weight:600}
 .addsess:hover{border-color:var(--acc)}
 .emptyp{color:var(--mute)}
 @media(max-width:640px){.hd{grid-template-columns:minmax(0,1fr)}.hd svg{max-width:170px}.nums{grid-template-columns:repeat(2,minmax(0,1fr))}.els{grid-template-columns:repeat(2,minmax(0,1fr))}.scard{grid-template-columns:minmax(0,1fr) auto}.scard-d{grid-column:1/-1;display:flex;gap:8px}}
+.hd-link-on{stroke:var(--acc);stroke-width:2.4}.hd-hit{stroke:transparent;stroke-width:5;cursor:help}.hd-hit:hover,.hd-hit:focus{stroke:color-mix(in oklab,var(--acc) 25%,transparent);outline:none}.hd-c[data-tip]{cursor:help}.hd-c:focus{outline:none;stroke:var(--ink);stroke-width:1.4}
 .sp{max-width:1280px;margin:0 auto;display:flex;flex-direction:column;gap:22px}
 .sp-crumbs{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:14px}
 .sp-crumbs a{display:inline-flex;align-items:center;gap:8px;color:var(--mute);text-decoration:none;font-weight:600;min-height:40px}
@@ -441,6 +442,8 @@ h1,h2,.brand b,.st-preview b,.sp-title,.tile b,.num b,.greet,.ccard h3,.iecard h
 .who-q{max-width:none}.who-list{list-style:none;margin:0;padding:4px;border:1px solid var(--line);border-radius:10px;max-height:280px;overflow:auto;display:flex;flex-direction:column;gap:2px}
 .who-list button{width:100%;display:flex;align-items:baseline;gap:8px;text-align:left;background:none;border:0;border-radius:8px;padding:7px 10px;font:inherit;color:var(--ink);cursor:pointer}.who-list button:hover,.who-list button[aria-pressed=true]{background:var(--panel)}
 .who-list button small{color:var(--mute);font-size:12.5px}.who-list .who-sub{padding-left:28px}.who-list .who-add{color:var(--acc)}.who-list .who-add .i{width:14px;height:14px;align-self:center}.who-more{padding:7px 10px;font-size:12.5px;color:var(--mute)}
+.crop{display:grid;place-items:center;margin:10px 0}.crop canvas{border-radius:50%;background:var(--panel);cursor:grab;touch-action:none;box-shadow:0 0 0 1px var(--line)}.crop canvas:active{cursor:grabbing}
+.crop-z{display:flex;align-items:center;gap:10px;color:var(--mute)}.crop-z input{flex:1;accent-color:var(--acc)}
 
 </style>
 </head>
@@ -571,9 +574,9 @@ function bodygraphSVG(c) {
       case 'tri-right': return `M${x+s},${y} L${x-s},${y-s} L${x-s},${y+s}Z`;
     }
   };
-  const links = [[0,1],[1,2],[2,3],[3,6],[6,8],[2,4],[3,4],[5,6],[7,6],[5,8],[7,8],[2,5],[2,7],[4,7]];
-  let g = links.map(([a,b]) => `<line x1="${CENTERS[a][2]}" y1="${CENTERS[a][3]}" x2="${CENTERS[b][2]}" y2="${CENTERS[b][3]}" class="hd-link"/>`).join('');
-  g += CENTERS.map(([n,k,x,y]) => `<path d="${shape(k,x,y)}" class="hd-c ${c.hd.defined.includes(n)?'hd-on':''}"><title>${n}: ${c.hd.defined.includes(n)?'defined':'open'}</title></path>`).join('');
+  const links = [[0,1],[1,2],[2,3],[3,6],[6,8],[2,4],[3,4],[5,6],[7,6],[5,8],[7,8],[2,5],[2,7],[4,7],[2,6],[3,5],[4,5]];
+  let g = links.map(([a,b]) => { const t = typeof linkTip==='function' ? linkTip(c, CENTERS[a][0], CENTERS[b][0]) : ''; return `<line x1="${CENTERS[a][2]}" y1="${CENTERS[a][3]}" x2="${CENTERS[b][2]}" y2="${CENTERS[b][3]}" class="hd-link ${t.on?'hd-link-on':''}"/>${t.text?`<line x1="${CENTERS[a][2]}" y1="${CENTERS[a][3]}" x2="${CENTERS[b][2]}" y2="${CENTERS[b][3]}" class="hd-hit" tabindex="0" data-tip="${esc(t.text)}"/>`:''}`; }).join('');
+  g += CENTERS.map(([n,k,x,y]) => `<path d="${shape(k,x,y)}" class="hd-c ${c.hd.defined.includes(n)?'hd-on':''}" tabindex="0" data-tip="${esc(typeof centerTip==='function' ? centerTip(c, n) : n)}" aria-label="${n} center"></path>`).join('');
   return `<svg class="bodygraph" viewBox="0 0 100 100" role="img" aria-label="Human Design centers for ${esc(c.name)}">${g}</svg>`;
 }
 
@@ -1086,6 +1089,44 @@ const ELEMENT_MEANING = {
   Water:'Water signs (Cancer, Scorpio, Pisces): feeling, intuition, empathy and depth.'
 };
 
+// ---- Bodygraph hovers ----
+const CENTER_ROLE = {Head:'pressure', Ajna:'awareness', Throat:'expression', G:'identity', Heart:'motor', Spleen:'awareness', Sacral:'motor', 'Solar Plexus':'motor and awareness', Root:'pressure and motor'};
+const CENTER_OPEN = {
+  Head:'Open Head: takes in other people\u2019s questions and inspiration. Wise about what is worth thinking about, once they stop trying to answer every question.',
+  Ajna:'Open Ajna: open-minded and able to see many points of view. Doesn\u2019t need to be certain.',
+  Throat:'Open Throat: can speak in many voices. Words land best when they wait to be asked rather than talk to get attention.',
+  G:'Open G: identity and direction shift with the people and places around them. Being in the right place matters a lot.',
+  Heart:'Open Heart: nothing to prove. Best to avoid making promises just to show their worth.',
+  Spleen:'Open Spleen: very sensitive to health and wellbeing in others. Can hold on to things that are not good for them out of fear.',
+  Sacral:'Open Sacral: not built for steady, all-day work. Knowing when enough is enough is the lesson.',
+  'Solar Plexus':'Open Solar Plexus: feels and amplifies other people\u2019s emotions. Can avoid conflict to keep the peace.',
+  Root:'Open Root: feels outside pressure strongly and can rush to get free of it. Wise about which pressure is real.'
+};
+const CENTER_DEF = {
+  Head:'Defined Head: steady mental pressure and inspiration from within.',
+  Ajna:'Defined Ajna: a consistent, reliable way of thinking and processing.',
+  Throat:'Defined Throat: a consistent voice and way of expressing themself.',
+  G:'Defined G: a steady sense of who they are and where they are going.',
+  Heart:'Defined Heart: consistent willpower. Can make and keep promises, and needs rest after.',
+  Spleen:'Defined Spleen: a reliable in-the-moment intuition and steady sense of wellbeing.',
+  Sacral:'Defined Sacral: steady life force for work they love. Their gut response guides them.',
+  'Solar Plexus':'Defined Solar Plexus: emotions come in waves. Clarity comes with time, not in the moment.',
+  Root:'Defined Root: a steady, consistent way of handling pressure and stress.'
+};
+const CENTER_GATES = {Head:[64,61,63], Ajna:[47,24,4,17,43,11], Throat:[62,23,56,35,12,45,33,8,31,20,16], G:[1,13,25,46,2,15,10,7], Heart:[21,40,26,51], Sacral:[5,14,29,59,9,3,42,27,34], 'Solar Plexus':[6,37,22,36,30,55,49], Spleen:[48,57,44,50,32,28,18], Root:[53,60,52,19,39,41,58,38,54]};
+const centerOfGate = g => Object.keys(CENTER_GATES).find(c => CENTER_GATES[c].includes(+g));
+function centerTip(c, n){
+  const h = c.hd || {}, on = (h.defined||[]).includes(n), mine = (h.gates||[]).map(g => +String(g).match(/\d+/)).filter(g => centerOfGate(g) === n);
+  return `${HD_CENTER_TIP(n)} ${/^[aeiou]/.test(CENTER_ROLE[n]) ? "An" : "A"} ${CENTER_ROLE[n]} center.\n\n${on ? CENTER_DEF[n] : CENTER_OPEN[n]}${mine.length ? `\n\nTheir gates here: ${mine.map(g => `${g} ${GATE[g][0]}`).join(', ')}.` : ''}`;
+}
+function linkTip(c, a, b){
+  const h = c.hd || {}, mine = new Set((h.channels||[]).map(channelKey));
+  const chs = Object.keys(CHANNEL).filter(k => { const [x,y] = k.split('-'); const cs = [centerOfGate(x), centerOfGate(y)]; return cs.includes(a) && cs.includes(b) && a !== b; });
+  if (!chs.length) return {text:'', on:false};
+  const on = chs.some(k => mine.has(k));
+  return {on, text:`Between the ${a} and ${b} centers.\n\n` + chs.map(k => `${mine.has(k) ? '\u2713 ' : ''}Channel ${k}, ${CHANNEL[k][0]}: ${CHANNEL[k][1]}`).join('\n') + (on ? '\n\n\u2713 marks a channel defined in their chart.' : '')};
+}
+
 // Shared by all prototypes: sample long notes, saving edits, the full session page, theme switch.
 const KEY = s => s.c + '-' + s.n;
 const LS = { get(k,d){ try{ const v = localStorage.getItem('ins.'+k); return v==null?d:JSON.parse(v); }catch{ return d; } }, set(k,v){ if (CLOUD && ['added','edits','deleted'].includes(k)) return; if (CLOUD && k==='settings' && DB.role) DB.pushSettings(); try{ localStorage.setItem('ins.'+k, JSON.stringify(v)); }catch{} } };
@@ -1275,7 +1316,7 @@ function setFavicon(){
   l.href = 'data:image/svg+xml,' + encodeURIComponent(iconSVG(64));
 }
 function brandHTML(cls='brand'){ return `<a class="${cls}" href="#settings" title="Change the name in Settings"><b data-brand="appName">${esc(SETTINGS.appName)}</b><span class="brand-sub"><span data-brand="subtitle">${esc(SETTINGS.subtitle)}</span> <span class="ver">${APP_VERSION}</span></span></a>`; }
-const APP_VERSION = 'v1.6';
+const APP_VERSION = 'v1.7';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; });
@@ -2067,6 +2108,12 @@ function rail(r){
 
 // ---------- Changelog ----------
 const CHANGELOG = [
+  {v:'v1.7', date:'2026-12-22', title:'Bodygraph meanings, city suggestions and photo cropping', items:[
+    'Human Design bodygraph: hover any center to see what it does, what defined or open means for them, and their gates there. Hover a line to see the channels between two centers, with theirs marked.',
+    'Birth place suggests cities as you type, using Photon (OpenStreetMap). Only the typed text is sent. You can still type any place by hand.',
+    'Photos: after choosing a picture, drag to position it and zoom in before saving. Works for clients and family members.',
+    'The clock icon under a person\u2019s name is gone.'
+  ]},
   {v:'v1.6', date:'2026-12-22', title:'PDF import and an easier \u201cWho is it for?\u201d', items:[
     'Import: Upload a PDF reads a myhumandesign.com chart on your computer and fills in the Human Design fields for review. Its gates also fill in channels and defined centers.',
     'Gifts listed by number only show their gate name, like Gift 40: Aloneness.',
@@ -2215,7 +2262,7 @@ function familyPage(cid, fid){
   const astro = SETTINGS.modules.astrology;
   return `<nav class="sp-crumbs"><a href="#client-${c.id}" data-famback>${icon('arrow','i sp-back')}${esc(displayName(c))}\u2019s family</a></nav>
   <div class="client ${astro?'':'noastro'}"><section class="c-left">
-   <div class="c-id">${avatarHTML(f,'av xl')}<div><h1>${esc(f.name||'New family member')}</h1><p>${esc(f.relation||'Family')} of ${esc(c.nick||displayName(c))}</p><p class="born">${icon('clock')}<span>${bornLine(f)}</span></p></div></div>
+   <div class="c-id">${avatarHTML(f,'av xl')}<div><h1>${esc(f.name||'New family member')}</h1><p>${esc(f.relation||'Family')} of ${esc(c.nick||displayName(c))}</p><p class="born">${bornLine(f)}</p></div></div>
    ${astro?chartColumn(f):''}
   </section>
   <section class="c-right"><div class="ctabs" role="tablist">${tabs.map(t=>`<button role="tab" aria-selected="${t===V.ftab}" data-ftab="${t}">${t}</button>`).join('')}</div>
@@ -2270,7 +2317,7 @@ function client(id){
   const astro = SETTINGS.modules.astrology;
   return `<nav class="sp-crumbs"><a href="#clients">${icon('arrow','i sp-back')}All clients</a></nav>
   <div class="client ${astro?'':'noastro'}"><section class="c-left">
-   <div class="c-id">${avatarHTML(c,'av xl')}<div><h1>${esc(displayName(c))}</h1><p>${esc(c.status)}${(c.services||[]).length?' \u00b7 '+esc(c.services.join(', ')):''}</p><p class="born">${icon('clock')}<span>${bornLine(c)}</span></p></div></div>
+   <div class="c-id">${avatarHTML(c,'av xl')}<div><h1>${esc(displayName(c))}</h1><p>${esc(c.status)}${(c.services||[]).length?' \u00b7 '+esc(c.services.join(', ')):''}</p><p class="born">${bornLine(c)}</p></div></div>
    ${astro?chartColumn(c):''}
   </section>
   <section class="c-right"><div class="ctabs" role="tablist">${tabs.map(t=>`<button role="tab" aria-selected="${t===V.tab}" data-tab="${t}">${t}</button>`).join('')}</div><div class="cpane">${pane(c)}</div></section></div>`;
@@ -2607,6 +2654,49 @@ function dialog(html, buttons, onPick, label='Confirm'){
   const esc_ = e => { if (e.key==='Escape') close(); }; addEventListener('keydown', esc_);
   d.addEventListener('click', e => { if (e.target === d) return close(); const b = e.target.closest('[data-dv]'); if (!b) return; const keep = onPick(b.dataset.dv, d); if (keep !== true) close(); });
 }
+// Photo zoom and crop: drag to move, slider or scroll to zoom, saves a 320px square (shown as a circle)
+function cropPhoto(file, done){
+  const img = new Image(), url = URL.createObjectURL(file);
+  img.onload = () => {
+    const V_ = 300, OUT = 320; let z = 1, ox = 0, oy = 0;
+    const base = Math.max(V_/img.width, V_/img.height);
+    dialog(`<p><b>Position the photo</b></p><p class="mute small">Drag to move. Use the slider or scroll to zoom.</p>
+      <div class="crop"><canvas width="${V_*2}" height="${V_*2}" data-crop style="width:${V_}px;height:${V_}px"></canvas></div>
+      <label class="crop-z">${icon('search')}<input type="range" min="1" max="4" step="0.01" value="1" data-cropz aria-label="Zoom"></label>`,
+      [['Save photo','save',''],['Cancel','no','ghost']], (v, d) => {
+        if (v === 'save'){ const o = document.createElement('canvas'); o.width = o.height = OUT; draw(o.getContext('2d'), OUT / V_); done(o.toDataURL('image/jpeg', .88)); }
+        URL.revokeObjectURL(url);
+      }, 'Position the photo');
+    const cv = document.querySelector('[data-crop]'), ctx = cv.getContext('2d'), zr = document.querySelector('[data-cropz]');
+    const clamp = () => { const w = img.width*base*z, h = img.height*base*z; ox = Math.min(0, Math.max(V_ - w, ox)); oy = Math.min(0, Math.max(V_ - h, oy)); };
+    function draw(c, k){ c.clearRect(0,0,V_*k,V_*k); c.drawImage(img, ox*k, oy*k, img.width*base*z*k, img.height*base*z*k); }
+    const paint = () => { clamp(); draw(ctx, 2); };
+    const zoomTo = (nz, cx = V_/2, cy = V_/2) => { nz = Math.min(4, Math.max(1, nz)); ox = cx - (cx - ox) * nz / z; oy = cy - (cy - oy) * nz / z; z = nz; zr.value = z; paint(); };
+    ox = (V_ - img.width*base)/2; oy = (V_ - img.height*base)/2; paint();
+    zr.addEventListener('input', () => zoomTo(+zr.value));
+    cv.addEventListener('wheel', e => { e.preventDefault(); const r = cv.getBoundingClientRect(); zoomTo(z * (e.deltaY < 0 ? 1.08 : 1/1.08), e.clientX - r.left, e.clientY - r.top); }, {passive:false});
+    let drag = null;
+    cv.addEventListener('pointerdown', e => { drag = {x:e.clientX, y:e.clientY, ox, oy}; cv.setPointerCapture(e.pointerId); });
+    cv.addEventListener('pointermove', e => { if (!drag) return; ox = drag.ox + e.clientX - drag.x; oy = drag.oy + e.clientY - drag.y; paint(); });
+    cv.addEventListener('pointerup', () => { drag = null; });
+  };
+  img.onerror = () => { URL.revokeObjectURL(url); dialog('<p><b>That file isn\u2019t a photo this browser can open.</b></p><p class="mute">Try a JPG or PNG.</p>', [['OK','ok','']], () => {}); };
+  img.src = url;
+}
+// Birth city suggestions from Photon (photon.komoot.io, OpenStreetMap data). Only the typed text is sent.
+let cityT = null; const cityCache = {};
+function citySuggest(inp){
+  let dl = document.getElementById('city-list'); if (!dl){ dl = document.createElement('datalist'); dl.id = 'city-list'; document.body.appendChild(dl); }
+  inp.setAttribute('list', 'city-list'); inp.setAttribute('autocomplete', 'off');
+  const q = inp.value.trim(); clearTimeout(cityT); if (q.length < 3 || /,\s*\S+.*,/.test(q)) return;
+  cityT = setTimeout(async () => {
+    try {
+      const key = q.toLowerCase(); const list = cityCache[key] || (cityCache[key] = await fetch(`https://photon.komoot.io/api/?q=${encodeURIComponent(q)}&limit=7&lang=en&layer=city&layer=locality&layer=district`, {referrerPolicy:'no-referrer', credentials:'omit'}).then(r => r.ok ? r.json() : {features:[]}).then(j => [...new Set((j.features||[]).map(f => { const p = f.properties||{}; return [p.name, p.state && p.state !== p.name ? p.state : '', p.country].filter(Boolean).join(', '); }).filter(Boolean))]));
+      if (inp.value.trim() !== q) return;
+      dl.innerHTML = list.map(s => `<option value="${esc(s)}">`).join('');
+    } catch {}
+  }, 300);
+}
 let leaveTo = null;
 function leaveDialog(){
   const d = document.createElement('div'); d.className = 'leave-dlg'; d.setAttribute('role','alertdialog'); d.setAttribute('aria-label','Unsaved changes');
@@ -2663,13 +2753,10 @@ document.addEventListener('change', e => {
     e.target.value = ''; return; }
   if (e.target.matches('[data-delok]')){ const all = [...document.querySelectorAll('[data-delok]')].every(x => x.checked); document.querySelector('[data-delete]').disabled = !all; return; }
   if (e.target.id==='sqtx'){ V.sqTx = e.target.checked; const tmp = document.createElement('div'); tmp.innerHTML = sessions(); $('slist').replaceWith(tmp.querySelector('#slist')); return; }
-  if (e.target.name==='photo' && e.target.files[0]){
-    const img = new Image(), url = URL.createObjectURL(e.target.files[0]);
-    img.onload = () => { const s = 240, cv = document.createElement('canvas'); cv.width = cv.height = s; const k = Math.max(s/img.width, s/img.height), w = img.width*k, h = img.height*k; cv.getContext('2d').drawImage(img, (s-w)/2, (s-h)/2, w, h); const x = subj(); x.photo = cv.toDataURL('image/jpeg', .85); URL.revokeObjectURL(url); saveSubj(x); document.querySelectorAll('.photo-row .av, .c-id .av').forEach(el => el.outerHTML = avatarHTML(x,'av xl')); };
-    img.src = url;
-  }
+  if (e.target.name==='photo' && e.target.files[0]){ const file = e.target.files[0]; e.target.value = ''; cropPhoto(file, data => { const x = subj(); x.photo = data; saveSubj(x); document.querySelectorAll('.photo-row .av, .c-id .av').forEach(el => el.outerHTML = avatarHTML(x,'av xl')); }); }
 });
 document.addEventListener('input', e => {
+  if (e.target.matches('form input[name=bplace], form input[name=place]')) citySuggest(e.target);
   if (e.target.matches('[data-who-q]')){ document.querySelector('[data-who-list]').innerHTML = whoResults(e.target.value); return; }
   if (/-unknown$/.test(e.target.name||'') && e.target.type==='checkbox'){ const nm = e.target.name.replace(/-unknown$/,''), inp = e.target.form && e.target.form.querySelector(`[name="${nm}"]`); if (inp){ const unk = e.target.checked; inp.disabled = unk; if (unk) inp.value = ''; else inp.focus(); inp.dispatchEvent(new Event('input', {bubbles:true})); } return; }
   if (e.target.name==='btime' && e.target.closest('[data-form=chart]')){ const f = e.target.form, on = !!e.target.value; f.querySelectorAll('[name=deg],[name=min]').forEach(x => x.disabled = !on); f.querySelectorAll('tr.angle select').forEach(x => x.disabled = !on); f.querySelector('[data-notime]').hidden = on; }
