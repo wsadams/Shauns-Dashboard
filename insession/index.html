@@ -8,9 +8,9 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="My Healing Practice">
-<meta name="claude:search" content="My Healing Practice (formerly In Session), a practice app prototype for a coach and astrologer, based on the Studio layout: Home with a greeting and practice stats, Clients as cards or a list, client pages with a natal chart wheel, chart notes, Human Design and numerology with hover meanings, editable profiles and placements, full-page session notes and transcripts, a month calendar, and Settings with pastel palettes, name size and install as an app. Sample clients only.">
+<meta name="claude:search" content="My Healing Practice (formerly In Session), a practice app prototype for a coach and astrologer, based on the Studio layout: Home with a greeting and practice stats, Clients as cards or a list, client pages with a natal chart wheel, chart notes, Human Design and numerology with hover meanings, a full-window 3D Presentation Mode, editable profiles and placements, full-page session notes and transcripts, a month calendar, and Settings with pastel palettes, name size and install as an app. Sample clients only.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Noto+Sans+Symbols:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Manrope:wght@400;500;600;700;800&family=Noto+Sans+Symbols:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;
  --bg:light-dark(#fdf8f8,#1c1817);--rail:light-dark(#f8eeee,#171312);--panel:light-dark(#f5e8e9,#26201f);
@@ -30,7 +30,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Manrope,syste
 .w-tick{stroke:var(--ink);stroke-opacity:.3}
 .w-glyph{font:500 17px "Noto Sans Symbols",sans-serif;fill:var(--ink);fill-opacity:.85}
 .w-house{stroke:var(--ink);stroke-opacity:.14}.w-axis{stroke:var(--ink);stroke-opacity:.6;stroke-width:1.4}
-.w-hnum{font-size:10px;fill:var(--mute)}
+.w-hnum{font-size:11px;font-weight:600;fill:var(--mute)}.w-hhit{cursor:help;outline:none}.w-hhit circle{fill:transparent;stroke:transparent}.w-hhit:hover circle,.w-hhit:focus-visible circle{fill:var(--acc)}.w-hhit:hover .w-hnum,.w-hhit:focus-visible .w-hnum{fill:var(--acc-ink)}
 .w-ptick{stroke:var(--acc)}
 .w-pdot{fill:var(--panel);stroke:var(--line)}
 .w-pglyph{font:600 16px "Noto Sans Symbols",sans-serif;fill:var(--ink);pointer-events:none}
@@ -450,7 +450,7 @@ h1,h2,.brand b,.st-preview b,.sp-title,.tile b,.num b,.greet,.ccard h3,.iecard h
 .cmp-bg{display:grid;place-items:center;padding:10px 0}.cmp-bg .bodygraph{width:min(260px,100%)}
 .cmp-3 td:last-child{color:var(--acc);font-weight:600;white-space:nowrap}.cmp-notes{margin:0;padding-left:18px;display:grid;gap:6px}
 .fam-del .dangerbtn{background:light-dark(#b3261e,#f28b82);color:light-dark(#fff,#2b0f0d)}
-.born{display:block}.copybtn{margin-top:8px}
+.born{display:block}.c-actions{display:flex;flex-wrap:wrap;gap:8px}
 .copyset{border:1px solid var(--line);border-radius:12px;padding:8px 12px 10px;margin:10px 0;display:grid;gap:4px}.copyset legend{font-size:13px;font-weight:650;color:var(--mute);padding:0 4px}
 .cp-fallback{width:100%;font:12px/1.4 ui-monospace,monospace;border:1px solid var(--line);border-radius:8px;padding:8px;background:var(--bg);color:var(--ink)}
 .leave-card{max-height:90vh;overflow:auto}
@@ -460,6 +460,61 @@ h1,h2,.brand b,.st-preview b,.sp-title,.tile b,.num b,.greet,.ccard h3,.iecard h
 
 .brand-title{display:block;padding-right:34px;line-height:1.15}.brand-title b{display:inline}.brand-title .ver{margin-left:7px;vertical-align:.35em;position:relative}
 .app.collapsed .brand-title .ver{display:none}
+.sq-client select{height:42px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);padding:0 10px;font:inherit;font-size:14px;max-width:240px}
+a.clink{color:var(--ink);text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px}a.clink:hover{color:var(--acc);text-decoration-color:var(--acc)}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+/* Presentation Mode */
+.pm-open{overflow:hidden}
+.pm{--pi:#fff3ee;--pm:#d9b9b1;--pa:#f0a9b6;position:fixed;inset:0;z-index:90;background:#0c0708;color:var(--pi);color-scheme:dark;display:grid;grid-template:auto minmax(0,1fr) auto/minmax(268px,19vw) minmax(0,1fr) minmax(290px,27vw);grid-template-areas:"top top top" "list free read" "bar bar bar";font:17px/1.55 Manrope,system-ui,sans-serif;overflow:hidden}
+.pm *{box-sizing:border-box}
+.pm-cv{position:absolute;inset:0;width:100%;height:100%;touch-action:none;opacity:0;transition:opacity .9s}.pm-ready .pm-cv{opacity:1}
+/* keeps the words readable when the sky moves behind them */
+.pm-shade{position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(transparent calc(100% - 110px),#0c0708d9),linear-gradient(90deg,#0c0708d9,#0c070899 13%,transparent 24%,transparent 62%,#0c0708b8 75%,#0c0708e6)}
+.pm-top,.pm-side,.pm-read,.pm-bar{position:relative;z-index:2}
+.pm-free{grid-area:free;pointer-events:none;margin:0 0 4px}
+.pm button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-align:left}
+.pm :focus-visible{outline:2px solid var(--pa);outline-offset:2px;border-radius:10px}
+.pm-top{grid-area:top;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:16px;padding:16px 24px 8px;pointer-events:none}.pm-top>*{pointer-events:auto}
+.pm-name{margin:0;font:400 24px/1.2 Marcellus,Georgia,serif}
+.pm-tabs{display:flex;gap:4px;padding:4px;border-radius:99px;background:#1b0f12d9;border:1px solid #ffffff1f}
+.pm .pm-tabs button{height:44px;padding:0 20px;border-radius:99px;font-weight:600;font-size:15.5px;color:var(--pm);white-space:nowrap}.pm .pm-tabs button:hover{color:var(--pi)}.pm .pm-tabs [aria-selected=true],.pm .pm-tabs [aria-selected=true]:hover{background:var(--pa);color:#2b1418}
+.pm .pm-x{justify-self:end}
+.pm .pm-x,.pm .pm-bar button{white-space:nowrap;display:inline-flex;align-items:center;gap:8px;height:44px;min-width:44px;justify-content:center;padding:0 14px;border-radius:99px;font-size:15px;font-weight:600;color:var(--pm)}.pm .pm-x:hover,.pm .pm-bar button:hover{background:#ffffff17;color:var(--pi)}.pm .pm-bar [aria-pressed=true]{color:var(--pa)}
+.pm-side{grid-area:list;display:flex;flex-direction:column;justify-content:center;min-height:0}.pm-groups{display:flex;flex-wrap:wrap;padding:0 0 4px 16px}.pm-groups[hidden]{display:none}.pm .pm-groups button{height:40px;padding:0 6px;border-radius:99px;font-size:14px;font-weight:600;color:var(--pm)}.pm .pm-groups button:hover{color:var(--pi);background:#ffffff14}.pm .pm-groups [aria-pressed=true]{color:var(--pi);background:#f0a9b638}
+.pm-list{overflow-y:auto;padding:8px 6px 16px 16px;display:flex;flex-direction:column;scrollbar-width:none;min-height:0;mask-image:linear-gradient(transparent,#000 14px calc(100% - 26px),transparent)}
+.pm .pm-list button{display:flex;gap:12px;align-items:center;min-height:44px;padding:4px 12px 4px 8px;border-radius:12px;flex:none;transition:background .2s}
+.pm-list b{display:block;font-weight:600;font-size:15px;line-height:1.25}.pm-list small{display:block;font-size:13.5px;line-height:1.3;color:var(--pm)}
+.pm-list i{flex:none;width:28px;text-align:center;font-style:normal;font-size:20px;line-height:1;color:#ffd9c6}.pm-list i.n{font:400 26px/1 Marcellus,Georgia,serif;width:32px}
+.pm-list i.dot{width:14px;height:14px;margin:0 7px;border-radius:4px;border:1.5px solid #e9c4ba99}.pm .dot.gift{--c:#f3b9a2;width:12px;height:12px;margin:0 8px;border-radius:50%;background:var(--c);box-shadow:0 0 12px var(--c);flex:none}.pm .dot.gift.imp{--c:#ffd48a}.mph{width:24px;height:24px;display:block;margin:auto}.pm-three .mph{width:32px;height:32px}.pm-list i.dot.on{background:var(--c);border-color:var(--c)}
+.pm .pm-list button:hover,.pm .pm-list .on{background:#ffffff14}.pm .pm-list .on b{color:var(--pa)}
+.pm .sym{font-family:"Noto Sans Symbols",Manrope,sans-serif;font-style:normal}
+.pm-read{grid-area:read;align-self:center;max-height:100%;overflow-y:auto;padding:12px 32px 12px 8px;scrollbar-width:none;text-shadow:0 1px 14px #0c0708,0 0 3px #0c0708}
+.pm-read>div{animation:pmin .45s cubic-bezier(.2,.8,.2,1)}@keyframes pmin{from{opacity:0;transform:translateY(10px)}}
+.pm-read h2{margin:0;font:400 clamp(30px,2.9vw,46px)/1.08 Marcellus,Georgia,serif;letter-spacing:0;text-wrap:balance;color:var(--pi)}
+.pm-read p{margin:12px 0 0;color:#ecd7d0}.pm-read .where{margin-top:8px;color:var(--pa);font-weight:600;font-size:16px}.pm-read .lead{font-size:clamp(18px,1.45vw,22px);line-height:1.45;color:var(--pi)}
+.pm-read h3{margin:22px 0 6px;font:600 15px/1.3 Manrope,sans-serif;color:var(--pm);letter-spacing:0}
+.pm-read ul{list-style:none;margin:0;padding:0}.pm-three{margin-top:16px!important}
+.pm .pm-link{display:flex;gap:12px;align-items:center;width:100%;min-height:44px;padding:5px 10px;margin-left:-10px;border-radius:12px}.pm .pm-link:hover{background:#ffffff14}
+.pm-link i{width:28px;text-align:center;font-size:22px;line-height:1;color:#ffd9c6;flex:none}.pm-three .pm-link i{font-size:32px;width:38px}.pm-three .pm-link{min-height:56px}.pm-three b{font-size:19px}
+.pm-link b{display:block;font-weight:600;line-height:1.3}.pm-link small{display:block;font-size:14px;line-height:1.35;color:var(--pm)}
+.pm-gates li{padding:4px 0}.pm-gates b{display:inline-block;min-width:34px;font:400 21px/1 Marcellus,Georgia,serif;color:var(--pa)}
+.pm-pair{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:20px 0 0}.pm-pair dt{font-size:14px;line-height:1.35;color:var(--pm);font-weight:400}.pm-pair dd{margin:3px 0 0;font:400 21px/1.2 Marcellus,Georgia,serif}
+.pm-let{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}.pm-let span{width:32px;padding:5px 0;border-radius:8px;text-align:center;opacity:.4}.pm-let span.on{opacity:1;background:#f0a9b62b}.pm-let b{display:block;font:400 20px/1.15 Marcellus,Georgia,serif}.pm-let small{display:block;font-size:13px;line-height:1.2;color:var(--pa)}.pm-let em{width:8px}
+.pm-bar{grid-area:bar;display:flex;justify-content:space-between;align-items:center;gap:12px 20px;padding:4px 16px 14px 24px;pointer-events:none}.pm-bar>div{display:flex;pointer-events:auto}.pm-hint{margin:0;font-size:14.5px;line-height:1.4;color:var(--pm)}
+.pm-tag{position:absolute;left:0;top:0;z-index:1;pointer-events:none;font-weight:700;font-size:15px;line-height:1.25;text-align:center;white-space:nowrap;padding:5px 12px;border-radius:10px;background:#1b0f12d9}.pm-tag small{display:block;font-weight:500;font-size:13.5px;color:#f3cfc4}.pm-tag[hidden],.pm .pm-bar button[hidden]{display:none}
+.pm-title{position:absolute;inset:0;z-index:3;display:grid;place-content:center;text-align:center;padding:24px;pointer-events:none;background:radial-gradient(closest-side,#0c0708b3,transparent)}
+.pm-title h1{margin:0;font:400 clamp(44px,8vw,112px)/1 Marcellus,Georgia,serif!important;color:var(--pi)}.pm-title p{margin:16px auto 0;font-size:clamp(16px,1.6vw,22px);color:var(--pm);max-width:34em}
+.pm-ready .pm-title{animation:pmtitle 3s forwards}@keyframes pmtitle{0%{opacity:0;transform:scale(.94)}22%,62%{opacity:1}100%{opacity:0;transform:scale(1.12);visibility:hidden}}
+.pm-ready .pm-side,.pm-ready .pm-read,.pm-ready .pm-tabs,.pm-ready .pm-bar,.pm-ready .pm-name{animation:pmfade 1s 2.1s backwards}@keyframes pmfade{from{opacity:0}}
+.pm:not(.pm-ready) :is(.pm-side,.pm-read,.pm-tabs,.pm-bar,.pm-name){visibility:hidden}
+@media(max-width:940px){.pm-shade{background:linear-gradient(transparent 38%,#0c0708cc 56%,#0c0708f0)}.pm{grid-template:auto minmax(0,1fr) auto auto auto/minmax(0,1fr);grid-template-areas:"top" "free" "read" "list" "bar";font-size:16px}
+ .pm-top{grid-template-columns:minmax(0,1fr) auto;padding:10px 12px 4px 16px;gap:8px}.pm-tabs{grid-row:2;grid-column:1/-1;justify-self:center;max-width:100%}.pm .pm-tabs button{padding:0 clamp(12px,3.4vw,20px)}.pm-name{font-size:21px}
+ .pm-groups{justify-content:center;flex-wrap:nowrap;padding:0 8px}.pm-list{flex-direction:row;overflow:auto hidden;margin:0;padding:4px 12px;gap:4px;mask-image:none}.pm .pm-list button{padding:4px 12px 4px 4px}.pm-list span{white-space:nowrap}
+ .pm-read{align-self:end;padding:8px 20px;height:min(33dvh,300px);max-height:none;mask-image:linear-gradient(#000 calc(100% - 28px),transparent)}.pm-read p{margin-top:8px}.pm-read h2{font-size:30px}.pm-three .pm-link{min-height:48px}.pm-three{margin-top:8px!important}
+ .pm-bar{padding:0 8px 8px 16px;justify-content:center}.pm-hint{display:none}}
+@media(max-width:480px){.pm .pm-bar button{padding:0 9px;font-size:14px;gap:5px}}
+@media(max-height:560px) and (min-width:941px){.pm-top{padding-block:6px}.pm-bar{padding-bottom:6px}}
+@media(prefers-reduced-motion:reduce){.pm *{animation-duration:.01s!important;animation-delay:0s!important;transition:none!important}}
 
 </style>
 </head>
@@ -557,7 +612,7 @@ function wheelSVG(c, o = {}) {
     const L = cl ? cl[h] : asc + h*30, mid = cl ? L + ((cl[(h+1)%12] - L + 360) % 360)/2 : L+15, [x1,y1] = pt(L, rInner), [x2,y2] = pt(L, rSign);
     g += `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" class="${h%3===0?'w-axis':'w-house'}"/>`;
     const [hx,hy] = pt(mid, rInner + R*0.05);
-    g += `<text x="${hx}" y="${hy}" class="w-hnum" text-anchor="middle" dominant-baseline="central">${h+1}</text>`;
+    g += `<g class="w-hhit" tabindex="0" data-tip="${esc(houseClientTip(c, h+1))}" aria-label="${ORD(h+1)} house"><circle cx="${hx}" cy="${hy}" r="${R*0.052}"/><text x="${hx}" y="${hy}" class="w-hnum" text-anchor="middle" dominant-baseline="central">${h+1}</text></g>`;
   }
   // planets, nudged apart when crowded
   const ps = chartBodies(c).filter(p => p[0] !== 'ASC' && p[0] !== 'MC' && SIGNS.includes(p[1])).map(p => ({p, L: lon(p)})).sort((a,b) => a.L-b.L);
@@ -1098,6 +1153,24 @@ const HOUSE_MEANING = [
   'The unconscious, solitude, endings, retreat and spiritual life.'
 ];
 const houseTip = h => h ? `${ORD(h)} house: ${HOUSE_MEANING[h-1]}` : '';
+// What each planet, and the sign on the cusp, brings to a house. Worded without they/you so both the app and Presentation Mode can use them.
+const HOUSE_BODY = {
+  Sun:'a main stage for growth, confidence and purpose', Moon:'deep emotional needs live here, and moods show up here first', Mercury:'a lot of thinking, talking and learning happens here', Venus:'love, ease and good things tend to come through here', Mars:'plenty of drive here, and some heat and conflict too', Jupiter:'luck, growth and generosity open up here', Saturn:'slow lessons here, and real mastery with time', Uranus:'sudden turns here, and a strong need for freedom', Neptune:'dreamy and intuitive here, and sometimes hard to see clearly', Pluto:'deep change and quiet power at work here',
+  'North Node':'the growth edge, new and worth stretching toward', 'South Node':'familiar ground, with old skills to lean on', Chiron:'a tender spot that turns into wisdom for others', Lilith:'untamed here, and not willing to play small', 'Lot of Fortune':'ease and good fortune gather here', 'Lot of Spirit':'will and purpose come alive here'
+};
+const HOUSE_SIGN = {
+  Aries:'boldly and head first', Taurus:'slowly and steadily, with an eye for comfort', Gemini:'with curiosity and a lot of conversation', Cancer:'with care, feeling and a protective streak', Leo:'with heart, pride and a little drama', Virgo:'carefully, with an eye on the details', Libra:'with grace, fairness and other people in mind', Scorpio:'intensely, privately and all the way in', Sagittarius:'with optimism and a taste for adventure', Capricorn:'seriously, patiently and with a plan', Aquarius:'in an original way that breaks with habit', Pisces:'intuitively, with imagination and compassion'
+};
+const RULER = {Aries:'Mars', Taurus:'Venus', Gemini:'Mercury', Cancer:'Moon', Leo:'Sun', Virgo:'Mercury', Libra:'Venus', Scorpio:'Pluto', Sagittarius:'Jupiter', Capricorn:'Saturn', Aquarius:'Uranus', Pisces:'Neptune'};
+function houseInfo(c, h){
+  if (!hasTime(c) || !hasDeg(place(c,'ASC'))) return null;
+  const cl = cuspLons(c), L = cl ? cl[h-1] : (lon(place(c,'ASC')) + (h-1)*30) % 360, sign = SIGNS[Math.floor(L/30) % 12], rp = place(c, RULER[sign]);
+  return { sign, bodies: chartBodies(c).filter(p => !['ASC','MC'].includes(p[0]) && houseOf(c,p) === h), ruler: rp && houseOf(c, rp) ? {body:RULER[sign], sign:rp[1], house:houseOf(c, rp)} : null };
+}
+const houseClientTip = (c, h) => { const x = h && houseInfo(c, h); if (!x) return houseTip(h);
+  return `${houseTip(h)}\n\n${x.sign} on the cusp: approached ${HOUSE_SIGN[x.sign]}.\n\n${x.bodies.length ? x.bodies.map(p => `${p[0]} in ${p[1]}: ${HOUSE_BODY[p[0]]}.`).join('\n') : `No planets here, so this part of life is usually quieter.${x.ruler ? ` Look to its ruler, ${x.ruler.body}, in the ${ORD(x.ruler.house)} house.` : ''}`}`; };
+// One saved gift line, such as "Gift 55: Spirit (most important)" or a bare "Gift 55"
+const giftInfo = g => { const s = String(g).trim(), m = s.match(/^(?:gift|gate)?\s*(\d{1,2})\b\s*[:.\-\u2013]?\s*(.*)$/i), n = m && GATE[+m[1]] ? +m[1] : null, imp = /\(most important\)/i.test(s); const name = (n ? m[2] : s).replace(/\s*\(most important\)/i,'').trim(); return { n, imp, name: name || (n ? GATE[n][0] : s) }; };
 const ELEMENT_MEANING = {
   Fire:'Fire signs (Aries, Leo, Sagittarius): spirit, passion, action and inspiration.',
   Earth:'Earth signs (Taurus, Virgo, Capricorn): practical, grounded, steady and sensual.',
@@ -1336,7 +1409,7 @@ function setFavicon(){
   l.href = 'data:image/svg+xml,' + encodeURIComponent(iconSVG(64));
 }
 function brandHTML(cls='brand'){ return `<a class="${cls}" href="#settings" title="Change the name in Settings"><span class="brand-title"><b data-brand="appName">${esc(SETTINGS.appName)}</b><span class="ver">${APP_VERSION}</span></span><span class="brand-sub"><span data-brand="subtitle">${esc(SETTINGS.subtitle)}</span></span></a>`; }
-const APP_VERSION = 'v1.92';
+const APP_VERSION = 'v2.0';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; });
@@ -2069,6 +2142,554 @@ document.addEventListener('click', async e => {
     adminRerender(); }
 });
 
+// Presentation Mode wording. The app's own notes are written for the practitioner ("they");
+// these are written to the person sitting across the table ("you").
+const PM = {
+body: {
+  Sun:'The core of you. What lights you up, and what you are here to grow into.',
+  Moon:'Your inner weather. What you need to feel safe, held and at home.',
+  ASC:'Your rising sign. The door people meet first, and how you walk into a room.',
+  MC:'The highest point of your chart. What you become known for.',
+  Mercury:'Your mind and voice. How you think, learn and talk things through.',
+  Venus:'What you love, how you love, and what feels beautiful to you.',
+  Mars:'Your drive. How you go after things, and how you get angry.',
+  Jupiter:'Where life opens up for you. Luck, faith and room to grow.',
+  Saturn:'Where life asks for patience, and pays you back in mastery.',
+  Uranus:'Where you break the pattern and need to be free.',
+  Neptune:'Your imagination and your longing. Where the edges blur.',
+  Pluto:'Where you are remade. Deep power, and what you let go of.',
+  'North Node':'The direction your soul is stretching toward. New, and a little scary.',
+  'South Node':'What you already know by heart. Old gifts you can lean on.',
+  Chiron:'The tender spot, and the wisdom you can offer because of it.',
+  Lilith:'The wild part of you that will not be tamed or explained.',
+  'Lot of Fortune':'Where ease and good luck tend to find you.',
+  'Lot of Spirit':'Where your will and sense of purpose come alive.'
+},
+sign: {
+  Aries:'In Aries it moves first. Bold, direct, and brave enough to begin.',
+  Taurus:'In Taurus it slows down. Steady, sensual, and hard to rush.',
+  Gemini:'In Gemini it stays curious. Quick, talkative, and always connecting things.',
+  Cancer:'In Cancer it protects. Tender, loyal, and tuned to the people you call home.',
+  Leo:'In Leo it shines. Warm, generous, and meant to be seen.',
+  Virgo:'In Virgo it refines. Careful, useful, and able to spot what others miss.',
+  Libra:'In Libra it looks for balance. Graceful, fair, and at its best in company.',
+  Scorpio:'In Scorpio it goes deep. Private, intense, and not afraid of the truth.',
+  Sagittarius:'In Sagittarius it reaches. Hopeful, honest, and hungry for meaning.',
+  Capricorn:'In Capricorn it builds. Patient, capable, and in it for the long climb.',
+  Aquarius:'In Aquarius it sees differently. Original, open, and thinking of everyone.',
+  Pisces:'In Pisces it dissolves the walls. Intuitive, compassionate, and full of dreams.'
+},
+signOf: {
+  Aries:'The spark. Courage, impulse and the first step.', Taurus:'The garden. Comfort, patience and things that last.',
+  Gemini:'The conversation. Curiosity, words and quick connections.', Cancer:'The shoreline. Home, memory and care.',
+  Leo:'The hearth fire. Heart, play and being seen.', Virgo:'The workshop. Skill, service and attention to detail.',
+  Libra:'The meeting place. Beauty, fairness and partnership.', Scorpio:'The deep water. Trust, truth and transformation.',
+  Sagittarius:'The open road. Meaning, travel and belief.', Capricorn:'The mountain. Ambition, time and responsibility.',
+  Aquarius:'The night sky. Ideas, friendship and the future.', Pisces:'The ocean. Dreams, compassion and letting go.'
+},
+house: ['you, your body and how you begin things','money, worth and what you hold on to','your mind, your words and your siblings','home, family and your roots','play, romance, children and what you create','your work, your health and your daily rhythm','partnership, and the people who mirror you','trust, intimacy and what is shared','belief, travel and the bigger picture','your calling and what you are known for','friends, community and your hopes','solitude, dreams and what works behind the scenes'],
+phase: {
+  'New Moon':'You were born in the dark of the Moon. You act on instinct, and you are here to begin things.',
+  'Waxing Crescent':'You were born as the first light appeared. You push past what was and build something new.',
+  'First Quarter':'You were born at the half Moon, still growing. A challenge wakes you up and gets you moving.',
+  'Waxing Gibbous':'You were born just before the Moon was full. You love to refine things and make them better.',
+  'Full Moon':'You were born in full moonlight. You see both sides, and you learn who you are through other people.',
+  'Waning Gibbous':'You were born just after the Moon was full. You are a natural teacher, here to share what you know.',
+  'Last Quarter':'You were born at a turning point. You let go of what is finished and find a truer way.',
+  Balsamic:'You were born under the last sliver of the Moon. You are wise and intuitive, closing one cycle and seeding the next.'
+},
+gift: {
+  1:'You create things nobody else would think of. Let it be strange and yours.',2:'You sense the right direction before you can explain it.',3:'You can find order in a mess, and make a fresh start out of it.',4:'You find answers. They land best when someone has asked.',5:'You know the power of a steady rhythm. Your routines hold you up.',6:'You know when to open and when to protect your heart.',7:'You guide people gently, often from just behind the front.',8:'You show others what is possible by being fully yourself.',9:'You can focus on the small things until the big thing is done.',10:'You are learning to love who you are, and it gives others permission.',11:'Ideas pour through you. You are here to share them, not to do them all.',12:'You know the weight of words. When the mood is right, yours move people.',13:'People trust you with their stories. You truly listen.',14:'When you love the work, the energy and the resources come.',15:'You make room for every kind of person and every kind of pace.',16:'Your enthusiasm turns practice into real skill.',17:'You see the pattern, and you help others see it too.',18:'You notice what could be better, because you care how it turns out.',19:'You feel what people need, sometimes before they do.',20:'You bring people into the present moment.',21:'You do best when you run your own life, your own way.',22:'You have a grace that makes people feel heard.',23:'You take something complicated and say it simply.',24:'You return to a question until the answer arrives.',25:'You love without needing a reason.',26:'You know how to tell a story so people want to be part of it.',27:'You nurture people. Put yourself on that list too.',28:'You are willing to take a risk for a life that means something.',29:'When your yes is real, you go all the way.',30:'You feel life with your whole heart, and want to taste all of it.',31:'You have a voice people choose to follow.',32:'You sense what is worth keeping and what will last.',33:'You step back, reflect, and return with wisdom.',34:'You have deep, steady strength when you follow your own path.',35:'You learn by living. New experiences feed you.',36:'You come through storms wiser, and you can sit with others in theirs.',37:'You make people feel like family.',38:'You stand up for what matters, even when it is hard.',39:'You stir people awake. You know just where to press.',40:'You give a great deal, and you know the value of rest.',41:'You dream first, and new things begin from there.',42:'You finish what you start, and you grow from it.',43:'Insight comes to you whole, out of nowhere.',44:'You see the talent in people and remember what works.',45:'You gather people and resources, and make sure they are shared.',46:'You are at home in your body, and often in the right place at the right time.',47:'You turn confusion into a sudden, clear understanding.',48:'You have real depth. You know more than you think you do.',49:'You know what you stand for, and when it is time for change.',50:'You look after what is good and right for everyone.',51:'You have the courage to meet the unexpected, and wake people up.',52:'You can be still. Your calm steadies a room.',53:'You carry the spark that gets new things started.',54:'You have the drive to rise and to lift your whole life with you.',55:'You feel the full range, high and low, and there is freedom in it.',56:'You tell stories that open people\u2019s minds.',57:'You hear the quiet voice that knows. Trust it the first time.',58:'You have a love of life that makes things better around you.',59:'You break down walls, and people let you in.',60:'You accept what is, and that is where change begins.',61:'You sense the mystery, and it inspires you.',62:'You find the exact words and the details that make things clear.',63:'You ask the good question everyone else skipped.',64:'You hold a swirl of images until they turn into meaning.'
+},
+aspect: { Conjunction:'moving as one', Opposition:'pulling from both ends', Trine:'flowing easily', Square:'friction that makes you stronger', Sextile:'an open door' },
+type: {
+  Generator:'You are the life force. When something lights you up, your energy is nearly endless. When it does not, your body tells you.',
+  'Manifesting Generator':'You are fast, and built for more than one thing at a time. You respond, you leap, and you skip steps others need.',
+  Projector:'You see how people and systems really work. You are here to guide, and your gifts land when they are invited.',
+  Manifestor:'You start things. You move on your own timing, and others feel your impact before you say a word.',
+  Reflector:'You are the mirror. You sample the life around you and show a place how healthy it really is.'
+},
+strategy: {
+  Generator:'Let life come to you, then notice what your gut does. A yes has a pull to it.',
+  'Manifesting Generator':'Wait for something to respond to. Then tell the people it touches, and go.',
+  Projector:'Wait to be recognized and invited into the big things. Your insight is worth being asked for.',
+  Manifestor:'Tell people what you are about to do before you do it. It clears the path.',
+  Reflector:'Give a big decision a full moon cycle. Your clarity comes with time.'
+},
+authority: {
+  Emotional:'Your feelings come in waves. There is no truth in the now for you, so sleep on it, then sleep on it again.',
+  Sacral:'Your gut answers right away, often as a sound before a word. Trust the first response.',
+  Splenic:'A quiet knowing that speaks once, in the moment. Listen the first time.',
+  Ego:'Ask what you truly want, and whether your heart is in it. If it is, you can promise it.',
+  'Self-projected':'Talk it out, and listen to your own voice. You will hear your truth as you say it.',
+  Mental:'Talk it over with people you trust, in places that feel right. You are listening to yourself.',
+  Lunar:'Watch how you feel about it across a whole moon cycle before you choose.'
+},
+line: {1:'the investigator, who needs solid ground',2:'the natural, whose gift others notice first',3:'the experimenter, who learns by trying',4:'the friend, whose openings come through people',5:'the problem solver, whom others look to for answers',6:'the role model, who grows wiser with every decade'},
+definition: {Single:'All of your energy is connected. You process things quickly and on your own.',Split:'There are two islands of energy in you. The right people help bridge them, and time helps too.','Triple split':'There are three areas of energy in you. Busy places and different people help you feel whole.','Quadruple split':'There are four areas of energy in you. Take your time, and let life connect the pieces.',None:'You are open all the way through. You take in the world and reflect it back.'},
+center: {
+  Head:['Inspiration and big questions','You carry a steady stream of inspiration and questions of your own.','You pick up other people\u2019s questions. Not all of them are yours to answer.'],
+  Ajna:['Thinking and making sense','You have a reliable way of thinking that is all yours.','Your mind is flexible. You can see many sides without having to be certain.'],
+  Throat:['Voice and action','Your voice is consistent. People know it when they hear it.','You can speak in many voices. Your words land best when someone asks.'],
+  G:['Identity, love and direction','You have a steady sense of who you are and where you are going.','You find yourself through places and people. When the place is right, so are you.'],
+  Heart:['Willpower and worth','You have willpower you can count on. Keep the promises you make to yourself.','You have nothing to prove. Your worth was never up for debate.'],
+  Spleen:['Instinct and wellbeing','Your body knows what is safe and healthy, right in the moment.','You are sensitive to how others are doing. Notice what you hold on to out of fear.'],
+  Sacral:['Life force and work','You have deep, renewing energy for the things you love. Use it up and sleep well.','You borrow energy from others and amplify it. Knowing when enough is enough is your wisdom.'],
+  'Solar Plexus':['Feelings and emotion','You feel in waves, high and low. Clarity comes once the wave has passed.','You feel other people\u2019s emotions, often louder than they do. Ask whose feeling it is.'],
+  Root:['Drive and pressure','You handle pressure in your own steady rhythm.','You feel the rush around you. You are allowed to take your time.']
+},
+channel: {
+  '1-8':'You inspire people just by being yourself out loud.','2-14':'You know where the energy should go, and the resources follow.','3-60':'Change comes to you in pulses. Wait for the next one, and it comes.','4-63':'You question, test and find the answer. Your mind thinks in patterns.','5-15':'You live by natural rhythms, and people around you fall into step.','6-59':'You bring people close. Warmth and bonding come naturally to you.','7-31':'You lead well when people choose you to.','9-52':'You can sit with one thing for a long time and truly focus.','10-20':'You live your truth in the moment, and it wakes people up.','10-34':'You follow your own convictions, with real power behind them.','10-57':'Your intuition knows how to live beautifully and stay well.','11-56':'You are a seeker and a storyteller. Your ideas light others up.','12-22':'When the mood is right, your words can move a whole room.','13-33':'People tell you their stories. In time, you share the wisdom in them.','16-48':'Your talent has depth. Practice turns it into mastery.','17-62':'You turn details into a view that others can follow.','18-58':'You see what could be better, and you have the joy to fix it.','19-49':'You feel what people need, and you hold close bonds with care.','20-34':'You are powerful in the moment. When you are busy, things get done.','20-57':'You sense what is true right now, and you say it.','21-45':'You have a head for money and for running things.','23-43':'Your insights are one of a kind. Timing makes people ready to hear them.','24-61':'You turn a mystery over until it sings.','25-51':'You leap into the unknown and show others it can be done.','26-44':'You know what people need, and how to tell them about it.','27-50':'You take care of people, and you protect what matters.','28-38':'You will fight for what gives life meaning.','29-46':'You say yes all the way, and discover the gift inside the experience.','30-41':'You have a rich imagination and a longing to feel it all.','32-54':'You have ambition, and an instinct for what will last.','34-57':'You act fast, and your instincts keep you safe.','35-36':'You have lived many lives in one. Experience is your teacher.','37-40':'You hold family and community together through give and take.','39-55':'Your emotions run deep, and they feed your spirit and creativity.','42-53':'You start things and see them through, and you grow each time.','47-64':'You make sense of the past through pictures and memory.'
+},
+numKey: { lifePath:'The road you are walking in this lifetime.', birthDay:'A gift you were handed on the day you arrived.', personalYear:'The theme of this year for you.', expression:'What you are naturally built to do, from every letter of your birth name.', soulUrge:'What your heart quietly wants, from the vowels in your birth name.', personality:'The first impression you give, from the consonants in your birth name.', expressionMarried:'How your talents show up under your married name.', soulUrgeMarried:'What your heart wants under your married name.', personalityMarried:'The impression you give under your married name.' },
+num: {
+  1:['The Beginner of Things','You are here to go first. Independence and new starts are your teachers.'],
+  2:['The Bridge','You are here to bring people together. Your sensitivity is a strength.'],
+  3:['The Voice','You are here to express joy. Speak, make, play, and let yourself be heard.'],
+  4:['The Builder','You are here to lay foundations. Slow and solid is how your magic works.'],
+  5:['The Free Spirit','You are here for change and adventure. Freedom teaches you what is worth staying for.'],
+  6:['The Nurturer','You are here to love and tend. Remember to save some of that care for you.'],
+  7:['The Seeker','You are here to look deeper. Quiet time is where your answers live.'],
+  8:['The Powerhouse','You are here to master the material world, with heart and integrity.'],
+  9:['The Old Soul','You are here to give, complete and release. Compassion is your compass.'],
+  11:['The Lightning Rod','A master number. Intuition comes to you in flashes, and it wakes people up.'],
+  22:['The Master Builder','A master number. You can take a huge dream and make it real.'],
+  33:['The Master Teacher','A master number. You teach and heal through love.']
+}};
+
+// Zodiac constellation figures, scaled to fit one sign each. From d3-celestial (BSD-3-Clause, (c) 2015 Olaf Frohn).
+const PM_CONST = [[[[1.0,0.219],[-0.404,0.154],[-0.895,-0.042],[-1.0,-0.219]]],[[[0.776,0.2],[0.084,0.049],[-0.001,0.032],[-0.1,0.037],[-0.051,0.118],[0.023,0.183],[0.674,0.55]],[[-0.1,0.037],[-0.339,-0.066],[-0.742,-0.105],[-0.372,-0.366]],[[-0.742,-0.105],[-0.776,-0.13],[-0.74,-0.55]]],[[[-0.539,-0.048],[-0.437,-0.044],[-0.184,0.113],[0.115,0.423],[0.377,0.55],[0.539,0.364],[0.437,0.284],[0.283,-0.009],[0.091,-0.111],[-0.23,-0.367],[-0.115,-0.55]],[[0.283,-0.009],[0.297,-0.307]]],[[[0.249,-0.274],[-0.012,0.0],[-0.075,0.166],[-0.139,0.55]],[[-0.012,0.0],[-0.249,-0.55]]],[[[-0.41,-0.449],[-0.534,-0.164],[-0.424,0.092],[0.334,0.449],[1.0,0.315],[0.47,0.147],[-0.41,-0.449]],[[-0.424,0.092],[-0.556,0.289],[-0.953,0.32],[-1.0,0.15]]],[[[-1.0,-0.128],[-0.869,-0.297],[-0.536,-0.268],[-0.305,-0.206],[0.048,-0.251],[0.291,-0.417],[0.724,-0.014],[1.0,0.093]],[[-0.313,0.378],[-0.247,0.047],[-0.305,-0.206]],[[0.048,-0.251],[0.217,0.048],[0.461,0.241],[0.93,0.417]]],[[[-0.091,-0.409],[-0.424,0.065],[-0.169,0.55],[0.174,0.306],[0.38,-0.46],[0.424,-0.55]],[[-0.424,0.065],[0.174,0.306]]],[[[-0.628,0.213],[-0.648,0.395],[-0.615,0.55]],[[-0.648,0.395],[-0.376,0.288],[-0.274,0.26],[-0.186,0.18],[0.015,-0.112],[0.058,-0.303],[0.114,-0.522],[0.296,-0.55],[0.548,-0.522],[0.648,-0.37],[0.593,-0.314],[0.495,-0.218]]],[[[-0.387,-0.209],[-0.33,-0.118],[-0.35,0.06],[-0.282,0.229],[-0.403,0.404]],[[0.086,-0.55],[0.12,-0.403],[0.003,0.033],[-0.131,0.159],[-0.282,0.229]],[[0.351,-0.492],[0.441,-0.248],[0.479,0.101],[0.323,0.186],[0.225,0.216],[0.136,0.199],[-0.046,0.178],[-0.131,0.159],[-0.35,0.06],[-0.479,0.04],[-0.33,-0.118],[0.003,0.033],[0.05,0.114],[-0.046,0.178],[0.056,0.346],[0.105,0.369],[0.187,0.439],[0.23,0.477],[0.24,0.55]],[[0.056,0.346],[-0.004,0.377],[-0.042,0.317],[-0.046,0.178]]],[[[-0.682,0.55],[-0.663,0.385],[-0.586,0.151],[-0.448,-0.417],[-0.393,-0.55],[0.226,-0.414],[0.682,-0.111],[0.561,-0.108],[0.278,-0.026],[0.013,0.028],[-0.682,0.55]]],[[[-0.797,0.438],[-0.74,0.445],[-0.293,0.462],[0.138,0.55],[0.283,0.445],[0.378,0.472],[0.442,0.441],[0.493,0.072],[0.716,-0.096],[0.426,-0.537]],[[-0.293,0.462],[-0.063,-0.001]],[[0.138,0.55],[0.134,0.206]],[[0.378,0.472],[0.364,0.542]],[[0.574,-0.55],[0.716,-0.096],[0.797,-0.538]]],[[[0.645,0.357],[0.714,0.55],[0.731,0.429],[0.645,0.357],[0.574,0.244],[0.658,-0.017],[0.693,-0.275],[0.753,-0.55],[0.684,-0.508],[0.61,-0.389],[0.522,-0.329],[0.402,-0.223],[0.315,-0.175],[0.191,-0.135],[-0.236,0.019],[-0.418,0.049],[-0.509,0.118],[-0.589,0.112],[-0.647,0.052],[-0.594,-0.052],[-0.457,-0.089],[-0.396,-0.048],[-0.418,0.049]],[[-0.647,0.052],[-0.753,0.119]]]];
+
+// Presentation Mode: a full-window, moving view of one person's chart, Human Design and numbers.
+// Open with Present.open(client, fromElement). Uses the app's own data helpers (data.js, astro.js, meanings.js).
+const Present = (() => {
+// The copy beside the app is tried first so an installed app works offline; the public copy is the fallback.
+const THREE_SRC = [['three.min.js'], ['https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js', 'sha384-qOkzR5Ke/XkQxuGVJ9hpFEpDlcoLtWwVYhnJf06cLIZa2vaIptSqaubivErzmD5O']];
+const EL_COL = {fire:'#ff8a6b', earth:'#b9b36a', air:'#8fc6ee', water:'#5f9fc9'};
+const ROSE = '#f0a9b6', GOLD = '#e9b98f', CREAM = '#fff1ea';
+const NOMOVE = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), ease = x => 1 - Math.pow(1 - clamp(x), 3), TAU = Math.PI*2;
+let T, S = null, el = null, c = null, loading = null;
+
+const loadThree = () => loading ||= new Promise((ok, no) => {
+  if (window.THREE) return ok();
+  const go = i => { if (!THREE_SRC[i]){ loading = null; return no(new Error('offline')); } const [u, sri] = THREE_SRC[i], s = document.createElement('script'), next = () => { s.remove(); go(i+1); }; s.src = u; if (sri){ s.integrity = sri; s.crossOrigin = 'anonymous'; } s.onload = () => window.THREE ? ok() : next(); s.onerror = next; document.head.appendChild(s); }; go(0);
+}).then(() => Promise.race([Promise.all([document.fonts.load('500 60px "Noto Sans Symbols"', '\u2609\u264A\u26B7'), document.fonts.load('60px Marcellus', '0123456789')]), new Promise(r => setTimeout(r, 2500))]).catch(() => {}));
+
+// ---------- shaders ----------
+const NOISE = `float h3(vec3 p){p=fract(p*.3183+.1);p*=17.;return fract(p.x*p.y*p.z*(p.x+p.y+p.z));}
+float n3(vec3 x){vec3 i=floor(x),f=fract(x);f=f*f*(3.-2.*f);return mix(mix(mix(h3(i),h3(i+vec3(1,0,0)),f.x),mix(h3(i+vec3(0,1,0)),h3(i+vec3(1,1,0)),f.x),f.y),mix(mix(h3(i+vec3(0,0,1)),h3(i+vec3(1,0,1)),f.x),mix(h3(i+vec3(0,1,1)),h3(i+vec3(1,1,1)),f.x),f.y),f.z);}
+float fbm(vec3 p){float a=.5,s=0.;for(int i=0;i<5;i++){s+=a*n3(p);p=p*2.03+7.1;a*=.5;}return s;}`;
+const VS_BASIC = `varying vec2 vUv;varying vec3 vN,vP,vW;void main(){vUv=uv;vP=position;vN=normalize(mat3(modelMatrix)*normal);vec4 w=modelMatrix*vec4(position,1.);vW=w.xyz;gl_Position=projectionMatrix*viewMatrix*w;}`;
+const col = (h, k = 1) => new T.Color(h).multiplyScalar(k);
+const shader = (fs, u, o = {}) => new T.ShaderMaterial({vertexShader:o.vs || VS_BASIC, fragmentShader:fs, uniforms:Object.fromEntries(Object.entries(u).map(([k,v]) => [k,{value:v}])), transparent:!!o.add || !!o.alpha, depthWrite:!(o.add || o.alpha), blending:o.add ? T.AdditiveBlending : T.NormalBlending, side:o.side ?? T.FrontSide});
+const planetMat = (a, b, o = {}) => shader(`varying vec3 vN,vP,vW;uniform vec3 A,B,L,R;uniform float t,band,freq,emit,hot,seed;${NOISE}
+void main(){vec3 n=normalize(vN),v=normalize(cameraPosition-vW),p=normalize(vP);
+ float w=fbm(p*freq+seed+vec3(0,0,t*.06));float s=mix(fbm(p*freq*1.7+w*1.6+seed),.5+.5*sin(p.y*band+w*4.5),step(.1,band)*.75);
+ vec3 c=mix(A,B,smoothstep(.25,.75,s));float d=clamp(dot(n,normalize(L-vW))*.75+.32,0.,1.);float f=pow(1.-max(dot(n,v),0.),2.6);
+ vec3 o=c*mix(.1+d*1.15,1.5+s*.9,emit)+R*f*(.55+hot*1.4);gl_FragColor=vec4(o*(1.+hot*.45),1.);}`, {A:col(a), B:col(b), L:new T.Vector3(), R:col(o.rim || b), t:0, band:o.band || 0, freq:o.freq || 2.2, emit:o.emit || 0, hot:0, seed:o.seed || 0});
+const metalMat = (h, k = 1) => shader(`varying vec3 vN,vW;uniform vec3 C;uniform float k,t;void main(){vec3 n=normalize(vN),v=normalize(cameraPosition-vW),r=reflect(-v,n);
+ float a=.16+.55*pow(r.y*.5+.5,2.)+1.9*pow(max(dot(r,normalize(vec3(.5*sin(t*.3),.7,.6))),0.),14.);gl_FragColor=vec4(C*a*k,1.);}`, {C:col(h), k, t:0});
+const crystalMat = (h, on) => shader(`varying vec3 vN,vW,vP;uniform vec3 C;uniform float on,hot,t,g;void main(){vec3 n=normalize(vN),v=normalize(cameraPosition-vW);float f=pow(1.-abs(dot(n,v)),1.6);
+ float sh=.5+.5*sin(vP.y*5.+vP.x*3.-t*1.1);vec3 r=reflect(-v,n);float sp=pow(max(dot(r,normalize(vec3(.4,.7,.6))),0.),18.);
+ vec3 o=C*(on*(.3+.26*sh)+f*(.6+on*.75)+hot*.5)+vec3(1.,.93,.9)*sp*(.3+on*.12);gl_FragColor=vec4(o*g,mix(.16+f*.5+hot*.25,.93,on)*g);}`, {C:col(h), on:on ? 1 : 0, hot:0, t:0, g:0}, {alpha:true});
+const flowMat = (h, o = {}) => shader(`varying vec2 vUv;uniform vec3 C;uniform float t,g,hot,k,sp;void main(){float p=0.;for(int i=0;i<3;i++){float d=fract(vUv.x-t*sp+float(i)*.333)-.5;p+=exp(-d*d*420.);}
+ float e=step(vUv.x,g);gl_FragColor=vec4(C*(k*(1.+hot*1.6)+p*(1.1+hot)*min(1.,k*3.))*e,1.);}`, {C:col(h), t:0, g:1, hot:0, k:o.k ?? .4, sp:o.sp ?? .16}, {add:true});
+
+const texCache = {};
+function textTex(str, {px = 128, font = '500 {}px "Noto Sans Symbols",Manrope,sans-serif', fill = '#fff', w = 1} = {}){
+  const key = str + px + font + w; if (texCache[key]) return texCache[key];
+  const cv = document.createElement('canvas'); cv.width = px*w; cv.height = px; const g = cv.getContext('2d');
+  g.font = font.replace('{}', Math.round(px*.68)); g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = fill; g.fillText(str, px*w/2, px*.53);
+  const t = new T.CanvasTexture(cv); t.anisotropy = 4; return texCache[key] = t;
+}
+const SERIF = '400 {}px Marcellus,Georgia,serif', SANS = '600 {}px Manrope,sans-serif';
+function sprite(str, size, h, o = {}){
+  const m = new T.SpriteMaterial({map:textTex(str, o), color:col(h, o.k || 1), transparent:true, depthWrite:false, depthTest:o.depth !== false, opacity:o.op ?? 1});
+  const s = new T.Sprite(m); s.scale.set(size*(o.w || 1), size, 1); s.userData = {size, w:o.w || 1, op:o.op ?? 1}; return s;
+}
+let glowTex;
+function glow(h, size, op = 1){
+  if (!glowTex){ const cv = document.createElement('canvas'); cv.width = cv.height = 128; const g = cv.getContext('2d'), r = g.createRadialGradient(64,64,0,64,64,64); [[0,1],[.12,.62],[.3,.24],[.6,.06],[1,0]].forEach(([p,a]) => r.addColorStop(p, `rgba(255,255,255,${a})`)); g.fillStyle = r; g.fillRect(0,0,128,128); glowTex = new T.CanvasTexture(cv); }
+  const s = new T.Sprite(new T.SpriteMaterial({map:glowTex, color:col(h), blending:T.AdditiveBlending, transparent:true, depthWrite:false, opacity:op})); s.scale.setScalar(size); s.userData = {size, w:1, op}; return s;
+}
+const ring = (r, tube, mat) => new T.Mesh(new T.TorusGeometry(r, tube, 8, 220), mat);
+const lines = (pts, h, op) => { const g = new T.BufferGeometry().setFromPoints(pts); return new T.LineSegments(g, new T.LineBasicMaterial({color:col(h), transparent:true, opacity:op, blending:T.AdditiveBlending, depthWrite:false})); };
+const v3 = (x, y, z = 0) => new T.Vector3(x, y, z);
+const pointsMat = (o = {}) => shader(`varying vec3 vC;varying float vA;void main(){float d=length(gl_PointCoord-.5);float a=smoothstep(.5,.0,d);gl_FragColor=vec4(vC*a*a*vA*2.2,1.);}`, {t:0, px:1, g:1, hot:0}, {add:true, vs:o.vs || `attribute float size,ph;attribute vec3 tint;varying vec3 vC;varying float vA;uniform float t,px,g;void main(){vC=tint;vA=(.62+.38*sin(t*(.6+fract(ph*7.)*1.6)+ph*40.))*g;vec4 m=modelViewMatrix*vec4(position,1.);gl_PointSize=max(1.,size*px*18./-m.z);gl_Position=projectionMatrix*m;}`});
+function points(list, mat){ // [x,y,z,size,color]
+  const g = new T.BufferGeometry(), n = list.length, p = new Float32Array(n*3), s = new Float32Array(n), h = new Float32Array(n), t = new Float32Array(n*3);
+  list.forEach((a, i) => { p.set(a.slice(0,3), i*3); s[i] = a[3]; h[i] = Math.random(); t.set([a[4].r, a[4].g, a[4].b], i*3); });
+  g.setAttribute('position', new T.BufferAttribute(p,3)); g.setAttribute('size', new T.BufferAttribute(s,1)); g.setAttribute('ph', new T.BufferAttribute(h,1)); g.setAttribute('tint', new T.BufferAttribute(t,3));
+  const m = new T.Points(g, mat || pointsMat()); m.frustumCulled = false; return m;
+}
+
+// ---------- the sky behind everything ----------
+function buildSky(scene, renderer){
+  const rt = new T.WebGLRenderTarget(2048, 1024, {type:T.HalfFloatType}), q = new T.Mesh(new T.PlaneGeometry(2,2), shader(`varying vec2 vUv;${NOISE}
+   void main(){float a=vUv.x*6.28318,b=(vUv.y-.5)*3.14159;vec3 d=vec3(cos(b)*cos(a),sin(b),cos(b)*sin(a));
+   float w=fbm(d*2.1+3.);float n=fbm(d*2.6+w*2.4);float m=fbm(d*5.+n*2.+9.);float lane=exp(-pow((d.y*.86+d.x*.42)*2.3,2.));
+   vec3 c=vec3(.0062,.0034,.0045);c+=vec3(.085,.017,.032)*smoothstep(.42,.8,n)*(.35+lane);c+=vec3(.16,.052,.034)*pow(smoothstep(.45,.85,m),2.)*lane;c+=vec3(.008,.024,.034)*smoothstep(.45,.75,w)*(1.-lane*.6);
+   c*=(.3+.75*smoothstep(.3,.7,m))*.62;gl_FragColor=vec4(c,1.);}`, {}, {vs:'varying vec2 vUv;void main(){vUv=uv;gl_Position=vec4(position.xy,0.,1.);}'}));
+  const s = new T.Scene(), cam = new T.Camera(); q.frustumCulled = false; s.add(q); renderer.setRenderTarget(rt); renderer.render(s, cam); renderer.setRenderTarget(null);
+  rt.texture.wrapS = T.RepeatWrapping;
+  const mat = shader('varying vec2 vUv;uniform sampler2D m;uniform vec3 tint;void main(){gl_FragColor=vec4(texture2D(m,vUv).rgb*tint,1.);}', {m:rt.texture, tint:new T.Color(1,1,1)}, {side:T.BackSide}); mat.depthWrite = false;
+  const dome = new T.Mesh(new T.SphereGeometry(90, 40, 24), mat); dome.renderOrder = -10;
+  const st = [], tints = ['#fff4ee','#ffd9cf','#cfe2ff','#ffe9c9'].map(h => col(h));
+  for (let i = 0; i < 3600; i++){ const u = Math.random()*2-1, a = Math.random()*TAU, r = 34 + Math.random()*46, k = Math.sqrt(1-u*u); st.push([r*k*Math.cos(a), r*u, r*k*Math.sin(a), .9 + Math.pow(Math.random(), 9)*7, tints[i%4]]); }
+  const stars = points(st), dust = [];
+  for (let i = 0; i < 240; i++) dust.push([(Math.random()-.5)*22, (Math.random()-.5)*16, (Math.random()-.5)*20 + 2, .35 + Math.random()*.9, col('#f3b9ae', .4)]);
+  const motes = points(dust), g = new T.Group(); g.add(dome, stars, motes); scene.add(g);
+  return {g, mat, stars, motes};
+}
+
+// ---------- 1. the birth chart ----------
+const LOOK = { Sun:['#ff9a3d','#ffe3a0',{emit:1, rim:'#ffb35c', freq:2.6}, .36], Moon:['#8b8a92','#f4efe9',{freq:3.4, rim:'#dfe6ff'}, .27], Mercury:['#6d625c','#cbb8a4',{freq:4}, .18], Venus:['#d99a6c','#ffe6c4',{band:5, freq:1.6, rim:'#ffd6b0'}, .235], Mars:['#7d2a17','#ef7a4b',{freq:2.6, rim:'#ff9a78'}, .21],
+  Jupiter:['#8f5a3c','#f3d9b8',{band:19, freq:1.6, rim:'#f7d3ac'}, .33], Saturn:['#a98352','#f1ddab',{band:24, freq:1.1, rim:'#f4dba8'}, .23], Uranus:['#4fa9b3','#bff2ee',{band:3, freq:1, rim:'#a9fff5'}, .245], Neptune:['#1f3f9c','#6ea6ff',{band:6, freq:1.6, rim:'#8fb8ff'}, .245], Pluto:['#5a4038','#d9b79c',{freq:3}, .165],
+  Chiron:['#5d7d6a','#d5f2dc',{freq:2, rim:'#c9ffd8'}, .165], Lilith:['#0d0509','#3a1524',{freq:2, rim:'#ff5f86'}, .2], 'North Node':['#c98a63','#ffe1c4',{freq:1, rim:'#ffdcb8'}, .17], 'South Node':['#6a5a72','#cdbbd8',{freq:1, rim:'#e1ccf0'}, .17], 'Lot of Fortune':['#b98a3c','#fff0b8',{freq:1}, .14], 'Lot of Spirit':['#9fb7d9','#fff',{freq:1}, .14] };
+const ASPECTS = [['Conjunction',0,7],['Sextile',60,4],['Square',90,6],['Trine',120,6.5],['Opposition',180,7]];
+const AS_COL = {Conjunction:'#ffe1c4', Sextile:'#9fd4e6', Trine:'#8fc6ee', Square:'#ff8f7a', Opposition:'#ff7f9b'};
+function aspectsOf(c){
+  const ps = chartBodies(c).filter(p => LOOK[p[0]] && hasDeg(p) && !/^Lot/.test(p[0])), out = [];
+  for (let i = 0; i < ps.length; i++) for (let j = i+1; j < ps.length; j++){ const a = ps[i][0], b = ps[j][0]; if (/Node/.test(a) && /Node/.test(b)) continue;
+    const d = Math.abs((lon(ps[i]) - lon(ps[j]) + 540) % 360 - 180), minor = /Node|Chiron|Lilith/.test(a+b) ? 3 : 0;
+    for (const [n, deg, orb] of ASPECTS) if (Math.abs(d - deg) <= (minor && orb > minor ? minor : orb)) out.push({a, b, n, off:Math.abs(d-deg)}); }
+  return out;
+}
+const dms = p => hasDeg(p) ? `${p[2]}\u00b0${String(p[3]||0).padStart(2,'0')}\u2032` : '';
+function buildChart(c){
+  const G = new T.Group(), W = new T.Group(); G.add(W);
+  const timed = hasTime(c), asc = timed ? lon(place(c,'ASC')) : 0, ang = L => Math.PI + (L - asc)*Math.PI/180, at = (L, r, z = 0) => v3(r*Math.cos(ang(L)), r*Math.sin(ang(L)), z);
+  const R0 = 5, R1 = 4.12, R2 = 3.62, RP = 2.86, RA = 2.36, items = [], mats = [], anim = [];
+  // zodiac band
+  const band = shader(`varying vec3 vP;uniform vec3 E[4];uniform float asc,sel,t,g;void main(){float r=length(vP.xy),a=mod(degrees(atan(vP.y,vP.x))-180.+asc+720.,360.)/30.;float i=floor(a),f=fract(a);
+   int e=int(mod(i,4.));vec3 c=e==0?E[0]:e==1?E[1]:e==2?E[2]:E[3];float edge=smoothstep(.012,.0,min(f,1.-f)),rr=(r-4.12)/.88;float on=1.-step(.5,abs(i-sel));
+   float vis=step(a/12.,g);float sh=.55+.45*sin(a*1.2-t*.35);gl_FragColor=vec4(c*(.075+.07*rr*rr+.05*sh+on*.38)*vis+c*edge*.5*vis,1.);}`, {E:['fire','earth','air','water'].map(k => col(EL_COL[k])), asc, sel:-1, t:0, g:0}, {add:true, side:T.DoubleSide});
+  W.add(new T.Mesh(new T.RingGeometry(R1, R0, 180, 1), band)); mats.push(band);
+  const floor = shader(`varying vec3 vP;uniform float t,g,h0,h1,hot;float wedge(){float a=mod(atan(vP.y,vP.x)-h0+12.56637,6.283185);return smoothstep(0.,.02,a)*(1.-smoothstep(h1-.02,h1,a));}void main(){float r=length(vP.xy)/4.12;float w=.5+.5*sin(r*38.-t*.8);gl_FragColor=vec4(vec3(.32,.09,.12)*(.03+.09*pow(r,3.)+.012*w)*g+vec3(.7,.32,.22)*exp(-r*r*16.)*.16*g+vec3(1.,.52,.44)*wedge()*hot*smoothstep(.1,1.,r)*.24,1.);}`, {t:0, g:0, h0:0, h1:1, hot:0}, {add:true, side:T.DoubleSide});
+  W.add(new T.Mesh(new T.CircleGeometry(R1, 90), floor)); mats.push(floor);
+  const gold = metalMat(GOLD, 1.25); mats.push(gold);
+  [[R0,.032,0],[R1,.024,0],[R2,.012,0]].forEach(([r,t,z], i) => { const m = ring(r, t, gold); m.position.z = z; W.add(m); anim.push(g => { const k = ease(g*2.2 - i*.18); m.scale.set(k||.001, k||.001, 1); m.rotation.z = (1-k)*2.4; }); });
+  const tick = []; for (let d = 0; d < 360; d++) tick.push(at(d, R0+.05), at(d, R0 + (d%30===0?.34:d%10===0?.22:d%5===0?.15:.1))); const tk = lines(tick, GOLD, .5); W.add(tk); anim.push(g => tk.material.opacity = .5*ease(g*2-.5));
+  // armillary rings
+  const arm = [[5.5,.014,.34,.1],[5.72,.01,-.3,.3]].map(([r,t,x,y]) => { const m = ring(r, t, gold); m.rotation.set(x, y, 0); G.add(m); return m; });
+  anim.push(g => arm.forEach((m, i) => m.scale.setScalar(ease(g*1.5 - .35 - i*.15) || .001)));
+  // signs, each with its constellation just outside the wheel
+  const cs = [], cl = [];
+  SIGNS.forEach((s, i) => { const L = i*30+15, sp = sprite(SIGN_GLYPH[s]+VS, .74, EL_COL[ELEMENT[s]], {k:1.5}); sp.position.copy(at(L, (R0+R1)/2, .06)); W.add(sp); anim.push(g => pop(sp, g*2.6 - .5 - i*.09));
+    const o = at(L, 6.75, -.7), a = ang(L), tx = -Math.sin(a), ty = Math.cos(a), k = 1.32, P = p => v3(o.x + p[0]*k*tx + p[1]*k*Math.cos(a), o.y + p[0]*k*ty + p[1]*k*Math.sin(a), o.z - Math.abs(p[1])*.4);
+    const mine = []; PM_CONST[i].forEach(l => l.forEach((p, j) => { const q = P(p); cs.push([q.x,q.y,q.z, 1.5 + ((i*7+j*5)%4)*.55, col(EL_COL[ELEMENT[s]]).lerp(col('#ffffff'), .55)]); if (j) mine.push(P(l[j-1]), q); }));
+    const ln = lines(mine, EL_COL[ELEMENT[s]], .26); W.add(ln); cl.push(ln); anim.push(g => ln.material.opacity = .26*ease(g*1.6-.5));
+    items.push({id:'s:'+s, grp:'Signs', name:s, sub:ELEMENT[s][0].toUpperCase()+ELEMENT[s].slice(1)+' sign', g:SIGN_GLYPH[s]+VS, r:26, pts:() => [sp], obj:W, ln}); });
+  const cstar = points(cs); W.add(cstar); mats.push(cstar.material);
+  // houses
+  if (timed){ const cu = cuspLons(c) || Array.from({length:12}, (_, h) => asc + h*30), seg = [];
+    for (let h = 0; h < 12; h++){ const a = cu[h], mid = a + ((cu[(h+1)%12]-a+360)%360)/2; if (h%3) seg.push(at(a, .95), at(a, R1));
+      const n = sprite(String(h+1), .42, '#ffd9cc', {font:SANS, op:.85, k:1.2}); n.position.copy(at(mid, 3.34, .03)); W.add(n); anim.push(g => pop(n, g*2.4-1-h*.04)); items.push({id:'h:'+(h+1), grp:'Houses', name:`${ORD(h+1)} house`, sub:HOUSE_THEME[h][0].toUpperCase()+HOUSE_THEME[h].slice(1), num:h+1, r:22, pts:() => [n], obj:W, spr:n, a0:ang(a), a1:((cu[(h+1)%12]-a+360)%360)*Math.PI/180}); }
+    const hl = lines(seg, ROSE, .2); W.add(hl); anim.push(g => hl.material.opacity = .2*ease(g*2-1));
+    [[cu[0],cu[6]],[cu[9],cu[3]]].forEach(([a,b], i) => { const pa = at(a, R1), pb = at(b, R1), m = new T.Mesh(new T.CylinderGeometry(.013,.013,pa.distanceTo(pb),6), gold); m.position.copy(pa).add(pb).multiplyScalar(.5); m.quaternion.setFromUnitVectors(v3(0,1), pb.clone().sub(pa).normalize()); W.add(m); anim.push(g => m.scale.y = ease(g*2-.8-i*.1)||.001); });
+    ['ASC','MC'].forEach(k => { const p = place(c,k); if (!p || !hasDeg(p)) return; const q = at(lon(p), R0+.02, .02), o = new T.Mesh(new T.OctahedronGeometry(.13), planetMat('#ffcfa8','#fff',{emit:1})), gl = glow(GOLD, .9, .7), t = sprite(k==='ASC'?'AC':'MC', .46, CREAM, {font:SANS, depth:false}); const h = new T.Group(); h.position.copy(q); t.position.copy(q.clone().normalize().multiplyScalar(.46)); h.add(o, gl, t); W.add(h); anim.push(g => h.scale.setScalar(ease(g*2-1)||.001)); mats.push(o.material); items.push({id:'b:'+k, name:k==='ASC'?'Rising':'Midheaven', g:k==='ASC'?'AC':'MC', p, r:24, pts:() => [h], obj:W, mat:o.material, gl}); }); }
+  // planets
+  const ps = chartBodies(c).filter(p => LOOK[p[0]] && SIGNS.includes(p[1])).map(p => ({p, L:lon(p)})).sort((a,b) => a.L-b.L), pos = ps.map(x => x.L), GAP = Math.min(14, 330/ps.length);
+  for (let k = 0; k < 30; k++) for (let i = 0; i < pos.length && pos.length > 1; i++){ const j = (i+1)%pos.length, d = (pos[j]-pos[i]+360)%360; if (d < GAP || (d > 180 && pos.length > 2)){ const e = d > 180 ? GAP - d + 360 : GAP - d; pos[i] -= e/2; pos[j] += e/2; } }
+  const by = {};
+  ps.forEach((x, i) => { const n = x.p[0], [a,b,o,r] = LOOK[n], H = new T.Group(), node = /Node/.test(n), geo = node ? new T.TorusGeometry(r, r*.36, 12, 40) : n==='Chiron' ? new T.OctahedronGeometry(r*1.15) : /^Lot/.test(n) ? new T.TetrahedronGeometry(r*1.3) : new T.SphereGeometry(r, 40, 28);
+    const mat = planetMat(a, b, {...o, seed:i*3.7}), body = new T.Mesh(geo, mat); body.rotation.set(.35, 0, .2); H.add(body);
+    if (n==='Saturn'){ const rg = new T.Mesh(new T.RingGeometry(r*1.4, r*2.25, 90, 1), shader('varying vec3 vP;void main(){float d=length(vP.xy)/.23;float a=(.55+.45*sin(d*42.))*smoothstep(1.4,1.5,d)*smoothstep(2.25,2.1,d)*(1.-.8*smoothstep(.05,.0,abs(d-1.92)));gl_FragColor=vec4(vec3(.86,.68,.42)*.85,a*.85);}', {}, {alpha:true, side:T.DoubleSide})); rg.rotation.set(1.15,.25,0); H.add(rg); }
+    const gl = glow(n==='Sun' ? '#ff9d4a' : b, n==='Sun' ? 2.7 : r*4.4, n==='Sun' ? .85 : .2); H.add(gl); if (n==='Sun') H.add(glow('#ffdfa6', 1.3, .8));
+    const lab = sprite(BODY_GLYPH[n].length < 2 ? BODY_GLYPH[n]+VS : BODY_GLYPH[n], .46, CREAM, {k:1.25, depth:false}); lab.center.set(.5, -.28 - r*1.15); H.add(lab);
+    W.add(H); const z = .5 + (i%3)*.24, base = at(pos[i], RP), stem = lines([v3(0,0,0), v3(0,0,1)], b, .4); stem.position.copy(base); W.add(stem);
+    const tie = lines([at(pos[i], RP, .01), at(x.L, R1-.02, .01)], b, .3); W.add(tie);
+    const it = {id:'b:'+n, name:n, g:BODY_GLYPH[n].length<2 ? BODY_GLYPH[n]+VS : BODY_GLYPH[n], p:x.p, r:30, pts:() => [H], obj:W, mat, gl, H, body, base, z, i, lab, ang:ang(pos[i])}; items.push(it); by[n] = it; mats.push(mat);
+    anim.push(g => { const k = ease(g*1.9 - .75 - i*.045), s = (1-k); it.k = k; it.sw = s; tie.material.opacity = .3*k; stem.material.opacity = .4*k; stem.scale.z = z; H.scale.setScalar(k||.001); });
+  });
+  // aspect threads, arched so they read as depth when the wheel tilts
+  const threads = aspectsOf(c).map((s, i) => { const A = by[s.a], B = by[s.b], pa = A.base.clone().setLength(RA), pb = B.base.clone().setLength(RA), d = pa.distanceTo(pb), hard = /Sq|Op/.test(s.n), m = pa.clone().add(pb).multiplyScalar(.32); m.z = (hard ? .25 : .7)*d*.42;
+    const cv = new T.CatmullRomCurve3([v3(A.base.x,A.base.y,.02), pa.clone().setZ(.1), m, pb.clone().setZ(.1), v3(B.base.x,B.base.y,.02)]), mat = flowMat(AS_COL[s.n], {k:.2, sp:.07}), t = new T.Mesh(new T.TubeGeometry(cv, 60, .012, 5), mat); W.add(t); mats.push(mat); anim.push(g => mat.uniforms.g.value = clamp(g*2 - 1.1 - i*.012)); return {...s, mat, mesh:t}; });
+  // the Moon as it looked that night, lit from the saved phase
+  const ph = moonPhase(c).phase, PA = {'New Moon':10,'Waxing Crescent':52,'First Quarter':90,'Waxing Gibbous':132,'Full Moon':180,'Waning Gibbous':228,'Last Quarter':270,Balsamic:312}[ph]; let moon = null;
+  if (PA != null){ const mat = shader(`varying vec3 vN,vP,vW;uniform vec3 S;uniform float hot,t,g;${NOISE}void main(){vec3 n=normalize(mat3(viewMatrix)*vN),p=normalize(vP);float m=fbm(p*2.3+4.),k=fbm(p*7.+m*2.);float d=smoothstep(-.06,.2,dot(n,S));vec3 c=mix(vec3(.42,.4,.43),vec3(1.,.96,.9),smoothstep(.32,.62,m*.75+k*.3));float f=pow(1.-max(n.z,0.),3.);gl_FragColor=vec4(c*(d*(1.25+hot*.15)+.01)+vec3(.6,.55,.7)*f*(.06+hot*.35),1.);}`, {S:new T.Vector3(Math.sin(PA*Math.PI/180), 0, -Math.cos(PA*Math.PI/180)), hot:0, t:0, g:0}), H = new T.Group(), b = new T.Mesh(new T.SphereGeometry(.62, 56, 40), mat), gl = glow('#dcd6ea', 2.5, .22), rg = ring(.86, .01, gold); H.add(gl, b, rg); H.position.z = .75; W.add(H); mats.push(mat); anim.push(g => H.scale.setScalar(ease(g*1.8-.9)||.001));
+    moon = {id:'p:phase', grp:'Placements', name:'Moon phase', sub:phaseName(ph), v:ph, r:36, pts:() => [H], obj:W, mat, gl, spinB:b}; items.push(moon); }
+  const sunPos = v3(0,0,3), order = chartBodies(c).map(p => 'b:'+p[0]).filter(k => items.some(i => i.id===k));
+  items.sort((a,b) => (order.indexOf(a.id)+99)%99 - (order.indexOf(b.id)+99)%99);
+  const bodies = items.filter(i => i.p).sort((a,b) => order.indexOf(a.id)-order.indexOf(b.id)); bodies.forEach(i => i.grp = 'Placements'); if (moon) bodies.splice(bodies.findIndex(i => i.name==='Moon')+1, 0, moon);
+  const list = [...bodies, ...items.filter(i => i.grp==='Houses'), ...items.filter(i => i.grp==='Signs')], order2 = list;
+  const houseAt = (x, y) => { const a = Math.atan2(y, x), r = Math.hypot(x, y); return r > 1 && r < R1 ? items.find(i => i.grp==='Houses' && (a - i.a0 + TAU*3) % TAU < i.a1) : null; };
+  return { key:'chart', G, W, items:order2, list, anim, mats, threads, houseAt, fit:5.5, tilt:-.72, spinning:true, tint:[1.15,.95,.95],
+    update(t, dt, f){
+      const rel = new Set(), name = f && f.id.slice(2), kind = f && f.id[0];
+      threads.forEach(x => { const on = f && kind==='b' && (x.a===name || x.b===name); if (on){ rel.add(x.a); rel.add(x.b); } const w = !f || kind!=='b' ? .2 : on ? .62 : .035; x.mat.uniforms.k.value += (w - x.mat.uniforms.k.value)*.12; x.mat.uniforms.hot.value += ((on?.7:0) - x.mat.uniforms.hot.value)*.12; const s = on ? 1 : 0; x.mesh.renderOrder = s; });
+      items.forEach(i => { const on = i===f, warm = on || (f && kind==='s' && i.p && i.p[1]===name) || (f && kind==='h' && i.p && i.H && houseOf(c, i.p)===+name) || (i.H && rel.has(i.name)); i.hot = (i.hot||0) + ((on?1:warm?.45:0) - (i.hot||0))*.14;
+        if (i.mat) i.mat.uniforms.hot.value = i.hot; if (i.gl) i.gl.material.opacity = i.gl.userData.op + i.hot*.55; if (i.ln) i.ln.material.opacity = Math.max(i.ln.material.opacity, .26 + i.hot*.7);
+        if (i.spr){ i.spr.material.opacity = .85 + i.hot*.15; const z = .42*(1+i.hot*.7)*ease((S.view.grow||0)*2.4-1); i.spr.scale.set(z||.001, z||.001, 1); }
+        if (i.H){ const b = Math.sin(t*.7 + i.i*1.7)*.07, a = i.ang + (i.sw||0)*2.6, r = RP*(1 + (i.sw||0)*2.4); i.H.position.set(r*Math.cos(a), r*Math.sin(a), i.z + b + i.hot*.28 + (i.sw||0)*4); i.H.scale.setScalar((i.k||.001)*(1 + i.hot*.28)); i.body.rotation.y = t*.25 + i.i; i.lab.material.opacity = f && kind==='b' && !warm ? .5 : 1; } });
+      const si = f && (kind==='s' ? SIGNS.indexOf(name) : i2sign(f)); band.uniforms.sel.value = f && si >= 0 ? si : -1;
+      if (kind==='h'){ floor.uniforms.h0.value = f.a0; floor.uniforms.h1.value = f.a1; } floor.uniforms.hot.value += ((kind==='h' ? 1 : 0) - floor.uniforms.hot.value)*.16; if (moon) moon.spinB.rotation.z = -S.spin; 
+      if (by.Sun){ by.Sun.H.getWorldPosition(sunPos); sunPos.z += .5; } items.forEach(i => i.H && i.name!=='Sun' && i.mat.uniforms.L.value.copy(sunPos));
+      arm[0].rotation.set(.34*Math.cos(t*.13), .34*Math.sin(t*.13), 0); arm[1].rotation.set(-.42*Math.cos(t*.09+1), -.42*Math.sin(t*.09+1), 0); } };
+}
+const i2sign = f => f.p ? SIGNS.indexOf(f.p[1]) : -1;
+const pop = (s, k) => { k = ease(k); s.scale.set(s.userData.size*s.userData.w*k || .001, s.userData.size*k || .001, 1); };
+
+// ---------- 2. Human Design ----------
+const GP = {64:[44,14],61:[50,14],63:[56,14],47:[44,24],24:[50,24],4:[56,24],17:[45.5,31],43:[50,37],11:[54.5,31],62:[44,49],23:[50,49],56:[56,49],16:[42,53],20:[42,59],35:[58,51.5],12:[58,56],45:[58,60.5],31:[44,64],8:[50,64],33:[56,64],1:[50,74.5],7:[45,79],13:[55,79],10:[40.5,84],25:[59.5,84],15:[45,89],2:[50,93.5],46:[55,89],21:[69,88.5],51:[64.5,92.5],26:[61.5,97.5],40:[75.5,97.5],48:[8,107],57:[13,110.5],44:[18,114],50:[23,118],32:[18,122],28:[13,125.5],18:[8,129],36:[92,107],22:[87,110.5],37:[82,114],6:[77,118],49:[82,122],55:[87,125.5],30:[92,129],5:[44,112],14:[50,112],29:[56,112],34:[42,117],27:[42,124],59:[58,124],42:[44,128],3:[50,128],9:[56,128],53:[44,142],60:[50,142],52:[56,142],54:[42,145.5],38:[42,150],58:[42,154.5],19:[58,145.5],39:[58,150],41:[58,154.5]};
+const HDX = .066, hx = (x, y, z = 0) => v3((x-50)*HDX, (81-y)*HDX, z);
+const CSHAPE = {Head:[[50,2],[59.5,15.5],[40.5,15.5]], Ajna:[[40.5,22.5],[59.5,22.5],[50,39]], Throat:[[41,47.5],[59,47.5],[59,65.5],[41,65.5]], G:[[50,72.5],[61.5,84],[50,95.5],[38.5,84]], Heart:[[69,86],[78,99.5],[59.5,99.5]], Spleen:[[5.5,103],[5.5,133],[26,118]], 'Solar Plexus':[[94.5,103],[74,118],[94.5,133]], Sacral:[[41,110.5],[59,110.5],[59,129.5],[41,129.5]], Root:[[41,140.5],[59,140.5],[59,157],[41,157]]};
+const CCOL = {Head:'#ffd36b', Ajna:'#8fd08a', Throat:'#e2a06a', G:'#ffcf5e', Heart:'#ff6d6d', Spleen:'#d6905c', 'Solar Plexus':'#e0925a', Sacral:'#ff5a55', Root:'#d98a5b'};
+const CN = Object.keys(CSHAPE), centreOf = n => { const p = CSHAPE[n]; return [p.reduce((a,q)=>a+q[0],0)/p.length, p.reduce((a,q)=>a+q[1],0)/p.length]; };
+const smin = (a, b, k) => { const h = Math.max(k - Math.abs(a-b), 0)/k; return Math.min(a,b) - h*h*k*.25; };
+const cap = (p, a, b, r, r2 = r) => { const x = b[0]-a[0], y = b[1]-a[1], z = b[2]-a[2], px = p[0]-a[0], py = p[1]-a[1], pz = p[2]-a[2], h = clamp((px*x+py*y+pz*z)/(x*x+y*y+z*z)); return Math.hypot(px-x*h, py-y*h, pz-z*h) - (r + (r2-r)*h); };
+const ell = (p, o, r) => { const x = (p[0]-o[0])/r[0], y = (p[1]-o[1])/r[1], z = (p[2]-o[2])/r[2], k = Math.hypot(x,y,z), q = Math.hypot(x/r[0], y/r[1], z/r[2]); return k*(k-1)/(q||1); };
+function figureSDF(q){ const p = [Math.abs(q[0]), q[1], q[2]];
+  let d = ell(p, [0,4.1,0], [1.12,1.5,1.2]); d = smin(d, cap(p, [0,3,-.1], [0,1.6,-.1], .5), .5);
+  let b = ell(p, [0,.1,-.05], [1.85,1.75,.95]); b = smin(b, cap(p, [0,1.35,-.1], [2,.95,-.1], .42, .5), .7); b = smin(b, ell(p, [0,-2.1,0], [1.6,1.9,.95]), .7); b = smin(b, ell(p, [0,-3.9,-.1], [2.3,1.15,1.15]), .7); d = smin(d, b, .45);
+  d = smin(d, cap(p, [2.25,.85,-.1], [3,-1.5,.1], .46, .36), .3); d = smin(d, cap(p, [3,-1.5,.1], [3.5,-3.7,1.2], .36, .24), .15); d = smin(d, ell(p, [3.55,-3.95,1.45], [.36,.24,.5]), .15);
+  d = smin(d, cap(p, [1.2,-4.3,.2], [4.1,-4.7,1.1], .82, .58), .4); d = smin(d, cap([q[0],q[1],q[2]], [4.1,-4.8,1.1], [-1,-4.95,1.95], .52, .34), .2); d = smin(d, cap([q[0],q[1],q[2]], [-4.1,-4.8,1.1], [1,-5,1.75], .52, .34), .2); return d; }
+function buildFigure(n){
+  const P = new Float32Array(n*3), N = new Float32Array(n*3), H = new Float32Array(n); let i = 0, tries = 0;
+  while (i < n && tries++ < n*4){ let p = [(Math.random()-.5)*10.4, Math.random()*11.6-5.9, (Math.random()-.42)*4.2]; let ok = false, g;
+    if (figureSDF(p) > 1.5) continue;
+    for (let s = 0; s < 7; s++){ const d = figureSDF(p), e = .01; g = [figureSDF([p[0]+e,p[1],p[2]])-d, figureSDF([p[0],p[1]+e,p[2]])-d, figureSDF([p[0],p[1],p[2]+e])-d]; const l = Math.hypot(...g)||1; g = g.map(x => x/l); if (Math.abs(d) < .012){ ok = true; break; } p = p.map((x, k) => x - g[k]*d*.9); }
+    if (!ok) continue; P.set(p, i*3); N.set(g, i*3); H[i] = Math.random(); i++; }
+  const geo = new T.BufferGeometry(); geo.setAttribute('position', new T.BufferAttribute(P,3)); geo.setAttribute('normal', new T.BufferAttribute(N,3)); geo.setAttribute('ph', new T.BufferAttribute(H,1));
+  const m = pointsMat({vs:`attribute float ph;varying vec3 vC;varying float vA;uniform float t,px,g,hot;void main(){vec3 p=position;float br=sin(t*.8)*.5+.5;p+=normal*(.03*br+(1.-g)*(1.5+ph*7.)+.05*sin(t*.6+ph*30.));p.y+=(1.-g)*(ph-.5)*6.;
+   vec4 m=modelViewMatrix*vec4(p,1.);vec3 n=normalize(normalMatrix*normal),v=normalize(-m.xyz);float f=pow(1.-abs(dot(n,v)),2.);float sweep=exp(-pow(p.y-mod(t*1.4,17.)+7.,2.)*1.6);
+   vC=mix(vec3(.95,.42,.36),vec3(1.,.8,.62),f)+sweep*vec3(.5,.35,.25);vA=(.07+f*1.5+sweep*.4)*g*(.7+.3*sin(t+ph*50.));gl_PointSize=max(1.,(.85+ph*.95)*px*18./-m.z);gl_Position=projectionMatrix*m;}`});
+  const o = new T.Points(geo, m); o.frustumCulled = false; return o;
+}
+function buildHD(c){
+  const h = c.hd || {}, G = new T.Group(), W = new T.Group(); G.add(W); const items = [], anim = [], mats = [], mine = new Set((h.gates||[]).map(g => +(String(g).match(/\d+/)||[])[0])), def = new Set(h.defined||[]), chs = new Set((h.channels||[]).map(channelKey));
+  chs.forEach(k => k && k.split('-').forEach(g => mine.add(+g)));
+  const fig = buildFigure(innerWidth < 700 ? 9000 : 17000); W.add(fig); mats.push(fig.material); anim.push(g => fig.material.uniforms.g.value = ease(g*1.3));
+  // a gold ring stands behind the body; the gifts sit on it
+  const back = new T.Group(); back.position.z = -1.7; W.add(back); const gold = metalMat(GOLD, 1.05), RG = 5.75; mats.push(gold); [[RG,.024],[RG+.28,.01]].forEach(([r,t]) => back.add(ring(r, t, gold)));
+  const seg = []; for (let i = 0; i < 180; i++){ const a = i/180*TAU, q = i%15===0 ? .52 : i%5===0 ? .4 : .34; seg.push(v3(Math.cos(a)*(RG+.28), Math.sin(a)*(RG+.28)), v3(Math.cos(a)*(RG+q), Math.sin(a)*(RG+q))); } back.add(lines(seg, GOLD, .5)); anim.push(g => back.scale.setScalar(.6 + .4*ease(g*1.3)));
+  // centers
+  const cItems = {};
+  CN.forEach((n, i) => { const [cx, cy] = centreOf(n), pts = CSHAPE[n].map(p => hx(...p)), o = hx(cx, cy), sh = new T.Shape(); const rr = .16; pts.forEach((p, k) => { const a = pts[(k+pts.length-1)%pts.length], b = pts[(k+1)%pts.length], u = p.clone().add(a.clone().sub(p).setLength(rr)), w = p.clone().add(b.clone().sub(p).setLength(rr)); if (!k) sh.moveTo(u.x-o.x, u.y-o.y); else sh.lineTo(u.x-o.x, u.y-o.y); sh.quadraticCurveTo(p.x-o.x, p.y-o.y, w.x-o.x, w.y-o.y); }); sh.closePath();
+    const geo = new T.ExtrudeGeometry(sh, {depth:.2, bevelEnabled:true, bevelThickness:.13, bevelSize:.07, bevelSegments:5, curveSegments:8}); geo.translate(0,0,-.1); const on = def.has(n), mat = crystalMat(on ? CCOL[n] : '#e9c4ba', on), m = new T.Mesh(geo, mat), H = new T.Group(); H.position.copy(o); H.add(m); let gl = null; if (on){ gl = glow(CCOL[n], 2.5, .3); gl.position.z = -.3; H.add(gl); } W.add(H); mats.push(mat);
+    anim.push(g => { const k = ease(g*2 - .7 - i*.07); mat.uniforms.g.value = k; H.position.z = (1-k)*5; H.scale.setScalar(k||.001); if (gl) gl.material.opacity = .3*k; });
+    const it = {id:'c:'+n, name:n==='G' ? 'G center' : n+' center', on, mat, gl, H, r:32, pts:() => [H], obj:W}; items.push(it); cItems[n] = it; });
+  // channels
+  Object.keys(CHANNEL).forEach((k, i) => { const [a, b] = k.split('-').map(Number); let pa = GP[a], pb = GP[b]; const on = chs.has(k), A = hx(...pa), B = hx(...pb), mid = A.clone().add(B).multiplyScalar(.5); 
+    if (k==='20-34') mid.x -= .95; else if (k==='20-57') mid.x -= .35; else if (k==='10-34') mid.x -= .3; mid.z = on ? .34 : -.05;
+    const cv = new T.QuadraticBezierCurve3(A, mid, B), pts = [.2,.35,.5,.65,.8].map(u => cv.getPoint(u));
+    if (on){ const mat = flowMat('#ffb59a', {k:.55, sp:.2}), m = new T.Mesh(new T.TubeGeometry(cv, 40, .06, 10), mat); W.add(m); mats.push(mat); anim.push(g => mat.uniforms.g.value = clamp(g*2 - 1.2)); items.push({id:'n:'+k, name:`Channel ${k}`, on, flow:mat, r:13, pts:() => pts, obj:W, ab:[a,b]}); }
+    else { const L = cv.getPoints(24), seg = []; for (let j = 1; j < L.length; j++) seg.push(L[j-1], L[j]); const ln = lines(seg, '#e8b9ac', .2); W.add(ln); anim.push(g => ln.material.opacity = .2*ease(g*2-1));
+} });
+  // gifts: small suns on the ring, each with a thread of light to the center it lives in
+  const gifts = (h.gifts||[]).map(giftInfo).filter(x => x.name).map((x, i, all) => { const H = new T.Group(), hue = x.imp ? '#ffd48a' : NCOL[1 + i%5], s = x.imp ? .3 : .21, mat = planetMat(hue, '#fff6e6', {emit:1, rim:hue, seed:i*2.3}), b = new T.Mesh(new T.IcosahedronGeometry(s, 1), mat), gl = glow(hue, x.imp ? 2.6 : 1.8, .6), many = all.length > 14; H.add(gl, b); if (x.imp) H.add(ring(.46, .012, gold));
+    let lab = null; if (!many){ lab = sprite(x.name, .36, CREAM, {font:SANS, px:96, w:Math.min(9, 2 + x.name.length*.5), k:1.5, depth:false}); lab.center.set(.5, x.imp ? 2.4 : 2); lab.renderOrder = 7; H.add(lab); } W.add(H); mats.push(mat);
+    const cen = x.n ? centerOfGate(x.n) : 'G', end = hx(...centreOf(cen), .1), tm = flowMat(hue, {k:.12, sp:.18}), geo = new T.TubeGeometry(new T.LineCurve3(v3(0,0,0), v3(0,0,1)), 40, .016, 5), th = new T.Mesh(geo, tm); th.frustumCulled = false; W.add(th); mats.push(tm); anim.push(g => { tm.uniforms.g.value = clamp(g*2 - 1); it.k = ease(g*2 - .9 - i/all.length*.5); });
+    const base = geo.attributes.position.array.slice(), it = {id:'g:'+i, grp:'Gifts', name:x.name, sub:x.imp ? 'Most important gift' : x.n ? `Gift ${x.n}` : 'Gift', gift:x, r:36, pts:() => [H], obj:W, H, gm:mat, gl2:gl, lab, th:tm, geo, base, end, cen, a:Math.PI/2 - i/all.length*TAU}; return it; });
+  items.push(...gifts); let gs = 0;
+  const facts = [['type','Type',h.type],['strategy','Strategy',h.strategy],['authority','Authority',h.authority],['profile','Profile',h.profile],['definition','Definition',h.definition],['cross','Life theme',h.cross]].filter(x => x[2]).map(([k,l,v]) => ({id:'f:'+k, name:l, sub:String(v).replace(/\s*\(.*\)/,''), v}));
+  const authC = {Emotional:'Solar Plexus', Sacral:'Sacral', Splenic:'Spleen', Ego:'Heart', 'Self-projected':'G', Mental:'Ajna'}[h.authority];
+  items.push(...facts); const cl = items.filter(i => i.id[0]==='c'), nl = items.filter(i => i.id[0]==='n'); const list = [...facts, ...gifts, ...cl.filter(i => i.on), ...cl.filter(i => !i.on), ...nl]; facts.forEach(i => i.grp = 'Design'); [...cl].forEach(i => i.grp = 'Centers'); nl.forEach(i => i.grp = 'Channels'); cl.forEach(i => i.sub = i.on ? 'Defined' : 'Open'); nl.forEach(i => { i.sub = i.name; i.name = CHANNEL[i.id.slice(2)][0]; });
+  return { key:'hd', G, W, items:list, list, anim, mats, fit:6.5, tilt:0, tint:[1.1,.9,.8], base:v3(0,.15,0),
+    update(t, dt, f, paused){ const k = f && f.id[0], n = f && f.id.slice(2); if (!paused) gs += dt*.035;
+      items.forEach(i => { let on = i===f ? 1 : 0; if (f && i.id[0]==='c'){ if (k==='n' && f.ab.some(g => centerOfGate(g)===i.id.slice(2))) on = .6; if (k==='g' && f.cen===i.id.slice(2) && f.gift.n) on = .9; if (n==='authority' && i.id.slice(2)===authC) on = 1; if ((n==='type'||n==='strategy') && /Generator/.test(h.type) && i.id.slice(2)==='Sacral') on = 1; if (n==='definition' && i.on) on = .6; } if (f && i.id[0]==='n' && ((k==='c' && i.ab.some(g => centerOfGate(g)===n)) || n==='definition')) on = .7;
+        i.hot = (i.hot||0) + (on - (i.hot||0))*.14; if (i.mat) i.mat.uniforms.hot.value = i.hot; if (i.flow) i.flow.uniforms.hot.value = i.hot; if (i.gl) i.gl.material.opacity = Math.max(i.gl.material.opacity*0 + .3 + i.hot*.45 + Math.sin(t*1.3)*.04, 0); if (i.H && i.mat) i.H.scale.setScalar(Math.max(i.mat.uniforms.g.value*(1 + i.hot*.12), .001)); });
+      gifts.forEach(i => { const a = i.a + gs, near = f && k==='c' && i.gift.n && i.cen===n; i.H.position.set(Math.cos(a)*RG*i.k, Math.sin(a)*RG*i.k, .5 + Math.sin(t*.7 + i.a*3)*.18); i.H.scale.setScalar((i.k||.001)*(1 + i.hot*.4)); i.gm.uniforms.hot.value = i.hot; i.gl2.material.opacity = .6 + i.hot*.4; if (i.lab) i.lab.material.opacity = i===f ? 0 : f && k==='g' ? .55 : 1;
+        i.th.uniforms.k.value += ((i===f || near ? .8 : f ? .04 : .12) - i.th.uniforms.k.value)*.12; const p = i.geo.attributes.position, A = i.H.position, B = i.end; for (let q = 0; q < p.count; q++){ const u = i.base[q*3+2], w = Math.sin(u*Math.PI)*.9; p.setXYZ(q, A.x+(B.x-A.x)*u + i.base[q*3], A.y+(B.y-A.y)*u + i.base[q*3+1], A.z+(B.z-A.z)*u + w); } p.needsUpdate = true; });
+      back.rotation.z = gs; } };
+}
+
+// ---------- 3. numerology ----------
+const NORDER = ['lifePath','expression','soulUrge','personality','birthDay','personalYear','expressionMarried','soulUrgeMarried','personalityMarried'];
+const NCOL = ['#ffd9a8','#ffa98f','#ff8fa6','#e9b6e0','#a9c8f2','#a8dcc9','#ffc2a8','#ff9fb4','#dfc0ea'];
+function buildNum(c){
+  const N = numerology(c), keys = NORDER.filter(k => N[k] != null), G = new T.Group(), W = new T.Group(); G.add(W); const items = [], anim = [], mats = [];
+  // a twisted torus of light: the number sets how many times each thread winds
+  const LAY = 54, SEG = 260, th = new Float32Array(LAY*SEG*2), ph = new Float32Array(LAY*SEG*2); let q = 0; for (let l = 0; l < LAY; l++) for (let s = 0; s < SEG; s++) for (const e of [0,1]){ th[q] = (s+e)/SEG*TAU; ph[q++] = l/LAY*TAU; }
+  const geo = new T.BufferGeometry(); geo.setAttribute('position', new T.BufferAttribute(new Float32Array(q*3),3)); geo.setAttribute('th', new T.BufferAttribute(th,1)); geo.setAttribute('ph', new T.BufferAttribute(ph,1));
+  const mm = shader('varying float vA;varying vec3 vC;void main(){gl_FragColor=vec4(vC*vA,1.);}', {n0:1, n1:1, m:1, t:0, g:0, C:col(NCOL[0])}, {add:true, vs:`attribute float th,ph;uniform float n0,n1,m,t,g;uniform vec3 C;varying float vA;varying vec3 vC;
+   vec3 P(float n){float b=n*th+ph+t*.12;float r=2.05+(.98+.12*sin(n*th*2.+t*.4))*cos(b);return vec3(r*cos(th),r*sin(th),.98*sin(b));}
+   void main(){vec3 p=mix(P(n0),P(n1),m);p*=1.+.35*sin(m*3.14159);float tw=(1.-g)*3.;p.xy=mat2(cos(tw),-sin(tw),sin(tw),cos(tw))*p.xy;p*=mix(.05,1.,g);vec4 w=modelViewMatrix*vec4(p,1.);float d=smoothstep(-3.,3.,(modelMatrix*vec4(p,1.)).z);
+   vC=mix(C*vec3(.9,.45,.5),C,d);vA=(.05+.3*d*d)*g*(.75+.25*sin(ph*3.+th*2.-t));gl_Position=projectionMatrix*w;}`});
+  const man = new T.LineSegments(geo, mm); man.frustumCulled = false; W.add(man); mats.push(mm); anim.push(g => mm.uniforms.g.value = ease(g*1.2));
+  // every point joined to every other: the star that belongs to the number
+  const star = new T.Group(); W.add(star); let starN = 0, starK = 0; const beads = Array.from({length:33}, () => { const b = glow('#fff2e2', .5, .95); b.visible = false; W.add(b); return b; });
+  function setStar(n, h){ starN = n; starK = 0; star.children.forEach(x => x.geometry.dispose()); star.clear(); const p = i => v3(3.2*Math.cos(Math.PI/2 + i/n*TAU), 3.2*Math.sin(Math.PI/2 + i/n*TAU)), seg = []; for (let i = 0; i < n; i++) for (let j = i+1; j < n; j++) seg.push(p(i), p(j)); if (seg.length) star.add(lines(seg, h, n > 9 ? .22 : .8)); if (n===1) star.add(lines([v3(0,-3.2), v3(0,3.2)], h, .5)); }
+  const mid = new T.Group(); G.add(mid); let midS = null;
+  const orb = new T.Group(); G.add(orb); const RO = 4.55, rail = ring(RO, .012, metalMat(GOLD, .9)); orb.add(rail); mats.push(rail.material); anim.push(g => rail.scale.setScalar(ease(g*1.5-.2)||.001));
+  keys.forEach((k, i) => { const v = N[k], H = new T.Group(), h = NCOL[NORDER.indexOf(k)], s = sprite(String(v), 1.15, '#fff', {font:SERIF, px:256, w:1.3, k:2.4, depth:false}), l = sprite(NUM_LABEL[k][0].replace(' (married name)',''), .36, CREAM, {font:SANS, px:96, w:6, k:1.6, depth:false}); l.position.y = 0; l.center.set(.5, 2.7);
+    const gl = glow(h, 2.5, .42), rg = ring(.62, .014, metalMat(h, 1.5)); H.add(gl, rg, s, l); [s, l].forEach(x => x.renderOrder = 6); orb.add(H); mats.push(rg.material); const it = {id:'k:'+k, name:NUM_LABEL[k][0], sub:String(v), v, key:k, H, gl, rg, s, l, h, r:44, i, pts:() => [H], obj:orb}; items.push(it); anim.push(g => it.k = ease(g*2 - .7 - i*.1)); });
+  let cur = null, spin = 0;
+  function show(it){ if (!it || cur===it) return; mm.uniforms.n0.value = cur ? cur.v : it.v; mm.uniforms.n1.value = it.v; mm.uniforms.m.value = cur ? 0 : 1; mm.userData = {to:it.h}; cur = it; setStar(it.v, it.h);
+    mid.clear(); midS = sprite(String(it.v), 2.3, '#fff', {font:SERIF, px:512, w:1.4, k:2.4, depth:false}); midS.renderOrder = 8; const gl = glow(it.h, 4.6, .5); mid.add(gl, midS); mid.userData.k = 0; }
+  show(items[0]);
+  return { key:'num', G, W, items, list:items, anim, mats, fit:5.7, tilt:-.5, tint:[1.05,.85,1], show,
+    update(t, dt, f, paused){ if (f) show(f); mm.uniforms.m.value += (1 - mm.uniforms.m.value)*(1 - Math.exp(-dt*3.2)); mm.uniforms.C.value.lerp(col(cur.h), .06); starK += (1-starK)*(1-Math.exp(-dt*2.4)); star.scale.setScalar(starK*mm.uniforms.g.value||.001); star.rotation.z = (1-starK)*1.5; W.rotation.z = t*.04; 
+      beads.forEach((b, i) => { b.visible = i < starN && mm.uniforms.g.value > .3; if (b.visible){ const a = Math.PI/2 + i/starN*TAU + star.rotation.z, r = 3.2*starK; b.position.set(r*Math.cos(a), r*Math.sin(a), 0); } });
+      mid.userData.k += (1-mid.userData.k)*(1-Math.exp(-dt*4)); if (midS) pop(midS, mid.userData.k*mm.uniforms.g.value); if (!paused) spin += dt*.1;
+      orb.rotation.x = -.62; items.forEach(i => { const a = -Math.PI/2 + .35 + i.i/items.length*TAU + spin, on = i===f ? 1 : 0; i.hot = (i.hot||0) + (on-(i.hot||0))*.14; i.a = a; i.H.position.set(RO*Math.cos(a), RO*Math.sin(a), Math.sin(t*.8+i.i*1.3)*.12); i.H.scale.setScalar((i.k||.001)*(1+i.hot*.22)); i.gl.material.opacity = .42 + i.hot*.5; i.rg.rotation.set(.62+Math.sin(t*.5+i.i)*.4, Math.sin(t*.4+i.i)*.6, 0); i.s.scale.set(1.15*1.3*(1+i.hot*.22)*(i.k||.001), 1.15*(1+i.hot*.22)*(i.k||.001), 1); i.l.scale.set(.36*6*(i.k||.001), .36*(i.k||.001), 1); }); } };
+}
+
+// ---------- words ----------
+const P = (t, k = '') => t ? `<p class="${k}">${t}</p>` : '';
+const first = () => esc(c.nick || displayName(c).split(' ')[0]);
+const linkTo = (id, t) => `<button type="button" class="pm-link" data-go="${esc(id)}">${t}</button>`;
+// a small disc lit the way the phase looks
+const moonIcon = p => { const k = {'New Moon':0,'Waxing Crescent':1,'First Quarter':2,'Waxing Gibbous':3,'Full Moon':4,'Waning Gibbous':5,'Last Quarter':6,Balsamic:7}[p]; if (k == null) return ''; const wax = k <= 4, m = [0,.25,.5,.75,1,.75,.5,.25][k], rx = Math.abs(1-2*m)*9; return `<svg class="mph" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="#4b3a3e"/><path fill="#fff1ea" d="M12 3A9 9 0 0 ${wax?1:0} 12 21A${rx} 9 0 0 ${(m > .5) === wax ? 1 : 0} 12 3Z"/></svg>`; };
+function readChart(it){
+  if (!it){ const b = [['Sun','at the core'],['Moon','underneath'],['ASC','at the door']]; const mp = moonPhase(c).phase; b.splice(0, b.length, ...b.map(([k,w]) => [place(c,k), w]).filter(x => x[0])); return `<h2>${first()}\u2019s sky</h2>${P(b.length ? 'The planets, exactly where they were when you arrived.' : 'No placements yet.', 'lead')}<ul class="pm-three">${b.map(([p,w]) => `<li>${linkTo('b:'+p[0], `<i class="sym">${SIGN_GLYPH[p[1]]}${VS}</i><span><b>${esc(p[1])} ${p[0]==='ASC'?'rising':p[0]==='Sun'?'Sun':'Moon'}</b><small>${w}</small></span>`)}</li>`).join('')}${mp ? `<li>${linkTo('p:phase', `<i>${moonIcon(mp)}</i><span><b>${phaseName(mp)}${/Moon/.test(mp)?'':' Moon'}</b><small>the light that night</small></span>`)}</li>` : ''}</ul>`; }
+  const n = it.id.slice(2);
+  if (it.id==='p:phase') return `<h2>${phaseName(it.v)}</h2>${P('Your Moon phase', 'where')}${P(PM.phase[it.v]||'', 'lead')}${P('This is close to how the Moon looked in the sky when you were born.')}`;
+  if (it.p){ const p = it.p, h = houseOf(c,p), as = aspectsOf(c).filter(a => a.a===n || a.b===n).sort((a,b) => a.off-b.off).slice(0,5);
+    return `<h2>${n==='ASC' ? `${esc(p[1])} rising` : `${n==='MC' ? 'Midheaven' : esc(n)} in ${esc(p[1])}`}</h2>${P([hasTime(c)?dms(p):'', h && n!=='ASC' && n!=='MC' ? ORD(h)+' house' : '', p[4] ? 'retrograde' : ''].filter(Boolean).join(', '), 'where')}${P(PM.body[n]||'', 'lead')}${P(PM.sign[p[1]])}${h && n!=='ASC' && n!=='MC' ? P(`It lives in your ${ORD(h)} house: ${PM.house[h-1]}.`) : ''}${p[4] && RETRO[n] && !/Node/.test(n) ? P('It was retrograde when you were born, so this energy turns inward first.') : ''}
+     ${as.length ? `<h3>In conversation with</h3><ul class="pm-asp">${as.map(a => { const o = a.a===n ? a.b : a.a; return `<li>${linkTo('b:'+o, `<i class="sym" style="color:${AS_COL[a.n]}">${BODY_GLYPH[o]}${VS}</i><span><b>${esc(o)}</b><small>${a.n}, ${PM.aspect[a.n]}</small></span>`)}</li>`; }).join('')}</ul>` : ''}`; }
+  const here = f => { const l = chartBodies(c).filter(f); return l.length ? `<h3>Who lives here</h3><ul class="pm-asp">${l.map(p => `<li>${linkTo('b:'+p[0], `<i class="sym">${BODY_GLYPH[p[0]]}${BODY_GLYPH[p[0]].length<2?VS:''}</i><span><b>${p[0]==='ASC'?'Rising':p[0]==='MC'?'Midheaven':esc(p[0])}</b></span>`)}</li>`).join('')}</ul>` : P('No planets here. It still belongs to you, just more quietly.', 'where'); };
+  if (it.id[0]==='s') return `<h2>${n}</h2>${P(ELEMENT[n][0].toUpperCase()+ELEMENT[n].slice(1)+' sign', 'where')}${P(PM.signOf[n], 'lead')}${here(p => p[1]===n)}`;
+  const x = houseInfo(c, +n), row = p => `<li>${linkTo('b:'+p[0], `<i class="sym">${BODY_GLYPH[p[0]]}${BODY_GLYPH[p[0]].length<2?VS:''}</i><span><b>${esc(p[0])} in ${esc(p[1])}</b><small>${HOUSE_BODY[p[0]][0].toUpperCase()+HOUSE_BODY[p[0]].slice(1)}</small></span>`)}</li>`;
+  return `<h2>Your ${ORD(+n)} house</h2>${x ? P(`${x.sign} at the door`, 'where') : ''}${P(`This part of your life is about ${PM.house[n-1].replace(/^you, your/,'who you are, your')}.`, 'lead')}${x ? P(`With ${x.sign} here, you come at it ${HOUSE_SIGN[x.sign]}.`) : ''}
+    ${x && x.bodies.length ? `<h3>${x.bodies.length > 1 ? 'Who lives here' : 'Living here'}</h3><ul class="pm-asp">${x.bodies.map(row).join('')}</ul>` : x && x.ruler ? `${P(`No planets live here, so this part of life tends to run quietly. Its ruler is ${x.ruler.body}, over in your ${ORD(x.ruler.house)} house, and that is where the story continues.`)}<ul class="pm-asp"><li>${linkTo('b:'+x.ruler.body, `<i class="sym">${BODY_GLYPH[x.ruler.body]}${VS}</i><span><b>Go to ${x.ruler.body}</b><small>${x.ruler.sign}, ${ORD(x.ruler.house)} house</small></span>`)}</li></ul>` : ''}`;
+}
+const giftLink = i => `<li>${linkTo(i.id, `<i class="dot on gift"></i><span><b>${esc(i.name)}</b>${i.gift.imp ? '<small>Most important</small>' : ''}</span>`)}</li>`;
+function readHD(it){
+  const h = c.hd||{}; if (!it) it = S.view.items[0]; if (!it) return '<h2>No Human Design yet</h2>'; const k = it.id[0], n = it.id.slice(2), gl = S.view.items.filter(i => i.grp==='Gifts');
+  if (k==='c'){ const t = PM.center[n], g = gl.filter(x => x.gift.n && x.cen===n); return `<h2>${it.name}</h2>${P(it.on ? 'Defined in you' : 'Open in you', 'where')}${P(t[it.on?1:2], 'lead')}${P(t[0]+'.')}${g.length ? `<h3>Your gifts here</h3><ul class="pm-asp">${g.map(giftLink).join('')}</ul>` : ''}`; }
+  if (k==='g'){ const x = it.gift; return `<h2>${esc(x.name)}</h2>${P(`${x.imp ? 'Your most important gift' : 'One of your gifts'}${x.n ? `, number ${x.n}` : ''}`, 'where')}${P(PM.gift[x.n] || 'One of the gifts you were born with.', 'lead')}${x.n ? P(`It lives in your ${it.cen==='G' ? 'G center' : it.cen+' center'}, the place of ${PM.center[it.cen][0].toLowerCase()}.`) : ''}${gl.length > 1 ? `<h3>Your other gifts</h3><ul class="pm-asp">${gl.filter(q => q!==it).slice(0,6).map(giftLink).join('')}</ul>` : ''}`; }
+  if (k==='n'){ const [a,b] = n.split('-'); return `<h2>${esc(CHANNEL[n][0].replace(/^The /,'The '))}</h2>${P(`Channel ${n}`, 'where')}${P(PM.channel[n], 'lead')}${P(`It joins your ${centerOfGate(a)} and ${centerOfGate(b)} centers.`)}`; }
+  const v = it.v; if (n==='profile'){ const l = String(v).match(/\d/g)||[]; return `<h2>${esc(v)} profile</h2>${P('How you move through life', 'where')}${P(`You are ${PM.line[l[0]]}.`, 'lead')}${P(`Underneath, you are ${PM.line[l[1]]}.`)}`; }
+  if (n==='cross') { return `<h2>${esc(String(v).replace(/\s*\(.*\)/,''))}</h2>${P('Your life theme', 'where')}${P(/^Left/.test(v) ? 'Your purpose unfolds through the people you meet and change.' : /^Right/.test(v) ? 'Your purpose unfolds through your own path, one experience at a time.' : 'You walk a steady, particular path that is yours alone.', 'lead')}`; }
+  const d = n==='type' ? [v, 'Your energy type', PM.type[v]] : n==='strategy' ? [v, 'How life works best for you', PM.strategy[h.type]] : n==='authority' ? [v+' authority', 'How you make good decisions', PM.authority[v]] : [v+(/split|single/i.test(v)?' definition':''), 'How your energy connects', PM.definition[v]];
+  return `<h2>${esc(d[0])}</h2>${P(d[1], 'where')}${P(d[2]||'', 'lead')}${n==='type' && h.signature ? `<dl class="pm-pair"><div><dt>When you are on track</dt><dd>${esc(h.signature)}</dd></div><div><dt>When you are off track</dt><dd>${esc(h.notSelf||'')}</dd></div></dl>` : ''}`;
+}
+function readNum(it){
+  it ||= S.view.items[0]; if (!it) return '<h2>No numbers yet</h2>'; const v = it.v, t = PM.num[v] || PM.num[reduce(v)] || ['',''], k = it.key, nm = /Married/.test(k) ? c.marriedName : c.name, date = c.birth && c.birth.date; let tiles = '';
+  if (/lifePath|birthDay|personalYear/.test(k) && date){ const [y,m,d] = date.split('-').map(Number), use = k==='lifePath' ? [m,d,y] : k==='birthDay' ? [d] : [m,d,TODAY.getFullYear()]; tiles = `<h3>From</h3><div class="pm-let">${[...(k==='birthDay' ? fmtDate(date,{day:'numeric'}) : `${use[0]}.${use[1]}.${use[2]}`)].map(x => x==='.' ? '<em></em>' : `<span class="on"><b>${x}</b></span>`).join('')}</div>`; }
+  else if (nm){ const on = ch => LETTER(ch) && (/expression/.test(k) || (/soul/.test(k) ? isVowel(ch) : !isVowel(ch))); tiles = `<h3>From</h3>${nm.split(' ').map(w => `<div class="pm-let">${[...w].map(ch => `<span class="${on(ch)?'on':''}"><b>${esc(ch)}</b><small>${LETTER(ch)||''}</small></span>`).join('')}</div>`).join('')}`; }
+  return `<h2>${v}, ${t[0].replace(/^The /,'the ')}</h2>${P(NUM_LABEL[k][0], 'where')}${P(t[1], 'lead')}${P(PM.numKey[k])}${tiles}`;
+}
+const READ = {chart:readChart, hd:readHD, num:readNum}, BUILD = {chart:buildChart, hd:buildHD, num:buildNum}, LABEL = {chart:'Chart', hd:'Human Design', num:'Numerology'};
+const HINT = {chart:'Move over a planet, house or sign. Click to bring it closer. Drag to turn the sky.', hd:'Move over a gift, a center or a glowing channel. Click to stay on it. Drag to turn.', num:'Move over a number to change the pattern. Drag to turn.'};
+
+// ---------- stage ----------
+function makeStage(cv){
+  const renderer = new T.WebGLRenderer({canvas:cv, antialias:false, powerPreference:'high-performance'}); renderer.outputColorSpace = T.LinearSRGBColorSpace; renderer.autoClear = true;
+  const scene = new T.Scene(), cam = new T.PerspectiveCamera(34, 1, .1, 200), root = new T.Group(); scene.add(root);
+  const sky = buildSky(scene, renderer), o = {type:T.HalfFloatType}, main = new T.WebGLRenderTarget(4, 4, {...o, samples:4}), b1 = new T.WebGLRenderTarget(4, 4, o), b2 = new T.WebGLRenderTarget(4, 4, o);
+  const FV = {vs:'varying vec2 vUv;void main(){vUv=uv;gl_Position=vec4(position.xy,0.,1.);}'}, qs = new T.Scene(), qc = new T.Camera(), quad = new T.Mesh(new T.PlaneGeometry(2,2)); quad.frustumCulled = false; qs.add(quad);
+  const bright = shader('varying vec2 vUv;uniform sampler2D m;void main(){vec3 c=min(texture2D(m,vUv).rgb,vec3(6.));float l=max(c.r,max(c.g,c.b));gl_FragColor=vec4(c*smoothstep(.32,1.1,l),1.);}', {m:main.texture}, FV);
+  const blur = shader('varying vec2 vUv;uniform sampler2D m;uniform vec2 d;void main(){vec3 c=vec3(0.);float s=0.;for(int i=-7;i<=7;i++){float w=exp(-float(i*i)/18.);c+=texture2D(m,vUv+d*float(i)).rgb*w;s+=w;}gl_FragColor=vec4(c/s,1.);}', {m:null, d:new T.Vector2()}, FV);
+  const comp = shader('varying vec2 vUv;uniform sampler2D m,b;uniform float t;void main(){vec3 c=texture2D(m,vUv).rgb+texture2D(b,vUv).rgb*.75;vec2 q=vUv-.5;c*=1.-dot(q,q)*.75;c=1.-exp(-c*1.35);c=mix(c*12.92,1.055*pow(max(c,vec3(1e-5)),vec3(1./2.4))-.055,step(.0031308,c));c+=(fract(sin(dot(gl_FragCoord.xy+t,vec2(12.9,78.2)))*43758.5)-.5)/170.;gl_FragColor=vec4(c,1.);}', {m:main.texture, b:b1.texture, t:0}, FV);
+  const pass = (mat, rt) => { quad.material = mat; renderer.setRenderTarget(rt); renderer.render(qs, qc); };
+  const s = { renderer, scene, cam, root, sky, t:0, pr:Math.min(devicePixelRatio||1, 2), views:{}, view:null, old:null, hover:null, lock:null, mx:0, my:0, yaw:0, pit:0, spin:0, spinTo:null, flat:0, flatOn:false, paused:NOMOVE, near:0, look:v3(0,0), slow:0,
+    size(){ const w = cv.clientWidth, h = cv.clientHeight; if (!w || !h) return; s.w = w; s.h = h; renderer.setPixelRatio(s.pr); renderer.setSize(w, h, false); const W = Math.round(w*s.pr), H = Math.round(h*s.pr); main.setSize(W, H); b1.setSize(W>>2, H>>2); b2.setSize(W>>2, H>>2); cam.aspect = w/h; s.rect(); },
+    rect(){ const a = el.querySelector('.pm-free').getBoundingClientRect(), e = el.getBoundingClientRect(); s.free = {x:a.left-e.left, y:a.top-e.top, w:a.width, h:a.height}; const f = s.free; cam.setViewOffset(s.w, s.h, s.w/2 - (f.x+f.w/2), s.h/2 - (f.y+f.h/2), s.w, s.h); cam.updateProjectionMatrix(); },
+    dist(fit){ const f = s.free, k = Math.tan(cam.fov*Math.PI/360); return Math.max(fit/k*s.h/f.h, fit/k*s.h/f.w); },
+    draw(){ renderer.setRenderTarget(main); renderer.render(scene, cam); pass(bright, b1); const bw = b1.width, bh = b1.height; for (const k of [1, 2.6]){ blur.uniforms.m.value = b1.texture; blur.uniforms.d.value.set(k/bw, 0); pass(blur, b2); blur.uniforms.m.value = b2.texture; blur.uniforms.d.value.set(0, k/bh); pass(blur, b1); } comp.uniforms.t.value = s.t%7; pass(comp, null); } };
+  return s;
+}
+const tmp = {};
+function project(o, obj){ const v = tmp.v ||= new T.Vector3(); if (o.isVector3) v.copy(o).applyMatrix4(obj.matrixWorld); else o.getWorldPosition(v); v.project(S.cam); return [(v.x*.5+.5)*S.w, (-v.y*.5+.5)*S.h, v.z]; }
+function pick(x, y){ let best = null, bd = 1; const big = matchMedia('(pointer:coarse)').matches ? 1.35 : 1, k = clamp(Math.min(S.free.w, S.free.h)/640, .55, 1.5)*big; for (const i of S.view.items){ if (!i.pts) continue; for (const p of i.pts()){ const [px, py, z] = project(p, i.obj), d = Math.hypot(px-x, py-y)/(i.r*k) + z*.02; if (d < bd){ bd = d; best = i; } } } if (!best && S.view.houseAt){ // anywhere inside a house counts as that house
+    const W = S.view.W, m = (tmp.m ||= new T.Matrix4()).copy(W.matrixWorld).invert(), a = v3(x/S.w*2-1, 1-y/S.h*2, 0).unproject(S.cam), b = v3(x/S.w*2-1, 1-y/S.h*2, .9).unproject(S.cam); a.applyMatrix4(m); b.applyMatrix4(m); const u = a.z/(a.z-b.z); if (u > 0) best = S.view.houseAt(a.x + (b.x-a.x)*u, a.y + (b.y-a.y)*u) || null; } return best; }
+
+function frame(dt){
+  const s = S, V = s.view; s.t += s.paused ? dt*.12 : dt; const t = s.t, f = s.hover || s.lock || s.ghost || null;
+  V.grow = Math.min(1.6, (V.grow||0) + dt*(NOMOVE ? 9 : .42)); V.anim.forEach(a => a(V.grow)); 
+  if (s.old){ s.old.out += dt*2; const k = ease(s.old.out); s.old.G.position.z = k*9; s.old.G.scale.setScalar(1 + k*.8); s.old.anim.forEach(a => a(1.1*(1-s.old.out))); if (s.old.out >= 1 || NOMOVE){ s.root.remove(s.old.G); s.old.G.position.z = 0; s.old.G.scale.setScalar(1); s.old = null; } }
+  const still = s.paused || s.hover || s.lock || s.drag, sm = k => 1 - Math.exp(-dt*k); s.rate = (s.rate ?? 1) + ((still ? 0 : 1) - (s.rate ?? 1))*sm(4);
+  s.flat += ((s.flatOn ? 1 : 0) - s.flat)*sm(3); s.near += ((s.lock && s.lock.pts && !s.flatOn ? 1 : 0) - s.near)*sm(2.4);
+  if (s.spinTo != null){ const d = Math.atan2(Math.sin(s.spinTo - s.spin), Math.cos(s.spinTo - s.spin)); s.spin += d*sm(2.4); if (Math.abs(d) < .002) s.spinTo = null; } else if (V.spinning && !s.flatOn) s.spin += dt*.045*s.rate;
+  s.sx = (s.sx||0) + (s.mx - (s.sx||0))*sm(3); s.sy = (s.sy||0) + (s.my - (s.sy||0))*sm(3); const A = 1 - s.flat, sway = s.paused ? 0 : 1; s.sw = (s.sw ?? 0) + (sway - (s.sw ?? 0))*sm(1.5);
+  const tilt = (V.tilt + s.pit + Math.sin(t*.21)*.07*s.sw - s.sy*.14)*A;
+  if (V.key==='chart'){ V.W.rotation.z = s.spin; V.G.rotation.set(tilt, (s.sx*.2 + Math.sin(t*.16)*.05*s.sw)*A, 0); }
+  else V.G.rotation.set(tilt, (s.yaw + s.sx*.3 + Math.sin(t*.24)*(V.key==='hd'?.3:.16)*s.sw)*A, 0);
+  if (V.base) V.G.position.set(0, V.base.y, V.G.position.z);
+  V.update(t, dt, f, !!still); V.mats.forEach(m => m.uniforms.t && (m.uniforms.t.value = t)); V.G.updateMatrixWorld(true);
+  const want = tmp.w ||= new T.Vector3(); want.set(0,0,0); if (s.lock && s.lock.pts && !s.flatOn){ const p = s.lock.pts()[s.lock.pts().length>>1]; if (p.isVector3) want.copy(p).applyMatrix4(s.lock.obj.matrixWorld); else p.getWorldPosition(want); want.multiplyScalar(V.key==='num' ? .15 : .42); want.z *= .3; } s.look.lerp(want, sm(2.6));
+  const intro = NOMOVE ? 0 : 1 - ease((V.grow)*.9), D = s.dist(V.fit)*(1 - s.near*(V.key==='num' ? .06 : V.key==='hd' ? .12 : .2))*(1 + intro*.5)*(s.zoom||1); s.cam.position.set(s.look.x, s.look.y, D); s.cam.lookAt(s.look.x, s.look.y, 0);
+  s.sky.g.rotation.set(s.sy*.05 - s.pit*.15, t*.006 + s.sx*.07 + s.spin*.1 + s.yaw*.2, 0); s.sky.motes.rotation.y = t*.02; [s.sky.stars, s.sky.motes].forEach(p => { p.material.uniforms.t.value = t; }); s.sky.mat.uniforms.tint.value.lerp(tmp.c.setRGB(...V.tint), sm(2));
+  const px = s.pr*s.h/900*1.9; s.scene.traverse(o => { if (o.isPoints) o.material.uniforms.px.value = px; });
+  s.scene.updateMatrixWorld(); s.cam.updateMatrixWorld(); s.cam.matrixWorldInverse.copy(s.cam.matrixWorld).invert(); tag(f); s.draw();
+}
+function tag(f){ const tg = el.querySelector('.pm-tag'); if (!f || !f.pts || V_NOTAG[S.view.key]){ tg.hidden = true; return; } const ps = f.pts(), [x, y] = project(ps[ps.length>>1], f.obj), t = f.p ? `${f.name}<small>${dms(f.p)} ${f.p[1]}</small>` : esc(f.name); tg.hidden = false; if (tg.dataset.k !== f.id){ tg.dataset.k = f.id; tg.innerHTML = t; } tg.style.transform = `translate(${x.toFixed(1)}px,${(y + 26*clamp(S.free.h/640,.6,1.5)).toFixed(1)}px) translateX(-50%)`; }
+const V_NOTAG = {num:1};
+
+function loop(now){ if (!S || !S.on) return; S.raf = requestAnimationFrame(loop); const dt = Math.min(.05, (now - (S.last||now))/1000); const raw = now - (S.last||now); S.last = now;
+  if (S.moved){ S.moved = false; if (!S.drag) hoverAt(S.px, S.py); } frame(dt);
+  if (raw > 0 && raw < 400 && S.t > 1){ S.avg = (S.avg||16)*.95 + raw*.05; if (++S.slow > 50){ S.slow = 0; if (S.avg > 26 && S.pr > .8){ S.pr = Math.max(.75, S.pr*.78); S.size(); } } } }
+
+// ---------- behaviour ----------
+function show(key){
+  if (S.view && S.view.key===key) return; const v = S.views[key] ||= BUILD[key](c); if (S.old){ S.root.remove(S.old.G); S.old = null; } if (S.view){ S.old = S.view; S.old.out = 0; }
+  v.grow = 0; v.G.position.z = 0; v.G.scale.setScalar(1); S.root.add(v.G); S.view = v; Object.assign(S, {hover:null, lock:null, ghost:null, spinTo:null, yaw:0, pit:0, near:S.near, idx:-1}); if (key==='chart') S.spin = -.5;
+  el.querySelectorAll('[data-pmview]').forEach(b => b.setAttribute('aria-selected', b.dataset.pmview===key)); el.dataset.view = key; el.querySelector('.pm-hint').textContent = matchMedia('(pointer:coarse)').matches ? HINT[key].replace(/Move over/g,'Tap').replace(/ Click to [^.]*\./,'') : HINT[key];
+  S.grp = null; group(v.list[0]?.grp);
+  read(null);
+}
+// the side list shows one group at a time: Placements, Houses, Signs and so on
+const GROUPS = {chart:['Placements','Houses','Signs'], hd:['Design','Gifts','Centers','Channels'], num:[]};
+function group(g){
+  const v = S.view, key = v.key, box = el.querySelector('.pm-groups'), has = GROUPS[key].filter(x => v.list.some(i => i.grp===x)); if (S.grp===g && g) return; S.grp = g;
+  box.innerHTML = has.length > 1 ? has.map(x => `<button type="button" data-grp="${x}" aria-pressed="${x===g}">${x}</button>`).join('') : ''; box.hidden = has.length < 2;
+  el.querySelector('.pm-list').innerHTML = v.list.filter(i => !has.length || i.grp===g).map(i => `<button type="button" data-go="${esc(i.id)}">${i.id==='p:phase' ? `<i>${moonIcon(i.v)}</i>` : i.num ? `<i class="n">${i.num}</i>` : i.g ? `<i class="sym">${esc(i.g)}</i>` : key==='num' ? `<i class="n">${i.v}</i>` : i.gift ? `<i class="dot on gift ${i.gift.imp?'imp':''}"></i>` : i.id[0]==='c' ? `<i class="dot ${i.on?'on':''}" style="--c:${CCOL[i.id.slice(2)]}"></i>` : ''}<span><b>${esc(i.name)}</b><small>${esc(i.p ? `${i.p[1]} ${hasTime(c)&&hasDeg(i.p) ? i.p[2]+'\u00b0' : ''}${i.p[4] ? ' \u211e' : ''}` : key==='num' ? (PM.num[i.v]||PM.num[reduce(i.v)]||[''])[0] : i.sub||'')}</small></span></button>`).join('');
+  el.querySelector('.pm-list').scrollTo(0,0);
+}
+let readKey = '';
+function read(it){ const k = S.view.key + (it ? it.id : ''); if (k===readKey) return; readKey = k; const r = el.querySelector('.pm-read'), n = document.createElement('div'); n.innerHTML = READ[S.view.key](it); r.replaceChildren(n); r.scrollTop = 0; mark(it); }
+function mark(it){ el.querySelectorAll('.pm-list [data-go]').forEach(b => { const on = !!it && b.dataset.go===it.id; b.classList.toggle('on', on); if (on && !b.matches(':hover')){ const L = b.parentElement, a = b.getBoundingClientRect(), p = L.getBoundingClientRect(); if (a.top < p.top || a.bottom > p.bottom || a.left < p.left || a.right > p.right) L.scrollBy({top:a.top < p.top || a.bottom > p.bottom ? a.top - p.top - p.height/2 : 0, left:a.left - p.left - p.width/2 + a.width/2, behavior:NOMOVE?'auto':'smooth'}); } }); }
+const find = id => S.view.items.find(i => i.id===id);
+function hover(it){ if (S.hover===it) return; S.hover = it; el.querySelector('.pm-cv').style.cursor = it ? 'pointer' : ''; if (it) read(it); else if (S.lock) read(S.lock); }
+let dwell; function hoverAt(x, y){ const it = pick(x, y); if (it===S.pend) return; S.pend = it; clearTimeout(dwell); dwell = setTimeout(() => S && hover(it), it ? 60 : 160); }
+function lock(it){ S.lock = it; S.hover = null; S.pend = null; S.ghost = null; if (!it){ S.idx = -1; read(null); return; } S.idx = S.view.items.indexOf(it); if (it.grp) group(it.grp); read(it); if (S.view.key==='chart' && it.pts && it.id!=='p:phase' && !S.flatOn){ const o = it.pts()[0]; S.spinTo = -Math.PI/2 - Math.atan2(o.position.y, o.position.x); } }
+function step(d){ const l = S.view.list; if (!l.length) return; let i = l.indexOf(S.lock); i = i < 0 ? (d > 0 ? 0 : l.length-1) : (i+d+l.length)%l.length; lock(l[i]); }
+function setPause(v){ S.paused = v; const b = el.querySelector('[data-pm=pause]'); b.setAttribute('aria-pressed', v); b.querySelector('span').textContent = v ? 'Play' : 'Pause'; b.querySelector('svg').innerHTML = v ? '<path d="M8 5.5v13l10-6.5z"/>' : '<path d="M9 6v12M15 6v12"/>'; }
+function setFlat(v){ S.flatOn = v; if (v){ S.spinTo = 0; S.pit = S.yaw = 0; } el.querySelector('[data-pm=flat]').setAttribute('aria-pressed', v); }
+const ic = d => `<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+const full = () => document.fullscreenElement ? document.exitFullscreen() : (el.requestFullscreen ? el.requestFullscreen() : Promise.reject());
+
+function shell(){
+  const m = SETTINGS.modules, tabs = [m.astrology && c.placements.some(p => SIGNS.includes(p[1])) && 'chart', m.humanDesign && c.hd && (c.hd.type || (c.hd.gifts||[]).length) && 'hd', m.numerology && Object.values(numerology(c)).some(v => v != null) && 'num'].filter(Boolean), b = c.birth||{};
+  const d = document.createElement('div'); d.className = 'pm'; d.setAttribute('role','dialog'); d.setAttribute('aria-modal','true'); d.setAttribute('aria-label', `Presentation Mode for ${displayName(c)}`);
+  const born = [b.date && fmtDate(b.date,{month:'long',day:'numeric',year:'numeric'}), b.time && fmtTime(b.time), b.place].filter(Boolean).join(', ');
+  d.innerHTML = `<canvas class="pm-cv" aria-hidden="true"></canvas><div class="pm-shade"></div><div class="pm-tag" hidden></div>
+   <header class="pm-top"><p class="pm-name">${esc(displayName(c))}</p><div class="pm-tabs" role="tablist">${tabs.map(t => `<button type="button" role="tab" data-pmview="${t}">${LABEL[t]}</button>`).join('')}</div><button type="button" class="pm-x" data-pm="close" aria-label="Leave Presentation Mode">${ic('<path d="M6 6l12 12M18 6 6 18"/>')}<span>Leave</span></button></header>
+   <div class="pm-side"><div class="pm-groups" role="group" aria-label="What to list"></div><nav class="pm-list" aria-label="Details to explore"></nav></div><div class="pm-free"></div><section class="pm-read" aria-live="polite"></section>
+   <footer class="pm-bar"><p class="pm-hint"></p><div><button type="button" data-pm="prev" aria-label="Previous">${ic('<path d="M15 5l-7 7 7 7"/>')}</button><button type="button" data-pm="next" aria-label="Next">${ic('<path d="M9 5l7 7-7 7"/>')}</button><button type="button" data-pm="pause" aria-pressed="false">${ic('')}<span></span></button><button type="button" data-pm="flat" aria-pressed="false">${ic('<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="3"/>')}<span>Face on</span></button><button type="button" data-pm="full" ${document.fullscreenEnabled ? '' : 'hidden'}>${ic('<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>')}<span>Full screen</span></button></div></footer>
+   <div class="pm-title"><h1>${esc(displayName(c))}</h1><p>${esc(born)}</p></div>`;
+  return [d, tabs];
+}
+function bind(){
+  const cv = el.querySelector('.pm-cv'); let down = null;
+  el.addEventListener('click', e => { e.stopPropagation(); const b = e.target.closest('button'); if (!b) return; if (b.dataset.pmview) return show(b.dataset.pmview); if (b.dataset.grp){ group(b.dataset.grp); el.querySelector(`[data-grp="${b.dataset.grp}"]`)?.focus(); return; } if (b.dataset.go){ const it = find(b.dataset.go); return lock(it===S.lock && b.closest('.pm-list') ? null : it); }
+    ({close, prev:() => step(-1), next:() => step(1), pause:() => setPause(!S.paused), flat:() => setFlat(!S.flatOn), full:() => full()?.catch?.(() => { el.querySelector('.pm-hint').textContent = 'Your browser blocked full screen here. The window view still works.'; })})[b.dataset.pm]?.(); });
+  el.querySelector('.pm-list').addEventListener('pointerover', e => { const b = e.target.closest('[data-go]'); if (b && e.pointerType==='mouse') hover(find(b.dataset.go)); });
+  el.querySelector('.pm-list').addEventListener('pointerleave', () => hover(null));
+  const xy = e => { const r = cv.getBoundingClientRect(); S.px = e.clientX - r.left; S.py = e.clientY - r.top; };
+  cv.addEventListener('pointerdown', e => { xy(e); down = {x:S.px, y:S.py, far:false}; cv.setPointerCapture(e.pointerId); });
+  cv.addEventListener('pointermove', e => { const ox = S.px, oy = S.py; xy(e); if (e.pointerType==='mouse'){ S.mx = S.px/S.w*2-1; S.my = S.py/S.h*2-1; } if (down){ if (Math.hypot(S.px-down.x, S.py-down.y) > 6) down.far = S.drag = true; if (down.far){ const dx = (S.px-ox)/S.w, dy = (S.py-oy)/S.h; S.spinTo = null; if (S.flatOn) setFlat(false); if (S.view.key==='chart') S.spin += dx*3.4*(S.py > S.free.y+S.free.h/2 ? 1 : -1); else S.yaw += dx*4; S.pit = clamp(S.pit + dy*2.2, -.7, .9); } } else S.moved = e.pointerType==='mouse'; });
+  const up = e => { if (down && !down.far && e.type==='pointerup'){ const it = pick(S.px, S.py); lock(it && it!==S.lock ? it : null); } down = null; S.drag = false; }; cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up);
+  cv.addEventListener('pointerleave', () => { S.mx = S.my = 0; S.pend = null; clearTimeout(dwell); hover(null); });
+  cv.addEventListener('wheel', e => { e.preventDefault(); S.zoom = clamp((S.zoom||1)*(1 + e.deltaY*.0012), .55, 1.35); }, {passive:false});
+}
+function onKey(e){ if (!el) return; const k = e.key; if (k==='Escape'){ e.stopPropagation(); return close(); } if (k==='Tab'){ const f = [...el.querySelectorAll('button')].filter(b => b.offsetParent), i = f.indexOf(document.activeElement); if (e.shiftKey ? i <= 0 : i===f.length-1){ e.preventDefault(); f[e.shiftKey ? f.length-1 : 0].focus(); } return; } if (!S || e.metaKey || e.ctrlKey || e.altKey) return; const btn = document.activeElement?.matches?.('.pm button');
+  if (k==='ArrowRight' || k==='ArrowDown' || k==='PageDown') step(1); else if (k==='ArrowLeft' || k==='ArrowUp' || k==='PageUp') step(-1); else if (k===' ' && !btn) setPause(!S.paused); else if (k==='f') full()?.catch?.(() => {}); else if ('123'.includes(k)) el.querySelectorAll('[data-pmview]')[k-1]?.click(); else return; e.preventDefault(); }
+
+let ro, back, origin;
+async function open(client, from){
+  if (el) return; c = client; back = document.activeElement; const [d, tabs] = shell(); el = d;
+  const r = from ? from.getBoundingClientRect() : {left:innerWidth/2, top:innerHeight/2, width:0, height:0}; origin = `${r.left + r.width/2}px ${r.top + r.height/2}px`; const start = Math.min(r.width, r.height)/2;
+  document.body.appendChild(d); document.documentElement.classList.add('pm-open'); document.querySelectorAll('.app').forEach(a => a.inert = true); addEventListener('keydown', onKey, true); d.querySelector('[data-pm=close]').addEventListener('click', () => { if (!S) close(); });
+  if (!NOMOVE && d.animate){ d.animate([{clipPath:`circle(${start*.05}px at ${origin})`},{clipPath:`circle(${start}px at ${origin})`, offset:.35, easing:'cubic-bezier(.7,0,.2,1)'},{clipPath:`circle(${Math.hypot(innerWidth,innerHeight)}px at ${origin})`}], {duration:1500, easing:'cubic-bezier(.2,.8,.2,1)'}); }
+  d.querySelector('[data-pm=close]').focus({preventScroll:true});
+  if (!tabs.length){ d.classList.add('pm-fail'); d.querySelector('.pm-title p').textContent = 'Add a chart, Human Design or numbers first, and they will appear here.'; return; }
+  try { await loadThree(); T = window.THREE; tmp.c = new T.Color(); if (el !== d) return; S = makeStage(d.querySelector('.pm-cv')); }
+  catch (e){ console.error(e); S = null; d.classList.add('pm-fail'); d.querySelector('.pm-title p').textContent = e.message==='offline' ? 'The 3D view could not load. Check the internet connection and try again.' : 'This browser cannot show the 3D view. Turn on graphics acceleration, or try another browser.'; return; }
+  readKey = ''; bind(); setPause(NOMOVE); S.size(); show(tabs[0]); S.size(); S.on = true; ro = new ResizeObserver(() => S && S.size()); ro.observe(d); d.classList.add('pm-ready'); if (!Present.manual) S.raf = requestAnimationFrame(loop);
+}
+function close(){
+  if (!el) return; const d = el; removeEventListener('keydown', onKey, true); ro?.disconnect(); clearTimeout(dwell); if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+  document.documentElement.classList.remove('pm-open'); document.querySelectorAll('.app').forEach(a => a.inert = false);
+  const s = S, done = () => { if (s){ s.on = false; cancelAnimationFrame(s.raf); s.scene.traverse(o => { o.geometry?.dispose?.(); o.material?.dispose?.(); }); Object.values(texCache).forEach(t => t.dispose()); Object.keys(texCache).forEach(k => delete texCache[k]); glowTex = null; s.renderer.dispose(); s.renderer.forceContextLoss(); if (S===s) S = null; } d.remove(); if (el===d) el = null; back?.focus?.({preventScroll:true}); };
+  if (NOMOVE || !d.animate) done(); else { d.style.pointerEvents = 'none'; d.animate([{clipPath:`circle(${Math.hypot(innerWidth,innerHeight)}px at ${origin})`},{clipPath:`circle(0px at ${origin})`}], {duration:650, easing:'cubic-bezier(.6,0,.3,1)', fill:'forwards'}).onfinish = done; }
+}
+return {open, close, get stage(){ return S; }, frame:dt => frame(dt), lock:id => lock(find(id)), hover:id => hover(id ? find(id) : null), show:k => show(k), manual:false};
+})();
+
 // In Session: the app shell, pages and editors
 Object.assign(ICON, {
   home:'<path d="M4 11 12 4l8 7"/><path d="M6 10v10h12V10"/><path d="M10 20v-5h4v5"/>',
@@ -2082,13 +2703,14 @@ Object.assign(ICON, {
   log:'<path d="M7 4h10a2 2 0 0 1 2 2v14H7a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/><path d="M9 9h6M9 13h6M9 17h3"/>',
   swap:'<path d="M4 8h13l-3.5-3.5M20 16H7l3.5 3.5"/>',
   panel:'<rect x="3.5" y="4.5" width="17" height="15" rx="2"/><path d="M9 4.5v15"/>',
+  spark:'<path d="M12 3.5c.6 4.7 3.3 7.6 8.5 8.5-5.2.9-7.9 3.8-8.5 8.5-.6-4.7-3.3-7.6-8.5-8.5 5.2-.9 7.9-3.8 8.5-8.5z"/>',
   clock:'<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>'
 });
 {
 // Clients deleted in this browser stay deleted, sample ones included
 (() => { const gone = LS.get('deleted', []); if (!gone.length) return; for (let i = CLIENTS.length-1; i >= 0; i--) if (gone.includes(CLIENTS[i].id)) CLIENTS.splice(i,1); for (let i = SESSIONS.length-1; i >= 0; i--) if (gone.includes(SESSIONS[i].c)) SESSIONS.splice(i,1); })();
 const $ = id => document.getElementById(id);
-const V = { collapsed: LS.get('railCollapsed', false), tab:'Sessions', body:'Sun', cq:'', sq:'', view: LS.get('clientView','cards'), edit:null, y:TODAY.getFullYear(), m:TODAY.getMonth(), from:'#sessions' };
+const V = { collapsed: LS.get('railCollapsed', false), tab:'Chart', body:'Sun', cq:'', sq:'', view: LS.get('clientView','cards'), edit:null, y:TODAY.getFullYear(), m:TODAY.getMonth(), from:'#sessions' };
 const iso = d => `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
 const route = () => {
   const h = decodeURIComponent(location.hash.slice(1));
@@ -2130,6 +2752,18 @@ function rail(r){
 
 // ---------- Changelog ----------
 const CHANGELOG = [
+  {v:'v2.0', date:'2026-12-22', title:'Presentation Mode', items:[
+    'New Presentation Mode button beside Copy as text, for clients and family members. It opens a full-window, moving 3D view to share in person or on a call.',
+    'Chart: a turning zodiac wheel with planets, houses and signs to click, and the Moon phase at the center when one is saved.',
+    'Human Design: the nine centers and channels inside a figure of light, with the Gifts around it to click.',
+    'Numerology: a pattern of light that changes shape for each number, with the letters or dates behind it.',
+    'The regular chart now explains each house. Hover over or tap a house number on the wheel to see what it means for that person.'
+  ]},
+  {v:'v1.93', date:'2026-12-22', title:'Sessions filter and tab order', items:[
+    'Sessions: click a client\u2019s name in the list to open their profile.',
+    'Sessions: an All clients menu next to the search box limits the list and the search to one client.',
+    'Client pages open on Chart, with tabs in this order: Chart, Human Design, Numerology, Sessions, Family, Profile.'
+  ]},
   {v:'v1.92', date:'2026-12-22', title:'My Healing Practice', items:[
     'The app is now called My Healing Practice, with the version number beside the name in the menu. A name you set yourself in Settings is kept.',
     'The chart wheel draws house lines from the saved house cusps when all 12 are there, so it matches the house numbers in the placement table.'
@@ -2305,7 +2939,7 @@ function familyPage(cid, fid){
   const astro = SETTINGS.modules.astrology;
   return `<nav class="sp-crumbs"><a href="#client-${c.id}" data-famback>${icon('arrow','i sp-back')}${esc(displayName(c))}\u2019s family</a></nav>
   <div class="client ${astro?'':'noastro'}"><section class="c-left">
-   <div class="c-id">${avatarHTML(f,'av xl')}<div><h1>${esc(f.name||'New family member')}</h1><p>${esc(f.relation||'Family')} of ${esc(c.nick||displayName(c))}</p><p class="born">${bornLine(f)}</p>${f.isNew?'':`<button type="button" class="btn ghost sm copybtn" data-copytext="f:${c.id}~${f.id}">${icon('note')}Copy as text</button>`}</div></div>
+   <div class="c-id">${avatarHTML(f,'av xl')}<div><h1>${esc(f.name||'New family member')}</h1><p>${esc(f.relation||'Family')} of ${esc(c.nick||displayName(c))}</p><p class="born">${bornLine(f)}</p></div></div>${f.isNew?'':`<div class="c-actions"><button type="button" class="btn ghost sm copybtn" data-copytext="f:${c.id}~${f.id}">${icon('note')}Copy as text</button><button type="button" class="btn sm" data-present="f:${c.id}~${f.id}">${icon('spark')}Presentation Mode</button></div>`}
    ${astro?chartColumn(f):''}
   </section>
   <section class="c-right"><div class="ctabs" role="tablist">${tabs.map(t=>`<button role="tab" aria-selected="${t===V.ftab}" data-ftab="${t}">${t}</button>`).join('')}</div>
@@ -2370,7 +3004,7 @@ function comparePage(){
 }
 
 // ---------- Client page ----------
-function clientTabs(){ const m = SETTINGS.modules; return ['Sessions', m.astrology&&'Chart', m.humanDesign&&'Human Design', m.numerology&&'Numerology', 'Family', 'Profile'].filter(Boolean); }
+function clientTabs(){ const m = SETTINGS.modules; return [m.astrology&&'Chart', m.humanDesign&&'Human Design', m.numerology&&'Numerology', 'Sessions', 'Family', 'Profile'].filter(Boolean); }
 const bornLine = c => {
   const b = c.birth||{}; if (!b.date) return 'Birth details not added yet';
   return `Born ${fmtDate(b.date,{month:'short',day:'numeric',year:'numeric'})}${b.time?` at ${fmtTime(b.time)}`:b.timeUnknown?', <span class="warn">time unknown</span>':', <span class="warn">time not added</span>'}${b.place?` \u00b7 ${esc(b.place)}`:''}`;
@@ -2392,7 +3026,7 @@ function client(id){
   const astro = SETTINGS.modules.astrology;
   return `<nav class="sp-crumbs"><a href="#clients">${icon('arrow','i sp-back')}All clients</a></nav>
   <div class="client ${astro?'':'noastro'}"><section class="c-left">
-   <div class="c-id">${avatarHTML(c,'av xl')}<div><h1>${esc(displayName(c))}</h1><p>${esc(c.status)}${(c.services||[]).length?' \u00b7 '+esc(c.services.join(', ')):''}</p><p class="born">${bornLine(c)}</p><button type="button" class="btn ghost sm copybtn" data-copytext="c:${c.id}">${icon('note')}Copy as text</button></div></div>
+   <div class="c-id">${avatarHTML(c,'av xl')}<div><h1>${esc(displayName(c))}</h1><p>${esc(c.status)}${(c.services||[]).length?' \u00b7 '+esc(c.services.join(', ')):''}</p><p class="born">${bornLine(c)}</p></div></div><div class="c-actions"><button type="button" class="btn ghost sm copybtn" data-copytext="c:${c.id}">${icon('note')}Copy as text</button><button type="button" class="btn sm" data-present="c:${c.id}">${icon('spark')}Presentation Mode</button></div>
    ${astro?chartColumn(c):''}
   </section>
   <section class="c-right"><div class="ctabs" role="tablist">${tabs.map(t=>`<button role="tab" aria-selected="${t===V.tab}" data-tab="${t}">${t}</button>`).join('')}</div><div class="cpane">${pane(c)}</div></section></div>`;
@@ -2416,9 +3050,9 @@ function sessionCard(s){
 }
 function chartView(c){
   const e = elementCounts(c), t = hasTime(c);
-  return `<div class="panehead"><p class="mute">${t?(cuspLons(c)?'Houses from the saved cusps.':'Equal houses from the Ascendant.'):'Signs only until a birth time is added.'} Click a row or a planet on the wheel.</p>${editBtn('chart','Edit placements')}</div>
+  return `<div class="panehead"><p class="mute">${t?(cuspLons(c)?'Houses from the saved cusps.':'Equal houses from the Ascendant.'):'Signs only until a birth time is added.'} Click a row or a planet on the wheel.${t?' Hover over a house number to see what it means for them.':''}</p>${editBtn('chart','Edit placements')}</div>
    <div class="els">${Object.entries(e).map(([k,v])=>`<div class="el el-${k}" tabindex="0" data-tip="${esc(ELEMENT_MEANING[k]||k)}"><span>${k}</span><b>${v}</b></div>`).join('')}</div>
-   ${c.placements.length?`<table class="ptab"><thead><tr><th>Body</th><th>Sign</th><th>Degree</th><th>House</th></tr></thead><tbody>${chartBodies(c).map(p=>`<tr data-b="${esc(p[0])}" tabindex="0" class="${p[0]===V.body?'on':''}"><td>${tip(esc(p[0]), (BODY_MEANING[p[0]]?p[0]+': '+BODY_MEANING[p[0]]:p[0])+(p[0]==='South Node'?'. Filled in automatically, opposite the North Node.':''), 'tip quiet')}</td><td>${tip(`<span class="sym">${SIGN_GLYPH[p[1]]}${VS}</span> ${esc(p[1])}`, p[1]+': '+(SIGN_MEANING[p[1]]||''), 'tip quiet')}</td><td>${t&&hasDeg(p)?`${p[2]}\u00b0 ${String(p[3]||0).padStart(2,'0')}\u2032`:dash}${p[4]?'<span class="rx">\u211e</span>':''}</td><td>${houseOf(c,p)?tip(String(houseOf(c,p)), houseTip(houseOf(c,p)), 'tip quiet'):dash}</td></tr>`).join('')}</tbody></table>`:'<p class="mute">No placements yet.</p>'}`;
+   ${c.placements.length?`<table class="ptab"><thead><tr><th>Body</th><th>Sign</th><th>Degree</th><th>House</th></tr></thead><tbody>${chartBodies(c).map(p=>`<tr data-b="${esc(p[0])}" tabindex="0" class="${p[0]===V.body?'on':''}"><td>${tip(esc(p[0]), (BODY_MEANING[p[0]]?p[0]+': '+BODY_MEANING[p[0]]:p[0])+(p[0]==='South Node'?'. Filled in automatically, opposite the North Node.':''), 'tip quiet')}</td><td>${tip(`<span class="sym">${SIGN_GLYPH[p[1]]}${VS}</span> ${esc(p[1])}`, p[1]+': '+(SIGN_MEANING[p[1]]||''), 'tip quiet')}</td><td>${t&&hasDeg(p)?`${p[2]}\u00b0 ${String(p[3]||0).padStart(2,'0')}\u2032`:dash}${p[4]?'<span class="rx">\u211e</span>':''}</td><td>${houseOf(c,p)?tip(String(houseOf(c,p)), houseClientTip(c, houseOf(c,p)), 'tip quiet'):dash}</td></tr>`).join('')}</tbody></table>`:'<p class="mute">No placements yet.</p>'}`;
 }
 function chartForm(c){
   const b = c.birth||{}, t = !!b.time;
@@ -2546,10 +3180,10 @@ function saveForm(form, c){
 // ---------- Sessions ----------
 function sessions(){
   const q = V.sq.toLowerCase();
-  const all = [...SESSIONS].filter(s => !q || [displayName(byId(s.c)), s.notes, s.extra, s.type, s.medium, V.sqTx ? s.transcript : ''].join(' ').toLowerCase().includes(q)).sort((a,b)=>(b.date+b.start).localeCompare(a.date+a.start));
+  const all = [...SESSIONS].filter(s => !V.sqc || s.c === V.sqc).filter(s => !q || [displayName(byId(s.c)), s.notes, s.extra, s.type, s.medium, V.sqTx ? s.transcript : ''].join(' ').toLowerCase().includes(q)).sort((a,b)=>(b.date+b.start).localeCompare(a.date+a.start));
   return `<div class="pagehead"><div><h1>Sessions</h1><p>Click a session to open its full page.</p></div><button class="btn" data-new>${icon('plus')}New session</button></div>
-  <div class="toolbar"><label class="search">${icon('search')}<input id="sq" type="search" placeholder="Search clients, summaries and notes" aria-label="Search sessions" value="${esc(V.sq)}"></label><label class="txtog"><input type="checkbox" id="sqtx" ${V.sqTx?'checked':''}>Include transcripts</label></div>
-  <div id="slist">${all.length?`<table class="table compact"><thead><tr><th>Date</th><th>Client</th><th>Summary</th><th>Medium</th>${SETTINGS.modules.payments?'<th>Payment</th>':''}</tr></thead><tbody>${all.map(s=>{const c=byId(s.c);return `<tr><td class="nowrap"><a href="#s-${KEY(s)}">${fmtDate(s.date,{weekday:'short',month:'short',day:'numeric'})}</a><span class="sub">${fmtTime(s.start)}${s.upcoming?' \u00b7 booked':''}</span></td><td class="nowrap">${esc(displayName(c))}</td><td><span class="sub ink">${esc((s.notes||'').replace(/\s+/g,' ').slice(0,150))}${(s.notes||'').length>150?'\u2026':''}</span></td><td class="nowrap">${mediumIcon(s.medium)} ${esc(s.medium)}</td>${SETTINGS.modules.payments?`<td class="nowrap">${paidLike(s.payment)?esc(s.payment):`<span class="warn">${esc(s.payment||'Not paid')}${s.amount?' $'+s.amount:''}</span>`}</td>`:''}</tr>`;}).join('')}</tbody></table>`:'<p class="mute">No sessions match.</p>'}</div>`;
+  <div class="toolbar"><label class="search">${icon('search')}<input id="sq" type="search" placeholder="${V.sqc?'Search this client\u2019s summaries and notes':'Search clients, summaries and notes'}" aria-label="Search sessions" value="${esc(V.sq)}"></label><label class="sq-client"><span class="sr-only">Client</span><select id="sqc" aria-label="Only this client"><option value="">All clients</option>${[...CLIENTS].filter(c=>c.name && SESSIONS.some(s=>s.c===c.id)).sort((a,b)=>displayName(a).localeCompare(displayName(b))).map(c=>`<option value="${esc(c.id)}" ${V.sqc===c.id?'selected':''}>${esc(displayName(c))}</option>`).join('')}</select></label><label class="txtog"><input type="checkbox" id="sqtx" ${V.sqTx?'checked':''}>Include transcripts</label></div>
+  <div id="slist">${all.length?`<table class="table compact"><thead><tr><th>Date</th><th>Client</th><th>Summary</th><th>Medium</th>${SETTINGS.modules.payments?'<th>Payment</th>':''}</tr></thead><tbody>${all.map(s=>{const c=byId(s.c);return `<tr><td class="nowrap"><a href="#s-${KEY(s)}">${fmtDate(s.date,{weekday:'short',month:'short',day:'numeric'})}</a><span class="sub">${fmtTime(s.start)}${s.upcoming?' \u00b7 booked':''}</span></td><td class="nowrap"><a class="clink" href="#client-${esc(c.id)}">${esc(displayName(c))}</a></td><td><span class="sub ink">${esc((s.notes||'').replace(/\s+/g,' ').slice(0,150))}${(s.notes||'').length>150?'\u2026':''}</span></td><td class="nowrap">${mediumIcon(s.medium)} ${esc(s.medium)}</td>${SETTINGS.modules.payments?`<td class="nowrap">${paidLike(s.payment)?esc(s.payment):`<span class="warn">${esc(s.payment||'Not paid')}${s.amount?' $'+s.amount:''}</span>`}</td>`:''}</tr>`;}).join('')}</tbody></table>`:'<p class="mute">No sessions match.</p>'}</div>`;
 }
 
 // ---------- Calendar ----------
@@ -2850,6 +3484,7 @@ document.addEventListener('click', e => {
     return; }
   if (e.target.closest('[data-cmpgo]')){ const s = e.target.closest('.cmp-with').querySelector('[data-cmpwith]'); V.cmp = [s.dataset.cmpwith, s.value]; V.cmpFrom = location.hash; location.hash = 'compare'; return; }
   const cvb = e.target.closest('[data-cmpview]'); if (cvb){ V.cmpView = cvb.dataset.cmpview; render(); return; }
+  const pr = e.target.closest('[data-present]'); if (pr){ const x = personOf(pr.dataset.present); if (x){ hideTip(); Present.open(x, document.querySelector('.c-left .wheel') || pr); } return; }
   const ct = e.target.closest('[data-copytext]'); if (ct){ copyTextDialog(ct.dataset.copytext); return; }
   if (e.target.closest('[data-cmpswap]')){ V.cmp = [V.cmp[1], V.cmp[0]]; render(); return; }
   const cp = e.target.closest('[data-compare]'); if (cp){ V.cmp = cp.dataset.compare.split('|'); if (location.hash !== '#compare') V.cmpFrom = location.hash; if (location.hash === '#compare') render(); else location.hash = 'compare'; return; }
@@ -2870,6 +3505,7 @@ document.addEventListener('change', e => {
       .catch(() => { note.textContent = 'Couldn\u2019t read that PDF. Check your internet connection, or open the PDF, copy its text and paste it below.'; });
     e.target.value = ''; return; }
   if (e.target.matches('[data-delok]')){ const all = [...document.querySelectorAll('[data-delok]')].every(x => x.checked); document.querySelector('[data-delete]').disabled = !all; return; }
+  if (e.target.id==='sqc'){ V.sqc = e.target.value; const tmp = document.createElement('div'); tmp.innerHTML = sessions(); $('slist').replaceWith(tmp.querySelector('#slist')); $('sq').placeholder = V.sqc ? 'Search this client\u2019s summaries and notes' : 'Search clients, summaries and notes'; return; }
   if (e.target.id==='sqtx'){ V.sqTx = e.target.checked; const tmp = document.createElement('div'); tmp.innerHTML = sessions(); $('slist').replaceWith(tmp.querySelector('#slist')); return; }
   if (e.target.name==='photo' && e.target.files[0]){ const file = e.target.files[0]; e.target.value = ''; cropPhoto(file, data => { const x = subj(); x.photo = data; saveSubj(x); document.querySelectorAll('.photo-row .av, .c-id .av').forEach(el => el.outerHTML = avatarHTML(x,'av xl')); }); }
 });
