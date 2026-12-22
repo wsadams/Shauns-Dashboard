@@ -742,6 +742,9 @@ RETRO.Lilith = 'Black Moon Lilith is a calculated point, not a planet. A retrogr
 const RETRO_COMMON = ['Jupiter','Saturn','Uranus','Neptune','Pluto','Chiron'];
 const BODY_MEANING = {'Lot of Fortune':'where ease, luck, health and material well-being flow; the body and circumstances','Lot of Spirit':'purpose and intention: where the mind and will are directed, and what they actively choose',Lilith:'the wild, untamed self: raw desire, the shadow, and where they refuse to be controlled or made small',Sun:'core identity and life force',Moon:'emotional needs and what feels safe',ASC:'how they meet the world, the body and first impressions',Mercury:'mind, learning and communication',Venus:'love, values, beauty and money',Mars:'drive, desire and how they act',Jupiter:'growth, luck and faith',Saturn:'discipline, fear and mastery over time',Uranus:'freedom, change and originality',Neptune:'dreams, spirituality and sensitivity',Pluto:'power, depth and transformation','North Node':'the growth direction of this lifetime','South Node':'past gifts and comfort zone to grow beyond',Chiron:'the wound that becomes their medicine',MC:'career, calling and public life'};
 const PHASES = ['New Moon','Waxing Crescent','First Quarter','Waxing Gibbous','Full Moon','Waning Gibbous','Last Quarter','Balsamic'];
+// Saved value stays 'Balsamic' so existing records keep working; this is the name people see
+const phaseName = p => p === 'Balsamic' ? 'Waning Crescent (Balsamic)' : p;
+const phaseOpts = (v, blank) => `<option value="">${blank}</option>` + PHASES.map(x => `<option value="${x}" ${x===v?'selected':''}>${phaseName(x)}</option>`).join('');
 const PHASE_GLYPH = {'New Moon':'\u25CF','Waxing Crescent':'\u263D','First Quarter':'\u25D0','Waxing Gibbous':'\u25D0','Full Moon':'\u25CB','Waning Gibbous':'\u25D1','Last Quarter':'\u25D1','Balsamic':'\u263E'};
 const PHASE_MEANING = {
   'New Moon':'Instinctive, fresh starts. Acts on impulse and is here to begin things.',
@@ -751,7 +754,7 @@ const PHASE_MEANING = {
   'Full Moon':'Awareness through relationships. Sees both sides and seeks meaning and balance.',
   'Waning Gibbous':'The teacher. Shares and spreads what they have learned.',
   'Last Quarter':'Turning point. Lets go of old forms and reorients toward new beliefs.',
-  'Balsamic':'The mystic, also called the dark moon. Wise, intuitive, completing a cycle and seeding the next.'
+  'Balsamic':'Waning Crescent, called Balsamic in astrology. The mystic, also called the dark moon. Wise, intuitive, completing a cycle and seeding the next.'
 };
 // Phase from the Sun to Moon angle when both degrees are known; otherwise use the one typed in
 function moonPhase(c){
@@ -777,7 +780,7 @@ function horizon(c){
 function chartNotes(c){
   const n = [], name = c.nick || displayName(c).split(' ')[0];
   const mp = moonPhase(c);
-  if (mp.phase) n.push({k:'Moon phase', v:`${mp.phase}${mp.calc?'':' (entered by hand)'}`, tip:PHASE_MEANING[mp.phase], g:PHASE_GLYPH[mp.phase]});
+  if (mp.phase) n.push({k:'Moon phase', v:`${phaseName(mp.phase)}${mp.calc?'':' (entered by hand)'}`, tip:PHASE_MEANING[mp.phase], g:PHASE_GLYPH[mp.phase]});
   else n.push({k:'Moon phase', v:'Not added yet', muted:true});
   stelliums(c).forEach(s => n.push({k:'Stellium', v:`${s.bodies.length} planets in ${s.where}: ${s.bodies.join(', ')}`, tip:`A stellium is three or more planets in one ${s.kind}. It concentrates a lot of energy in ${s.kind==='sign'?'the qualities of '+s.where:'the life area of the '+s.where+', '+HOUSE_THEME[parseInt(s.where)-1]}.`, strong:true}));
   if (!stelliums(c).length && c.placements.length) n.push({k:'Stellium', v:'None', muted:true});
@@ -1267,7 +1270,7 @@ function setFavicon(){
   l.href = 'data:image/svg+xml,' + encodeURIComponent(iconSVG(64));
 }
 function brandHTML(cls='brand'){ return `<a class="${cls}" href="#settings" title="Change the name in Settings"><b data-brand="appName">${esc(SETTINGS.appName)}</b><span class="brand-sub"><span data-brand="subtitle">${esc(SETTINGS.subtitle)}</span> <span class="ver">${APP_VERSION}</span></span></a>`; }
-const APP_VERSION = 'v1.3';
+const APP_VERSION = 'v1.5';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; });
@@ -2016,6 +2019,12 @@ function rail(r){
 
 // ---------- Changelog ----------
 const CHANGELOG = [
+  {v:'v1.5', date:'2026-12-22', title:'Moon phase name', items:[
+    'The last Moon phase is now labeled Waning Crescent (Balsamic), so it is easy to find. People already saved keep their phase, and the importer reads either name.'
+  ]},
+  {v:'v1.4', date:'2026-12-22', title:'Family photos', items:[
+    'Family members can have a photo. Upload, change or remove it under Edit details on their Details tab. It shows on their page and on their card in the Family tab.'
+  ]},
   {v:'v1.3', date:'2026-12-22', title:'Save and delete sessions, Life themes, and installing the app', items:[
     'Sessions: Delete with an are-you-sure step, and a Save button (or \u2318S) instead of auto-save. Leaving with unsaved changes asks whether to save first.',
     'New session from the Sessions page asks which client it is for.',
@@ -2134,7 +2143,7 @@ function familyPane(c){
 }
 function famDetails(c, f){
   if (V.edit === 'fam' || f.isNew){ const b = f.birth||{};
-    return `<form class="form" data-form="fam"><section class="fsec"><div class="fgrid">
+    return `<form class="form" data-form="fam">${photoRow(f)}<section class="fsec"><div class="fgrid">
      <label>Name<input name="name" value="${esc(f.name)}" required></label>
      <label>Goes by<input name="nick" value="${esc(f.nick)}"></label>
      <label>Relationship to ${esc(c.nick||displayName(c))}<input name="relation" list="rel-list" value="${esc(f.relation)}" placeholder="Mother, son, partner\u2026"><datalist id="rel-list">${RELATIONS.map(r=>`<option value="${r}">`).join('')}</datalist></label>
@@ -2242,7 +2251,7 @@ function chartForm(c){
     <label>Birth date<input type="date" name="bdate" value="${esc(b.date||'')}"></label>
     ${timeField(b)}
     <label>Birth place<input name="bplace" value="${esc(b.place||'')}" placeholder="City, state or country"></label>
-    <label>Moon phase<select name="phase">${optList(PHASES, b.phase, 'Not sure')}</select><small>Only used when the Sun or Moon degree is missing. Otherwise it is calculated.</small></label>
+    <label>Moon phase<select name="phase">${phaseOpts(b.phase, 'Not sure')}</select><small>Only used when the Sun or Moon degree is missing. Otherwise it is calculated.</small></label>
    </div>
    <p class="notice" data-notime ${t?'hidden':''}>${icon('info')}<span>No birth time, so degrees, the Ascendant and the MC are switched off. Add a time above to fill them in.</span></p>
    <table class="ptab edit"><thead><tr><th>Body</th><th>Sign</th><th>Degree</th><th>Minute</th><th>Retrograde</th></tr></thead><tbody>
@@ -2306,10 +2315,11 @@ function deleteHTML(c){
    <div id="del-out"></div>
    <div class="fbtns"><button type="button" class="btn dangerbtn" data-delete disabled>Delete ${nm} and all their data</button><button type="button" class="btn ghost" data-cancel>Cancel</button></div></section>`;
 }
+const photoRow = x => `<div class="photo-row">${avatarHTML(x,'av xl')}<label class="btn ghost sm">${icon('plus')}${x.photo?'Change photo':'Upload photo'}<input type="file" name="photo" accept="image/*" hidden></label>${x.photo?'<button type="button" class="linkbtn" data-rmphoto>Remove photo</button>':''}<small class="mute">Saved privately in your storage.</small></div>`;
 function profileForm(c){
   const b = c.birth||{}, f = (n,l,v,extra='') => `<label>${l}<input name="${n}" value="${esc(v||'')}" ${extra}></label>`;
   return `<form class="form" data-form="profile">
-   <div class="photo-row">${avatarHTML(c,'av xl')}<label class="btn ghost sm">${icon('plus')}Upload photo<input type="file" name="photo" accept="image/*" hidden></label>${c.photo?'<button type="button" class="linkbtn" data-rmphoto>Remove photo</button>':''}<small class="mute">Saved privately in your storage.</small></div>
+   ${photoRow(c)}
    <section class="fsec"><h3>About</h3><div class="fgrid">
     ${f('name','Name',c.name,'required placeholder="First and last name"')}
     ${f('nick','Goes by',c.nick)}
@@ -2422,7 +2432,7 @@ function reviewHTML(){
    ${flags.length?`<ul class="rv-flags">${flags.map(x=>`<li>${icon('info')}<span>${esc(x)}</span></li>`).join('')}</ul>`:''}
    <h3>Birth details</h3>
    <div class="fgrid">${impBase() ? `<p class="small mute wide">Updating ${esc(impBase().name||'this person')}: their name and birth details stay as saved.</p>` : `${f('name','Name',R.name || (impBase()?impBase().name:''), 'text', !!R.name)}${(V.impWho||'').startsWith('newfam:')?`<label>Relationship to ${esc(impOwner().nick||impOwner().name)}<input name="relation" list="rel-list" placeholder="Mother, son, partner\u2026"><datalist id="rel-list">${RELATIONS.map(r=>`<option value="${r}">`).join('')}</datalist></label>`:''}${f('date','Birth date',R.date,'date')}${timeField({time:R.time||'', timeUnknown:!!R.timeUnknown}, 'time')}${f('place','Birth place',R.place)}`}
-    <label>Moon phase ${chipOk(!!R.phase, R.phase?'Found':'Not found, it will be calculated if the Sun and Moon have degrees')}<select name="phase">${optList(PHASES, R.phase, '\u2014')}</select></label></div>
+    <label>Moon phase ${chipOk(!!R.phase, R.phase?'Found':'Not found, it will be calculated if the Sun and Moon have degrees')}<select name="phase">${phaseOpts(R.phase, '\u2014')}</select></label></div>
    <h3>Placements</h3>
    <div class="tscroll"><table class="ptab edit"><thead><tr><th>Body</th><th></th><th>Sign</th><th>Degree</th><th>Minute</th><th>House</th><th>\u211e</th></tr></thead><tbody>
    ${bodies.map(b => { const p = P[b] || {}; return `<tr data-row="${esc(b)}" class="${P[b]?'':'missrow'}"><td>${esc(b)}</td><td>${P[b]?`<span class="chip2 ok" data-tip="${esc('Read from: '+p.line)}" tabindex="0">${icon('check')}Found</span>`:chipOk(false)}</td><td><select name="sign" aria-label="${esc(b)} sign">${optList(SIGNS, p.sign, '\u2014')}</select></td><td><input type="number" name="deg" min="0" max="29" value="${p.deg??''}" aria-label="${esc(b)} degree"></td><td><input type="number" name="min" min="0" max="59" value="${p.min??''}" aria-label="${esc(b)} minute"></td><td><input type="number" name="house" min="1" max="12" value="${p.house??''}" aria-label="${esc(b)} house"></td><td><input type="checkbox" name="rx" ${p.rx?'checked':''} aria-label="${esc(b)} retrograde"></td></tr>`; }).join('')}
@@ -2563,7 +2573,7 @@ document.addEventListener('click', e => {
   const t = e.target.closest('[data-tab]'); if (t){ V.tab = t.dataset.tab; V.edit = null; render(); document.querySelector(`[data-tab="${V.tab}"]`)?.focus(); return; }
   const ed = e.target.closest('[data-edit]'); if (ed){ V.edit = ed.dataset.edit; render(); document.querySelector('.form input:not([type=file]),.form select')?.focus(); return; }
   if (e.target.closest('[data-cancel]')){ const r = route(), c = subj(); if (r.v==='family' && c && c.isNew && !c.name){ const o = byId(r.id); o.family = o.family.filter(x => x !== c); V.tab = 'Family'; V.edit = null; location.hash = 'client-'+o.id; return; } if (c && c.isNew && !c.name){ CLIENTS.splice(CLIENTS.indexOf(c),1); } V.edit = null; render(); return; }
-  if (e.target.closest('[data-rmphoto]')){ const c = byId(route().id); delete c.photo; saveClient(c); render(); return; }
+  if (e.target.closest('[data-rmphoto]')){ const x = subj(); delete x.photo; saveSubj(x); document.querySelectorAll('.photo-row .av, .c-id .av').forEach(el => el.outerHTML = avatarHTML(x, 'av xl')); e.target.closest('[data-rmphoto]').remove(); return; }
   const b = e.target.closest('[data-body]') || e.target.closest('tr[data-b]'); if (b && !e.target.closest('.tip:not(.quiet)')){ V.body = b.dataset.body||b.dataset.b; render(); return; }
 });
 document.addEventListener('submit', e => { const f = e.target.closest('[data-form]'); if (!f) return; e.preventDefault(); const c = subj(); saveForm(f, c); V.edit = null; render(); });
@@ -2576,7 +2586,7 @@ document.addEventListener('change', e => {
   if (e.target.id==='sqtx'){ V.sqTx = e.target.checked; const tmp = document.createElement('div'); tmp.innerHTML = sessions(); $('slist').replaceWith(tmp.querySelector('#slist')); return; }
   if (e.target.name==='photo' && e.target.files[0]){
     const img = new Image(), url = URL.createObjectURL(e.target.files[0]);
-    img.onload = () => { const s = 240, cv = document.createElement('canvas'); cv.width = cv.height = s; const k = Math.max(s/img.width, s/img.height), w = img.width*k, h = img.height*k; cv.getContext('2d').drawImage(img, (s-w)/2, (s-h)/2, w, h); const c = byId(route().id); c.photo = cv.toDataURL('image/jpeg', .85); URL.revokeObjectURL(url); saveClient(c); document.querySelectorAll('.photo-row .av').forEach(el => el.outerHTML = avatarHTML(c,'av xl')); };
+    img.onload = () => { const s = 240, cv = document.createElement('canvas'); cv.width = cv.height = s; const k = Math.max(s/img.width, s/img.height), w = img.width*k, h = img.height*k; cv.getContext('2d').drawImage(img, (s-w)/2, (s-h)/2, w, h); const x = subj(); x.photo = cv.toDataURL('image/jpeg', .85); URL.revokeObjectURL(url); saveSubj(x); document.querySelectorAll('.photo-row .av, .c-id .av').forEach(el => el.outerHTML = avatarHTML(x,'av xl')); };
     img.src = url;
   }
 });
