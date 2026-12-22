@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>In Session</title>
+<title>My Healing Practice</title>
 <meta name="theme-color" content="#a8606f">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="In Session">
-<meta name="claude:search" content="In Session, a practice app prototype for a coach and astrologer, based on the Studio layout: Home with a greeting and practice stats, Clients as cards or a list, client pages with a natal chart wheel, chart notes, Human Design and numerology with hover meanings, editable profiles and placements, full-page session notes and transcripts, a month calendar, and Settings with pastel palettes, name size and install as an app. Sample clients only.">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="My Healing Practice">
+<meta name="claude:search" content="My Healing Practice (formerly In Session), a practice app prototype for a coach and astrologer, based on the Studio layout: Home with a greeting and practice stats, Clients as cards or a list, client pages with a natal chart wheel, chart notes, Human Design and numerology with hover meanings, editable profiles and placements, full-page session notes and transcripts, a month calendar, and Settings with pastel palettes, name size and install as an app. Sample clients only.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Noto+Sans+Symbols:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -386,7 +386,7 @@ details{font-size:14px}details summary{cursor:pointer;color:var(--mute);font-wei
 /* collapsible menu */
 .railtog{position:absolute;top:20px;right:10px;width:36px;height:36px;border-radius:9px;border:0;background:none;color:var(--mute);display:grid;place-items:center;cursor:pointer}
 .railtog:hover{background:var(--panel);color:var(--ink)}
-.rail{position:sticky}.rail .brand{padding-right:6px}.rail .brand b{padding-right:34px}.brand-sub [data-brand=subtitle]{flex:none}
+.rail{position:sticky}.rail .brand{padding-right:6px}.brand-sub [data-brand=subtitle]{flex:none}
 .app{transition:grid-template-columns .2s ease}
 .app.collapsed{grid-template-columns:68px minmax(0,1fr)}
 .app.collapsed .rail{padding:20px 10px 18px;align-items:center}
@@ -458,6 +458,9 @@ h1,h2,.brand b,.st-preview b,.sp-title,.tile b,.num b,.greet,.ccard h3,.iecard h
 .app.collapsed .rail{padding-top:var(--menu-top,36px)}
 @media(max-width:860px){main{padding-top:min(var(--page-top,44px),24px)}}
 
+.brand-title{display:block;padding-right:34px;line-height:1.15}.brand-title b{display:inline}.brand-title .ver{margin-left:7px;vertical-align:.35em;position:relative}
+.app.collapsed .brand-title .ver{display:none}
+
 </style>
 </head>
 <body>
@@ -505,7 +508,10 @@ const place = (c, body) => c.placements.find(p => p[0] === body);
 const big3 = c => ['Sun','Moon','ASC'].map(b => place(c,b));
 // The South Node always sits exactly opposite the North Node, so it is derived, never typed in.
 const chartBodies = c => { const ps = c.placements.slice(), nn = place(c,'North Node'); if (nn && !place(c,'South Node')) ps.splice(ps.indexOf(nn)+1, 0, ['South Node', SIGNS[(SIGNS.indexOf(nn[1])+6)%12], nn[2], nn[3], nn[4]]); return ps; };
-const houseOf = (c, p) => !hasTime(c) || !hasDeg(p) ? null : p[5] ? p[5] : p[0]==='ASC' ? 1 : p[0]==='MC' ? 10 : Math.floor(((lon(p) - lon(place(c,'ASC')) + 360) % 360) / 30) + 1; // equal houses
+// Saved house cusps (all 12) when there are any, otherwise equal houses from the Ascendant
+const cuspLons = c => { const k = c.cusps || {}; if (Object.keys(k).length < 12) return null; const out = []; for (let h = 1; h <= 12; h++){ const x = k[h]; if (!x || !SIGNS.includes(x.sign)) return null; out.push(SIGNS.indexOf(x.sign)*30 + (+x.deg||0) + (+x.min||0)/60); } return out; };
+const houseFromCusps = (cl, L) => { for (let h = 0; h < 12; h++){ const a = cl[h], b = cl[(h+1)%12], span = (b - a + 360) % 360, d = (L - a + 360) % 360; if (d < span) return h + 1; } return null; };
+const houseOf = (c, p) => { if (!hasTime(c) || !hasDeg(p)) return null; if (p[5]) return p[5]; if (p[0]==='ASC') return 1; if (p[0]==='MC') return 10; const cl = cuspLons(c); return cl ? houseFromCusps(cl, lon(p)) : Math.floor(((lon(p) - lon(place(c,'ASC')) + 360) % 360) / 30) + 1; };
 const sessionsFor = id => SESSIONS.filter(s => s.c === id).sort((a,b) => b.date.localeCompare(a.date));
 const virtual = m => m !== 'In person';
 const elementCounts = c => { const e={fire:0,earth:0,air:0,water:0}; c.placements.filter(p=>SIGNS.includes(p[1])&&!['ASC','MC','North Node','Chiron'].includes(p[0])).forEach(p=>e[ELEMENT[p[1]]]++); return e; };
@@ -546,10 +552,11 @@ function wheelSVG(c, o = {}) {
     const [gx,gy] = pt(L0+15, (rSign+rOuter)/2);
     g += `<text x="${gx}" y="${gy}" class="w-glyph" text-anchor="middle" dominant-baseline="central">${SIGN_GLYPH[s]}${VS}<title>${s}</title></text>`;
   });
+  const cl = timed ? cuspLons(c) : null;
   if (timed) for (let h = 0; h < 12; h++) {
-    const L = asc + h*30, [x1,y1] = pt(L, rInner), [x2,y2] = pt(L, rSign);
+    const L = cl ? cl[h] : asc + h*30, mid = cl ? L + ((cl[(h+1)%12] - L + 360) % 360)/2 : L+15, [x1,y1] = pt(L, rInner), [x2,y2] = pt(L, rSign);
     g += `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" class="${h%3===0?'w-axis':'w-house'}"/>`;
-    const [hx,hy] = pt(L+15, rInner + R*0.05);
+    const [hx,hy] = pt(mid, rInner + R*0.05);
     g += `<text x="${hx}" y="${hy}" class="w-hnum" text-anchor="middle" dominant-baseline="central">${h+1}</text>`;
   }
   // planets, nudged apart when crowded
@@ -1299,11 +1306,14 @@ const FONTS = {
 const fontLoaded = new Set(['modern']);
 function loadFont(k){ if (fontLoaded.has(k) || !FONTS[k]) return; fontLoaded.add(k); const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = `https://fonts.googleapis.com/css2?${FONTS[k].q}&display=swap`; document.head.appendChild(l); }
 const PAL_VARS = ['--bg','--rail','--panel','--ink','--mute','--line','--acc','--acc-ink'];
-const SETTINGS_DEFAULT = { appName:'In Session', subtitle:'Shaun Adams Coaching', owner:'Shaun Adams', email:'', timezone:'America/New_York', currency:'USD', rate:'150',
+const SETTINGS_DEFAULT = { appName:'My Healing Practice', subtitle:'Shaun Adams Coaching', owner:'Shaun Adams', email:'', timezone:'America/New_York', currency:'USD', rate:'150',
   services:'Coaching\nAstrology reading\nClarity call\nIEP Consulting', mediums:'In person\nZoom\nCall\nFaceTime\nGoogle Meet\nText\nMarco Polo',
   modules:{astrology:true, humanDesign:true, numerology:true, transcripts:true, payments:true}, palette:'rose', font:'modern', accent:'', titleSize:24, menuTop:36, pageTop:44,
   greeting:'', greetingSize:28, paymentOptions:'Paid\nNot paid\nOn plan\nComped\nRefunded', billingOptions:'Per session\nBiweekly\nMonthly\nPackage\nOne-time', referralOptions:'Instagram\nTikTok\nPodcast listener\nFriend or client referral\nParent group\nWebsite\nOther' };
 const SETTINGS = Object.assign({}, SETTINGS_DEFAULT, LS.get('settings', {}));
+// v1.92: the app is now called My Healing Practice. A title still on the old default is renamed; a custom one is kept.
+const renameOldTitle = () => { if (!SETTINGS.appName || SETTINGS.appName === 'In Session' || SETTINGS.appName === 'My Practice'){ SETTINGS.appName = 'My Healing Practice'; return true; } return false; };
+if (renameOldTitle()) LS.set('settings', SETTINGS);
 SETTINGS.modules = Object.assign({}, SETTINGS_DEFAULT.modules, SETTINGS.modules);
 TYPES.splice(0, TYPES.length, ...lines(SETTINGS.services));
 MEDIUMS.splice(0, MEDIUMS.length, ...lines(SETTINGS.mediums));
@@ -1325,8 +1335,8 @@ function setFavicon(){
   let l = document.querySelector('link[rel=icon]'); if (!l){ l = document.createElement('link'); l.rel='icon'; document.head.appendChild(l); }
   l.href = 'data:image/svg+xml,' + encodeURIComponent(iconSVG(64));
 }
-function brandHTML(cls='brand'){ return `<a class="${cls}" href="#settings" title="Change the name in Settings"><b data-brand="appName">${esc(SETTINGS.appName)}</b><span class="brand-sub"><span data-brand="subtitle">${esc(SETTINGS.subtitle)}</span> <span class="ver">${APP_VERSION}</span></span></a>`; }
-const APP_VERSION = 'v1.91';
+function brandHTML(cls='brand'){ return `<a class="${cls}" href="#settings" title="Change the name in Settings"><span class="brand-title"><b data-brand="appName">${esc(SETTINGS.appName)}</b><span class="ver">${APP_VERSION}</span></span><span class="brand-sub"><span data-brand="subtitle">${esc(SETTINGS.subtitle)}</span></span></a>`; }
+const APP_VERSION = 'v1.92';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; });
@@ -1875,7 +1885,7 @@ const DB = {
       follow:r.follow_up_on||'', payment:r.payment_status||'', paid:!!r.paid, amount:r.amount==null?'':+r.amount, breakthrough:'', theirs:'', mine:'', upcoming:false, _u:!!r.session_date && r.session_date >= today}));
     CLIENTS.splice(0, CLIENTS.length, ...list); SESSIONS.splice(0, SESSIONS.length, ...ss); refreshUpcoming();
     const st = settings.find(r => r.id === 'default');
-    if (st && st.data && Object.keys(st.data).length){ Object.assign(SETTINGS, st.data); SETTINGS.modules = Object.assign({}, SETTINGS_DEFAULT.modules, st.data.modules); localSet('settings', SETTINGS); }
+    if (st && st.data && Object.keys(st.data).length){ Object.assign(SETTINGS, st.data); SETTINGS.modules = Object.assign({}, SETTINGS_DEFAULT.modules, st.data.modules); if (renameOldTitle() && DB.role === 'admin') DB.pushSettings(); localSet('settings', SETTINGS); }
     else this.pushSettings();
   },
   // ----- sign-in flow -----
@@ -2120,6 +2130,10 @@ function rail(r){
 
 // ---------- Changelog ----------
 const CHANGELOG = [
+  {v:'v1.92', date:'2026-12-22', title:'My Healing Practice', items:[
+    'The app is now called My Healing Practice, with the version number beside the name in the menu. A name you set yourself in Settings is kept.',
+    'The chart wheel draws house lines from the saved house cusps when all 12 are there, so it matches the house numbers in the placement table.'
+  ]},
   {v:'v1.91', date:'2026-12-22', title:'Spacing controls and a green palette', items:[
     'More breathing room above the menu and above each page, and both are adjustable in Settings under Space above the menu and Space above each page.',
     'New Sage palette, a soft green, in Settings.'
@@ -2402,7 +2416,7 @@ function sessionCard(s){
 }
 function chartView(c){
   const e = elementCounts(c), t = hasTime(c);
-  return `<div class="panehead"><p class="mute">${t?'Equal houses from the Ascendant.':'Signs only until a birth time is added.'} Click a row or a planet on the wheel.</p>${editBtn('chart','Edit placements')}</div>
+  return `<div class="panehead"><p class="mute">${t?(cuspLons(c)?'Houses from the saved cusps.':'Equal houses from the Ascendant.'):'Signs only until a birth time is added.'} Click a row or a planet on the wheel.</p>${editBtn('chart','Edit placements')}</div>
    <div class="els">${Object.entries(e).map(([k,v])=>`<div class="el el-${k}" tabindex="0" data-tip="${esc(ELEMENT_MEANING[k]||k)}"><span>${k}</span><b>${v}</b></div>`).join('')}</div>
    ${c.placements.length?`<table class="ptab"><thead><tr><th>Body</th><th>Sign</th><th>Degree</th><th>House</th></tr></thead><tbody>${chartBodies(c).map(p=>`<tr data-b="${esc(p[0])}" tabindex="0" class="${p[0]===V.body?'on':''}"><td>${tip(esc(p[0]), (BODY_MEANING[p[0]]?p[0]+': '+BODY_MEANING[p[0]]:p[0])+(p[0]==='South Node'?'. Filled in automatically, opposite the North Node.':''), 'tip quiet')}</td><td>${tip(`<span class="sym">${SIGN_GLYPH[p[1]]}${VS}</span> ${esc(p[1])}`, p[1]+': '+(SIGN_MEANING[p[1]]||''), 'tip quiet')}</td><td>${t&&hasDeg(p)?`${p[2]}\u00b0 ${String(p[3]||0).padStart(2,'0')}\u2032`:dash}${p[4]?'<span class="rx">\u211e</span>':''}</td><td>${houseOf(c,p)?tip(String(houseOf(c,p)), houseTip(houseOf(c,p)), 'tip quiet'):dash}</td></tr>`).join('')}</tbody></table>`:'<p class="mute">No placements yet.</p>'}`;
 }
