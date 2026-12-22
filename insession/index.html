@@ -507,6 +507,11 @@ a.clink{color:var(--ink);text-decoration:underline;text-decoration-color:var(--l
 .pm-ready .pm-title{animation:pmtitle 3s forwards}@keyframes pmtitle{0%{opacity:0;transform:scale(.94)}22%,62%{opacity:1}100%{opacity:0;transform:scale(1.12);visibility:hidden}}
 .pm-ready .pm-side,.pm-ready .pm-read,.pm-ready .pm-tabs,.pm-ready .pm-bar,.pm-ready .pm-name{animation:pmfade 1s 2.1s backwards}@keyframes pmfade{from{opacity:0}}
 .pm:not(.pm-ready) :is(.pm-side,.pm-read,.pm-tabs,.pm-bar,.pm-name){visibility:hidden}
+/* the opening screen when the app loads */
+.op{z-index:95;display:block;background:radial-gradient(90% 80% at 38% 30%,#2c1118,#0c0708 72%);cursor:pointer}.op .pm-free{position:absolute;inset:4vh 4vw}
+.op .pm-title{opacity:0;background:radial-gradient(closest-side,#0c0708c4,#0c070880 55%,transparent)}.op.named .pm-title{opacity:1;transition:opacity .7s;animation:none}
+.op .op-name{margin:0 auto;max-width:12em;font:400 clamp(44px,8vw,112px)/1.04 Marcellus,Georgia,serif;color:var(--pi);text-wrap:balance}.op .op-ver{margin-top:18px;font-size:clamp(18px,1.7vw,24px)}.op .op-note{margin-top:10px;min-height:1.6em;font-size:16px}
+.op.leaving{pointer-events:none;opacity:0;transition:opacity .8s .1s}.op.leaving .pm-title{opacity:0;transform:scale(1.14);transition:opacity .5s,transform .9s}
 @media(max-width:940px){.pm-shade{background:linear-gradient(transparent 38%,#0c0708cc 56%,#0c0708f0)}.pm{grid-template:auto minmax(0,1fr) auto auto auto/minmax(0,1fr);grid-template-areas:"top" "free" "read" "list" "bar";font-size:16px}
  .pm-top{grid-template-columns:minmax(0,1fr) auto;padding:10px 12px 4px 16px;gap:8px}.pm-tabs{grid-row:2;grid-column:1/-1;justify-self:center;max-width:100%}.pm .pm-tabs button{padding:0 clamp(12px,3.4vw,20px)}.pm-name{font-size:21px}
  .pm-groups{justify-content:center;flex-wrap:nowrap;padding:0 8px}.pm-list{flex-direction:row;overflow:auto hidden;margin:0;padding:4px 12px;gap:4px;mask-image:none}.pm .pm-list button{padding:4px 12px 4px 4px}.pm-list span{white-space:nowrap}
@@ -519,6 +524,7 @@ a.clink{color:var(--ink);text-decoration:underline;text-decoration-color:var(--l
 </style>
 </head>
 <body>
+<div class="pm op" id="opening" role="status" aria-label="Opening"><canvas class="pm-cv" aria-hidden="true"></canvas><div class="pm-free"></div><div class="pm-tag" hidden></div><div class="pm-title"><p class="op-name">My Healing Practice</p><p class="op-ver"></p><p class="op-note"></p></div></div>
 <div class="app">
  <aside class="rail" id="rail"></aside>
  <main id="main"></main>
@@ -1409,7 +1415,7 @@ function setFavicon(){
   l.href = 'data:image/svg+xml,' + encodeURIComponent(iconSVG(64));
 }
 function brandHTML(cls='brand'){ return `<a class="${cls}" href="#settings" title="Change the name in Settings"><span class="brand-title"><b data-brand="appName">${esc(SETTINGS.appName)}</b><span class="ver">${APP_VERSION}</span></span><span class="brand-sub"><span data-brand="subtitle">${esc(SETTINGS.subtitle)}</span></span></a>`; }
-const APP_VERSION = 'v2.0';
+const APP_VERSION = 'v2.1';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; });
@@ -1964,7 +1970,7 @@ const DB = {
   // ----- sign-in flow -----
   async boot(render){
     this.render = render;
-    gate('<p class="mute">Connecting\u2026</p>');
+    gate('<p class="mute">Connecting\u2026</p>', 'Connecting\u2026');
     try { await this.lib(); }
     catch { return gate(`<p>Couldn\u2019t load the sign-in library. Check your internet connection and try again.</p><div class="gate-row"><button class="btn" data-g-retry>Try again</button><button class="btn ghost" data-g-config>Connection settings</button></div>`); }
     this.sb = window.supabase.createClient(CLOUD.url, CLOUD.key, {auth:{persistSession:true, autoRefreshToken:true, storageKey:'ins.auth'}});
@@ -1992,7 +1998,7 @@ const DB = {
     if (error) return gate(`<p class="gate-err">Signed in, but the database answered: ${esc(error.message)}</p><p class="small">If the tables aren\u2019t set up yet, run clidash-schema.sql in the Supabase SQL editor.</p><div class="gate-row"><button class="btn" data-g-retry>Try again</button><button class="btn ghost" data-g-signout>Sign out</button></div>`);
     if (!role) return gate(`<p>You\u2019re signed in as <b>${esc(user.email)}</b>, but that email isn\u2019t on the list of people who can use ${esc(SETTINGS.appName)}.</p><p class="small mute">Ask the admin to add it on the Admin page.</p><div class="gate-row"><button class="btn ghost" data-g-signout>Sign out</button></div>`);
     this.role = role;
-    gate('<p class="mute">Loading your clients\u2026</p>');
+    gate('<p class="mute">Loading your clients\u2026</p>', 'Loading your clients\u2026');
     try { await this.load(); }
     catch (e) { return gate(`<p class="gate-err">Couldn\u2019t load your data: ${esc(e.message||e)}</p><div class="gate-row"><button class="btn" data-g-retry>Try again</button><button class="btn ghost" data-g-signout>Sign out</button></div>`); }
     ungate(); applyAccent(); document.title = SETTINGS.appName; this.render();
@@ -2017,7 +2023,9 @@ function syncNote(msg, bad){
   if (!el){ el = document.createElement('p'); el.id = 'syncnote'; el.setAttribute('role', 'status'); document.body.appendChild(el); }
   el.textContent = msg; el.hidden = !msg; el.classList.toggle('bad', !!bad);
 }
-function gate(inner){
+// busy: a short note while the app is working; the opening screen stays up and shows it instead of the card
+function gate(inner, busy){
+  if (busy) Present.opening.note(busy); else Present.opening.ready();
   let g = document.getElementById('gate');
   if (!g){ g = document.createElement('div'); g.id = 'gate'; g.className = 'gate'; document.body.appendChild(g); }
   document.querySelector('.app')?.setAttribute('hidden', '');
@@ -2601,7 +2609,7 @@ function frame(dt){
   if (V.base) V.G.position.set(0, V.base.y, V.G.position.z);
   V.update(t, dt, f, !!still); V.mats.forEach(m => m.uniforms.t && (m.uniforms.t.value = t)); V.G.updateMatrixWorld(true);
   const want = tmp.w ||= new T.Vector3(); want.set(0,0,0); if (s.lock && s.lock.pts && !s.flatOn){ const p = s.lock.pts()[s.lock.pts().length>>1]; if (p.isVector3) want.copy(p).applyMatrix4(s.lock.obj.matrixWorld); else p.getWorldPosition(want); want.multiplyScalar(V.key==='num' ? .15 : .42); want.z *= .3; } s.look.lerp(want, sm(2.6));
-  const intro = NOMOVE ? 0 : 1 - ease((V.grow)*.9), D = s.dist(V.fit)*(1 - s.near*(V.key==='num' ? .06 : V.key==='hd' ? .12 : .2))*(1 + intro*.5)*(s.zoom||1); s.cam.position.set(s.look.x, s.look.y, D); s.cam.lookAt(s.look.x, s.look.y, 0);
+  const intro = NOMOVE ? 0 : 1 - ease((V.grow)*.9), D = (s.out = (s.out||0) + (s.leaving ? dt : 0), 1 - ease(s.out/.95)*.55)*s.dist(V.fit)*(1 - s.near*(V.key==='num' ? .06 : V.key==='hd' ? .12 : .2))*(1 + intro*.5)*(s.zoom||1); s.cam.position.set(s.look.x, s.look.y, D); s.cam.lookAt(s.look.x, s.look.y, 0);
   s.sky.g.rotation.set(s.sy*.05 - s.pit*.15, t*.006 + s.sx*.07 + s.spin*.1 + s.yaw*.2, 0); s.sky.motes.rotation.y = t*.02; [s.sky.stars, s.sky.motes].forEach(p => { p.material.uniforms.t.value = t; }); s.sky.mat.uniforms.tint.value.lerp(tmp.c.setRGB(...V.tint), sm(2));
   const px = s.pr*s.h/900*1.9; s.scene.traverse(o => { if (o.isPoints) o.material.uniforms.px.value = px; });
   s.scene.updateMatrixWorld(); s.cam.updateMatrixWorld(); s.cam.matrixWorldInverse.copy(s.cam.matrixWorld).invert(); tag(f); s.draw();
@@ -2670,8 +2678,25 @@ function onKey(e){ if (!el) return; const k = e.key; if (k==='Escape'){ e.stopPr
   if (k==='ArrowRight' || k==='ArrowDown' || k==='PageDown') step(1); else if (k==='ArrowLeft' || k==='ArrowUp' || k==='PageUp') step(-1); else if (k===' ' && !btn) setPause(!S.paused); else if (k==='f') full()?.catch?.(() => {}); else if ('123'.includes(k)) el.querySelectorAll('[data-pmview]')[k-1]?.click(); else return; e.preventDefault(); }
 
 let ro, back, origin;
+const drop = s => { s.on = false; cancelAnimationFrame(s.raf); s.scene.traverse(o => { o.geometry?.dispose?.(); o.material?.dispose?.(); }); Object.values(texCache).forEach(t => t.dispose()); Object.keys(texCache).forEach(k => delete texCache[k]); glowTex = null; s.renderer.dispose(); s.renderer.forceContextLoss(); if (S===s) S = null; };
+
+// ---------- the opening screen ----------
+// The same turning wheel, with the app's name and version, while the app connects and loads. The sky is decorative, not anyone's chart.
+const SKY = { id:'sky', name:'', birth:{}, hd:{}, num:{}, cusps:{}, placements:[['Sun','Leo',12,0],['Moon','Pisces',8,0],['Mercury','Virgo',4,0],['Venus','Cancer',10,0],['Mars','Aries',20,0],['Jupiter','Sagittarius',14,0],['Saturn','Aquarius',6,0],['Uranus','Taurus',22,0],['Neptune','Scorpio',9,0],['Pluto','Capricorn',12,0]] };
+const opening = (() => {
+  const d = document.getElementById('opening'); let ready = false, held = true, over = !d, st = null, obs, note = '';
+  const q = k => d.querySelector(k), wait = ms => new Promise(r => setTimeout(r, ms));
+  const gone = () => { obs?.disconnect(); if (st) drop(st); st = null; d.remove(); if (el===d) el = null; };
+  const leave = () => { if (over) return; over = true; removeEventListener('keydown', leave, true); if (st) st.leaving = true; d.classList.add('leaving'); setTimeout(gone, NOMOVE ? 60 : 950); };
+  const check = () => { if (ready && !held) leave(); };
+  return { ready(){ ready = true; check(); }, note(t){ note = t; if (!over && !held) q('.op-note').textContent = t; }, stop(){ if (d && d.isConnected){ over = true; gone(); } },
+    async start(name, version){ if (over) return; q('.op-name').textContent = name; q('.op-ver').textContent = version; d.classList.add('named'); d.addEventListener('click', leave); addEventListener('keydown', leave, true);
+      const release = () => { held = false; if (!over) q('.op-note').textContent = note; check(); }; setTimeout(leave, 15000); const slow = setTimeout(release, 3500); el = d; c = SKY;
+      try { await loadThree(); if (over) return; T = window.THREE; tmp.c = new T.Color(); S = st = makeStage(q('.pm-cv')); st.views.chart = buildChart(c); const v = st.view = st.views.chart; v.grow = 0; st.root.add(v.G); st.spin = -.5; st.paused = NOMOVE; st.size(); st.on = true; obs = new ResizeObserver(() => S===st && st.size()); obs.observe(d); d.classList.add('pm-ready'); if (!Present.manual) st.raf = requestAnimationFrame(loop); clearTimeout(slow); await wait(NOMOVE ? 1200 : 3200); }
+      catch (e){ console.warn('Opening screen without 3D:', e.message); await wait(600); } release(); } };
+})();
 async function open(client, from){
-  if (el) return; c = client; back = document.activeElement; const [d, tabs] = shell(); el = d;
+  opening.stop(); if (el) return; c = client; back = document.activeElement; const [d, tabs] = shell(); el = d;
   const r = from ? from.getBoundingClientRect() : {left:innerWidth/2, top:innerHeight/2, width:0, height:0}; origin = `${r.left + r.width/2}px ${r.top + r.height/2}px`; const start = Math.min(r.width, r.height)/2;
   document.body.appendChild(d); document.documentElement.classList.add('pm-open'); document.querySelectorAll('.app').forEach(a => a.inert = true); addEventListener('keydown', onKey, true); d.querySelector('[data-pm=close]').addEventListener('click', () => { if (!S) close(); });
   if (!NOMOVE && d.animate){ d.animate([{clipPath:`circle(${start*.05}px at ${origin})`},{clipPath:`circle(${start}px at ${origin})`, offset:.35, easing:'cubic-bezier(.7,0,.2,1)'},{clipPath:`circle(${Math.hypot(innerWidth,innerHeight)}px at ${origin})`}], {duration:1500, easing:'cubic-bezier(.2,.8,.2,1)'}); }
@@ -2684,10 +2709,10 @@ async function open(client, from){
 function close(){
   if (!el) return; const d = el; removeEventListener('keydown', onKey, true); ro?.disconnect(); clearTimeout(dwell); if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
   document.documentElement.classList.remove('pm-open'); document.querySelectorAll('.app').forEach(a => a.inert = false);
-  const s = S, done = () => { if (s){ s.on = false; cancelAnimationFrame(s.raf); s.scene.traverse(o => { o.geometry?.dispose?.(); o.material?.dispose?.(); }); Object.values(texCache).forEach(t => t.dispose()); Object.keys(texCache).forEach(k => delete texCache[k]); glowTex = null; s.renderer.dispose(); s.renderer.forceContextLoss(); if (S===s) S = null; } d.remove(); if (el===d) el = null; back?.focus?.({preventScroll:true}); };
+  const s = S, done = () => { if (s) drop(s); d.remove(); if (el===d) el = null; back?.focus?.({preventScroll:true}); };
   if (NOMOVE || !d.animate) done(); else { d.style.pointerEvents = 'none'; d.animate([{clipPath:`circle(${Math.hypot(innerWidth,innerHeight)}px at ${origin})`},{clipPath:`circle(0px at ${origin})`}], {duration:650, easing:'cubic-bezier(.6,0,.3,1)', fill:'forwards'}).onfinish = done; }
 }
-return {open, close, get stage(){ return S; }, frame:dt => frame(dt), lock:id => lock(find(id)), hover:id => hover(id ? find(id) : null), show:k => show(k), manual:false};
+return {open, close, opening, get stage(){ return S; }, frame:dt => frame(dt), lock:id => lock(find(id)), hover:id => hover(id ? find(id) : null), show:k => show(k), manual:false};
 })();
 
 // In Session: the app shell, pages and editors
@@ -2752,6 +2777,9 @@ function rail(r){
 
 // ---------- Changelog ----------
 const CHANGELOG = [
+  {v:'v2.1', date:'2026-12-22', title:'Opening screen', items:[
+    'The app opens on the turning zodiac wheel with its name and version, in place of the plain loading card. Click, tap or press any key to skip it.'
+  ]},
   {v:'v2.0', date:'2026-12-22', title:'Presentation Mode', items:[
     'New Presentation Mode button beside Copy as text, for clients and family members. It opens a full-window, moving 3D view to share in person or on a call.',
     'Chart: a turning zodiac wheel with planets, houses and signs to click, and the Moon phase at the center when one is saved.',
@@ -3534,7 +3562,9 @@ document.addEventListener('focusin', e => { const el = e.target.closest('[data-t
 document.addEventListener('pointerdown', e => { if (e.pointerType==='touch'){ const el = e.target.closest('[data-tip]'); if (el) showTip(el); else hideTip(); } });
 addEventListener('scroll', hideTip, {passive:true});
 
-applyAccent(); document.title = SETTINGS.appName; if (CLOUD) DB.boot(render); else render();
+applyAccent(); document.title = SETTINGS.appName; Present.opening.start(SETTINGS.appName, APP_VERSION);
+const first = () => { render(); Present.opening.ready(); };
+if (CLOUD) DB.boot(first); else first();
 }
 
 
