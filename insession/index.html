@@ -436,6 +436,11 @@ h1,h2,.brand b,.st-preview b,.sp-title,.tile b,.num b,.greet,.ccard h3,.iecard h
 .dangerline{color:var(--warn)!important;border-color:color-mix(in oklab,var(--warn) 45%,var(--line))!important}
 .dlg-f{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:650;color:var(--mute);margin-top:8px}.dlg-f select{height:42px;border:1px solid var(--line);border-radius:9px;background:var(--bg);color:var(--ink);padding:0 10px;font:inherit;font-size:15px;min-width:280px}
 .cmp-with{align-items:flex-end}.cmp-with label{display:flex;flex-direction:column;gap:5px;font-size:13px;font-weight:650;color:var(--mute)}.cmp-with select{height:36px;border:1px solid var(--line);border-radius:9px;background:var(--bg);color:var(--ink);padding:0 10px;font:inherit;font-size:14px}
+.who{display:flex;flex-direction:column;gap:8px}.who>span{font-size:13px;font-weight:650;color:var(--mute)}
+.who-cur{padding:10px 12px;border:1px solid var(--acc);border-radius:10px;background:color-mix(in oklab,var(--acc) 8%,var(--bg))}.who-cur b{font-weight:650}
+.who-q{max-width:none}.who-list{list-style:none;margin:0;padding:4px;border:1px solid var(--line);border-radius:10px;max-height:280px;overflow:auto;display:flex;flex-direction:column;gap:2px}
+.who-list button{width:100%;display:flex;align-items:baseline;gap:8px;text-align:left;background:none;border:0;border-radius:8px;padding:7px 10px;font:inherit;color:var(--ink);cursor:pointer}.who-list button:hover,.who-list button[aria-pressed=true]{background:var(--panel)}
+.who-list button small{color:var(--mute);font-size:12.5px}.who-list .who-sub{padding-left:28px}.who-list .who-add{color:var(--acc)}.who-list .who-add .i{width:14px;height:14px;align-self:center}.who-more{padding:7px 10px;font-size:12.5px;color:var(--mute)}
 
 </style>
 </head>
@@ -743,7 +748,7 @@ const RETRO_COMMON = ['Jupiter','Saturn','Uranus','Neptune','Pluto','Chiron'];
 const BODY_MEANING = {'Lot of Fortune':'where ease, luck, health and material well-being flow; the body and circumstances','Lot of Spirit':'purpose and intention: where the mind and will are directed, and what they actively choose',Lilith:'the wild, untamed self: raw desire, the shadow, and where they refuse to be controlled or made small',Sun:'core identity and life force',Moon:'emotional needs and what feels safe',ASC:'how they meet the world, the body and first impressions',Mercury:'mind, learning and communication',Venus:'love, values, beauty and money',Mars:'drive, desire and how they act',Jupiter:'growth, luck and faith',Saturn:'discipline, fear and mastery over time',Uranus:'freedom, change and originality',Neptune:'dreams, spirituality and sensitivity',Pluto:'power, depth and transformation','North Node':'the growth direction of this lifetime','South Node':'past gifts and comfort zone to grow beyond',Chiron:'the wound that becomes their medicine',MC:'career, calling and public life'};
 const PHASES = ['New Moon','Waxing Crescent','First Quarter','Waxing Gibbous','Full Moon','Waning Gibbous','Last Quarter','Balsamic'];
 // Saved value stays 'Balsamic' so existing records keep working; this is the name people see
-const phaseName = p => p === 'Balsamic' ? 'Waning Crescent (Balsamic)' : p;
+const phaseName = p => p === 'Balsamic' ? 'Waning Crescent' : p;
 const phaseOpts = (v, blank) => `<option value="">${blank}</option>` + PHASES.map(x => `<option value="${x}" ${x===v?'selected':''}>${phaseName(x)}</option>`).join('');
 const PHASE_GLYPH = {'New Moon':'\u25CF','Waxing Crescent':'\u263D','First Quarter':'\u25D0','Waxing Gibbous':'\u25D0','Full Moon':'\u25CB','Waning Gibbous':'\u25D1','Last Quarter':'\u25D1','Balsamic':'\u263E'};
 const PHASE_MEANING = {
@@ -754,7 +759,7 @@ const PHASE_MEANING = {
   'Full Moon':'Awareness through relationships. Sees both sides and seeks meaning and balance.',
   'Waning Gibbous':'The teacher. Shares and spreads what they have learned.',
   'Last Quarter':'Turning point. Lets go of old forms and reorients toward new beliefs.',
-  'Balsamic':'Waning Crescent, called Balsamic in astrology. The mystic, also called the dark moon. Wise, intuitive, completing a cycle and seeding the next.'
+  'Balsamic':'The mystic, also called the dark moon. Wise, intuitive, completing a cycle and seeding the next.'
 };
 // Phase from the Sun to Moon angle when both degrees are known; otherwise use the one typed in
 function moonPhase(c){
@@ -780,7 +785,7 @@ function horizon(c){
 function chartNotes(c){
   const n = [], name = c.nick || displayName(c).split(' ')[0];
   const mp = moonPhase(c);
-  if (mp.phase) n.push({k:'Moon phase', v:`${phaseName(mp.phase)}${mp.calc?'':' (entered by hand)'}`, tip:PHASE_MEANING[mp.phase], g:PHASE_GLYPH[mp.phase]});
+  if (mp.phase) n.push({k:'Moon phase', v:phaseName(mp.phase), tip:PHASE_MEANING[mp.phase], g:PHASE_GLYPH[mp.phase]});
   else n.push({k:'Moon phase', v:'Not added yet', muted:true});
   stelliums(c).forEach(s => n.push({k:'Stellium', v:`${s.bodies.length} planets in ${s.where}: ${s.bodies.join(', ')}`, tip:`A stellium is three or more planets in one ${s.kind}. It concentrates a lot of energy in ${s.kind==='sign'?'the qualities of '+s.where:'the life area of the '+s.where+', '+HOUSE_THEME[parseInt(s.where)-1]}.`, strong:true}));
   if (!stelliums(c).length && c.placements.length) n.push({k:'Stellium', v:'None', muted:true});
@@ -1270,7 +1275,7 @@ function setFavicon(){
   l.href = 'data:image/svg+xml,' + encodeURIComponent(iconSVG(64));
 }
 function brandHTML(cls='brand'){ return `<a class="${cls}" href="#settings" title="Change the name in Settings"><b data-brand="appName">${esc(SETTINGS.appName)}</b><span class="brand-sub"><span data-brand="subtitle">${esc(SETTINGS.subtitle)}</span> <span class="ver">${APP_VERSION}</span></span></a>`; }
-const APP_VERSION = 'v1.5';
+const APP_VERSION = 'v1.6';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; });
@@ -1490,6 +1495,7 @@ function parseImport(raw){
         if (GIFT_HDR.test(x)) break;
         const kvx = x.match(/^[-*>\s]*([A-Za-z][A-Za-z _\/.\-()']{1,40}?)\s*[:\u2013\u2014=]/);
         if (labelOf(x) || (kvx && labelOf(kvx[1])) || (x === x.toUpperCase() && /[A-Z]{3}/.test(x))) break;
+        if (/^gift\s+\d{1,2}\s*,/i.test(x)){ if (pend){ items.push(`Gift ${pend}`); pend = null; } items.push(...(x.match(/\d{1,2}/g)||[]).map(n => `Gift ${n}`)); blank = false; continue; }
         const m = x.match(/^gift\s+(\d{1,2})\s*[:.\-\u2013]?\s*(.*)$/i);
         if (blank && !m && !pend) break;
         blank = false;
@@ -1499,7 +1505,7 @@ function parseImport(raw){
       }
       if (pend) items.push(`Gift ${pend}`);
       if (imp && items[0]) items[0] += ' (most important)';
-      R.hd.gifts = [...(R.hd.gifts||[]), ...items]; i = j - 1; continue;
+      R.hd.gifts = imp ? [...items, ...(R.hd.gifts||[])] : [...(R.hd.gifts||[]), ...items]; i = j - 1; continue;
     }
     const cells = sep ? t.split(sep).map(x=>x.trim()).filter(Boolean) : null;
     // "Label: value", "- **Label:** value", or a label alone with the value on the next line
@@ -1653,6 +1659,48 @@ Definition: Split Definition
 Incarnation Cross: Right Angle Cross of the Unexpected (27/28 | 31/41)
 Not-Self Theme: Bitterness
 Defined Centers: Spleen, Throat, Ajna, Head`;
+
+// ---- PDF upload (myhumandesign.com chart PDF and similar). Read in the browser; the file never leaves this computer.
+const PDFJS = {lib:'https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/pdf.min.mjs', libSri:'sha384-+0ti2moQlmLN7WZHE2RHIf5lV8hHxhxEalN0il3YZceG26fUPyOkR0hp9daxk1i7',
+  worker:'https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/pdf.worker.min.mjs', workerSri:'sha384-ToeVvShCxKc6CEvhHeMt0Q8A06pSPDbAlngO9nokrDmh914gk/pYd0N7D0a4Lz2o'};
+let pdfLib = null;
+async function loadPdfLib(){
+  if (pdfLib) return pdfLib;
+  const blobOf = async (u, sri) => { const r = await fetch(u, {integrity: sri, mode:'cors'}); if (!r.ok) throw new Error('download failed'); return URL.createObjectURL(new Blob([await r.text()], {type:'text/javascript'})); };
+  const [libUrl, workerUrl] = await Promise.all([blobOf(PDFJS.lib, PDFJS.libSri), blobOf(PDFJS.worker, PDFJS.workerSri)]);
+  // The worker code runs on the page itself (pdf.js "fake worker"); fine for a one-page chart
+  globalThis.pdfjsWorker = await import(workerUrl);
+  const lib = await import(libUrl);
+  return pdfLib = lib;
+}
+// Human Design center for each gate, used to work out channels and defined centers from the gates in a chart
+const GATE_CENTER = {}; Object.entries({Head:[64,61,63], Ajna:[47,24,4,17,43,11], Throat:[62,23,56,35,12,45,33,8,31,20,16], G:[1,13,25,46,2,15,10,7], Heart:[21,40,26,51], Sacral:[5,14,29,59,9,3,42,27,34], 'Solar Plexus':[6,37,22,36,30,55,49], Spleen:[48,57,44,50,32,28,18], Root:[53,60,52,19,39,41,58,38,54]}).forEach(([c, gs]) => gs.forEach(g => GATE_CENTER[g] = c));
+function channelsFromGates(gates){ const on = new Set(gates.map(Number)); return Object.keys(CHANNEL).filter(k => { const [a,b] = k.split('-').map(Number); return on.has(a) && on.has(b); }); }
+function centersFromChannels(chs){ const s = new Set(); chs.forEach(k => k.split('-').forEach(g => s.add(GATE_CENTER[g]))); return CENTERS.map(x => x[0]).filter(n => s.has(n)); }
+// Turns the PDF's positioned text into the same "HEADING / value" lines the paste reader understands.
+async function pdfToText(file){
+  const lib = await loadPdfLib();
+  const doc = await lib.getDocument({data: new Uint8Array(await file.arrayBuffer()), isEvalSupported:false}).promise;
+  const out = [], gates = [];
+  for (let n = 1; n <= doc.numPages; n++){
+    const page = await doc.getPage(n), vp = page.getViewport({scale:1}), W = vp.width;
+    const items = (await page.getTextContent()).items.filter(it => it.str && it.str.trim()).map(it => ({s: it.str.normalize('NFKC'), x: it.transform[4], y: vp.height - it.transform[5]}));
+    // Gate table: rows of "16.4  ...  40.1" (Design left, Personality right) above the © line
+    const foot = items.find(it => /©/.test(it.s)), cut = foot ? foot.y : 0;
+    items.filter(it => it.y < cut).forEach(it => { const m = it.s.trim().match(/^(\d{1,2})\.([1-6])$/); if (m && +m[1] >= 1 && +m[1] <= 64) gates.push(+m[1]); });
+    // Below it: two columns, each read top to bottom
+    const rest = items.filter(it => it.y > cut && !/©|name not available/i.test(it.s));
+    for (const col of [rest.filter(it => it.x < W/2), rest.filter(it => it.x >= W/2)]){
+      const rows = []; col.sort((a,b) => a.y - b.y || a.x - b.x).forEach(it => { const r = rows.find(r => Math.abs(r.y - it.y) < 3); if (r) r.parts.push(it); else rows.push({y: it.y, parts:[it]}); });
+      const lines = rows.map(r => r.parts.sort((a,b) => a.x - b.x).map(p => p.s).join(' ').replace(/\s+/g,' ').trim());
+      for (let i = 0; i < lines.length; i++){ let l = lines[i]; while ((/,$/.test(l) || (/^gift\b/i.test(l) && /\bgift$/i.test(l))) && i + 1 < lines.length) l += ' ' + lines[++i]; out.push(l); }
+      out.push('');
+    }
+  }
+  const uniq = [...new Set(gates)].sort((a,b) => a-b);
+  if (uniq.length){ const ch = channelsFromGates(uniq); out.push(`Gates: ${uniq.join(', ')}`, `Channels: ${ch.join(', ') || 'none'}`); if (ch.length) out.push(`Defined centers: ${centersFromChannels(ch).join(', ')}`); }
+  return out.join('\n').replace(/\n{3,}/g, '\n\n').trim();
+}
 
 // Supabase: sign-in, loading and saving, and the Admin page.
 // Off until a project URL and publishable key are saved on the Admin page (kept in this browser, never in the file).
@@ -2019,6 +2067,12 @@ function rail(r){
 
 // ---------- Changelog ----------
 const CHANGELOG = [
+  {v:'v1.6', date:'2026-12-22', title:'PDF import and an easier \u201cWho is it for?\u201d', items:[
+    'Import: Upload a PDF reads a myhumandesign.com chart on your computer and fills in the Human Design fields for review. Its gates also fill in channels and defined centers.',
+    'Gifts listed by number only show their gate name, like Gift 40: Aloneness.',
+    'Import\u2019s Who is it for? is a search box. Type a few letters to find any client or family member, or start a new one.',
+    'Moon phase shows Waning Crescent, and the \u201centered by hand\u201d note is gone.'
+  ]},
   {v:'v1.5', date:'2026-12-22', title:'Moon phase name', items:[
     'The last Moon phase is now labeled Waning Crescent (Balsamic), so it is easy to find. People already saved keep their phase, and the importer reads either name.'
   ]},
@@ -2262,7 +2316,7 @@ function chartForm(c){
 }
 function hdView(c){
   const h = c.hd||{}, gifts = h.gifts||[];
-  const giftsHTML = `<section class="gifts"><h3>Gifts</h3>${gifts.length?`<ul>${gifts.map(g=>{ const n = (String(g).match(/(?:gift|gate)?\s*(\d{1,2})\b/i)||[])[1]; return `<li>${GATE[n]?tip(esc(g), gateTip(+n)):esc(g)}</li>`; }).join('')}</ul>`:'<p class="mute">No gifts added yet. Add them with Edit Human Design.</p>'}</section>`;
+  const giftsHTML = `<section class="gifts"><h3>Gifts</h3>${gifts.length?`<ul>${gifts.map(g=>{ const n = (String(g).match(/(?:gift|gate)?\s*(\d{1,2})\b/i)||[])[1]; const bare = String(g).match(/^gift\s+(\d{1,2})(\s*\(most important\))?$/i); const shown = bare && GATE[bare[1]] ? `Gift ${bare[1]}: ${GATE[bare[1]][0]}${bare[2]||''}` : g; return `<li>${GATE[n]?tip(esc(shown), gateTip(+n)):esc(shown)}</li>`; }).join('')}</ul>`:'<p class="mute">No gifts added yet. Add them with Edit Human Design.</p>'}</section>`;
   if (!h.type) return `<div class="panehead"><p class="mute">No Human Design added yet.</p>${editBtn('hd','Add Human Design')}</div>${gifts.length?giftsHTML:''}`;
   const row = (k, v) => `<dt>${tip(esc(HD_LABEL[k][0]), HD_LABEL[k][0]+': '+HD_LABEL[k][1])}</dt><dd>${v?tip(esc(v), hdTip(k, v)):dash}</dd>`;
   return `<div class="panehead"><p class="mute">Hover or tap any word to see what it means.</p>${editBtn('hd','Edit Human Design')}</div>
@@ -2397,15 +2451,35 @@ const ASTRO_SEEK_URL = 'https://horoscopes.astro-seek.com/calculate-birth-chart-
 const impFam = () => /^(new)?fam:/.test(V.impWho||'');
 const impOwner = () => byId((V.impWho||'').replace(/^(new)?fam:/,'').split('~')[0]);
 const impBase = () => { const w = V.impWho||''; if (w.startsWith('fam:')){ const [cid, fid] = w.slice(4).split('~'); return fById(cid, fid); } if (w.startsWith('newfam:') || !w) return null; return byId(w); };
+// "Who is it for?": a search box over clients and family members instead of one long list
+const whoLabel = w => { if (!w) return 'A new client'; if (w.startsWith('newfam:')){ const c = byId(w.slice(7)); return c ? `New family member of ${displayName(c)}` : 'A new client'; } if (w.startsWith('fam:')){ const [cid, fid] = w.slice(4).split('~'), f = fById(cid, fid), c = byId(cid); return f ? `${f.name||'Unnamed'}${f.relation?`, ${f.relation}`:''} of ${displayName(c)}` : 'A new client'; } const c = byId(w); return c ? `${displayName(c)} (${kindOf(c).toLowerCase()})` : 'A new client'; };
+function whoMatches(q){
+  q = q.trim().toLowerCase(); const out = [], has = s => (s||'').toLowerCase().includes(q);
+  for (const c of CLIENTS.filter(c=>c.name)){
+    const cm = !q || has(c.name) || has(c.nick);
+    if (cm) out.push({v:c.id, l:displayName(c), s:kindOf(c)});
+    for (const f of c.family||[]) if (q && (has(f.name) || has(f.nick) || has(f.relation)) || (cm && q)) out.push({v:`fam:${c.id}~${f.id}`, l:f.name||'Unnamed', s:`${f.relation||'Family'} of ${c.nick||displayName(c)}`, sub:true});
+    if (cm && q) out.push({v:`newfam:${c.id}`, l:`New family member of ${c.nick||displayName(c)}`, s:'', sub:true, add:true});
+  }
+  return out;
+}
+const whoResults = q => { const m = whoMatches(q), shown = m.slice(0, q.trim() ? 40 : 8);
+  return `<li><button type="button" data-who="" class="who-add">${icon('plus')}A new client</button></li>${shown.map(x=>`<li><button type="button" data-who="${esc(x.v)}" class="${x.sub?'who-sub':''} ${x.add?'who-add':''}">${x.add?icon('plus'):''}<b>${esc(x.l)}</b>${x.s?`<small>${esc(x.s)}</small>`:''}</button></li>`).join('')}${!q.trim() && m.length > shown.length ? `<li class="who-more">Type a name to find anyone else, including family members.</li>` : ''}${q.trim() && !m.length ? '<li class="who-more">No one matches. Pick A new client, or check the spelling.</li>' : ''}`; };
+const whoPicker = () => `<div class="flab who"><span>Who is it for?</span><input type="hidden" id="imp-who" value="${esc(V.impWho||'')}">
+   <div class="who-cur"><b data-who-cur>${esc(whoLabel(V.impWho))}</b></div>
+   <label class="search who-q">${icon('search')}<input type="search" data-who-q placeholder="Search clients and family members" aria-label="Search clients and family members" autocomplete="off"></label>
+   <ul class="who-list" data-who-list>${whoResults('')}</ul></div>`;
 function importPage(){
   return `<div class="pagehead"><div><h1>Import and export</h1><p>Bring chart details in from other sites, or take everything out.</p></div></div>
   <div class="ie">
    <section class="iecard"><h2>Import a chart</h2>
     <p class="mute">Paste anything: the planet table from Astro-Charts, the chart details from a Human Design site, or a whole note from Obsidian. You can paste both at once. Nothing is guessed. Anything missing stays blank and is flagged.</p>
-    <label class="flab">Who is it for?<select id="imp-who"><option value="">A new client</option>${CLIENTS.filter(c=>c.name).length?`<optgroup label="Clients">${CLIENTS.filter(c=>c.name).map(c=>`<option value="${esc(c.id)}" ${V.impWho===c.id?'selected':''}>${esc(c.name)}</option>`).join('')}</optgroup>`:''}${CLIENTS.filter(c=>c.name).map(c=>`<optgroup label="Family of ${esc(c.name)}"><option value="newfam:${esc(c.id)}" ${V.impWho==='newfam:'+c.id?'selected':''}>New family member of ${esc(c.nick||c.name)}</option>${(c.family||[]).map(f=>`<option value="fam:${esc(c.id)}~${esc(f.id)}" ${V.impWho===`fam:${c.id}~${f.id}`?'selected':''}>${esc(f.name||'Unnamed')}${f.relation?` (${esc(f.relation)})`:''}</option>`).join('')}</optgroup>`).join('')}</select></label>
+    ${whoPicker()}
     <p class="small imp-tip">${icon('info')}<span>Birth chart from Astro-Seek: <a href="${ASTRO_SEEK_URL}" target="_blank" rel="noopener noreferrer">open the Astro-Seek birth chart calculator</a> in a new window, make the chart, then scroll to the bottom of the chart page to the section called <b>Astrology Data Export</b>. Copy it and paste it here.</span></p>
+    <p class="small imp-tip">${icon('info')}<span>Human Design PDF from myhumandesign.com: press <b>Upload a PDF</b>. It\u2019s read on this computer and fills the box below, then you review it like any paste. Its gates also fill in channels and defined centers.</span></p>
+    <p class="small" data-imp-pdf-note aria-live="polite"></p>
     <label class="flab">Paste here<textarea id="imp-text" rows="12" placeholder="Sun | Cancer | 17\u00b0 26\u2032 | 8&#10;Moon | Aquarius | 3\u00b0 52\u2032 | 2&#10;&#8230;&#10;Type: Projector&#10;Inner Authority: Splenic">${esc(V.impText||'')}</textarea></label>
-    <div class="fbtns"><button type="button" class="btn" data-imp-read>Read it</button><button type="button" class="btn ghost" data-imp-sample>Try a sample</button></div>
+    <div class="fbtns"><button type="button" class="btn" data-imp-read>Read it</button><label class="btn ghost">${icon('plus')}Upload a PDF<input type="file" accept="application/pdf,.pdf" data-imp-pdf hidden></label><button type="button" class="btn ghost" data-imp-sample>Try a sample</button></div>
     <div id="imp-review">${V.imp ? reviewHTML() : ''}</div>
    </section>
    <section class="iecard"><h2>Export</h2>
@@ -2481,6 +2555,7 @@ async function saveOut(o, box){
   const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([o.text], {type:o.type})); a.download = o.name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(a.href), 2000); msg.textContent = 'Downloaded.';
 }
 document.addEventListener('click', async e => {
+  const wb = e.target.closest('[data-who]'); if (wb){ V.impWho = wb.dataset.who; $('imp-who').value = V.impWho; document.querySelector('[data-who-cur]').textContent = whoLabel(V.impWho); document.querySelectorAll('[data-who]').forEach(b => b.setAttribute('aria-pressed', b === wb)); return; }
   if (e.target.closest('[data-imp-sample]')){ $('imp-text').value = IMPORT_SAMPLE; V.impText = IMPORT_SAMPLE; $('imp-who').value = ''; V.impWho = ''; return; }
   if (e.target.closest('[data-imp-read]')){ V.impText = $('imp-text').value; V.impWho = $('imp-who').value; V.imp = parseImport(V.impText); V.impNewId = 'c' + Date.now().toString(36); V.out = null; $('imp-review').innerHTML = reviewHTML(); $('imp-review').scrollIntoView({behavior:'smooth', block:'start'}); return; }
   if (e.target.closest('[data-imp-sql]') && impFam()){ const f = reviewToClient(e.target.closest('form')), o = JSON.parse(JSON.stringify(impOwner())); o.family = (o.family||[]).filter(x => x.id !== f.id).concat(f); V.out = {where:'imp', name:`${(f.name||'family').toLowerCase().replace(/[^a-z0-9]+/g,'-')}-import.sql`, type:'text/plain', text: sqlWrap(sqlForClient(o), `import of ${f.name||'a family member'} (family of ${displayName(o)})`)}; const box = document.getElementById('imp-out'); if (box) box.innerHTML = outHTML(V.out); else render(); return; }
@@ -2582,6 +2657,10 @@ document.addEventListener('change', e => {
   if (e.target.matches('[data-kind]')){ V.kinds = KINDS.filter(k => document.querySelector(`[data-kind="${k}"]`).checked); V.kOpen = true; render(); return; }
   if (e.target.matches('[data-phone]')){ e.target.value = fmtPhone(e.target.value); return; }
   if (e.target.matches('[data-cmp]')){ V.cmp[+e.target.dataset.cmp] = e.target.value; render(); return; }
+  if (e.target.matches('[data-imp-pdf]') && e.target.files[0]){ const f = e.target.files[0], note = document.querySelector('[data-imp-pdf-note]'); note.textContent = `Reading ${f.name}\u2026`;
+    pdfToText(f).then(txt => { const ta = $('imp-text'); ta.value = (ta.value.trim() ? ta.value.trim() + '\n\n' : '') + txt; V.impText = ta.value; note.textContent = `Read ${f.name}. Check who it\u2019s for above, then press Read it.`; })
+      .catch(() => { note.textContent = 'Couldn\u2019t read that PDF. Check your internet connection, or open the PDF, copy its text and paste it below.'; });
+    e.target.value = ''; return; }
   if (e.target.matches('[data-delok]')){ const all = [...document.querySelectorAll('[data-delok]')].every(x => x.checked); document.querySelector('[data-delete]').disabled = !all; return; }
   if (e.target.id==='sqtx'){ V.sqTx = e.target.checked; const tmp = document.createElement('div'); tmp.innerHTML = sessions(); $('slist').replaceWith(tmp.querySelector('#slist')); return; }
   if (e.target.name==='photo' && e.target.files[0]){
@@ -2591,6 +2670,7 @@ document.addEventListener('change', e => {
   }
 });
 document.addEventListener('input', e => {
+  if (e.target.matches('[data-who-q]')){ document.querySelector('[data-who-list]').innerHTML = whoResults(e.target.value); return; }
   if (/-unknown$/.test(e.target.name||'') && e.target.type==='checkbox'){ const nm = e.target.name.replace(/-unknown$/,''), inp = e.target.form && e.target.form.querySelector(`[name="${nm}"]`); if (inp){ const unk = e.target.checked; inp.disabled = unk; if (unk) inp.value = ''; else inp.focus(); inp.dispatchEvent(new Event('input', {bubbles:true})); } return; }
   if (e.target.name==='btime' && e.target.closest('[data-form=chart]')){ const f = e.target.form, on = !!e.target.value; f.querySelectorAll('[name=deg],[name=min]').forEach(x => x.disabled = !on); f.querySelectorAll('tr.angle select').forEach(x => x.disabled = !on); f.querySelector('[data-notime]').hidden = on; }
   if (e.target.id==='cq' || e.target.id==='sq'){ const id = e.target.id; V[id] = e.target.value; const html = id==='cq'?clients():sessions(), tmp = document.createElement('div'); tmp.innerHTML = html; const box = id==='cq'?'clist':'slist'; $(box).replaceWith(tmp.querySelector('#'+box)); }
