@@ -5,6 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>In Session</title>
 <meta name="theme-color" content="#a8606f">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="In Session">
 <meta name="claude:search" content="In Session, a practice app prototype for a coach and astrologer, based on the Studio layout: Home with a greeting and practice stats, Clients as cards or a list, client pages with a natal chart wheel, chart notes, Human Design and numerology with hover meanings, editable profiles and placements, full-page session notes and transcripts, a month calendar, and Settings with pastel palettes, name size and install as an app. Sample clients only.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Noto+Sans+Symbols:wght@400;500;600&display=swap" rel="stylesheet">
@@ -426,6 +429,13 @@ h1,h2,.brand b,.st-preview b,.sp-title,.tile b,.num b,.greet,.ccard h3,.iecard h
 .leave-dlg{position:fixed;inset:0;background:rgb(0 0 0/.28);display:grid;place-items:center;z-index:60}.leave-card{background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:16px;padding:20px 22px;max-width:460px;box-shadow:0 20px 50px rgb(0 0 0/.2)}.leave-card p{margin:0 0 6px}.leave-card .fbtns{margin-top:14px;flex-wrap:wrap}
 .btn.sm .i{width:15px;height:15px}
 [data-ssave]:disabled{opacity:.45;cursor:default}
+.tfield{gap:5px;align-content:start}.tfield .tlab{font-size:13px;font-weight:650;color:var(--mute)}.tr-opt{white-space:nowrap;color:var(--ink)}
+.fsec{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px 16px;display:flex;flex-direction:column;gap:12px}.fsec h3{margin:0;font-size:14px;letter-spacing:.02em;color:var(--ink)}
+.fsec .centers-f{border:0;padding:0;margin:0}.fsec .centers-f legend{font-size:13px;font-weight:650;color:var(--mute);padding:0;margin-bottom:6px}
+.sp-meta{background:var(--panel)}
+.dangerline{color:var(--warn)!important;border-color:color-mix(in oklab,var(--warn) 45%,var(--line))!important}
+.dlg-f{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:650;color:var(--mute);margin-top:8px}.dlg-f select{height:42px;border:1px solid var(--line);border-radius:9px;background:var(--bg);color:var(--ink);padding:0 10px;font:inherit;font-size:15px;min-width:280px}
+.cmp-with{align-items:flex-end}.cmp-with label{display:flex;flex-direction:column;gap:5px;font-size:13px;font-weight:650;color:var(--mute)}.cmp-with select{height:36px;border:1px solid var(--line);border-radius:9px;background:var(--bg);color:var(--ink);padding:0 10px;font:inherit;font-size:14px}
 
 </style>
 </head>
@@ -1257,9 +1267,13 @@ function setFavicon(){
   l.href = 'data:image/svg+xml,' + encodeURIComponent(iconSVG(64));
 }
 function brandHTML(cls='brand'){ return `<a class="${cls}" href="#settings" title="Change the name in Settings"><b data-brand="appName">${esc(SETTINGS.appName)}</b><span class="brand-sub"><span data-brand="subtitle">${esc(SETTINGS.subtitle)}</span> <span class="ver">${APP_VERSION}</span></span></a>`; }
-const APP_VERSION = 'v1.2';
+const APP_VERSION = 'v1.3';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
+addEventListener('appinstalled', () => { installEvt = null; });
+const isInstalled = () => matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+// Offline worker, only on the real web address (not inside a preview frame)
+if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost') && window.top === window) navigator.serviceWorker.register('sw.js', {scope:'./'}).catch(() => {});
 function settingsPageHTML(){
   Object.keys(FONTS).forEach(loadFont);
   const t = (k, l, h='') => `<label>${l}<input data-set="${k}" value="${esc(SETTINGS[k])}">${h?`<small>${h}</small>`:''}</label>`;
@@ -1344,7 +1358,10 @@ function bindSettings(root, onChange){
     if (e.target.closest('[data-install]')){
       const note = root.querySelector('[data-install-note]'); note.hidden = false;
       if (installEvt){ installEvt.prompt(); const r = await installEvt.userChoice; note.textContent = r.outcome==='accepted' ? 'Installed. Look for it in your Dock or Start menu.' : 'Install cancelled.'; installEvt = null; return; }
-      note.innerHTML = 'Chrome can\u2019t install this preview, because it runs inside Claude. Once the app lives at its own web address, this button opens Chrome\u2019s install window. You can also install from Chrome\u2019s menu: <b>\u22ee</b> \u2192 <b>Cast, save and share</b> \u2192 <b>Install page as app</b>.';
+      if (isInstalled()){ note.textContent = 'You\u2019re already using the installed app.'; return; }
+      note.innerHTML = window.top !== window
+        ? 'This preview can\u2019t be installed because it runs inside another page. Open the app at its own web address and press Install there.'
+        : 'Chrome hasn\u2019t offered the install window yet. Reload the page once and press Install again, or use Chrome\u2019s menu: <b>\u22ee</b> \u2192 <b>Cast, save and share</b> \u2192 <b>Install page as app</b>. If it\u2019s already installed, open it from Launchpad or Applications, or <b>chrome://apps</b>. In Safari: <b>File</b> \u2192 <b>Add to Dock</b>.';
       return;
     }
   });
@@ -1982,11 +1999,10 @@ const KINDS = ['Client','Family','Friend'];
 const kindOf = c => KINDS.includes(c.kind) ? c.kind : 'Client';
 const kindTag = c => `<span class="kind kind-${kindOf(c).toLowerCase()}">${kindOf(c)}</span>`;
 // Birth time with a Known / Unknown choice
-const timeField = (b, nm='btime') => `<fieldset class="tfield"><legend>Birth time</legend><div class="trow">
-  <label class="tr-opt"><input type="radio" name="${nm}-mode" value="known" ${b.timeUnknown?'':'checked'}>Known</label>
+const timeField = (b, nm='btime') => `<div class="tfield"><span class="tlab">Birth time</span><span class="trow"><input type="hidden" name="${nm}-f" value="1">
   <input type="time" name="${nm}" value="${esc(b.timeUnknown?'':(b.time||''))}" ${b.timeUnknown?'disabled':''} aria-label="Birth time">
-  <label class="tr-opt"><input type="radio" name="${nm}-mode" value="unknown" ${b.timeUnknown?'checked':''}>Unknown</label></div></fieldset>`;
-const timeFrom = (fd, nm='btime') => fd.get(nm+'-mode') === 'unknown' ? {time:'', timeUnknown:true} : {time:(fd.get(nm)||'').toString().trim(), timeUnknown:false};
+  <label class="tr-opt"><input type="checkbox" name="${nm}-unknown" ${b.timeUnknown?'checked':''}>Unknown</label></span></div>`;
+const timeFrom = (fd, nm='btime') => fd.get(nm+'-unknown') ? {time:'', timeUnknown:true} : {time:(fd.get(nm)||'').toString().trim(), timeUnknown:false};
 const HD_FREE = ['digestion','sense','environment'];
 const ADMIN_ONLY = ['settings','admin'];
 const isAdmin = () => !CLOUD || DB.role === 'admin';
@@ -2000,18 +2016,26 @@ function rail(r){
 
 // ---------- Changelog ----------
 const CHANGELOG = [
+  {v:'v1.3', date:'2026-12-22', title:'Save and delete sessions, Life themes, and installing the app', items:[
+    'Sessions: Delete with an are-you-sure step, and a Save button (or \u2318S) instead of auto-save. Leaving with unsaved changes asks whether to save first.',
+    'New session from the Sessions page asks which client it is for.',
+    'A new session starts with Service not set, and Home only shows a service once you pick one.',
+    'Coming up drops today\u2019s sessions once their end time has passed.',
+    'The session details and client profile editor are grouped into light panels so they are easier to scan.',
+    'Birth time is a time box with an Unknown checkbox.',
+    'Family members: Delete is one button with an are-you-sure popup. Their page can compare them with the client or any other family member, and Compare Charts has Swap sides.',
+    'Home no longer shows an Unpaid tile. Payment tracking stays on each session.',
+    'Install as an app works from the web address, with its own icon in the Dock and Launchpad.',
+    'Incarnation cross is now called Life theme and keeps its gate numbers, like Left Angle Cross of Spirit (55/59 | 9/16).',
+    'Descriptions on hover for every Life theme (all 192 crosses), all 64 gates and 36 channels, the twelve signs, the twelve houses and the four elements. Gifts, gates and channels show their meaning too.',
+    'Numerology: married-name Expression, Soul urge and Personality beside the birth-name numbers, with a note that the app uses Pythagorean numerology.',
+    'Importing for someone already saved keeps their Human Design fields that the paste left out.'
+  ]},
   {v:'v1.2', date:'2026-12-22', title:'Family and friends, Lots, and a smarter Human Design import', items:[
     'Mark anyone in Clients as a Client, Family or Friend. Cards show a colored badge, and a Showing filter picks which types are listed (all by default).',
     'Lot of Fortune and Lot of Spirit added to the chart, the chart editor and the importer.',
-    'Birth time has a Known or Unknown choice everywhere it is entered.',
+    'Birth time can be marked Unknown everywhere it is entered.',
     'Phone numbers format themselves, like (555) 123-4567.',
-    'Sessions: a Save button instead of auto-save, a warning before leaving with unsaved changes, and Delete with an are-you-sure step.',
-    'A new session starts with Service not set, and Home no longer shows a service you haven\u2019t picked.',
-    'Coming up drops today\u2019s sessions once their end time has passed.',
-    'Descriptions for every Life theme (all 192 crosses), all 64 gates and 36 channels, the twelve signs, the twelve houses and the four elements. Gifts, gates and channels show their meaning on hover.',
-    'Incarnation cross is now called Life theme and keeps its gate numbers, like Left Angle Cross of Spirit (55/59 | 9/16). Hover it to see what the angle and each gate mean.',
-    'Importing for someone saved keeps their Human Design fields that the paste left out.',
-    'Numerology: married-name Expression, Soul urge and Personality beside the birth-name numbers, with a note that the app uses Pythagorean numerology.',
     'Not-self theme, signature, digestion, strongest sense and environment added to Human Design, with meanings on hover. The importer reads them.',
     'Human Design import reads headings like AUTHORITY (THE WAY YOU MAKE DECISIONS), LIFE THEME, and the Gift 55 / name layout, marking the most important gift.',
     'Importing for someone already saved hides their name and birth fields; only Moon phase is shown.',
@@ -2060,7 +2084,6 @@ function home(){
   const grid = [0, top/2, top].map(v=>{ const y = H-pb-(v/top)*(H-pb-8); return `<line x1="${pl}" x2="${W}" y1="${y}" y2="${y}" class="gl"/><text x="${pl-6}" y="${y+4}" text-anchor="end" class="ax">${v}</text>`; }).join('');
   const virt = month.filter(s=>virtual(s.medium)).length, inp = month.length - virt;
   const tiles = [['Sessions this month', month.length, `${month.filter(s=>s.upcoming).length} still booked`],['Active clients', CLIENTS.filter(c=>c.status==='Active').length, `${CLIENTS.filter(c=>c.status==='Prospect').length} prospect`],['Hours in session', month.reduce((a,s)=>a+hoursOf(s),0).toFixed(1), TODAY.toLocaleDateString('en-US',{month:'long'})]];
-  if (SETTINGS.modules.payments) tiles.push(['Unpaid', '$'+unpaidAmt.toLocaleString(), unpaid.length ? unpaid.map(s=>byId(s.c).nick).join(', ') : 'All caught up']);
   return `<div class="pagehead"><div><h1 class="greet">${esc((SETTINGS.greeting||'').trim() || greeting)}, ${esc(firstName())}</h1><p class="date">${TODAY.toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric',year:'numeric'})}</p></div><button class="btn" data-new>${icon('plus')}New session</button></div>
   <div class="cols">
    <section><h2>Coming up</h2><div class="slist">${up.map(s=>{const c=byId(s.c);return `<a class="hcard" href="#s-${KEY(s)}">${avatarHTML(c)}<span class="hc-b"><b>${esc(displayName(c))}</b><span>${s.type?esc(s.type)+' \u00b7 ':''}${mediumIcon(s.medium)} ${esc(s.medium)}</span></span><span class="hc-d"><b>${fmtDate(s.date,{weekday:'short',month:'short',day:'numeric'})}</b><span>${fmtTime(s.start)}</span></span></a>`;}).join('') || '<p class="mute">Nothing booked.</p>'}</div></section>
@@ -2111,18 +2134,17 @@ function familyPane(c){
 }
 function famDetails(c, f){
   if (V.edit === 'fam' || f.isNew){ const b = f.birth||{};
-    return `<form class="form" data-form="fam"><div class="fgrid">
+    return `<form class="form" data-form="fam"><section class="fsec"><div class="fgrid">
      <label>Name<input name="name" value="${esc(f.name)}" required></label>
      <label>Goes by<input name="nick" value="${esc(f.nick)}"></label>
      <label>Relationship to ${esc(c.nick||displayName(c))}<input name="relation" list="rel-list" value="${esc(f.relation)}" placeholder="Mother, son, partner\u2026"><datalist id="rel-list">${RELATIONS.map(r=>`<option value="${r}">`).join('')}</datalist></label>
      <label>Birth date<input type="date" name="bdate" value="${esc(b.date||'')}"></label>
      ${timeField(b)}
      <label>Birth place<input name="bplace" value="${esc(b.place||'')}"></label>
-     <label class="wide">Notes<textarea name="notes" rows="4">${esc(f.notes||'')}</textarea></label></div>${formBtns()}</form>`; }
+     <label class="wide">Notes<textarea name="notes" rows="4">${esc(f.notes||'')}</textarea></label></div></section>${formBtns()}</form>`; }
   return `<div class="panehead"><span></span>${editBtn('fam','Edit details')}</div>
    <dl class="pdl"><dt>Name</dt><dd>${esc(f.name)}</dd><dt>Goes by</dt><dd>${esc(f.nick)||dash}</dd><dt>Relationship</dt><dd>${esc(f.relation)||dash}</dd><dt>Born</dt><dd>${bornLine(f)}</dd><dt>Notes</dt><dd class="pre">${esc(f.notes)||dash}</dd></dl>
-   <div class="delbox"><h3>Delete ${esc(f.name||'this family member')}</h3><p class="small">Removes their chart and details. ${esc(displayName(c))} and their sessions stay.</p>
-    <label class="st-check"><input type="checkbox" data-famdelok>I understand this can\u2019t be undone.</label><button type="button" class="btn dangerbtn" data-famdel disabled>Delete family member</button></div>`;
+   <div class="fbtns"><button type="button" class="btn ghost dangerline" data-famdel>${icon('trash')}Delete ${esc(f.name||'family member')}</button></div>`;
 }
 function familyPage(cid, fid){
   const c = byId(cid), f = fById(cid, fid), tabs = familyTabs(); if (!tabs.includes(V.ftab)) V.ftab = tabs[0];
@@ -2135,7 +2157,7 @@ function familyPage(cid, fid){
   </section>
   <section class="c-right"><div class="ctabs" role="tablist">${tabs.map(t=>`<button role="tab" aria-selected="${t===V.ftab}" data-ftab="${t}">${t}</button>`).join('')}</div>
    <div class="cpane">${V.ftab==='Details' ? famDetails(c, f) : pane(f, V.ftab)}</div>
-   ${astro&&!f.isNew?`<div class="fbtns"><button type="button" class="btn ghost sm" data-compare="c:${c.id}|f:${c.id}~${f.id}">Compare with ${esc(c.nick||displayName(c))}</button></div>`:''}
+   ${astro&&!f.isNew?`<div class="fbtns cmp-with"><label>Compare ${esc(f.nick||f.name)}\u2019s chart with<select data-cmpwith="f:${c.id}~${f.id}">${[`c:${c.id}|${esc(displayName(c))} (client)`, ...(c.family||[]).filter(x=>x.id!==f.id).map(x=>`f:${c.id}~${x.id}|${esc(x.name)}${x.relation?' ('+esc(x.relation)+')':''}`)].map(o=>{const [v,l]=o.split('|');return `<option value="${v}">${l}</option>`;}).join('')}</select></label><button type="button" class="btn ghost sm" data-cmpgo>Compare</button></div>`:''}
   </section></div>`;
 }
 
@@ -2156,8 +2178,8 @@ function comparePage(){
     return `<tr class="${same?'same':''}"><th scope="row">${esc(b)}</th><td>${posTxt(P[0],a)}</td><td>${ha?ORD(ha):dash}</td><td>${posTxt(P[1],z)}</td><td>${hz?ORD(hz):dash}</td><td>${same?'Same sign':''}</td></tr>`; }).join('') : '';
   const elems = x => { const n = {fire:0, earth:0, air:0, water:0}; PLANETS10.forEach(b => { const p = place(x,b); if (p && ELEMENT[p[1]]) n[ELEMENT[p[1]]]++; }); return n; };
   const el = P[0] && P[1] ? (() => { const a = elems(P[0]), z = elems(P[1]); return `<table class="table compact cmp-el"><thead><tr><th>Element (10 planets)</th><th>${esc(displayName(P[0]))}</th><th>${esc(displayName(P[1]))}</th></tr></thead><tbody>${['fire','earth','air','water'].map(k=>`<tr><th scope="row">${k[0].toUpperCase()+k.slice(1)}</th><td>${a[k]}</td><td>${z[k]}</td></tr>`).join('')}</tbody></table>`; })() : '';
-  return `<nav class="sp-crumbs"><a href="${V.cmpFrom||'#clients'}">${icon('arrow','i sp-back')}${esc(cmpBackLabel())}</a></nav><div class="pagehead"><div><h1>Compare Charts</h1><p>Two charts side by side. Pick a client or any of their family members.</p></div></div>
-   ${CLIENTS.length ? `<div class="cmp">${col(P[0],0)}${col(P[1],1)}</div>
+  return `<nav class="sp-crumbs"><a href="${V.cmpFrom||'#clients'}">${icon('arrow','i sp-back')}${esc(cmpBackLabel())}</a></nav><div class="pagehead"><div><h1>Compare Charts</h1><p>Two charts side by side. Either side can be anyone: a client or any family member, so you can compare two family members too.</p></div></div>
+   ${CLIENTS.length ? `<div class="fbtns"><button type="button" class="btn ghost sm" data-cmpswap>Swap sides</button></div><div class="cmp">${col(P[0],0)}${col(P[1],1)}</div>
    ${rows?`<h2 class="cmp-h">Placements</h2><div class="tablewrap"><table class="table compact cmp-t"><thead><tr><th>Body</th><th>${esc(displayName(P[0]))}</th><th>House</th><th>${esc(displayName(P[1]))}</th><th>House</th><th></th></tr></thead><tbody>${rows}</tbody></table></div>${el}`:''}`
    : '<p class="mute">Add a client first.</p>'}`;
 }
@@ -2288,23 +2310,30 @@ function profileForm(c){
   const b = c.birth||{}, f = (n,l,v,extra='') => `<label>${l}<input name="${n}" value="${esc(v||'')}" ${extra}></label>`;
   return `<form class="form" data-form="profile">
    <div class="photo-row">${avatarHTML(c,'av xl')}<label class="btn ghost sm">${icon('plus')}Upload photo<input type="file" name="photo" accept="image/*" hidden></label>${c.photo?'<button type="button" class="linkbtn" data-rmphoto>Remove photo</button>':''}<small class="mute">Saved privately in your storage.</small></div>
-   <div class="fgrid">
+   <section class="fsec"><h3>About</h3><div class="fgrid">
     ${f('name','Name',c.name,'required placeholder="First and last name"')}
     ${f('nick','Goes by',c.nick)}
     <label>This person is<select name="kind">${optList(KINDS, kindOf(c))}</select></label>
     <label>Status<select name="status">${optList(['Active','Prospect','Inactive'],c.status)}</select></label>
+   </div></section>
+   <section class="fsec"><h3>Contact</h3><div class="fgrid">
     ${f('email','Email',c.email,'type="email"')}
     ${f('phone','Phone',fmtPhone(c.phone),'type="tel" data-phone placeholder="(555) 123-4567"')}
     <label>Prefers to meet by<select name="contact">${optList([...new Set([...MEDIUMS, ...(c.contact?[c.contact]:[])])],c.contact,'Choose')}</select></label>
     <label>Referred by<select name="referral">${optList([...new Set([...lines(SETTINGS.referralOptions), ...(c.referral?[c.referral]:[])])], c.referral, 'Choose')}</select><small>Edit this list in Settings.</small></label>
+   </div></section>
+   <section class="fsec"><h3>Work together</h3><div class="fgrid">
     ${SETTINGS.modules.payments?f('rate','Rate',c.rate,'placeholder="$150 / session"')+`<label>Billing<select name="billing">${optList([...new Set([...lines(SETTINGS.billingOptions), ...(c.billing?[c.billing]:[])])], c.billing, 'Choose')}</select><small>Edit this list in Settings.</small></label>`:''}
     ${f('start','Client since',c.start,'type="date"')}
-    <label>Birth date<input type="date" name="bdate" value="${esc(b.date||'')}"></label>
-    ${timeField(b)}
-    ${f('bplace','Birth place',b.place)}
    </div>
    <fieldset class="centers-f"><legend>Services</legend>${TYPES.map(t=>`<label class="st-check"><input type="checkbox" name="services" value="${esc(t)}" ${(c.services||[]).includes(t)?'checked':''}>${esc(t)}</label>`).join('')}</fieldset>
    <label class="wide">Goal<textarea name="goals" rows="3">${esc(c.goals||'')}</textarea></label>
+   </section>
+   <section class="fsec"><h3>Birth</h3><div class="fgrid">
+    <label>Birth date<input type="date" name="bdate" value="${esc(b.date||'')}"></label>
+    ${timeField(b)}
+    ${f('bplace','Birth place',b.place)}
+   </div></section>
    ${formBtns()}</form>`;
 }
 function saveForm(form, c){
@@ -2420,7 +2449,7 @@ function reviewToClient(form){
   const c = base ? JSON.parse(JSON.stringify(base)) : impFam() ? newFamily('f' + V.impNewId.slice(1)) : { id:V.impNewId, name:'', nick:'', num:{}, status:'Prospect', services:[], contact:'', email:'', phone:'', start:'', referral:'', rate:'', billing:'', birth:{}, goals:'', placements:[], hd:{defined:[]}, wins:[] };
   c.name = g('name') || c.name; if (!base) c.nick = c.name.split(' ')[0];
   if (impFam() && !base){ c.relation = g('relation'); delete c.isNew; }
-  const ob = c.birth || {}, tf = fd.has('time-mode') ? timeFrom(fd, 'time') : {time:ob.time||'', timeUnknown:!!ob.timeUnknown};
+  const ob = c.birth || {}, tf = fd.has('time-f') ? timeFrom(fd, 'time') : {time:ob.time||'', timeUnknown:!!ob.timeUnknown};
   c.birth = {...ob, date:g('date')||ob.date||'', ...tf, place:g('place')||ob.place||'', phase:g('phase')||ob.phase||''};
   c.placements = [...form.querySelectorAll('tr[data-row]')].map(tr => { const v = n => tr.querySelector(`[name=${n}]`); const sign = v('sign').value; if (!sign) return null; const d = v('deg').value, m = v('min').value, h = v('house').value;
     return [tr.dataset.row, sign, d===''?null:+d, m===''?null:+m, v('rx').checked, h===''?null:+h]; }).filter(Boolean);
@@ -2484,6 +2513,15 @@ function render(){
   else m.innerHTML = r.v==='clients'?clients():r.v==='client'?client(r.id):r.v==='sessions'?sessions():r.v==='calendar'?calendar():r.v==='import'?importPage():r.v==='changelog'?changelog():r.v==='family'?familyPage(r.id, r.fid):r.v==='compare'?comparePage():home();
   if (location.hash!==last){ scrollTo(0,0); last = location.hash; }
 }
+// Small in-page dialog. buttons: [[label, value, cls]]; body may hold form controls; onPick(value, dlg)
+function dialog(html, buttons, onPick, label='Confirm'){
+  const d = document.createElement('div'); d.className = 'leave-dlg'; d.setAttribute('role','alertdialog'); d.setAttribute('aria-label', label);
+  d.innerHTML = `<div class="leave-card">${html}<div class="fbtns">${buttons.map(([l,v,c])=>`<button type="button" class="btn ${c||''}" data-dv="${v}">${l}</button>`).join('')}</div></div>`;
+  document.body.appendChild(d); (d.querySelector('select,input') || d.querySelector('[data-dv]')).focus();
+  const close = () => { d.remove(); removeEventListener('keydown', esc_); };
+  const esc_ = e => { if (e.key==='Escape') close(); }; addEventListener('keydown', esc_);
+  d.addEventListener('click', e => { if (e.target === d) return close(); const b = e.target.closest('[data-dv]'); if (!b) return; const keep = onPick(b.dataset.dv, d); if (keep !== true) close(); });
+}
 let leaveTo = null;
 function leaveDialog(){
   const d = document.createElement('div'); d.className = 'leave-dlg'; d.setAttribute('role','alertdialog'); d.setAttribute('aria-label','Unsaved changes');
@@ -2497,7 +2535,13 @@ addEventListener('hashchange', () => {
   if (location.hash !== last && SP_NEW){ deleteSession(SP_NEW, false); SP_NEW = null; }
   if (location.hash !== '#clients') { V.deletedName = null; V.note = null; } V.edit = null; hideTip(); render(); });
 document.addEventListener('click', e => {
-  const n = e.target.closest('[data-new]'); if (n){ const s = newSession(n.dataset.new || undefined); if (!s){ V.note = 'Add a client first, then you can book a session with them.'; if (location.hash === '#clients') render(); else location.hash = 'clients'; return; } location.hash = 's-'+KEY(s); return; }
+  const n = e.target.closest('[data-new]');
+  if (n && !n.dataset.new && CLIENTS.length > 1){
+    const opts = [...CLIENTS].sort((a,b)=>displayName(a).localeCompare(displayName(b))).map(c=>`<option value="${c.id}">${esc(displayName(c))}${kindOf(c)!=='Client'?' ('+esc(kindOf(c))+')':''}</option>`).join('');
+    dialog(`<p><b>New session</b></p><label class="dlg-f">Who is it with?<select data-dlg-client>${opts}</select></label>`, [['Start session','go',''],['Cancel','no','ghost']], (v, d) => { if (v!=='go') return; const s = newSession(d.querySelector('[data-dlg-client]').value); if (s) location.hash = 's-'+KEY(s); }, 'New session');
+    return;
+  }
+  if (n){ const s = newSession(n.dataset.new || undefined); if (!s){ V.note = 'Add a client first, then you can book a session with them.'; if (location.hash === '#clients') render(); else location.hash = 'clients'; return; } location.hash = 's-'+KEY(s); return; }
   if (e.target.closest('[data-newclient]')){ const c = newClient(); V.tab = 'Profile'; location.hash = 'client-'+c.id; setTimeout(()=>{ V.edit='profile'; render(); document.querySelector('[name=name]')?.focus(); }); return; }
   if (e.target.closest('[data-railtog]')){ V.collapsed = !V.collapsed; LS.set('railCollapsed', V.collapsed); rail(route()); document.querySelector('[data-railtog]').focus(); return; }
   if (e.target.closest('[data-backup-all]')){ V.out = {where:'wipe', ...exportFile('json')}; $('wipe-out').innerHTML = outHTML(V.out); return; }
@@ -2510,7 +2554,11 @@ document.addEventListener('click', e => {
   const ft = e.target.closest('[data-ftab]'); if (ft){ V.ftab = ft.dataset.ftab; V.edit = null; render(); return; }
   const af = e.target.closest('[data-addfam]'); if (af){ const o = byId(af.dataset.addfam), f = newFamily('f' + Date.now().toString(36)); (o.family ||= []).push(f); V.ftab = 'Details'; V.edit = 'fam'; location.hash = `family-${o.id}~${f.id}`; return; }
   if (e.target.closest('[data-famback]')){ V.tab = 'Family'; }
-  if (e.target.closest('[data-famdel]')){ const r = route(), o = byId(r.id); o.family = (o.family||[]).filter(x => x.id !== r.fid); saveClient(o); V.tab = 'Family'; location.hash = 'client-'+o.id; return; }
+  if (e.target.closest('[data-famdel]')){ const r = route(), o = byId(r.id), f = fById(r.id, r.fid);
+    dialog(`<p><b>Delete ${esc(f.name||'this family member')}?</b></p><p class="mute">Their chart and details are removed for good. ${esc(displayName(o))} and their sessions stay.</p>`, [['Yes, delete','yes','dangerbtn'],['Cancel','no','ghost']], v => { if (v!=='yes') return; o.family = (o.family||[]).filter(x => x.id !== r.fid); saveClient(o); V.tab = 'Family'; location.hash = 'client-'+o.id; }, 'Delete family member');
+    return; }
+  if (e.target.closest('[data-cmpgo]')){ const s = e.target.closest('.cmp-with').querySelector('[data-cmpwith]'); V.cmp = [s.dataset.cmpwith, s.value]; V.cmpFrom = location.hash; location.hash = 'compare'; return; }
+  if (e.target.closest('[data-cmpswap]')){ V.cmp = [V.cmp[1], V.cmp[0]]; render(); return; }
   const cp = e.target.closest('[data-compare]'); if (cp){ V.cmp = cp.dataset.compare.split('|'); if (location.hash !== '#compare') V.cmpFrom = location.hash; if (location.hash === '#compare') render(); else location.hash = 'compare'; return; }
   const t = e.target.closest('[data-tab]'); if (t){ V.tab = t.dataset.tab; V.edit = null; render(); document.querySelector(`[data-tab="${V.tab}"]`)?.focus(); return; }
   const ed = e.target.closest('[data-edit]'); if (ed){ V.edit = ed.dataset.edit; render(); document.querySelector('.form input:not([type=file]),.form select')?.focus(); return; }
@@ -2523,7 +2571,6 @@ document.addEventListener('change', e => {
   if (e.target.matches('[data-wipeok]')){ document.querySelector('[data-wipe]').disabled = ![...document.querySelectorAll('[data-wipeok]')].every(x => x.checked); return; }
   if (e.target.matches('[data-kind]')){ V.kinds = KINDS.filter(k => document.querySelector(`[data-kind="${k}"]`).checked); V.kOpen = true; render(); return; }
   if (e.target.matches('[data-phone]')){ e.target.value = fmtPhone(e.target.value); return; }
-  if (e.target.matches('[data-famdelok]')){ document.querySelector('[data-famdel]').disabled = !e.target.checked; return; }
   if (e.target.matches('[data-cmp]')){ V.cmp[+e.target.dataset.cmp] = e.target.value; render(); return; }
   if (e.target.matches('[data-delok]')){ const all = [...document.querySelectorAll('[data-delok]')].every(x => x.checked); document.querySelector('[data-delete]').disabled = !all; return; }
   if (e.target.id==='sqtx'){ V.sqTx = e.target.checked; const tmp = document.createElement('div'); tmp.innerHTML = sessions(); $('slist').replaceWith(tmp.querySelector('#slist')); return; }
@@ -2534,7 +2581,7 @@ document.addEventListener('change', e => {
   }
 });
 document.addEventListener('input', e => {
-  if (/-mode$/.test(e.target.name||'') && e.target.type==='radio'){ const nm = e.target.name.replace(/-mode$/,''), inp = e.target.form && e.target.form.querySelector(`[name="${nm}"]`); if (inp){ const unk = e.target.value==='unknown'; inp.disabled = unk; if (unk) inp.value = ''; else inp.focus(); inp.dispatchEvent(new Event('input', {bubbles:true})); } return; }
+  if (/-unknown$/.test(e.target.name||'') && e.target.type==='checkbox'){ const nm = e.target.name.replace(/-unknown$/,''), inp = e.target.form && e.target.form.querySelector(`[name="${nm}"]`); if (inp){ const unk = e.target.checked; inp.disabled = unk; if (unk) inp.value = ''; else inp.focus(); inp.dispatchEvent(new Event('input', {bubbles:true})); } return; }
   if (e.target.name==='btime' && e.target.closest('[data-form=chart]')){ const f = e.target.form, on = !!e.target.value; f.querySelectorAll('[name=deg],[name=min]').forEach(x => x.disabled = !on); f.querySelectorAll('tr.angle select').forEach(x => x.disabled = !on); f.querySelector('[data-notime]').hidden = on; }
   if (e.target.id==='cq' || e.target.id==='sq'){ const id = e.target.id; V[id] = e.target.value; const html = id==='cq'?clients():sessions(), tmp = document.createElement('div'); tmp.innerHTML = html; const box = id==='cq'?'clist':'slist'; $(box).replaceWith(tmp.querySelector('#'+box)); }
 });
