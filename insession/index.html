@@ -450,6 +450,10 @@ h1,h2,.brand b,.st-preview b,.sp-title,.tile b,.num b,.greet,.ccard h3,.iecard h
 .cmp-bg{display:grid;place-items:center;padding:10px 0}.cmp-bg .bodygraph{width:min(260px,100%)}
 .cmp-3 td:last-child{color:var(--acc);font-weight:600;white-space:nowrap}.cmp-notes{margin:0;padding-left:18px;display:grid;gap:6px}
 .fam-del .dangerbtn{background:light-dark(#b3261e,#f28b82);color:light-dark(#fff,#2b0f0d)}
+.born{display:block}.copybtn{margin-top:8px}
+.copyset{border:1px solid var(--line);border-radius:12px;padding:8px 12px 10px;margin:10px 0;display:grid;gap:4px}.copyset legend{font-size:13px;font-weight:650;color:var(--mute);padding:0 4px}
+.cp-fallback{width:100%;font:12px/1.4 ui-monospace,monospace;border:1px solid var(--line);border-radius:8px;padding:8px;background:var(--bg);color:var(--ink)}
+.leave-card{max-height:90vh;overflow:auto}
 
 </style>
 </head>
@@ -1318,7 +1322,7 @@ function setFavicon(){
   l.href = 'data:image/svg+xml,' + encodeURIComponent(iconSVG(64));
 }
 function brandHTML(cls='brand'){ return `<a class="${cls}" href="#settings" title="Change the name in Settings"><b data-brand="appName">${esc(SETTINGS.appName)}</b><span class="brand-sub"><span data-brand="subtitle">${esc(SETTINGS.subtitle)}</span> <span class="ver">${APP_VERSION}</span></span></a>`; }
-const APP_VERSION = 'v1.8';
+const APP_VERSION = 'v1.9';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; });
@@ -2110,6 +2114,12 @@ function rail(r){
 
 // ---------- Changelog ----------
 const CHANGELOG = [
+  {v:'v1.9', date:'2026-12-22', title:'Copy as text', items:[
+    'Copy as text on every client and family member page. Pick which people to include, plus session notes or contact details if you want them, and paste the result into an AI chat or a note.',
+    'A family member started with Add family member and never saved no longer stays behind as a blank record. Old blank records can be deleted from their Details tab.',
+    'Compare is hidden while you edit a family member.',
+    'Born lines with an unknown time no longer break into columns.'
+  ]},
   {v:'v1.8', date:'2026-12-22', title:'Compare Human Design and numerology', items:[
     'Compare Charts has Astrology, Human Design and Numerology views for the same two people. Human Design shows both bodygraphs, every field side by side, which centers each defines, shared gates, and channels the two complete together. Matching values are highlighted.',
     'Photos can be rotated as well as zoomed and moved before saving.',
@@ -2271,12 +2281,12 @@ function familyPage(cid, fid){
   const astro = SETTINGS.modules.astrology;
   return `<nav class="sp-crumbs"><a href="#client-${c.id}" data-famback>${icon('arrow','i sp-back')}${esc(displayName(c))}\u2019s family</a></nav>
   <div class="client ${astro?'':'noastro'}"><section class="c-left">
-   <div class="c-id">${avatarHTML(f,'av xl')}<div><h1>${esc(f.name||'New family member')}</h1><p>${esc(f.relation||'Family')} of ${esc(c.nick||displayName(c))}</p><p class="born">${bornLine(f)}</p></div></div>
+   <div class="c-id">${avatarHTML(f,'av xl')}<div><h1>${esc(f.name||'New family member')}</h1><p>${esc(f.relation||'Family')} of ${esc(c.nick||displayName(c))}</p><p class="born">${bornLine(f)}</p>${f.isNew?'':`<button type="button" class="btn ghost sm copybtn" data-copytext="f:${c.id}~${f.id}">${icon('note')}Copy as text</button>`}</div></div>
    ${astro?chartColumn(f):''}
   </section>
   <section class="c-right"><div class="ctabs" role="tablist">${tabs.map(t=>`<button role="tab" aria-selected="${t===V.ftab}" data-ftab="${t}">${t}</button>`).join('')}</div>
    <div class="cpane">${V.ftab==='Details' ? famDetails(c, f) : pane(f, V.ftab)}</div>
-   ${astro&&!f.isNew?`<div class="fbtns cmp-with"><label>Compare ${esc(f.nick||f.name)}\u2019s chart with<select data-cmpwith="f:${c.id}~${f.id}">${[`c:${c.id}|${esc(displayName(c))} (client)`, ...(c.family||[]).filter(x=>x.id!==f.id).map(x=>`f:${c.id}~${x.id}|${esc(x.name)}${x.relation?' ('+esc(x.relation)+')':''}`)].map(o=>{const [v,l]=o.split('|');return `<option value="${v}">${l}</option>`;}).join('')}</select></label><button type="button" class="btn ghost sm" data-cmpgo>Compare</button></div>`:''}
+   ${astro&&!f.isNew&&!V.edit?`<div class="fbtns cmp-with"><label>Compare ${esc(f.nick||f.name)}\u2019s chart with<select data-cmpwith="f:${c.id}~${f.id}">${[`c:${c.id}|${esc(displayName(c))} (client)`, ...(c.family||[]).filter(x=>x.id!==f.id).map(x=>`f:${c.id}~${x.id}|${esc(x.name)}${x.relation?' ('+esc(x.relation)+')':''}`)].map(o=>{const [v,l]=o.split('|');return `<option value="${v}">${l}</option>`;}).join('')}</select></label><button type="button" class="btn ghost sm" data-cmpgo>Compare</button></div>`:''}
    ${V.ftab==='Details' && !f.isNew ? `<div class="fam-del"><button type="button" class="btn dangerbtn sm" data-famdel>${icon('trash')}Delete ${esc(f.name||'family member')}</button></div>` : ''}
   </section></div>`;
 }
@@ -2358,7 +2368,7 @@ function client(id){
   const astro = SETTINGS.modules.astrology;
   return `<nav class="sp-crumbs"><a href="#clients">${icon('arrow','i sp-back')}All clients</a></nav>
   <div class="client ${astro?'':'noastro'}"><section class="c-left">
-   <div class="c-id">${avatarHTML(c,'av xl')}<div><h1>${esc(displayName(c))}</h1><p>${esc(c.status)}${(c.services||[]).length?' \u00b7 '+esc(c.services.join(', ')):''}</p><p class="born">${bornLine(c)}</p></div></div>
+   <div class="c-id">${avatarHTML(c,'av xl')}<div><h1>${esc(displayName(c))}</h1><p>${esc(c.status)}${(c.services||[]).length?' \u00b7 '+esc(c.services.join(', ')):''}</p><p class="born">${bornLine(c)}</p><button type="button" class="btn ghost sm copybtn" data-copytext="c:${c.id}">${icon('note')}Copy as text</button></div></div>
    ${astro?chartColumn(c):''}
   </section>
   <section class="c-right"><div class="ctabs" role="tablist">${tabs.map(t=>`<button role="tab" aria-selected="${t===V.tab}" data-tab="${t}">${t}</button>`).join('')}</div><div class="cpane">${pane(c)}</div></section></div>`;
@@ -2674,8 +2684,13 @@ function removeClient(c){
 }
 // ---------- Render and events ----------
 let last = '';
+// Drops family members that were started with Add family member but never saved, once you leave their page
+function dropAbandonedFamily(r){
+  for (const o of CLIENTS){ const keep = (o.family||[]).filter(f => !(f.isNew && !(r.v==='family' && r.id===o.id && r.fid===f.id)));
+    if (keep.length !== (o.family||[]).length){ o.family = keep; saveClient(o); } }
+}
 function render(){
-  const r = route(); rail(r); const m = $('main');
+  const r = route(); dropAbandonedFamily(r); rail(r); const m = $('main');
   if (r.v!=='session' && r.v!=='settings' && r.v!=='admin') V.from = location.hash || '#home';
   if (r.v==='session'){
     const s = findSession(r.k), back = V.from.startsWith('#client') ? ['Back to '+displayName(byId(s.c)), V.from] : V.from==='#calendar' ? ['Back to calendar','#calendar'] : V.from==='#home' ? ['Back to home','#home'] : ['Back to sessions','#sessions'];
@@ -2741,6 +2756,39 @@ function citySuggest(inp){
     } catch {}
   }, 300);
 }
+// Copy as text: a plain, labeled summary of a person (and chosen family) to paste into an AI or a note
+function personText(x, o = {}){
+  const L = [], add = (k, v) => { if (v != null && v !== '' && !(Array.isArray(v) && !v.length)) L.push(`${k}: ${Array.isArray(v) ? v.join(', ') : v}`); };
+  const own = ownerOf(x), b = x.birth || {};
+  L.push(`# ${displayName(x) || x.name || 'Unnamed'}`);
+  add('Relationship', own ? `${x.relation || 'Family'} of ${displayName(own)}` : kindOf(x));
+  if (x.nick && x.nick !== (x.name||'').split(' ')[0]) add('Goes by', x.nick);
+  if (!own && o.contact){ add('Status', x.status); add('Services', x.services); add('Email', x.email); add('Phone', fmtPhone(x.phone||'')); add('Prefers to meet by', x.contact); add('Client since', x.start); }
+  add('Birth date', b.date); add('Birth time', b.timeUnknown ? 'unknown' : b.time); add('Birth place', b.place); add('Moon phase', b.phase && phaseName(b.phase));
+  const ps = chartBodies(x); if (ps.length){ L.push('', 'Astrology placements:'); ps.forEach(p => { const h = houseOf(x,p); L.push(`- ${p[0]}: ${p[1]}${hasTime(x)&&hasDeg(p)?` ${p[2]}\u00b0${String(p[3]||0).padStart(2,'0')}\u2032`:''}${h?`, ${ORD(h)} house`:''}${p[4]?', retrograde':''}`); }); }
+  const h = x.hd || {};
+  if (h.type || (h.gifts||[]).length){ L.push('', 'Human Design:'); ['type','strategy','authority','profile','definition','cross','notSelf','signature','digestion','sense','environment'].forEach(k => add(`- ${HD_LABEL[k][0]}`, h[k])); add('- Defined centers', h.defined); if (h.type) add('- Open centers', CENTERS.map(c=>c[0]).filter(n => !(h.defined||[]).includes(n))); add('- Channels', (h.channels||[]).map(k => CHANNEL[channelKey(k)] ? `${channelKey(k)} ${CHANNEL[channelKey(k)][0]}` : k)); add('- Gates', h.gates); add('- Gifts', (h.gifts||[]).map(g => { const m = String(g).match(/^gift\s+(\d{1,2})(\s*\(most important\))?$/i); return m && GATE[m[1]] ? `Gift ${m[1]}: ${GATE[m[1]][0]}${m[2]||''}` : g; })); }
+  const N = numerology(x), nk = NUM_KEYS.filter(k => N[k] != null);
+  if (nk.length){ L.push('', 'Numerology (Pythagorean):'); if (x.marriedName) add('- Married name', x.marriedName); nk.forEach(k => add(`- ${NUM_LABEL[k][0]}`, N[k])); }
+  if (!own && x.goals) { L.push(''); add('Goal', x.goals.replace(/\s+/g,' ').trim()); }
+  if (own && x.notes) { L.push(''); add('Notes', x.notes.replace(/\s+/g,' ').trim()); }
+  if (!own && o.sessions){ const ss = SESSIONS.filter(s => s.c === x.id && !s.upcoming).sort((a,b) => a.date.localeCompare(b.date)); if (ss.length){ L.push('', 'Sessions:'); ss.forEach(s => { L.push(`- ${s.date}${s.type?`, ${s.type}`:''}`); if (s.notes) L.push(`  Summary: ${s.notes.replace(/\s+/g,' ').trim()}`); if (s.extra) L.push(`  Notes: ${s.extra.replace(/\s+/g,' ').trim()}`); }); } }
+  return L.join('\n').replace(/\n{3,}/g,'\n\n');
+}
+function copyTextDialog(key){
+  const me = personOf(key), owner = ownerOf(me) || me, people = [[`c:${owner.id}`, owner], ...(owner.family||[]).filter(f => !f.isNew).map(f => [`f:${owner.id}~${f.id}`, f])];
+  dialog(`<p><b>Copy as text</b></p><p class="mute small">Choose what to include. It\u2019s copied as plain text you can paste into an AI chat or a note.</p>
+    <fieldset class="copyset"><legend>People</legend>${people.map(([k, p]) => `<label class="st-check"><input type="checkbox" data-cp-person="${k}" ${k===key?'checked':''}>${esc(displayName(p) || p.name || 'Unnamed')}${ownerOf(p)?` <span class="mute">(${esc(p.relation||'family')})</span>`:''}</label>`).join('')}</fieldset>
+    <fieldset class="copyset"><legend>Also include</legend><label class="st-check"><input type="checkbox" data-cp-opt="sessions">Session summaries and notes</label><label class="st-check"><input type="checkbox" data-cp-opt="contact">Contact and practice details</label></fieldset>
+    <p class="small" data-cp-msg aria-live="polite"></p>`, [['Copy','copy',''],['Close','no','ghost']], (v, d) => {
+      if (v !== 'copy') return;
+      const keys = [...d.querySelectorAll('[data-cp-person]:checked')].map(i => i.dataset.cpPerson), o = {sessions: d.querySelector('[data-cp-opt=sessions]').checked, contact: d.querySelector('[data-cp-opt=contact]').checked};
+      const msg = d.querySelector('[data-cp-msg]'); if (!keys.length){ msg.textContent = 'Pick at least one person.'; return true; }
+      const text = keys.map(k => personText(personOf(k), o)).join('\n\n---\n\n');
+      navigator.clipboard.writeText(text).then(() => { msg.textContent = `Copied ${keys.length===1?'1 person':keys.length+' people'}. Paste it wherever you like.`; }).catch(() => { const ta = document.createElement('textarea'); ta.value = text; ta.rows = 8; ta.className = 'cp-fallback'; msg.replaceWith(ta); ta.select(); });
+      return true;
+    }, 'Copy as text');
+}
 let leaveTo = null;
 function leaveDialog(){
   const d = document.createElement('div'); d.className = 'leave-dlg'; d.setAttribute('role','alertdialog'); d.setAttribute('aria-label','Unsaved changes');
@@ -2778,6 +2826,7 @@ document.addEventListener('click', e => {
     return; }
   if (e.target.closest('[data-cmpgo]')){ const s = e.target.closest('.cmp-with').querySelector('[data-cmpwith]'); V.cmp = [s.dataset.cmpwith, s.value]; V.cmpFrom = location.hash; location.hash = 'compare'; return; }
   const cvb = e.target.closest('[data-cmpview]'); if (cvb){ V.cmpView = cvb.dataset.cmpview; render(); return; }
+  const ct = e.target.closest('[data-copytext]'); if (ct){ copyTextDialog(ct.dataset.copytext); return; }
   if (e.target.closest('[data-cmpswap]')){ V.cmp = [V.cmp[1], V.cmp[0]]; render(); return; }
   const cp = e.target.closest('[data-compare]'); if (cp){ V.cmp = cp.dataset.compare.split('|'); if (location.hash !== '#compare') V.cmpFrom = location.hash; if (location.hash === '#compare') render(); else location.hash = 'compare'; return; }
   const t = e.target.closest('[data-tab]'); if (t){ V.tab = t.dataset.tab; V.edit = null; render(); document.querySelector(`[data-tab="${V.tab}"]`)?.focus(); return; }
