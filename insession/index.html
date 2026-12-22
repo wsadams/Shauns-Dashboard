@@ -1267,7 +1267,7 @@ function setFavicon(){
   l.href = 'data:image/svg+xml,' + encodeURIComponent(iconSVG(64));
 }
 function brandHTML(cls='brand'){ return `<a class="${cls}" href="#settings" title="Change the name in Settings"><b data-brand="appName">${esc(SETTINGS.appName)}</b><span class="brand-sub"><span data-brand="subtitle">${esc(SETTINGS.subtitle)}</span> <span class="ver">${APP_VERSION}</span></span></a>`; }
-const APP_VERSION = 'v1.3';
+const APP_VERSION = 'v1.4';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; });
@@ -2016,6 +2016,9 @@ function rail(r){
 
 // ---------- Changelog ----------
 const CHANGELOG = [
+  {v:'v1.4', date:'2026-12-22', title:'Family photos', items:[
+    'Family members can have a photo. Upload, change or remove it under Edit details on their Details tab. It shows on their page and on their card in the Family tab.'
+  ]},
   {v:'v1.3', date:'2026-12-22', title:'Save and delete sessions, Life themes, and installing the app', items:[
     'Sessions: Delete with an are-you-sure step, and a Save button (or \u2318S) instead of auto-save. Leaving with unsaved changes asks whether to save first.',
     'New session from the Sessions page asks which client it is for.',
@@ -2134,7 +2137,7 @@ function familyPane(c){
 }
 function famDetails(c, f){
   if (V.edit === 'fam' || f.isNew){ const b = f.birth||{};
-    return `<form class="form" data-form="fam"><section class="fsec"><div class="fgrid">
+    return `<form class="form" data-form="fam">${photoRow(f)}<section class="fsec"><div class="fgrid">
      <label>Name<input name="name" value="${esc(f.name)}" required></label>
      <label>Goes by<input name="nick" value="${esc(f.nick)}"></label>
      <label>Relationship to ${esc(c.nick||displayName(c))}<input name="relation" list="rel-list" value="${esc(f.relation)}" placeholder="Mother, son, partner\u2026"><datalist id="rel-list">${RELATIONS.map(r=>`<option value="${r}">`).join('')}</datalist></label>
@@ -2306,10 +2309,11 @@ function deleteHTML(c){
    <div id="del-out"></div>
    <div class="fbtns"><button type="button" class="btn dangerbtn" data-delete disabled>Delete ${nm} and all their data</button><button type="button" class="btn ghost" data-cancel>Cancel</button></div></section>`;
 }
+const photoRow = x => `<div class="photo-row">${avatarHTML(x,'av xl')}<label class="btn ghost sm">${icon('plus')}${x.photo?'Change photo':'Upload photo'}<input type="file" name="photo" accept="image/*" hidden></label>${x.photo?'<button type="button" class="linkbtn" data-rmphoto>Remove photo</button>':''}<small class="mute">Saved privately in your storage.</small></div>`;
 function profileForm(c){
   const b = c.birth||{}, f = (n,l,v,extra='') => `<label>${l}<input name="${n}" value="${esc(v||'')}" ${extra}></label>`;
   return `<form class="form" data-form="profile">
-   <div class="photo-row">${avatarHTML(c,'av xl')}<label class="btn ghost sm">${icon('plus')}Upload photo<input type="file" name="photo" accept="image/*" hidden></label>${c.photo?'<button type="button" class="linkbtn" data-rmphoto>Remove photo</button>':''}<small class="mute">Saved privately in your storage.</small></div>
+   ${photoRow(c)}
    <section class="fsec"><h3>About</h3><div class="fgrid">
     ${f('name','Name',c.name,'required placeholder="First and last name"')}
     ${f('nick','Goes by',c.nick)}
@@ -2563,7 +2567,7 @@ document.addEventListener('click', e => {
   const t = e.target.closest('[data-tab]'); if (t){ V.tab = t.dataset.tab; V.edit = null; render(); document.querySelector(`[data-tab="${V.tab}"]`)?.focus(); return; }
   const ed = e.target.closest('[data-edit]'); if (ed){ V.edit = ed.dataset.edit; render(); document.querySelector('.form input:not([type=file]),.form select')?.focus(); return; }
   if (e.target.closest('[data-cancel]')){ const r = route(), c = subj(); if (r.v==='family' && c && c.isNew && !c.name){ const o = byId(r.id); o.family = o.family.filter(x => x !== c); V.tab = 'Family'; V.edit = null; location.hash = 'client-'+o.id; return; } if (c && c.isNew && !c.name){ CLIENTS.splice(CLIENTS.indexOf(c),1); } V.edit = null; render(); return; }
-  if (e.target.closest('[data-rmphoto]')){ const c = byId(route().id); delete c.photo; saveClient(c); render(); return; }
+  if (e.target.closest('[data-rmphoto]')){ const x = subj(); delete x.photo; saveSubj(x); document.querySelectorAll('.photo-row .av, .c-id .av').forEach(el => el.outerHTML = avatarHTML(x, 'av xl')); e.target.closest('[data-rmphoto]').remove(); return; }
   const b = e.target.closest('[data-body]') || e.target.closest('tr[data-b]'); if (b && !e.target.closest('.tip:not(.quiet)')){ V.body = b.dataset.body||b.dataset.b; render(); return; }
 });
 document.addEventListener('submit', e => { const f = e.target.closest('[data-form]'); if (!f) return; e.preventDefault(); const c = subj(); saveForm(f, c); V.edit = null; render(); });
@@ -2576,7 +2580,7 @@ document.addEventListener('change', e => {
   if (e.target.id==='sqtx'){ V.sqTx = e.target.checked; const tmp = document.createElement('div'); tmp.innerHTML = sessions(); $('slist').replaceWith(tmp.querySelector('#slist')); return; }
   if (e.target.name==='photo' && e.target.files[0]){
     const img = new Image(), url = URL.createObjectURL(e.target.files[0]);
-    img.onload = () => { const s = 240, cv = document.createElement('canvas'); cv.width = cv.height = s; const k = Math.max(s/img.width, s/img.height), w = img.width*k, h = img.height*k; cv.getContext('2d').drawImage(img, (s-w)/2, (s-h)/2, w, h); const c = byId(route().id); c.photo = cv.toDataURL('image/jpeg', .85); URL.revokeObjectURL(url); saveClient(c); document.querySelectorAll('.photo-row .av').forEach(el => el.outerHTML = avatarHTML(c,'av xl')); };
+    img.onload = () => { const s = 240, cv = document.createElement('canvas'); cv.width = cv.height = s; const k = Math.max(s/img.width, s/img.height), w = img.width*k, h = img.height*k; cv.getContext('2d').drawImage(img, (s-w)/2, (s-h)/2, w, h); const x = subj(); x.photo = cv.toDataURL('image/jpeg', .85); URL.revokeObjectURL(url); saveSubj(x); document.querySelectorAll('.photo-row .av, .c-id .av').forEach(el => el.outerHTML = avatarHTML(x,'av xl')); };
     img.src = url;
   }
 });
