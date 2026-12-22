@@ -742,6 +742,9 @@ RETRO.Lilith = 'Black Moon Lilith is a calculated point, not a planet. A retrogr
 const RETRO_COMMON = ['Jupiter','Saturn','Uranus','Neptune','Pluto','Chiron'];
 const BODY_MEANING = {'Lot of Fortune':'where ease, luck, health and material well-being flow; the body and circumstances','Lot of Spirit':'purpose and intention: where the mind and will are directed, and what they actively choose',Lilith:'the wild, untamed self: raw desire, the shadow, and where they refuse to be controlled or made small',Sun:'core identity and life force',Moon:'emotional needs and what feels safe',ASC:'how they meet the world, the body and first impressions',Mercury:'mind, learning and communication',Venus:'love, values, beauty and money',Mars:'drive, desire and how they act',Jupiter:'growth, luck and faith',Saturn:'discipline, fear and mastery over time',Uranus:'freedom, change and originality',Neptune:'dreams, spirituality and sensitivity',Pluto:'power, depth and transformation','North Node':'the growth direction of this lifetime','South Node':'past gifts and comfort zone to grow beyond',Chiron:'the wound that becomes their medicine',MC:'career, calling and public life'};
 const PHASES = ['New Moon','Waxing Crescent','First Quarter','Waxing Gibbous','Full Moon','Waning Gibbous','Last Quarter','Balsamic'];
+// Saved value stays 'Balsamic' so existing records keep working; this is the name people see
+const phaseName = p => p === 'Balsamic' ? 'Waning Crescent (Balsamic)' : p;
+const phaseOpts = (v, blank) => `<option value="">${blank}</option>` + PHASES.map(x => `<option value="${x}" ${x===v?'selected':''}>${phaseName(x)}</option>`).join('');
 const PHASE_GLYPH = {'New Moon':'\u25CF','Waxing Crescent':'\u263D','First Quarter':'\u25D0','Waxing Gibbous':'\u25D0','Full Moon':'\u25CB','Waning Gibbous':'\u25D1','Last Quarter':'\u25D1','Balsamic':'\u263E'};
 const PHASE_MEANING = {
   'New Moon':'Instinctive, fresh starts. Acts on impulse and is here to begin things.',
@@ -751,7 +754,7 @@ const PHASE_MEANING = {
   'Full Moon':'Awareness through relationships. Sees both sides and seeks meaning and balance.',
   'Waning Gibbous':'The teacher. Shares and spreads what they have learned.',
   'Last Quarter':'Turning point. Lets go of old forms and reorients toward new beliefs.',
-  'Balsamic':'The mystic, also called the dark moon. Wise, intuitive, completing a cycle and seeding the next.'
+  'Balsamic':'Waning Crescent, called Balsamic in astrology. The mystic, also called the dark moon. Wise, intuitive, completing a cycle and seeding the next.'
 };
 // Phase from the Sun to Moon angle when both degrees are known; otherwise use the one typed in
 function moonPhase(c){
@@ -777,7 +780,7 @@ function horizon(c){
 function chartNotes(c){
   const n = [], name = c.nick || displayName(c).split(' ')[0];
   const mp = moonPhase(c);
-  if (mp.phase) n.push({k:'Moon phase', v:`${mp.phase}${mp.calc?'':' (entered by hand)'}`, tip:PHASE_MEANING[mp.phase], g:PHASE_GLYPH[mp.phase]});
+  if (mp.phase) n.push({k:'Moon phase', v:`${phaseName(mp.phase)}${mp.calc?'':' (entered by hand)'}`, tip:PHASE_MEANING[mp.phase], g:PHASE_GLYPH[mp.phase]});
   else n.push({k:'Moon phase', v:'Not added yet', muted:true});
   stelliums(c).forEach(s => n.push({k:'Stellium', v:`${s.bodies.length} planets in ${s.where}: ${s.bodies.join(', ')}`, tip:`A stellium is three or more planets in one ${s.kind}. It concentrates a lot of energy in ${s.kind==='sign'?'the qualities of '+s.where:'the life area of the '+s.where+', '+HOUSE_THEME[parseInt(s.where)-1]}.`, strong:true}));
   if (!stelliums(c).length && c.placements.length) n.push({k:'Stellium', v:'None', muted:true});
@@ -1267,7 +1270,7 @@ function setFavicon(){
   l.href = 'data:image/svg+xml,' + encodeURIComponent(iconSVG(64));
 }
 function brandHTML(cls='brand'){ return `<a class="${cls}" href="#settings" title="Change the name in Settings"><b data-brand="appName">${esc(SETTINGS.appName)}</b><span class="brand-sub"><span data-brand="subtitle">${esc(SETTINGS.subtitle)}</span> <span class="ver">${APP_VERSION}</span></span></a>`; }
-const APP_VERSION = 'v1.4';
+const APP_VERSION = 'v1.5';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; });
@@ -2016,6 +2019,9 @@ function rail(r){
 
 // ---------- Changelog ----------
 const CHANGELOG = [
+  {v:'v1.5', date:'2026-12-22', title:'Moon phase name', items:[
+    'The last Moon phase is now labeled Waning Crescent (Balsamic), so it is easy to find. People already saved keep their phase, and the importer reads either name.'
+  ]},
   {v:'v1.4', date:'2026-12-22', title:'Family photos', items:[
     'Family members can have a photo. Upload, change or remove it under Edit details on their Details tab. It shows on their page and on their card in the Family tab.'
   ]},
@@ -2245,7 +2251,7 @@ function chartForm(c){
     <label>Birth date<input type="date" name="bdate" value="${esc(b.date||'')}"></label>
     ${timeField(b)}
     <label>Birth place<input name="bplace" value="${esc(b.place||'')}" placeholder="City, state or country"></label>
-    <label>Moon phase<select name="phase">${optList(PHASES, b.phase, 'Not sure')}</select><small>Only used when the Sun or Moon degree is missing. Otherwise it is calculated.</small></label>
+    <label>Moon phase<select name="phase">${phaseOpts(b.phase, 'Not sure')}</select><small>Only used when the Sun or Moon degree is missing. Otherwise it is calculated.</small></label>
    </div>
    <p class="notice" data-notime ${t?'hidden':''}>${icon('info')}<span>No birth time, so degrees, the Ascendant and the MC are switched off. Add a time above to fill them in.</span></p>
    <table class="ptab edit"><thead><tr><th>Body</th><th>Sign</th><th>Degree</th><th>Minute</th><th>Retrograde</th></tr></thead><tbody>
@@ -2426,7 +2432,7 @@ function reviewHTML(){
    ${flags.length?`<ul class="rv-flags">${flags.map(x=>`<li>${icon('info')}<span>${esc(x)}</span></li>`).join('')}</ul>`:''}
    <h3>Birth details</h3>
    <div class="fgrid">${impBase() ? `<p class="small mute wide">Updating ${esc(impBase().name||'this person')}: their name and birth details stay as saved.</p>` : `${f('name','Name',R.name || (impBase()?impBase().name:''), 'text', !!R.name)}${(V.impWho||'').startsWith('newfam:')?`<label>Relationship to ${esc(impOwner().nick||impOwner().name)}<input name="relation" list="rel-list" placeholder="Mother, son, partner\u2026"><datalist id="rel-list">${RELATIONS.map(r=>`<option value="${r}">`).join('')}</datalist></label>`:''}${f('date','Birth date',R.date,'date')}${timeField({time:R.time||'', timeUnknown:!!R.timeUnknown}, 'time')}${f('place','Birth place',R.place)}`}
-    <label>Moon phase ${chipOk(!!R.phase, R.phase?'Found':'Not found, it will be calculated if the Sun and Moon have degrees')}<select name="phase">${optList(PHASES, R.phase, '\u2014')}</select></label></div>
+    <label>Moon phase ${chipOk(!!R.phase, R.phase?'Found':'Not found, it will be calculated if the Sun and Moon have degrees')}<select name="phase">${phaseOpts(R.phase, '\u2014')}</select></label></div>
    <h3>Placements</h3>
    <div class="tscroll"><table class="ptab edit"><thead><tr><th>Body</th><th></th><th>Sign</th><th>Degree</th><th>Minute</th><th>House</th><th>\u211e</th></tr></thead><tbody>
    ${bodies.map(b => { const p = P[b] || {}; return `<tr data-row="${esc(b)}" class="${P[b]?'':'missrow'}"><td>${esc(b)}</td><td>${P[b]?`<span class="chip2 ok" data-tip="${esc('Read from: '+p.line)}" tabindex="0">${icon('check')}Found</span>`:chipOk(false)}</td><td><select name="sign" aria-label="${esc(b)} sign">${optList(SIGNS, p.sign, '\u2014')}</select></td><td><input type="number" name="deg" min="0" max="29" value="${p.deg??''}" aria-label="${esc(b)} degree"></td><td><input type="number" name="min" min="0" max="59" value="${p.min??''}" aria-label="${esc(b)} minute"></td><td><input type="number" name="house" min="1" max="12" value="${p.house??''}" aria-label="${esc(b)} house"></td><td><input type="checkbox" name="rx" ${p.rx?'checked':''} aria-label="${esc(b)} retrograde"></td></tr>`; }).join('')}
