@@ -454,6 +454,9 @@ h1,h2,.brand b,.st-preview b,.sp-title,.tile b,.num b,.greet,.ccard h3,.iecard h
 .copyset{border:1px solid var(--line);border-radius:12px;padding:8px 12px 10px;margin:10px 0;display:grid;gap:4px}.copyset legend{font-size:13px;font-weight:650;color:var(--mute);padding:0 4px}
 .cp-fallback{width:100%;font:12px/1.4 ui-monospace,monospace;border:1px solid var(--line);border-radius:8px;padding:8px;background:var(--bg);color:var(--ink)}
 .leave-card{max-height:90vh;overflow:auto}
+.rail{padding-top:var(--menu-top,36px)}main{padding-top:var(--page-top,44px)}
+.app.collapsed .rail{padding-top:var(--menu-top,36px)}
+@media(max-width:860px){main{padding-top:min(var(--page-top,44px),24px)}}
 
 </style>
 </head>
@@ -1271,6 +1274,7 @@ document.addEventListener('click', e => { const b = e.target.closest('[data-them
 // Settings: name, subtitle, palette and practice details, editable so the app can be shared or sold later
 // Palettes: [light, dark] for bg, rail, panel, ink, mute, line, accent, text-on-accent
 const PALETTES = {
+  sage:{label:'Sage', l:['#f8faf6','#eef3ea','#e8efe3','#2b3328','#6a7564','#dde6d6','#56764f','#ffffff'], d:['#171a16','#121411','#20251f','#e8eee4','#a5b0a0','#30382d','#a9c9a0','#152013']},
   rose:{label:'Rose quartz', l:['#fdf8f8','#f8eeee','#f5e8e9','#3a2c2e','#7f6a6d','#eedcdd','#a8606f','#ffffff'], d:['#1c1817','#171312','#26201f','#f1e6e3','#b3a29e','#3a302e','#e8a9b5','#2b1418']},
   peony:{label:'Peony', l:['#fff8f6','#fcedea','#f9e6e3','#3b2a28','#82676a','#f1d9d6','#b4604f','#ffffff'], d:['#1e1615','#191110','#2a1e1d','#f5e7e4','#bba29f','#40302e','#f0a597','#2e1410']},
   apricot:{label:'Apricot', l:['#fdf9f5','#f9f0e7','#f7eadf','#3a2e26','#7f6e62','#efe0d2','#a9693f','#ffffff'], d:['#1d1915','#181410','#28221d','#f3ebe3','#b9aa9b','#3b3229','#e9b48e','#2f1a0b']},
@@ -1297,7 +1301,7 @@ function loadFont(k){ if (fontLoaded.has(k) || !FONTS[k]) return; fontLoaded.add
 const PAL_VARS = ['--bg','--rail','--panel','--ink','--mute','--line','--acc','--acc-ink'];
 const SETTINGS_DEFAULT = { appName:'In Session', subtitle:'Shaun Adams Coaching', owner:'Shaun Adams', email:'', timezone:'America/New_York', currency:'USD', rate:'150',
   services:'Coaching\nAstrology reading\nClarity call\nIEP Consulting', mediums:'In person\nZoom\nCall\nFaceTime\nGoogle Meet\nText\nMarco Polo',
-  modules:{astrology:true, humanDesign:true, numerology:true, transcripts:true, payments:true}, palette:'rose', font:'modern', accent:'', titleSize:24,
+  modules:{astrology:true, humanDesign:true, numerology:true, transcripts:true, payments:true}, palette:'rose', font:'modern', accent:'', titleSize:24, menuTop:36, pageTop:44,
   greeting:'', greetingSize:28, paymentOptions:'Paid\nNot paid\nOn plan\nComped\nRefunded', billingOptions:'Per session\nBiweekly\nMonthly\nPackage\nOne-time', referralOptions:'Instagram\nTikTok\nPodcast listener\nFriend or client referral\nParent group\nWebsite\nOther' };
 const SETTINGS = Object.assign({}, SETTINGS_DEFAULT, LS.get('settings', {}));
 SETTINGS.modules = Object.assign({}, SETTINGS_DEFAULT.modules, SETTINGS.modules);
@@ -1309,7 +1313,7 @@ function applyAccent(){
   loadFont(SETTINGS.font); r.setProperty('--font-head', `"${F.head}", Georgia, serif`); r.setProperty('--font-body', `"${F.body}", system-ui, sans-serif`); r.setProperty('--head-w', F.w); r.setProperty('--head-ls', F.ls);
   PAL_VARS.forEach((v,i) => r.setProperty(v, `light-dark(${P.l[i]},${P.d[i]})`));
   if (SETTINGS.accent) { r.setProperty('--acc', SETTINGS.accent); r.setProperty('--acc-ink', '#ffffff'); }
-  r.setProperty('--title-size', (+SETTINGS.titleSize||24)+'px'); r.setProperty('--greet-size', (+SETTINGS.greetingSize||28)+'px');
+  r.setProperty('--title-size', (+SETTINGS.titleSize||24)+'px'); r.setProperty('--greet-size', (+SETTINGS.greetingSize||28)+'px'); r.setProperty('--menu-top', (SETTINGS.menuTop ?? 36)+'px'); r.setProperty('--page-top', (SETTINGS.pageTop ?? 44)+'px');
   setFavicon();
 }
 // The app icon: two overlapping circles, two people meeting, in the accent color
@@ -1322,7 +1326,7 @@ function setFavicon(){
   l.href = 'data:image/svg+xml,' + encodeURIComponent(iconSVG(64));
 }
 function brandHTML(cls='brand'){ return `<a class="${cls}" href="#settings" title="Change the name in Settings"><b data-brand="appName">${esc(SETTINGS.appName)}</b><span class="brand-sub"><span data-brand="subtitle">${esc(SETTINGS.subtitle)}</span> <span class="ver">${APP_VERSION}</span></span></a>`; }
-const APP_VERSION = 'v1.9';
+const APP_VERSION = 'v1.91';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; });
@@ -1353,6 +1357,8 @@ function settingsPageHTML(){
       <div class="fonts" role="radiogroup" aria-label="Fonts">${Object.entries(FONTS).map(([k,F])=>`<button type="button" role="radio" class="fontopt" data-font="${k}" aria-checked="${(SETTINGS.font||'modern')===k}"><b style="font-family:'${F.head}',serif;font-weight:${F.w};letter-spacing:${F.ls}">${esc(SETTINGS.appName)}</b><span style="font-family:'${F.body}',sans-serif">${F.label} \u00b7 ${F.head}${F.head!==F.body?' and '+F.body:''}</span></button>`).join('')}</div></div>
      <label class="st-inline">Or pick your own highlight color<input type="color" data-set="accent" value="${esc(SETTINGS.accent||(PALETTES[SETTINGS.palette]||PALETTES.lavender).l[6])}"></label>
      <label>App name size <output data-out="titleSize">${SETTINGS.titleSize}px</output><input type="range" min="16" max="40" step="1" data-set="titleSize" value="${SETTINGS.titleSize}"></label>
+     <label>Space above the menu <output data-out="menuTop">${SETTINGS.menuTop ?? 36}px</output><input type="range" min="0" max="96" step="2" data-set="menuTop" value="${SETTINGS.menuTop ?? 36}"></label>
+     <label>Space above each page <output data-out="pageTop">${SETTINGS.pageTop ?? 44}px</output><input type="range" min="0" max="120" step="2" data-set="pageTop" value="${SETTINGS.pageTop ?? 44}"></label>
      <div class="st-preview" aria-hidden="true"><b>${esc(SETTINGS.appName)}</b><span>${esc(SETTINGS.subtitle)}</span></div>
     </fieldset>
     <fieldset><legend>Install as an app</legend>
@@ -2114,6 +2120,10 @@ function rail(r){
 
 // ---------- Changelog ----------
 const CHANGELOG = [
+  {v:'v1.91', date:'2026-12-22', title:'Spacing controls and a green palette', items:[
+    'More breathing room above the menu and above each page, and both are adjustable in Settings under Space above the menu and Space above each page.',
+    'New Sage palette, a soft green, in Settings.'
+  ]},
   {v:'v1.9', date:'2026-12-22', title:'Copy as text', items:[
     'Copy as text on every client and family member page. Pick which people to include, plus session notes or contact details if you want them, and paste the result into an AI chat or a note.',
     'A family member started with Add family member and never saved no longer stays behind as a blank record. Old blank records can be deleted from their Details tab.',
