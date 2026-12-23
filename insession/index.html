@@ -109,20 +109,6 @@ dt{color:var(--mute)}dd{margin:0;font-weight:600}
 .themesw button+button{border-left:1px solid var(--line)}
 .themesw button:hover{color:var(--ink)}
 .themesw button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
-.st{max-width:1100px;margin:0 auto;display:flex;flex-direction:column;gap:18px}
-.st h1{margin:0}
-.st-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:18px}
-.st fieldset{border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:0;display:flex;flex-direction:column;gap:14px}
-.st legend{font-weight:800;padding:0 6px}
-.st label{display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:650}
-.st input:not([type=checkbox]):not([type=color]),.st textarea{height:44px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);padding:0 12px;font:inherit;font-size:16px;font-weight:500}
-.st textarea{height:auto;padding:10px 12px;line-height:1.5;resize:vertical}
-.st input:focus,.st textarea:focus{outline:none;border-color:var(--acc)}
-.st small{color:var(--mute);font-weight:500;font-size:12.5px}
-.st .st-check{flex-direction:row;align-items:center;gap:10px;font-weight:550;min-height:32px}
-.st .st-check input{width:20px;height:20px;accent-color:var(--acc)}
-.st input[type=color]{width:64px;height:40px;border:1px solid var(--line);border-radius:8px;background:none;padding:2px}
-.st-reset{align-self:flex-start;border:1px solid var(--line);background:none;color:var(--ink);border-radius:9px;height:38px;padding:0 12px;font:inherit;font-size:13px;cursor:pointer}
 .brand{display:flex;flex-direction:column;text-decoration:none;color:var(--ink);line-height:1.2}
 .brand b{font-size:18px;font-weight:800;letter-spacing:-.01em}
 .brand span{font-size:12.5px;color:var(--mute);font-weight:550}
@@ -319,22 +305,6 @@ h3{font-size:15px;margin:18px 0 6px}
 .key .sp2{background:var(--bg);border:1.5px solid color-mix(in srgb,var(--acc) 55%,var(--bg));box-shadow:inset 3px 0 0 var(--acc)}
 .legend .sv{background:var(--acc)}
 .agenda{display:none}
-/* settings */
-.st{max-width:1180px}
-.st-row{display:flex;flex-direction:column;gap:8px}.st-lab{font-size:14px;font-weight:650}
-.pals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-.pal{display:flex;flex-direction:column;gap:6px;align-items:flex-start;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);padding:8px 10px;font:inherit;font-size:13px;font-weight:650;cursor:pointer}
-.pal:hover{border-color:var(--acc)}.pal[aria-checked=true]{border-color:var(--acc);box-shadow:0 0 0 2px var(--acc)}
-.pal-sw{display:flex;width:100%;height:20px;border-radius:6px;overflow:hidden}.pal-sw i{flex:1}
-.st .st-inline{flex-direction:row;align-items:center;justify-content:space-between}
-.st output{font-weight:500;color:var(--mute)}
-.st input[type=range]{accent-color:var(--acc);width:100%}
-.st-preview{background:var(--rail);border-radius:12px;padding:14px 16px;display:flex;flex-direction:column;line-height:1.15;gap:4px}
-.st-preview b{font-size:var(--title-size);font-weight:800;letter-spacing:-.02em;color:var(--acc)}.st-preview span{font-size:12.5px;color:var(--mute);font-weight:600}
-.inst{display:flex;gap:14px;align-items:center}.inst-icon{flex:none}.inst-icon svg{display:block;border-radius:20px}
-.inst div{display:flex;flex-direction:column}.inst small{color:var(--mute);font-size:13px}
-.st .btn{align-self:flex-start}
-.st-note{margin:0;font-size:13.5px;background:var(--panel);border-radius:10px;padding:10px 12px}
 @media(max-width:1180px){.cols{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:1000px){.client,.client.noastro{grid-template-columns:minmax(0,1fr)}#wheel{max-width:440px}}
 @media(max-width:820px){
@@ -345,7 +315,6 @@ h3{font-size:15px;margin:18px 0 6px}
  main{padding:20px 16px 48px}h1{font-size:27px}
  .table thead{display:none}.table tr{display:grid;padding:8px 0;border-bottom:1px solid var(--line)}.table td{border:0;padding:2px 4px}
  .cal{display:none}.agenda{display:flex;flex-direction:column;gap:8px}.agenda h3{margin:14px 0 2px;font-size:14px;color:var(--mute)}.key{margin-left:0;width:100%}
- .pals{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 /* import and export */
@@ -398,13 +367,7 @@ details{font-size:14px}details summary{cursor:pointer;color:var(--mute);font-wei
 @media(max-width:820px){.railtog{display:none}.app.collapsed{grid-template-columns:minmax(0,1fr)}.app.collapsed .brand{display:flex}.app.collapsed .nav a span{display:inline}}
 /* fonts and palettes */
 body{font-family:var(--font-body,Manrope),system-ui,sans-serif}
-h1,h2,.brand b,.st-preview b,.sp-title,.tile b,.num b,.greet,.ccard h3,.iecard h2,.calhead h1{font-family:var(--font-head,Manrope);font-weight:var(--head-w,800);letter-spacing:var(--head-ls,-.02em)}
-.pals{grid-template-columns:repeat(2,minmax(0,1fr))}
-.pal-sw{height:22px}.pal-sw i.pal-d{margin-left:3px}
-.fonts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-.fontopt{display:flex;flex-direction:column;align-items:flex-start;gap:2px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);padding:10px 12px;cursor:pointer;text-align:left}
-.fontopt b{font-size:21px;color:var(--acc);line-height:1.2}.fontopt span{font-size:12.5px;color:var(--mute)}
-.fontopt:hover{border-color:var(--acc)}.fontopt[aria-checked=true]{border-color:var(--acc);box-shadow:0 0 0 2px var(--acc)}
+h1,h2,.brand b,.sp-title,.tile b,.num b,.greet,.ccard h3,.iecard h2,.calhead h1{font-family:var(--font-head,Manrope);font-weight:var(--head-w,800);letter-spacing:var(--head-ls,-.02em)}
 .txtog{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600;color:var(--mute);cursor:pointer}
 .txtog input{width:18px;height:18px;accent-color:var(--acc)}
 .btn.danger{color:var(--warn)}
@@ -420,9 +383,6 @@ h1,h2,.brand b,.st-preview b,.sp-title,.tile b,.num b,.greet,.ccard h3,.iecard h
 .sp-mid{min-height:300px!important}
 .sp-head .sp-chart{margin-top:6px}
 .ctabs{overflow-x:auto;overflow-y:hidden;scrollbar-width:none}.ctabs::-webkit-scrollbar{display:none}
-.st-danger{border-color:color-mix(in srgb,var(--warn) 45%,var(--bg))!important}
-.st-danger p{margin:0}
-.st-danger .st-check{align-items:flex-start!important}.st-danger .st-check input{accent-color:var(--warn);margin-top:2px}
 @media(max-width:900px){.sp-body{grid-template-columns:minmax(0,1fr)!important}}
 .ro .ro-sign{margin-top:6px;color:var(--mute)}.ro .ro-sign b{font-weight:600;color:var(--ink)}.el[data-tip]{cursor:help}
 .sp-actions{display:flex;align-items:center;gap:10px}.sp-status.warn{color:var(--acc);font-weight:600}
@@ -588,6 +548,60 @@ a.gl-next:hover .gl-who{text-decoration:underline;text-underline-offset:3px}
 .ap-2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}.ap-who{display:flex;align-items:center;gap:10px}
 .dn{display:flex;align-items:center}.dayadd{margin-left:auto;width:24px;height:24px;display:grid;place-items:center;border:0;border-radius:7px;background:none;color:var(--mute);cursor:pointer;opacity:0}.dayadd .i{width:15px;height:15px}.day:hover .dayadd,.dayadd:focus-visible{opacity:1}.dayadd:hover{background:color-mix(in srgb,var(--acc) 16%,transparent);color:var(--ink)}
 @media(max-width:560px){.wu{grid-template-columns:auto minmax(0,1fr)}.wu-b{grid-column:1/-1;justify-content:flex-start}}
+/* Settings: one tab at a time, one setting per row (what it is on the left, the control on the right) */
+.st{max-width:940px}
+.st .pagehead{margin-bottom:10px}
+.st-panel{padding-top:8px}.st-panel[hidden]{display:none}
+.st-sec+.st-sec{margin-top:40px}
+.st-sec>h2{margin:24px 0 4px;font-size:19px}
+.st-sec>p{margin:0 0 6px;color:var(--mute);max-width:66ch}
+.st-item{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,400px);gap:8px 48px;align-items:center;padding:18px 0;border-bottom:1px solid var(--line)}
+.st-item:last-child{border-bottom:0}
+.st-item.top{align-items:start}.st-item.top .st-txt{padding-top:9px}
+.st-item.wide{grid-template-columns:minmax(0,1fr);gap:14px}
+.st-txt{display:grid;gap:2px}
+.st-txt b,.st-txt label{font-size:15px;font-weight:650}
+.st-txt small{color:var(--mute);font-size:13.5px;line-height:1.5;max-width:58ch}
+.st-ctl{display:flex;align-items:center;gap:14px}
+.st input:not([type]),.st textarea{width:100%;height:44px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);padding:0 12px;font:inherit;font-size:16px;font-weight:500}
+.st textarea{height:auto;padding:10px 12px;line-height:1.6;resize:vertical}
+.st textarea[data-set]{field-sizing:content;min-height:120px}
+.st input:not([type]):focus,.st textarea:focus{outline:2px solid var(--acc);outline-offset:-1px;border-color:var(--acc)}
+.st input[type=range]{flex:1;height:28px;margin:0;accent-color:var(--acc);cursor:pointer}
+.st output{flex:none;width:46px;text-align:right;font-weight:600;color:var(--mute)}
+.st input[type=color]{width:64px;height:44px;border:1px solid var(--line);border-radius:10px;background:none;padding:3px;cursor:pointer}
+@media(min-width:701px){.st-ctl:has(.themesw,[type=color]){justify-content:flex-end}}
+/* on and off rows: the whole row is the switch's label */
+.st-switch{grid-template-columns:minmax(0,1fr) auto;cursor:pointer;padding:15px 0}
+.st-switch input{appearance:none;width:46px;height:28px;margin:0;border-radius:99px;background:color-mix(in srgb,var(--mute) 75%,var(--bg));position:relative;cursor:pointer;transition:background .15s ease-out}
+.st-switch input::after{content:'';position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:var(--bg);transition:translate .15s ease-out}
+.st-switch input:checked{background:var(--acc)}.st-switch input:checked::after{translate:18px 0}
+.st-switch input:focus-visible{border-radius:99px}
+.pals{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.pal{display:flex;flex-direction:column;gap:8px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);padding:10px;font:inherit;font-size:14px;font-weight:650;text-align:left;cursor:pointer}
+.pal-sw{display:flex;width:100%;height:34px;border-radius:7px;overflow:hidden}.pal-sw i{flex:1}.pal-sw i.pal-d{margin-left:3px}
+.fonts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.fontopt{display:flex;flex-direction:column;align-items:flex-start;gap:3px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);padding:12px 14px;cursor:pointer;text-align:left}
+.fontopt b{font-size:22px;color:var(--acc);line-height:1.2}.fontopt span{font-size:13px;color:var(--mute)}
+.pal:hover,.fontopt:hover{border-color:var(--acc)}
+.pal[aria-checked=true],.fontopt[aria-checked=true]{border-color:var(--acc);box-shadow:0 0 0 2px var(--acc)}
+.inst{display:flex;gap:18px;align-items:center;padding:16px 0}
+.inst .st-txt{flex:1}.inst .btn,.inst-icon{flex:none}.inst-icon svg{display:block;width:60px;height:60px}
+.st-note{margin:0;font-size:14px;background:var(--panel);border-radius:10px;padding:12px 14px;max-width:72ch}
+.st-danger{border-top:1px solid var(--line);padding-top:8px}
+.st-danger h2{color:var(--warn)}
+.st-danger-b{display:flex;flex-direction:column;align-items:flex-start;gap:14px;margin-top:14px}
+.st-danger-b #wipe-out{width:100%}.st-danger-b #wipe-out:empty{display:none}
+.st-check{display:flex;gap:10px;align-items:flex-start;font-size:15px;font-weight:600;cursor:pointer}
+.st-danger .st-check input{width:20px;height:20px;margin:2px 0 0;accent-color:var(--warn);flex:none}
+@media(max-width:1100px){.fonts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){
+ .st-item:not(.st-switch){grid-template-columns:minmax(0,1fr);gap:10px}
+ .st-item.top .st-txt{padding-top:0}
+ .pals{grid-template-columns:repeat(2,minmax(0,1fr))}.fonts{grid-template-columns:minmax(0,1fr)}
+ .inst{flex-wrap:wrap}.inst .st-txt{flex:1 1 60%}
+ .st .ctabs{margin-right:-16px}
+}
 
 </style>
 </head>
@@ -1501,81 +1515,89 @@ function setFavicon(){
   l.href = 'data:image/svg+xml,' + encodeURIComponent(iconSVG(64));
 }
 function brandHTML(cls='brand'){ return `<a class="${cls}" href="#settings" title="Change the name in Settings"><span class="brand-title"><b data-brand="appName">${esc(SETTINGS.appName)}</b><span class="ver">${APP_VERSION}</span></span><span class="brand-sub"><span data-brand="subtitle">${esc(SETTINGS.subtitle)}</span></span></a>`; }
-const APP_VERSION = 'v2.2';
+const APP_VERSION = 'v2.3';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; });
 const isInstalled = () => matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
 // Offline worker, only on the real web address (not inside a preview frame)
 if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost') && window.top === window) navigator.serviceWorker.register('sw.js', {scope:'./'}).catch(() => {});
+let setTab = 'practice'; // the open tab, kept while the app is open
+const SET_TABS = [['practice','Practice'],['look','Look'],['size','Size and spacing'],['sessions','Sessions and billing'],['app','Install and data']];
 function settingsPageHTML(){
   Object.keys(FONTS).forEach(loadFont);
-  const t = (k, l, h='') => `<label>${l}<input data-set="${k}" value="${esc(SETTINGS[k])}">${h?`<small>${h}</small>`:''}</label>`;
-  const m = (k, l) => `<label class="st-check"><input type="checkbox" data-mod="${k}" ${SETTINGS.modules[k]?'checked':''}>${l}</label>`;
+  const cur = setTab;
+  const row = (k, l, h, ctl, cls='') => `<div class="st-item ${cls}"><div class="st-txt"><label for="set-${k}">${l}</label>${h?`<small id="set-${k}-h">${h}</small>`:''}</div><div class="st-ctl">${ctl}</div></div>`;
+  const by = (k, h) => `id="set-${k}" data-set="${k}"${h?` aria-describedby="set-${k}-h"`:''}`;
+  const t = (k, l, h='') => row(k, l, h, `<input ${by(k,h)} value="${esc(SETTINGS[k])}">`);
+  const list = (k, l, h) => row(k, l, h, `<textarea ${by(k,h)} rows="${Math.max(4, lines(SETTINGS[k]).length)}">${esc(SETTINGS[k])}</textarea>`, 'top');
+  const size = (k, l, h, min, max, step) => { const v = SETTINGS[k] ?? SETTINGS_DEFAULT[k]; return row(k, l, h, `<input type="range" ${by(k,h)} min="${min}" max="${max}" step="${step}" value="${v}"><output for="set-${k}" data-out="${k}">${v}px</output>`); };
+  const m = (k, l, h) => `<label class="st-item st-switch"><span class="st-txt"><b>${l}</b><small>${h}</small></span><input type="checkbox" role="switch" data-mod="${k}" ${SETTINGS.modules[k]?'checked':''}></label>`;
+  const panel = (k, body) => `<div class="st-panel" role="tabpanel" id="stp-${k}" aria-labelledby="stt-${k}" ${k===cur?'':'hidden'}>${body}</div>`;
   return `<section class="st">
    <div class="pagehead"><div><h1>Settings</h1><p>Changes save as you make them.</p></div></div>
-   <div class="st-grid">
-    <fieldset><legend>Your practice</legend>
+   <div class="ctabs" role="tablist" aria-label="Settings">${SET_TABS.map(([k,l])=>`<button type="button" role="tab" id="stt-${k}" data-stab="${k}" aria-controls="stp-${k}" aria-selected="${k===cur}" tabindex="${k===cur?0:-1}">${l}</button>`).join('')}</div>
+   ${panel('practice', `<div class="st-sec">
      ${t('appName','App name','Shown at the top of the menu.')}
      ${t('subtitle','Subtitle','Your business name, under the app name.')}
      ${t('owner','Your name','Your first name is used in the Home greeting.')}
      ${t('greeting','Home greeting','Leave blank for a greeting that changes with the time of day. Your first name is added after it.')}
-     <label>Page title size <small>The greeting and every page title.</small><output data-out="greetingSize">${SETTINGS.greetingSize}px</output><input type="range" min="18" max="40" step="1" data-set="greetingSize" value="${SETTINGS.greetingSize}"></label>
      ${t('email','Contact email')}
      ${t('timezone','Time zone')}
-    </fieldset>
-    <fieldset class="st-look"><legend>Look</legend>
-     <div class="st-row"><span class="st-lab">Appearance</span>${themeSwitchHTML()}</div>
-     <div class="st-row"><span class="st-lab">Color palette</span>
-      <div class="pals" role="radiogroup" aria-label="Color palette">${Object.entries(PALETTES).map(([k,P])=>`<button type="button" role="radio" class="pal" data-pal="${k}" aria-checked="${SETTINGS.palette===k&&!SETTINGS.accent}"><span class="pal-sw"><i style="background:${P.l[0]}"></i><i style="background:${P.l[2]}"></i><i style="background:${P.l[6]}"></i><i class="pal-d" style="background:${P.d[0]}"></i><i style="background:${P.d[2]}"></i><i style="background:${P.d[6]}"></i></span>${P.label}</button>`).join('')}</div><small>Each palette has a day look and a night look. The left half of the swatch is day, the right half is night.</small></div>
-     <div class="st-row"><span class="st-lab">Fonts</span>
+    </div>
+    <div class="st-sec"><h2>What the app shows</h2><p>Turn off anything you don\u2019t use in your practice.</p>
+     ${m('astrology','Astrology','Charts and the zodiac wheel.')}
+     ${m('humanDesign','Human Design','The Human Design tab on each client.')}
+     ${m('numerology','Numerology','The Numerology tab on each client.')}
+     ${m('transcripts','Call transcripts','A place for the transcript on each session.')}
+     ${m('payments','Payments and rates','Payment on sessions, rate and billing on clients.')}
+    </div>`)}
+   ${panel('look', `<div class="st-sec">
+     <div class="st-item"><div class="st-txt"><b>Appearance</b><small>Auto follows your computer or phone.</small></div><div class="st-ctl">${themeSwitchHTML()}</div></div>
+     <div class="st-item wide"><div class="st-txt"><b>Color palette</b><small>The left half of each swatch is the light look, the right half is the dark look.</small></div>
+      <div class="pals" role="radiogroup" aria-label="Color palette">${Object.entries(PALETTES).map(([k,P])=>`<button type="button" role="radio" class="pal" data-pal="${k}" aria-checked="${SETTINGS.palette===k&&!SETTINGS.accent}"><span class="pal-sw"><i style="background:${P.l[0]}"></i><i style="background:${P.l[2]}"></i><i style="background:${P.l[6]}"></i><i class="pal-d" style="background:${P.d[0]}"></i><i style="background:${P.d[2]}"></i><i style="background:${P.d[6]}"></i></span>${P.label}</button>`).join('')}</div></div>
+     ${row('accent','Your own highlight color','Replaces the palette\u2019s highlight. Picking a palette clears it.', `<input type="color" ${by('accent',1)} value="${esc(SETTINGS.accent||(PALETTES[SETTINGS.palette]||PALETTES.lavender).l[6])}">`)}
+     <div class="st-item wide"><div class="st-txt"><b>Fonts</b></div>
       <div class="fonts" role="radiogroup" aria-label="Fonts">${Object.entries(FONTS).map(([k,F])=>`<button type="button" role="radio" class="fontopt" data-font="${k}" aria-checked="${(SETTINGS.font||'modern')===k}"><b style="font-family:'${F.head}',serif;font-weight:${F.w};letter-spacing:${F.ls}">${esc(SETTINGS.appName)}</b><span style="font-family:'${F.body}',sans-serif">${F.label} \u00b7 ${F.head}${F.head!==F.body?' and '+F.body:''}</span></button>`).join('')}</div></div>
-     <label class="st-inline">Or pick your own highlight color<input type="color" data-set="accent" value="${esc(SETTINGS.accent||(PALETTES[SETTINGS.palette]||PALETTES.lavender).l[6])}"></label>
-     <label>App name size <output data-out="titleSize">${SETTINGS.titleSize}px</output><input type="range" min="16" max="40" step="1" data-set="titleSize" value="${SETTINGS.titleSize}"></label>
-     <label>Opening title size <small>Your app name on the opening screen, and the client's name when Presentation Mode starts.</small><output data-out="openSize">${SETTINGS.openSize ?? 56}px</output><input type="range" min="28" max="112" step="2" data-set="openSize" value="${SETTINGS.openSize ?? 56}"></label>
-     <label>Space above the menu <output data-out="menuTop">${SETTINGS.menuTop ?? 36}px</output><input type="range" min="0" max="96" step="2" data-set="menuTop" value="${SETTINGS.menuTop ?? 36}"></label>
-     <label>Space above each page <output data-out="pageTop">${SETTINGS.pageTop ?? 44}px</output><input type="range" min="0" max="120" step="2" data-set="pageTop" value="${SETTINGS.pageTop ?? 44}"></label>
-     <div class="st-preview" aria-hidden="true"><b>${esc(SETTINGS.appName)}</b><span>${esc(SETTINGS.subtitle)}</span></div>
-    </fieldset>
-    <fieldset><legend>Install as an app</legend>
-     <div class="inst"><span class="inst-icon" data-icon>${iconSVG(88)}</span><div><b>${esc(SETTINGS.appName)}</b><small>Opens in its own window with this icon, from your Dock or taskbar, like a regular app.</small></div></div>
-     <button type="button" class="btn" data-install>Install in Chrome</button>
-     <p class="st-note" data-install-note hidden></p>
-    </fieldset>
-    <fieldset><legend>Sessions and billing</legend>
-     <label>Services you offer<textarea data-set="services" rows="5">${esc(SETTINGS.services)}</textarea><small>One per line. These fill the Service menu.</small></label>
-     <label>Mediums (how you meet)<textarea data-set="mediums" rows="5">${esc(SETTINGS.mediums)}</textarea><small>One per line. These fill the Medium menu on each session.</small></label>
-     <label>Payment choices<textarea data-set="paymentOptions" rows="5">${esc(SETTINGS.paymentOptions)}</textarea><small>One per line. Anything with \u201cnot paid\u201d, \u201cunpaid\u201d or \u201cdue\u201d counts as unpaid on Home.</small></label>
-     <label>Billing options<textarea data-set="billingOptions" rows="5">${esc(SETTINGS.billingOptions)}</textarea><small>One per line. These fill the Billing menu on each client.</small></label>
-     <label>Referral sources<textarea data-set="referralOptions" rows="5">${esc(SETTINGS.referralOptions)}</textarea><small>One per line. These fill the Referred by menu on each client.</small></label>
+    </div>`)}
+   ${panel('size', `<div class="st-sec">
+     ${size('titleSize','App name','At the top of the menu.',16,40,1)}
+     ${size('greetingSize','Page titles','The Home greeting and the title of every page.',18,40,1)}
+     ${size('openSize','Opening title','Your app name on the opening screen, and the client\u2019s name when Presentation Mode starts.',28,112,2)}
+     ${size('menuTop','Space above the menu','',0,96,2)}
+     ${size('pageTop','Space above each page','',0,120,2)}
+    </div>`)}
+   ${panel('sessions', `<div class="st-sec">
      ${t('rate','Default rate per session')}
      ${t('currency','Currency')}
-    </fieldset>
-    <fieldset class="st-danger"><legend>Delete all data</legend>
-     <p class="small">Permanently deletes every client, chart, Human Design and numerology entry, and every session with its notes and transcript. Your settings stay. ${CLOUD?"This deletes them from your Supabase database, for everyone who signs in. ":""}This can\u2019t be undone.</p>
-     <button type="button" class="btn ghost sm" data-backup-all>Download a full backup first</button>
+    </div>
+    <div class="st-sec"><h2>Menu choices</h2><p>These fill the menus on your sessions and clients. Put one choice on each line.</p>
+     ${list('services','Services you offer','The Service menu on each session.')}
+     ${list('mediums','Mediums','How you meet. The Medium menu on each session.')}
+     ${list('paymentOptions','Payment choices','The Payment menu on each session. Anything with \u201cnot paid\u201d, \u201cunpaid\u201d or \u201cdue\u201d counts as unpaid.')}
+     ${list('billingOptions','Billing options','The Billing menu on each client.')}
+     ${list('referralOptions','Referral sources','The Referred by menu on each client.')}
+    </div>`)}
+   ${panel('app', `<div class="st-sec"><h2>Install as an app</h2>
+     <div class="inst"><span class="inst-icon" data-icon>${iconSVG(60)}</span><div class="st-txt"><b>${esc(SETTINGS.appName)}</b><small>Opens in its own window from your Dock or taskbar, like a regular app.</small></div><button type="button" class="btn" data-install>Install in Chrome</button></div>
+     <p class="st-note" data-install-note aria-live="polite" hidden></p>
+    </div>
+    <div class="st-sec st-danger"><h2>Delete all data</h2>
+     <p>Permanently deletes every client, chart, Human Design and numerology entry, and every session with its notes and transcript. Your settings stay. ${CLOUD?"This deletes them from your Supabase database, for everyone who signs in. ":""}This can\u2019t be undone.</p>
+     <div class="st-danger-b"><button type="button" class="btn ghost sm" data-backup-all>Download a full backup first</button>
      <div id="wipe-out"></div>
      <label class="st-check"><input type="checkbox" data-wipeok>I understand all ${CLIENTS.length} clients and ${SESSIONS.length} sessions will be permanently deleted.</label>
      <label class="st-check"><input type="checkbox" data-wipeok>I have a backup of my data.</label>
-     <button type="button" class="btn dangerbtn" data-wipe disabled>Delete all data</button>
-    </fieldset>
-    <fieldset><legend>What the app shows</legend>
-     ${m('astrology','Astrology charts and the zodiac wheel')}
-     ${m('humanDesign','Human Design')}
-     ${m('numerology','Numerology')}
-     ${m('transcripts','Call transcripts on sessions')}
-     ${m('payments','Payments and rates')}
-     <small>Turn off what another practitioner wouldn't use, so the same app works for a coach who doesn't read charts.</small>
-    </fieldset>
-   </div>
+     <button type="button" class="btn dangerbtn" data-wipe disabled>Delete all data</button></div>
+    </div>`)}
   </section>`;
 }
 function bindSettings(root, onChange){
   const refresh = () => {
     document.querySelectorAll('[data-brand]').forEach(el => el.textContent = SETTINGS[el.dataset.brand]);
-    const pv = root.querySelector('.st-preview'); if (pv){ pv.querySelector('b').textContent = SETTINGS.appName; pv.querySelector('span').textContent = SETTINGS.subtitle; }
+    root.querySelector('.inst b').textContent = SETTINGS.appName; root.querySelectorAll('.fontopt b').forEach(b => b.textContent = SETTINGS.appName);
     root.querySelectorAll('[data-pal]').forEach(b => b.setAttribute('aria-checked', SETTINGS.palette===b.dataset.pal && !SETTINGS.accent));
-    const ic = root.querySelector('[data-icon]'); if (ic) ic.innerHTML = iconSVG(88);
+    const ic = root.querySelector('[data-icon]'); if (ic) ic.innerHTML = iconSVG(60);
     root.querySelectorAll('[data-out]').forEach(o => o.textContent = SETTINGS[o.dataset.out] + 'px');
     document.title = SETTINGS.appName; applyAccent();
   };
@@ -1588,7 +1610,14 @@ function bindSettings(root, onChange){
     TYPES.splice(0, TYPES.length, ...lines(SETTINGS.services)); MEDIUMS.splice(0, MEDIUMS.length, ...lines(SETTINGS.mediums));
     refresh(); onChange && onChange(k||md);
   });
+  const tabs = [...root.querySelectorAll('[data-stab]')];
+  const showTab = b => { setTab = b.dataset.stab; tabs.forEach(x => { const on = x===b; x.setAttribute('aria-selected', on); x.tabIndex = on ? 0 : -1; root.querySelector('#stp-'+x.dataset.stab).hidden = !on; }); b.scrollIntoView({block:'nearest', inline:'nearest'}); };
+  root.querySelector('[role=tablist]').addEventListener('keydown', e => {
+    const i = tabs.indexOf(e.target), n = tabs.length, to = {ArrowRight:(i+1)%n, ArrowLeft:(i-1+n)%n, Home:0, End:n-1}[e.key];
+    if (i < 0 || to === undefined) return; e.preventDefault(); showTab(tabs[to]); tabs[to].focus();
+  });
   root.addEventListener('click', async e => {
+    const st = e.target.closest('[data-stab]'); if (st){ showTab(st); return; }
     const pal = e.target.closest('[data-pal]');
     const fo = e.target.closest('[data-font]'); if (fo){ SETTINGS.font = fo.dataset.font; LS.set('settings', SETTINGS); root.querySelectorAll('[data-font]').forEach(b => b.setAttribute('aria-checked', b.dataset.font===SETTINGS.font)); applyAccent(); return; }
     if (pal){ SETTINGS.palette = pal.dataset.pal; SETTINGS.accent = ''; LS.set('settings', SETTINGS); root.querySelector('[data-set=accent]').value = PALETTES[SETTINGS.palette].l[6]; refresh(); return; }
@@ -3011,6 +3040,11 @@ function rail(r){
 
 // ---------- Changelog ----------
 const CHANGELOG = [
+  {v:'v2.3', date:'2026-12-23', title:'A clearer Settings page', items:[
+    'Settings is split into five tabs: Practice, Look, Size and spacing, Sessions and billing, and Install and data. Each setting has its own row, in place of the three columns of boxes.',
+    'What the app shows is now a set of on and off switches.',
+    'Color palettes and fonts have more room, so they\'re easier to compare.'
+  ]},
   {v:'v2.2', date:'2026-12-23', title:'A livelier Home', items:[
     'At a glance is new: a countdown to your next session with tonight\'s Moon, and your month drawn as an orbit with a planet for each day you have sessions. Click a planet to open it.',
     'Appointments are new. New appointment on the Calendar or Home plans a meeting ahead: who, when and how. Sessions now holds only meetings that have happened.',
