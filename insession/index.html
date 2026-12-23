@@ -1536,7 +1536,7 @@ function setFavicon(){
   l.href = 'data:image/svg+xml,' + encodeURIComponent(iconSVG(64));
 }
 function brandHTML(cls='brand'){ return `<a class="${cls}" href="#settings" title="Change the name in Settings"><span class="brand-title"><b data-brand="appName">${esc(SETTINGS.appName)}</b><span class="ver">${APP_VERSION}</span></span><span class="brand-sub"><span data-brand="subtitle">${esc(SETTINGS.subtitle)}</span></span></a>`; }
-const APP_VERSION = 'v2.62';
+const APP_VERSION = 'v2.63';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; });
@@ -2123,14 +2123,15 @@ const DB = {
     this.render = render;
     gate('', 'Connecting\u2026');
     try { await this.lib(); }
-    catch { return gate(`<p>Couldn\u2019t load the sign-in library. Check your internet connection and try again.</p><div class="gate-row"><button class="btn" data-g-retry>Try again</button><button class="btn ghost" data-g-config>Connection settings</button></div>`); }
+    catch { return gate(`<p>Couldn\u2019t load the sign-in library. Check your internet connection and try again.</p><div class="gate-row"><button class="btn" data-g-retry>Try again</button></div>`); }
     this.sb = window.supabase.createClient(CLOUD.url, CLOUD.key, {auth:{persistSession:true, autoRefreshToken:true, storageKey:'ins.auth'}});
     this.sb.auth.onAuthStateChange(ev => { if (ev === 'SIGNED_OUT' && !this.leaving){ if (this.user) this.toLogin(); else this.signInForm(); } });
     const { data } = await this.sb.auth.getSession();
     if (data && data.session) return this.afterSignIn(data.session.user);
     this.signInForm();
   },
-  signInForm(msg=''){
+  // badConnection: only when the database itself can't be reached, offer a way to correct the saved URL and key
+  signInForm(msg='', badConnection=false){
     this.user = null; this.role = null;
     gate(`<form class="gate-form" data-g-signin>
       <label>Email<input type="email" name="email" autocomplete="username" required></label>
@@ -2138,7 +2139,7 @@ const DB = {
       ${msg?`<p class="gate-err" role="alert">${esc(msg)}</p>`:''}
       <button class="btn" type="submit">Log in</button>
       <p class="small mute">Forgot your password? Your admin can reset it in Supabase under Authentication, Users.</p>
-     </form><button class="linkbtn" data-g-config>Connection settings</button>`);
+     </form>${badConnection?'<button class="linkbtn" data-g-config>Fix the connection</button>':''}`);
   },
   async afterSignIn(user){
     this.user = user;
@@ -2178,13 +2179,13 @@ function gate(inner, busy){
   if (busy) Present.opening.note(busy); else Present.opening.gate(inner);
 }
 function ungate(){ document.querySelector('.app')?.removeAttribute('hidden'); }
-function connectForm(msg=''){
+function connectForm(msg='', onLogin=false){
   return `<form class="gate-form" data-g-connect>
     <label>Project URL<input name="url" placeholder="https://abcdefgh.supabase.co" value="${esc(CLOUD?CLOUD.url:'')}" required></label>
     <label>Publishable key<input name="key" placeholder="sb_publishable_\u2026" value="${esc(CLOUD?CLOUD.key:'')}" autocomplete="off" spellcheck="false" required></label>
     <p class="small mute">Both are on Supabase under Project Settings, API Keys. They\u2019re safe to keep in this browser. Never paste the secret key or the database password.</p>
     ${msg?`<p class="gate-err" role="alert">${esc(msg)}</p>`:''}
-    <div class="gate-row"><button class="btn" type="submit">Save and connect</button>${CLOUD?'<button class="btn ghost" type="button" data-g-local>Use this browser only</button>':''}</div></form>`;
+    <div class="gate-row"><button class="btn" type="submit">Save and connect</button>${onLogin?'<button class="btn ghost" type="button" data-g-retry>Back to log in</button>':CLOUD?'<button class="btn ghost" type="button" data-g-local>Use this browser only</button>':''}</div></form>`;
 }
 function saveConnection(form){
   const url = form.url.value.trim().replace(/\/$/, ''), key = form.key.value.trim();
@@ -2198,14 +2199,16 @@ document.addEventListener('submit', async e => {
   const f = e.target;
   if (f.matches('[data-g-signin]')){ e.preventDefault(); const b = f.querySelector('button'); b.disabled = true; b.textContent = 'Logging in\u2026';
     const r = await DB.sb.auth.signInWithPassword({email:f.email.value.trim(), password:f.password.value});
-    if (r.error) return DB.signInForm(/invalid/i.test(r.error.message) ? 'That email and password don\u2019t match.' : r.error.message);
+    if (r.error){ const m = r.error.message || ''; if (/api key/i.test(m)) return DB.signInForm('The saved Supabase key isn\u2019t working.', true);
+      if (/fetch|network|load failed/i.test(m)) return DB.signInForm('Couldn\u2019t reach your database. Check your internet connection and try again.', true);
+      return DB.signInForm(/invalid/i.test(m) ? 'That email and password don\u2019t match.' : m); }
     DB.afterSignIn(r.data.user); }
   if (f.matches('[data-g-code]')){ e.preventDefault(); DB.verifyCode(f.code.value.trim()); }
-  if (f.matches('[data-g-connect]')){ e.preventDefault(); const p = saveConnection(f); if (p) { const host = f.closest('.op-gate') ? 'gate' : 'admin'; if (host === 'gate') gate(connectForm(p)); else { V_ADMIN.connMsg = p; adminRerender(); } } }
+  if (f.matches('[data-g-connect]')){ e.preventDefault(); const p = saveConnection(f); if (p) { const host = f.closest('.op-gate') ? 'gate' : 'admin'; if (host === 'gate') gate(connectForm(p, true)); else { V_ADMIN.connMsg = p; adminRerender(); } } }
 });
 document.addEventListener('click', async e => {
   if (e.target.closest('[data-g-retry]')) return location.reload();
-  if (e.target.closest('[data-g-config]')) return gate(connectForm());
+  if (e.target.closest('[data-g-config]')) return gate(connectForm('', true));
   if (e.target.closest('[data-g-local]')) return disconnect();
   if (e.target.closest('[data-g-signout]')) return DB.logOut();
 });
@@ -3146,6 +3149,10 @@ const COMING = [
   ['Action items', 'Keep a list of next steps from each session, for you and for your client.']
 ];
 const CHANGELOG = [
+  {v:'v2.63', date:'2026-12-23', title:'A simpler login page', items:[
+    'Connection settings is gone from the login page, along with its Use this browser only button, which disconnected the app. Both are on the Admin page.',
+    'If the app can\'t reach your database when you log in, it says so and gives you a way to fix the connection.'
+  ]},
   {v:'v2.62', date:'2026-12-23', title:'Log out, and a new login page', items:[
     'Log out is at the bottom of the menu, under Changelog. It finishes saving your latest changes first.',
     'Admin now sits right under Settings in the menu, above Import & export.',
