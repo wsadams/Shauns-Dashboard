@@ -152,8 +152,9 @@ dt{color:var(--mute)}dd{margin:0;font-weight:600}
 .kind{display:inline-block;font-size:11.5px;font-weight:700;border-radius:999px;padding:2px 9px;white-space:nowrap;line-height:1.5}
 .kind-client{background:color-mix(in oklab,var(--acc) 16%,transparent);color:var(--ink)}
 .kind-family{background:color-mix(in oklab,#d9874f 24%,transparent);color:var(--ink)}
+.kind-owner{background:var(--acc);color:var(--acc-ink)}
 .kind-friend{background:color-mix(in oklab,#5f86c4 22%,transparent);color:var(--ink)}
-.ccard.k-family{box-shadow:inset 4px 0 0 color-mix(in oklab,#d9874f 70%,transparent)}.ccard.k-friend{box-shadow:inset 4px 0 0 color-mix(in oklab,#5f86c4 70%,transparent)}
+.ccard.k-owner{box-shadow:inset 4px 0 0 var(--acc)}.ccard.k-family{box-shadow:inset 4px 0 0 color-mix(in oklab,#d9874f 70%,transparent)}.ccard.k-friend{box-shadow:inset 4px 0 0 color-mix(in oklab,#5f86c4 70%,transparent)}
 .cc-tags{margin-left:auto;display:flex;flex-direction:column;align-items:flex-end;gap:4px}.cc-tags .tag{margin-left:0}
 .kfilter{position:relative}.kfilter summary{cursor:pointer;list-style:none;padding:8px 12px;border:1px solid var(--line);border-radius:10px;font-weight:600;font-size:14px;white-space:nowrap}.kfilter summary::-webkit-details-marker{display:none}.kfilter summary::after{content:' \25BE';color:var(--mute)}
 .kfilter .kf-opts{position:absolute;z-index:5;top:calc(100% + 6px);left:0;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 12px;display:grid;gap:8px;min-width:190px;box-shadow:0 8px 24px rgb(0 0 0 / .08)}
@@ -3121,9 +3122,14 @@ const fmtPhone = v => { const s = String(v||'').trim(), d = s.replace(/\D/g,'');
 const KINDS = ['Client','Family','Friend'];
 const kindOf = c => KINDS.includes(c.kind) ? c.kind : 'Client';
 // Clients and Fam & Friends are two pages over the same list of people; the label decides which one someone is on
-const pageOf = c => kindOf(c)==='Client' ? 'clients' : 'friends';
-const PAGE_NAME = {clients:'Clients', friends:'Fam & Friends'};
-const kindTag = c => `<span class="kind kind-${kindOf(c).toLowerCase()}">${kindOf(c)}</span>`;
+// The owner is the practitioner's own card. Only its id is saved, in the settings, so there can only ever be one.
+const ownerPerson = () => SETTINGS.ownerId ? byId(SETTINGS.ownerId) : undefined;
+const isOwner = c => !!c.id && c.id === SETTINGS.ownerId;
+const setOwner = id => { if ((SETTINGS.ownerId||'') === id) return; SETTINGS.ownerId = id; LS.set('settings', SETTINGS); };
+const kindLabel = c => isOwner(c) ? 'Owner' : kindOf(c);
+const pageOf = c => kindLabel(c)==='Client' ? 'clients' : 'friends';
+const PAGE_NAME = {clients:'Clients', friends:'Fam & Friends'}, PAGE_TITLE = {clients:'Clients', friends:'Family & Friends'};
+const kindTag = c => `<span class="kind kind-${kindLabel(c).toLowerCase()}">${kindLabel(c)}</span>`;
 // Birth time with a Known / Unknown choice
 const timeField = (b, nm='btime') => `<div class="tfield"><span class="tlab">Birth time</span><span class="trow"><input type="hidden" name="${nm}-f" value="1">
   <input type="time" name="${nm}" value="${esc(b.timeUnknown?'':(b.time||''))}" ${b.timeUnknown?'disabled':''} aria-label="Birth time">
@@ -3155,6 +3161,7 @@ const COMING = [
 const CHANGELOG = [
   {v:'v2.64', date:'2026-12-23', title:'Fam & Friends', items:[
     'Fam & Friends is new in the menu. Anyone labeled Family or Friend is there now, and Clients holds only your clients. Change someone\'s label and they move, with their chart and sessions.',
+    'Mark your own card as Owner under Edit profile. It stays first on Fam & Friends.',
     'Friends and family are still in the list when you add a session or an appointment.',
     'Profiles show only what you\'ve filled in. Empty fields are hidden, and Edit profile still lists every field when you want to add more.'
   ]},
@@ -3329,18 +3336,18 @@ const big3txt = c => { const b = big3(c).filter(Boolean); return b.length ? b.ma
 const nextOf = c => SESSIONS.filter(x=>x.c===c.id && x.upcoming).sort((a,b)=>a.date.localeCompare(b.date))[0];
 const lastOf = c => SESSIONS.filter(x=>x.c===c.id && !isAppt(x)).sort((a,b)=>b.date.localeCompare(a.date))[0];
 function clients(page = 'clients'){
-  const fr = page==='friends', kinds = fr ? ['Family','Friend'] : ['Client'], all = CLIENTS.filter(c => pageOf(c)===page), astro = SETTINGS.modules.astrology;
+  const fr = page==='friends', kinds = fr ? ['Family','Friend'] : ['Client'], all = CLIENTS.filter(c => pageOf(c)===page).sort((a,b) => isOwner(b) - isOwner(a)), astro = SETTINGS.modules.astrology;
   V.kinds ||= ['Family','Friend'];
-  const q = (V.cq[page]||'').trim().toLowerCase(), list = all.filter(c => !fr || V.kinds.includes(kindOf(c))).filter(c => !q || [c.name,c.status,(c.services||[]).join(' '),c.email].join(' ').toLowerCase().includes(q));
+  const q = (V.cq[page]||'').trim().toLowerCase(), list = all.filter(c => !fr || isOwner(c) || V.kinds.includes(kindOf(c))).filter(c => !q || [c.name,c.status,(c.services||[]).join(' '),c.email].join(' ').toLowerCase().includes(q));
   const next = nx => fmtDate(nx.date,{weekday:'short',month:'short',day:'numeric'})+', '+fmtTime(nx.start), svc = c => filled(c.services).join(', ');
   const status = c => !fr && c.status ? `<span class="tag">${esc(c.status)}</span>` : '', tag = c => fr ? kindTag(c) : '';
   const body = !list.length ? `<p class="mute">${all.length ? 'No one matches.' : fr ? 'No family or friends yet.' : 'No clients yet.'}</p>` : V.view==='list'
    ? `<table class="table"><thead><tr><th>Name</th><th>${fr?'Type':'Status'}</th>${astro?'<th>Big three</th>':''}<th>Next session</th><th>Last session</th></tr></thead><tbody>${list.map(c=>{const nx=nextOf(c), ls=lastOf(c);return `<tr><td><a class="rowlink" href="#client-${c.id}">${avatarHTML(c,'av sm')}<span><b>${esc(displayName(c))}</b><span class="sub">${esc(svc(c))}</span></span></a></td><td>${tag(c)}${status(c)}</td>${astro?`<td>${big3txt(c)}</td>`:''}<td>${nx?next(nx):dash}</td><td>${ls?fmtDate(ls.date,{month:'short',day:'numeric'}):dash}</td></tr>`;}).join('')}</tbody></table>`
-   : `<div class="cards">${list.map(c=>{const nx=nextOf(c), sub=svc(c)||(fr?'':'No services yet');return `<a class="ccard k-${kindOf(c).toLowerCase()}" href="#client-${c.id}"><span class="cc-top">${avatarHTML(c,'av lg')}<span><h3>${esc(displayName(c))}</h3>${sub?`<p>${esc(sub)}</p>`:''}</span><span class="cc-tags">${tag(c)}${status(c)}</span></span>${astro?`<p>${big3txt(c)}</p>`:''}${nx||!fr?`<p class="mute">${nx?'Next: '+next(nx):'Nothing booked'}</p>`:''}</a>`;}).join('')}</div>`;
+   : `<div class="cards">${list.map(c=>{const nx=nextOf(c), sub=svc(c)||(fr?'':'No services yet');return `<a class="ccard k-${kindLabel(c).toLowerCase()}" href="#client-${c.id}"><span class="cc-top">${avatarHTML(c,'av lg')}<span><h3>${esc(displayName(c))}</h3>${sub?`<p>${esc(sub)}</p>`:''}</span><span class="cc-tags">${tag(c)}${status(c)}</span></span>${astro?`<p>${big3txt(c)}</p>`:''}${nx||!fr?`<p class="mute">${nx?'Next: '+next(nx):'Nothing booked'}</p>`:''}</a>`;}).join('')}</div>`;
   const find = fr ? 'Search family and friends' : 'Search clients';
-  return `${V.note?`<p class="toast" role="status">${esc(V.note)}</p>`:''}${V.deletedName?`<p class="toast" role="status">${esc(V.deletedName)} and their sessions were deleted.</p>`:''}<div class="pagehead"><div><h1>${esc(PAGE_NAME[page])}</h1><p>${all.length===1?'1 person':all.length+' people'}${fr&&V.kinds.length<2?`, showing ${list.length}`:''}</p></div><button class="btn" data-newclient="${fr?'Friend':'Client'}">${icon('plus')}${fr?'Add person':'New client'}</button></div>
+  return `${V.note?`<p class="toast" role="status">${esc(V.note)}</p>`:''}${V.deletedName?`<p class="toast" role="status">${esc(V.deletedName)} and their sessions were deleted.</p>`:''}<div class="pagehead"><div><h1>${esc(PAGE_TITLE[page])}</h1>${fr?'<p>Use this page to store the charts of your loved ones.</p>':''}<p>${all.length===1?'1 person':all.length+' people'}${fr&&V.kinds.length<2?`, showing ${list.length}`:''}</p></div><button class="btn" data-newclient="${fr?'Friend':'Client'}">${icon('plus')}${fr?'Add person':'New client'}</button></div>
    <div class="toolbar"><label class="search">${icon('search')}<input id="cq" type="search" placeholder="${find}" aria-label="${find}" value="${esc(V.cq[page]||'')}"></label>
-   ${fr?`<details class="kfilter" ${V.kOpen?'open':''}><summary>Showing: ${V.kinds.length===2?'All':V.kinds.join(', ')||'None'}</summary><div class="kf-opts">${kinds.map(k=>`<label class="st-check"><input type="checkbox" data-kind="${k}" ${V.kinds.includes(k)?'checked':''}><span class="kind kind-${k.toLowerCase()}">${k}</span> <small class="mute">${all.filter(c=>kindOf(c)===k).length}</small></label>`).join('')}</div></details>`:''}
+   ${fr?`<details class="kfilter" ${V.kOpen?'open':''}><summary>Showing: ${V.kinds.length===2?'All':V.kinds.join(', ')||'None'}</summary><div class="kf-opts">${kinds.map(k=>`<label class="st-check"><input type="checkbox" data-kind="${k}" ${V.kinds.includes(k)?'checked':''}><span class="kind kind-${k.toLowerCase()}">${k}</span> <small class="mute">${all.filter(c=>kindLabel(c)===k).length}</small></label>`).join('')}</div></details>`:''}
    <div class="seg" role="group" aria-label="Show people as"><button type="button" data-view="cards" aria-pressed="${V.view==='cards'}">${icon('grid')}Cards</button><button type="button" data-view="list" aria-pressed="${V.view==='list'}">${icon('list')}List</button></div></div>
    <div id="clist">${body}</div>`;
 }
@@ -3474,7 +3481,7 @@ function notesHTML(c){
 function client(id){
   const c = byId(id), tabs = clientTabs(); if (!tabs.includes(V.tab)) V.tab = tabs[0];
   const astro = SETTINGS.modules.astrology;
-  return `<nav class="sp-crumbs"><a href="#${pageOf(c)}">${icon('arrow','i sp-back')}${esc(PAGE_NAME[pageOf(c)])}</a></nav>
+  return `<nav class="sp-crumbs"><a href="#${pageOf(c)}">${icon('arrow','i sp-back')}${esc(PAGE_TITLE[pageOf(c)])}</a></nav>
   <div class="client ${astro?'':'noastro'}"><section class="c-left">
    <div class="c-id">${avatarHTML(c,'av xl')}<div><h1>${esc(displayName(c))}</h1>${filled([c.status, filled(c.services).join(', ')]).length?`<p>${esc(filled([c.status, filled(c.services).join(', ')]).join(' \u00b7 '))}</p>`:''}${bornLine(c)?`<p class="born">${bornLine(c)}</p>`:''}</div></div><div class="c-actions"><button type="button" class="btn ghost sm copybtn" data-copytext="c:${c.id}">${icon('note')}Copy as text</button><button type="button" class="btn sm" data-present="c:${c.id}">${icon('spark')}Presentation Mode</button></div>
    ${astro?chartColumn(c):''}
@@ -3584,7 +3591,7 @@ function profileForm(c){
    <section class="fsec"><h3>About</h3><div class="fgrid">
     ${f('name','Name',c.name,'required placeholder="First and last name"')}
     ${f('nick','Goes by',c.nick)}
-    <label>This person is<select name="kind">${optList(KINDS, kindOf(c))}</select></label>
+    <label>This person is<select name="kind">${optList(isAdmin()||isOwner(c) ? [...KINDS,'Owner'] : KINDS, kindLabel(c))}</select>${isAdmin()?'<small>Owner is you. Only one person can be the owner.</small>':''}</label>
     <label>Status<select name="status">${optList(['Active','Prospect','Inactive'],c.status)}</select></label>
    </div></section>
    <section class="fsec"><h3>Contact</h3><div class="fgrid">
@@ -3610,7 +3617,8 @@ function profileForm(c){
 function saveForm(form, c){
   const fd = new FormData(form), g = k => (fd.get(k)||'').toString().trim(), kind = form.dataset.form;
   if (kind==='profile'){
-    Object.assign(c, {name:g('name'), nick:g('nick')||g('name').split(' ')[0], kind:g('kind')||'Client', status:g('status'), email:g('email'), phone:fmtPhone(g('phone')), contact:g('contact'), referral:g('referral'), start:g('start'), goals:g('goals'), services:fd.getAll('services')});
+    if (isAdmin()){ if (g('kind')==='Owner') setOwner(c.id); else if (isOwner(c)) setOwner(''); }
+    Object.assign(c, {name:g('name'), nick:g('nick')||g('name').split(' ')[0], kind:g('kind')==='Owner' ? (kindOf(c)==='Client' ? 'Family' : kindOf(c)) : g('kind')||'Client', status:g('status'), email:g('email'), phone:fmtPhone(g('phone')), contact:g('contact'), referral:g('referral'), start:g('start'), goals:g('goals'), services:fd.getAll('services')});
     if (fd.has('rate')) Object.assign(c, {rate:g('rate'), billing:g('billing')});
     Object.assign(c.birth, {date:g('bdate'), ...timeFrom(fd), place:g('bplace')});
   } else if (kind==='fam'){
@@ -3645,7 +3653,7 @@ function removeAppt(a){ dialog(`<p><b>Remove this appointment?</b></p><p class="
 function apptDialog(a, o = {}){
   if (!CLIENTS.some(c => c.name)){ V.note = 'Add a client first, then you can make an appointment with them.'; if (location.hash === '#clients') render(); else location.hash = 'clients'; return; }
   const x = a || {c:o.c || '', date:o.date || localDay(), start:'10:00', end:'11:00', medium:'', type:''}, past = a && !isUpcoming(a);
-  const who = a ? `<p class="ap-who">${avatarHTML(byId(a.c))}<b>${esc(displayName(byId(a.c)))}</b></p>` : `<label class="dlg-f">Who is it with?<select data-ap="c"><option value="">Choose someone</option>${CLIENTS.filter(c=>c.name).sort((p,q)=>displayName(p).localeCompare(displayName(q))).map(c=>`<option value="${esc(c.id)}" ${c.id===x.c?'selected':''}>${esc(displayName(c))}${kindOf(c)!=='Client'?' ('+esc(kindOf(c))+')':''}</option>`).join('')}</select></label>`;
+  const who = a ? `<p class="ap-who">${avatarHTML(byId(a.c))}<b>${esc(displayName(byId(a.c)))}</b></p>` : `<label class="dlg-f">Who is it with?<select data-ap="c"><option value="">Choose someone</option>${CLIENTS.filter(c=>c.name).sort((p,q)=>displayName(p).localeCompare(displayName(q))).map(c=>`<option value="${esc(c.id)}" ${c.id===x.c?'selected':''}>${esc(displayName(c))}${kindLabel(c)!=='Client'?' ('+esc(kindLabel(c))+')':''}</option>`).join('')}</select></label>`;
   const opts = (l, v, none) => `${none?`<option value="">${none}</option>`:''}${[...new Set([...l, ...(v?[v]:[])])].map(m=>`<option ${m===v?'selected':''}>${esc(m)}</option>`).join('')}`;
   const prefers = id => { const c = byId(id); return (c && c.contact) || 'Zoom'; };
   dialog(`<p><b>${a ? 'Appointment' : 'New appointment'}</b></p>${who}
@@ -3690,12 +3698,12 @@ const impFam = () => /^(new)?fam:/.test(V.impWho||'');
 const impOwner = () => byId((V.impWho||'').replace(/^(new)?fam:/,'').split('~')[0]);
 const impBase = () => { const w = V.impWho||''; if (w.startsWith('fam:')){ const [cid, fid] = w.slice(4).split('~'); return fById(cid, fid); } if (w.startsWith('newfam:') || !w) return null; return byId(w); };
 // "Who is it for?": a search box over clients and family members instead of one long list
-const whoLabel = w => { if (!w) return 'A new client'; if (w.startsWith('newfam:')){ const c = byId(w.slice(7)); return c ? `New family member of ${displayName(c)}` : 'A new client'; } if (w.startsWith('fam:')){ const [cid, fid] = w.slice(4).split('~'), f = fById(cid, fid), c = byId(cid); return f ? `${f.name||'Unnamed'}${f.relation?`, ${f.relation}`:''} of ${displayName(c)}` : 'A new client'; } const c = byId(w); return c ? `${displayName(c)} (${kindOf(c).toLowerCase()})` : 'A new client'; };
+const whoLabel = w => { if (!w) return 'A new client'; if (w.startsWith('newfam:')){ const c = byId(w.slice(7)); return c ? `New family member of ${displayName(c)}` : 'A new client'; } if (w.startsWith('fam:')){ const [cid, fid] = w.slice(4).split('~'), f = fById(cid, fid), c = byId(cid); return f ? `${f.name||'Unnamed'}${f.relation?`, ${f.relation}`:''} of ${displayName(c)}` : 'A new client'; } const c = byId(w); return c ? `${displayName(c)} (${kindLabel(c).toLowerCase()})` : 'A new client'; };
 function whoMatches(q){
   q = q.trim().toLowerCase(); const out = [], has = s => (s||'').toLowerCase().includes(q);
   for (const c of CLIENTS.filter(c=>c.name)){
     const cm = !q || has(c.name) || has(c.nick);
-    if (cm) out.push({v:c.id, l:displayName(c), s:kindOf(c)});
+    if (cm) out.push({v:c.id, l:displayName(c), s:kindLabel(c)});
     for (const f of c.family||[]) if (q && (has(f.name) || has(f.nick) || has(f.relation)) || (cm && q)) out.push({v:`fam:${c.id}~${f.id}`, l:f.name||'Unnamed', s:`${f.relation||'Family'} of ${c.nick||displayName(c)}`, sub:true});
     if (cm && q) out.push({v:`newfam:${c.id}`, l:`New family member of ${c.nick||displayName(c)}`, s:'', sub:true, add:true});
   }
@@ -3820,7 +3828,7 @@ function removeClient(c){
   LS.set('edits', Object.fromEntries(Object.entries(LS.get('edits', {})).filter(([k]) => !k.startsWith(c.id+'-'))));
   for (let i = SESSIONS.length-1; i >= 0; i--) if (SESSIONS[i].c === c.id) SESSIONS.splice(i,1);
   CLIENTS.splice(CLIENTS.indexOf(c), 1);
-  V.edit = null; V.deletedName = displayName(c); location.hash = pageOf(c);
+  V.edit = null; V.deletedName = displayName(c); location.hash = pageOf(c); if (isOwner(c)) setOwner('');
 }
 // ---------- Render and events ----------
 let last = '';
@@ -3902,7 +3910,7 @@ function personText(x, o = {}){
   const L = [], add = (k, v) => { if (v != null && v !== '' && !(Array.isArray(v) && !v.length)) L.push(`${k}: ${Array.isArray(v) ? v.join(', ') : v}`); };
   const own = ownerOf(x), b = x.birth || {};
   L.push(`# ${displayName(x) || x.name || 'Unnamed'}`);
-  add('Relationship', own ? `${x.relation || 'Family'} of ${displayName(own)}` : kindOf(x));
+  add('Relationship', own ? `${x.relation || 'Family'} of ${displayName(own)}` : kindLabel(x));
   if (x.nick && x.nick !== (x.name||'').split(' ')[0]) add('Goes by', x.nick);
   if (!own && o.contact){ add('Status', x.status); add('Services', x.services); add('Email', x.email); add('Phone', fmtPhone(x.phone||'')); add('Prefers to meet by', x.contact); add('Client since', x.start); }
   add('Birth date', b.date); add('Birth time', b.timeUnknown ? 'unknown' : b.time); add('Birth place', b.place); add('Moon phase', b.phase && phaseName(b.phase));
@@ -3949,7 +3957,7 @@ document.addEventListener('click', e => {
   const ax = e.target.closest('[data-apptoff]'); if (ax){ const s = findSession(ax.dataset.apptoff); if (s) removeAppt(s); return; }
   const n = e.target.closest('[data-new]');
   if (n && !n.dataset.new && CLIENTS.length > 1){
-    const opts = [...CLIENTS].sort((a,b)=>displayName(a).localeCompare(displayName(b))).map(c=>`<option value="${c.id}">${esc(displayName(c))}${kindOf(c)!=='Client'?' ('+esc(kindOf(c))+')':''}</option>`).join('');
+    const opts = [...CLIENTS].sort((a,b)=>displayName(a).localeCompare(displayName(b))).map(c=>`<option value="${c.id}">${esc(displayName(c))}${kindLabel(c)!=='Client'?' ('+esc(kindLabel(c))+')':''}</option>`).join('');
     dialog(`<p><b>New session</b></p><label class="dlg-f">Who is it with?<select data-dlg-client>${opts}</select></label>`, [['Start session','go',''],['Cancel','no','ghost']], (v, d) => { if (v!=='go') return; const s = newSession(d.querySelector('[data-dlg-client]').value); if (s) location.hash = 's-'+KEY(s); }, 'New session');
     return;
   }
@@ -3978,7 +3986,7 @@ document.addEventListener('click', e => {
   const t = e.target.closest('[data-tab]'); if (t){ V.tab = t.dataset.tab; V.edit = null; render(); document.querySelector(`[data-tab="${V.tab}"]`)?.focus(); return; }
   const ed = e.target.closest('[data-edit]'); if (ed){ V.edit = ed.dataset.edit; render(); document.querySelector('.form input:not([type=file]),.form select')?.focus(); return; }
   if (e.target.closest('[data-cancel]')){ const r = route(), c = subj(); if (r.v==='family' && c && c.isNew && !c.name){ const o = byId(r.id); o.family = o.family.filter(x => x !== c); V.tab = 'Family'; V.edit = null; location.hash = 'client-'+o.id; return; } if (c && c.isNew && !c.name){ CLIENTS.splice(CLIENTS.indexOf(c),1); } V.edit = null; render(); return; }
-  if (e.target.closest('[data-rmphoto]')){ const x = subj(); delete x.photo; saveSubj(x); document.querySelectorAll('.photo-row .av, .c-id .av').forEach(el => el.outerHTML = avatarHTML(x, 'av xl')); e.target.closest('[data-rmphoto]').remove(); return; }
+  if (e.target.closest('[data-rmphoto]')){ const x = subj(); delete x.photo; saveSubj(x); if (isOwner(x)) rail(route()); document.querySelectorAll('.photo-row .av, .c-id .av').forEach(el => el.outerHTML = avatarHTML(x, 'av xl')); e.target.closest('[data-rmphoto]').remove(); return; }
   const b = e.target.closest('[data-body]') || e.target.closest('tr[data-b]'); if (b && !e.target.closest('.tip:not(.quiet)')){ V.body = b.dataset.body||b.dataset.b; render(); return; }
 });
 document.addEventListener('submit', e => { const f = e.target.closest('[data-form]'); if (!f) return; e.preventDefault(); const c = subj(); saveForm(f, c); V.edit = null; render(); });
@@ -3994,7 +4002,7 @@ document.addEventListener('change', e => {
   if (e.target.matches('[data-delok]')){ const all = [...document.querySelectorAll('[data-delok]')].every(x => x.checked); document.querySelector('[data-delete]').disabled = !all; return; }
   if (e.target.id==='sqc'){ V.sqc = e.target.value; const tmp = document.createElement('div'); tmp.innerHTML = sessions(); $('slist').replaceWith(tmp.querySelector('#slist')); $('sq').placeholder = V.sqc ? 'Search this client\u2019s summaries and notes' : 'Search clients, summaries and notes'; return; }
   if (e.target.id==='sqtx'){ V.sqTx = e.target.checked; const tmp = document.createElement('div'); tmp.innerHTML = sessions(); $('slist').replaceWith(tmp.querySelector('#slist')); return; }
-  if (e.target.name==='photo' && e.target.files[0]){ const file = e.target.files[0]; e.target.value = ''; cropPhoto(file, data => { const x = subj(); x.photo = data; saveSubj(x); document.querySelectorAll('.photo-row .av, .c-id .av').forEach(el => el.outerHTML = avatarHTML(x,'av xl')); }); }
+  if (e.target.name==='photo' && e.target.files[0]){ const file = e.target.files[0]; e.target.value = ''; cropPhoto(file, data => { const x = subj(); x.photo = data; saveSubj(x); if (isOwner(x)) rail(route()); document.querySelectorAll('.photo-row .av, .c-id .av').forEach(el => el.outerHTML = avatarHTML(x,'av xl')); }); }
 });
 document.addEventListener('input', e => {
   if (e.target.matches('form input[name=bplace], form input[name=place]')) citySuggest(e.target);
