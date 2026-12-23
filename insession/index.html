@@ -774,8 +774,8 @@ function bodygraphSVG(c) {
 })();
 function saveClient(c){ if (CLOUD) return DB.pushClient(c); let saved = {}; try { saved = JSON.parse(localStorage.getItem('ins.clients') || '{}'); } catch {} saved[c.id] = c; try { localStorage.setItem('ins.clients', JSON.stringify(saved)); } catch { alertSaveFull(); } }
 function alertSaveFull(){ const s = document.querySelector('.sp-status,[data-status]'); if (s) s.textContent = 'Could not save: browser storage is full. Try a smaller photo.'; }
-function newClient(){
-  const c = { id:'c' + Date.now().toString(36), name:'', nick:'', status:'Prospect', services:[], contact:'', email:'', phone:'', start:'', referral:'', rate:'', billing:'', num:{},
+function newClient(kind = 'Client'){
+  const c = { id:'c' + Date.now().toString(36), name:'', nick:'', kind, status: kind==='Client' ? 'Prospect' : 'Active', services:[], contact:'', email:'', phone:'', start:'', referral:'', rate:'', billing:'', num:{},
     birth:{date:'', time:'', place:'', phase:''}, goals:'', placements:[], hd:{type:'', strategy:'', authority:'', profile:'', definition:'', cross:'', defined:[], gifts:[]}, wins:[], isNew:true };
   CLIENTS.push(c); saveClient(c); return c;
 }
@@ -3077,6 +3077,7 @@ return {stats, hello, writeUps, play, hoursOf, oddTimes, moonOn};
 // In Session: the app shell, pages and editors
 Object.assign(ICON, {
   home:'<path d="M4 11 12 4l8 7"/><path d="M6 10v10h12V10"/><path d="M10 20v-5h4v5"/>',
+  heart:'<path d="M12 19.5S4 14.8 4 9.3A4.3 4.3 0 0 1 12 7.2a4.3 4.3 0 0 1 8 2.1c0 5.5-8 10.2-8 10.2z"/>',
   users:'<circle cx="9" cy="8.5" r="3.2"/><path d="M3 19.5c.7-3.2 3-5 6-5s5.3 1.8 6 5"/><path d="M15.5 5.6a3.2 3.2 0 0 1 0 5.8M17.5 14.8c1.8.7 3 2.3 3.5 4.7"/>',
   grid:'<rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/>',
   list:'<path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r=".8"/><circle cx="4.5" cy="12" r=".8"/><circle cx="4.5" cy="18" r=".8"/>',
@@ -3095,7 +3096,7 @@ Object.assign(ICON, {
 // Clients deleted in this browser stay deleted, sample ones included
 (() => { const gone = LS.get('deleted', []); if (!gone.length) return; for (let i = CLIENTS.length-1; i >= 0; i--) if (gone.includes(CLIENTS[i].id)) CLIENTS.splice(i,1); for (let i = SESSIONS.length-1; i >= 0; i--) if (gone.includes(SESSIONS[i].c)) SESSIONS.splice(i,1); })();
 const $ = id => document.getElementById(id);
-const V = { collapsed: LS.get('railCollapsed', false), tab:'Chart', body:'Sun', cq:'', sq:'', view: LS.get('clientView','cards'), edit:null, y:TODAY.getFullYear(), m:TODAY.getMonth(), from:'#sessions' };
+const V = { collapsed: LS.get('railCollapsed', false), tab:'Chart', body:'Sun', cq:{}, sq:'', view: LS.get('clientView','cards'), edit:null, y:TODAY.getFullYear(), m:TODAY.getMonth(), from:'#sessions' };
 const iso = d => `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
 const route = () => {
   const h = decodeURIComponent(location.hash.slice(1));
@@ -3105,7 +3106,7 @@ const route = () => {
   if (h === 'compare') return {v:'compare'};
   if (ADMIN_ONLY.includes(h) && !isAdmin()) return {v:'home'};
   if (/^changelog-\d+$/.test(h)) return {v:'changelog', page:+h.slice(10)};
-  if (['clients','sessions','calendar','import','settings','admin','changelog'].includes(h)) return {v:h};
+  if (['clients','friends','sessions','calendar','import','settings','admin','changelog'].includes(h)) return {v:h};
   return {v:'home'};
 };
 const tip = (text, t, cls='tip') => `<span class="${cls}" tabindex="0" data-tip="${esc(t)}">${text}</span>`;
@@ -3119,6 +3120,9 @@ const fmtPhone = v => { const s = String(v||'').trim(), d = s.replace(/\D/g,'');
   return s; };
 const KINDS = ['Client','Family','Friend'];
 const kindOf = c => KINDS.includes(c.kind) ? c.kind : 'Client';
+// Clients and Fam & Friends are two pages over the same list of people; the label decides which one someone is on
+const pageOf = c => kindOf(c)==='Client' ? 'clients' : 'friends';
+const PAGE_NAME = {clients:'Clients', friends:'Fam & Friends'};
 const kindTag = c => `<span class="kind kind-${kindOf(c).toLowerCase()}">${kindOf(c)}</span>`;
 // Birth time with a Known / Unknown choice
 const timeField = (b, nm='btime') => `<div class="tfield"><span class="tlab">Birth time</span><span class="trow"><input type="hidden" name="${nm}-f" value="1">
@@ -3129,9 +3133,9 @@ const HD_FREE = ['digestion','sense','environment'];
 const ADMIN_ONLY = ['settings','admin'];
 const isAdmin = () => !CLOUD || DB.role === 'admin';
 function rail(r){
-  const cur = (r.v==='client'||r.v==='family'||r.v==='compare') ? 'clients' : r.v==='session' ? (V.from.startsWith('#client') ? 'clients' : V.from.slice(1)||'sessions') : r.v;
+  const cur = (r.v==='client'||r.v==='family') ? pageOf(byId(r.id)) : r.v==='compare' ? cmpPage() : r.v==='session' ? (V.from.startsWith('#client-') ? pageOf(byId(findSession(r.k).c)) : V.from.slice(1)||'sessions') : r.v;
   $('rail').innerHTML = `<button type="button" class="railtog" data-railtog aria-label="${V.collapsed?'Expand menu':'Collapse menu'}" aria-expanded="${!V.collapsed}">${icon('panel')}</button>${brandHTML()}
-   <nav class="nav" aria-label="Main">${[['home','Home','home'],['clients','My Circle','users'],['sessions','Sessions','note'],['calendar','Calendar','calendar'],['settings','Settings','gear'],['admin','Admin','shield'],['import','Import & export','swap'],['changelog','Changelog','log']].filter(([h]) => !ADMIN_ONLY.includes(h) || isAdmin()).map(([h,l,ic],i,arr)=>`${['settings','import','admin','changelog'].includes(h) && !['settings','import','admin','changelog'].includes((arr[i-1]||[])[0]) ? '<hr class="nav-hr">' : ''}<a href="#${h}" class="${['settings','import','admin','changelog'].includes(h)?'nav-sub':''}" aria-current="${cur===h?'page':'false'}" title="${l}">${icon(ic)}<span>${l}</span></a>`).join('')}${CLOUD && DB.user ? `<button type="button" class="nav-out" data-g-signout title="Log out ${esc(DB.user.email)}">${icon('logout')}<span>Log out</span></button>` : ''}</nav>
+   <nav class="nav" aria-label="Main">${[['home','Home','home'],['clients',PAGE_NAME.clients,'users'],['friends',PAGE_NAME.friends,'heart'],['sessions','Sessions','note'],['calendar','Calendar','calendar'],['settings','Settings','gear'],['admin','Admin','shield'],['import','Import & export','swap'],['changelog','Changelog','log']].filter(([h]) => !ADMIN_ONLY.includes(h) || isAdmin()).map(([h,l,ic],i,arr)=>`${['settings','import','admin','changelog'].includes(h) && !['settings','import','admin','changelog'].includes((arr[i-1]||[])[0]) ? '<hr class="nav-hr">' : ''}<a href="#${h}" class="${['settings','import','admin','changelog'].includes(h)?'nav-sub':''}" aria-current="${cur===h?'page':'false'}" title="${esc(l)}">${icon(ic)}<span>${esc(l)}</span></a>`).join('')}${CLOUD && DB.user ? `<button type="button" class="nav-out" data-g-signout title="Log out ${esc(DB.user.email)}">${icon('logout')}<span>Log out</span></button>` : ''}</nav>
    ${themeSwitchHTML()}`;
   applyTheme(); document.querySelector('.app').classList.toggle('collapsed', !!V.collapsed);
 }
@@ -3149,8 +3153,9 @@ const COMING = [
   ['Action items', 'Keep a list of next steps from each session, for you and for your client.']
 ];
 const CHANGELOG = [
-  {v:'v2.64', date:'2026-12-23', title:'My Circle', items:[
-    'Clients is now called My Circle, since it holds your friends and family too. Everyone keeps their Client, Family or Friend label.',
+  {v:'v2.64', date:'2026-12-23', title:'Fam & Friends', items:[
+    'Fam & Friends is new in the menu. Anyone labeled Family or Friend is there now, and Clients holds only your clients. Change someone\'s label and they move, with their chart and sessions.',
+    'Friends and family are still in the list when you add a session or an appointment.',
     'Profiles show only what you\'ve filled in. Empty fields are hidden, and Edit profile still lists every field when you want to add more.'
   ]},
   {v:'v2.63', date:'2026-12-23', title:'A simpler login page', items:[
@@ -3323,16 +3328,20 @@ function home(){
 const big3txt = c => { const b = big3(c).filter(Boolean); return b.length ? b.map((p,i)=>`<span class="sym">${SIGN_GLYPH[p[1]]}${VS}</span> ${esc(p[1])}${['',' Moon',' Rising'][['Sun','Moon','ASC'].indexOf(p[0])]}`).join(' \u00b7 ') : '<span class="mute">Chart not added</span>'; };
 const nextOf = c => SESSIONS.filter(x=>x.c===c.id && x.upcoming).sort((a,b)=>a.date.localeCompare(b.date))[0];
 const lastOf = c => SESSIONS.filter(x=>x.c===c.id && !isAppt(x)).sort((a,b)=>b.date.localeCompare(a.date))[0];
-function clients(){
-  V.kinds ||= [...KINDS];
-  const q = V.cq.toLowerCase(), list = CLIENTS.filter(c => V.kinds.includes(kindOf(c))).filter(c => !q || [c.name,c.status,(c.services||[]).join(' '),c.email].join(' ').toLowerCase().includes(q));
-  const body = !list.length ? '<p class="mute">No one matches.</p>' : V.view==='list'
-   ? `<table class="table"><thead><tr><th>Name</th><th>Status</th>${SETTINGS.modules.astrology?'<th>Big three</th>':''}<th>Next session</th><th>Last session</th></tr></thead><tbody>${list.map(c=>{const nx=nextOf(c), ls=lastOf(c);return `<tr><td><a class="rowlink" href="#client-${c.id}">${avatarHTML(c,'av sm')}<span><b>${esc(displayName(c))}</b><span class="sub">${esc((c.services||[]).join(', '))}</span></span></a></td><td>${kindTag(c)} ${c.status?`<span class="tag">${esc(c.status)}</span>`:''}</td>${SETTINGS.modules.astrology?`<td>${big3txt(c)}</td>`:''}<td>${nx?fmtDate(nx.date,{weekday:'short',month:'short',day:'numeric'})+', '+fmtTime(nx.start):dash}</td><td>${ls?fmtDate(ls.date,{month:'short',day:'numeric'}):dash}</td></tr>`;}).join('')}</tbody></table>`
-   : `<div class="cards">${list.map(c=>{const nx=nextOf(c);return `<a class="ccard k-${kindOf(c).toLowerCase()}" href="#client-${c.id}"><span class="cc-top">${avatarHTML(c,'av lg')}<span><h3>${esc(displayName(c))}</h3><p>${esc((c.services||[]).join(', ')||'No services yet')}</p></span><span class="cc-tags">${kindTag(c)}${c.status?`<span class="tag">${esc(c.status)}</span>`:''}</span></span>${SETTINGS.modules.astrology?`<p>${big3txt(c)}</p>`:''}<p class="mute">${nx?'Next: '+fmtDate(nx.date,{weekday:'short',month:'short',day:'numeric'})+', '+fmtTime(nx.start):'Nothing booked'}</p></a>`;}).join('')}</div>`;
-  return `${V.note?`<p class="toast" role="status">${esc(V.note)}</p>`:''}${V.deletedName?`<p class="toast" role="status">${esc(V.deletedName)} and their sessions were deleted.</p>`:''}<div class="pagehead"><div><h1>My Circle</h1><p>${CLIENTS.length===1?'1 person':CLIENTS.length+' people'}${V.kinds&&V.kinds.length<3?`, showing ${list.length}`:''}</p></div><button class="btn" data-newclient>${icon('plus')}Add person</button></div>
-   <div class="toolbar"><label class="search">${icon('search')}<input id="cq" type="search" placeholder="Search my circle" aria-label="Search my circle" value="${esc(V.cq)}"></label>
-   <details class="kfilter" ${V.kOpen?'open':''}><summary>Showing: ${V.kinds.length===3?'All':V.kinds.length?V.kinds.join(', '):'None'}</summary><div class="kf-opts">${KINDS.map(k=>`<label class="st-check"><input type="checkbox" data-kind="${k}" ${V.kinds.includes(k)?'checked':''}><span class="kind kind-${k.toLowerCase()}">${k}</span> <small class="mute">${CLIENTS.filter(c=>kindOf(c)===k).length}</small></label>`).join('')}</div></details>
-   <div class="seg" role="group" aria-label="Show clients as"><button type="button" data-view="cards" aria-pressed="${V.view==='cards'}">${icon('grid')}Cards</button><button type="button" data-view="list" aria-pressed="${V.view==='list'}">${icon('list')}List</button></div></div>
+function clients(page = 'clients'){
+  const fr = page==='friends', kinds = fr ? ['Family','Friend'] : ['Client'], all = CLIENTS.filter(c => pageOf(c)===page), astro = SETTINGS.modules.astrology;
+  V.kinds ||= ['Family','Friend'];
+  const q = (V.cq[page]||'').trim().toLowerCase(), list = all.filter(c => !fr || V.kinds.includes(kindOf(c))).filter(c => !q || [c.name,c.status,(c.services||[]).join(' '),c.email].join(' ').toLowerCase().includes(q));
+  const next = nx => fmtDate(nx.date,{weekday:'short',month:'short',day:'numeric'})+', '+fmtTime(nx.start), svc = c => filled(c.services).join(', ');
+  const status = c => !fr && c.status ? `<span class="tag">${esc(c.status)}</span>` : '', tag = c => fr ? kindTag(c) : '';
+  const body = !list.length ? `<p class="mute">${all.length ? 'No one matches.' : fr ? 'No family or friends yet.' : 'No clients yet.'}</p>` : V.view==='list'
+   ? `<table class="table"><thead><tr><th>Name</th><th>${fr?'Type':'Status'}</th>${astro?'<th>Big three</th>':''}<th>Next session</th><th>Last session</th></tr></thead><tbody>${list.map(c=>{const nx=nextOf(c), ls=lastOf(c);return `<tr><td><a class="rowlink" href="#client-${c.id}">${avatarHTML(c,'av sm')}<span><b>${esc(displayName(c))}</b><span class="sub">${esc(svc(c))}</span></span></a></td><td>${tag(c)}${status(c)}</td>${astro?`<td>${big3txt(c)}</td>`:''}<td>${nx?next(nx):dash}</td><td>${ls?fmtDate(ls.date,{month:'short',day:'numeric'}):dash}</td></tr>`;}).join('')}</tbody></table>`
+   : `<div class="cards">${list.map(c=>{const nx=nextOf(c), sub=svc(c)||(fr?'':'No services yet');return `<a class="ccard k-${kindOf(c).toLowerCase()}" href="#client-${c.id}"><span class="cc-top">${avatarHTML(c,'av lg')}<span><h3>${esc(displayName(c))}</h3>${sub?`<p>${esc(sub)}</p>`:''}</span><span class="cc-tags">${tag(c)}${status(c)}</span></span>${astro?`<p>${big3txt(c)}</p>`:''}${nx||!fr?`<p class="mute">${nx?'Next: '+next(nx):'Nothing booked'}</p>`:''}</a>`;}).join('')}</div>`;
+  const find = fr ? 'Search family and friends' : 'Search clients';
+  return `${V.note?`<p class="toast" role="status">${esc(V.note)}</p>`:''}${V.deletedName?`<p class="toast" role="status">${esc(V.deletedName)} and their sessions were deleted.</p>`:''}<div class="pagehead"><div><h1>${esc(PAGE_NAME[page])}</h1><p>${all.length===1?'1 person':all.length+' people'}${fr&&V.kinds.length<2?`, showing ${list.length}`:''}</p></div><button class="btn" data-newclient="${fr?'Friend':'Client'}">${icon('plus')}${fr?'Add person':'New client'}</button></div>
+   <div class="toolbar"><label class="search">${icon('search')}<input id="cq" type="search" placeholder="${find}" aria-label="${find}" value="${esc(V.cq[page]||'')}"></label>
+   ${fr?`<details class="kfilter" ${V.kOpen?'open':''}><summary>Showing: ${V.kinds.length===2?'All':V.kinds.join(', ')||'None'}</summary><div class="kf-opts">${kinds.map(k=>`<label class="st-check"><input type="checkbox" data-kind="${k}" ${V.kinds.includes(k)?'checked':''}><span class="kind kind-${k.toLowerCase()}">${k}</span> <small class="mute">${all.filter(c=>kindOf(c)===k).length}</small></label>`).join('')}</div></details>`:''}
+   <div class="seg" role="group" aria-label="Show people as"><button type="button" data-view="cards" aria-pressed="${V.view==='cards'}">${icon('grid')}Cards</button><button type="button" data-view="list" aria-pressed="${V.view==='list'}">${icon('list')}List</button></div></div>
    <div id="clist">${body}</div>`;
 }
 
@@ -3389,7 +3398,8 @@ function familyPage(cid, fid){
 // ---------- Compare two charts ----------
 const personOf = k => { if (!k) return null; if (k.startsWith('c:')) return byId(k.slice(2)) || null; const [cid, fid] = k.slice(2).split('~'); return fById(cid, fid) || null; };
 const posTxt = (x, p) => p ? `<span class="sym">${SIGN_GLYPH[p[1]]}${VS}</span> ${esc(p[1])}${hasTime(x)&&hasDeg(p)?` ${p[2]}\u00b0${String(p[3]||0).padStart(2,'0')}\u2032`:''}${p[4]?' <span class="rx">\u211e</span>':''}` : dash;
-const cmpBackLabel = () => { const h = (V.cmpFrom||'').slice(1); if (h.startsWith('client-') && byId(h.slice(7))) return 'Back to ' + displayName(byId(h.slice(7))); if (h.startsWith('family-')){ const [cid, fid] = h.slice(7).split('~'), f = fById(cid, fid); if (f) return 'Back to ' + (f.name || 'family member'); } return 'My Circle'; };
+const cmpBackLabel = () => { const h = (V.cmpFrom||'').slice(1); if (h.startsWith('client-') && byId(h.slice(7))) return 'Back to ' + displayName(byId(h.slice(7))); if (h.startsWith('family-')){ const [cid, fid] = h.slice(7).split('~'), f = fById(cid, fid); if (f) return 'Back to ' + (f.name || 'family member'); } return PAGE_NAME.clients; };
+const cmpPage = () => { const m = /^#(?:client-|family-)([^~]+)/.exec(decodeURIComponent(V.cmpFrom||'')), c = m && byId(m[1]); return c ? pageOf(c) : 'clients'; };
 // Side-by-side tables for Human Design and numerology. Only what was entered; nothing is calculated.
 const cmpRow = (label, a, z, tipA, tipZ) => { const same = a && z && String(a) === String(z); return `<tr class="${same?'same':''}"><th scope="row">${label}</th><td>${a ? (tipA ? tip(esc(a), tipA) : esc(a)) : dash}</td><td>${z ? (tipZ ? tip(esc(z), tipZ) : esc(z)) : dash}</td><td>${same?'Same':''}</td></tr>`; };
 function cmpHD(P){
@@ -3464,7 +3474,7 @@ function notesHTML(c){
 function client(id){
   const c = byId(id), tabs = clientTabs(); if (!tabs.includes(V.tab)) V.tab = tabs[0];
   const astro = SETTINGS.modules.astrology;
-  return `<nav class="sp-crumbs"><a href="#clients">${icon('arrow','i sp-back')}My Circle</a></nav>
+  return `<nav class="sp-crumbs"><a href="#${pageOf(c)}">${icon('arrow','i sp-back')}${esc(PAGE_NAME[pageOf(c)])}</a></nav>
   <div class="client ${astro?'':'noastro'}"><section class="c-left">
    <div class="c-id">${avatarHTML(c,'av xl')}<div><h1>${esc(displayName(c))}</h1>${filled([c.status, filled(c.services).join(', ')]).length?`<p>${esc(filled([c.status, filled(c.services).join(', ')]).join(' \u00b7 '))}</p>`:''}${bornLine(c)?`<p class="born">${bornLine(c)}</p>`:''}</div></div><div class="c-actions"><button type="button" class="btn ghost sm copybtn" data-copytext="c:${c.id}">${icon('note')}Copy as text</button><button type="button" class="btn sm" data-present="c:${c.id}">${icon('spark')}Presentation Mode</button></div>
    ${astro?chartColumn(c):''}
@@ -3810,7 +3820,7 @@ function removeClient(c){
   LS.set('edits', Object.fromEntries(Object.entries(LS.get('edits', {})).filter(([k]) => !k.startsWith(c.id+'-'))));
   for (let i = SESSIONS.length-1; i >= 0; i--) if (SESSIONS[i].c === c.id) SESSIONS.splice(i,1);
   CLIENTS.splice(CLIENTS.indexOf(c), 1);
-  V.edit = null; V.deletedName = displayName(c); location.hash = 'clients';
+  V.edit = null; V.deletedName = displayName(c); location.hash = pageOf(c);
 }
 // ---------- Render and events ----------
 let last = '';
@@ -3828,7 +3838,7 @@ function render(){
   }
   else if (r.v==='admin'){ m.innerHTML = adminPageHTML(); bindAdmin(m, () => { if (route().v==='admin') { m.innerHTML = adminPageHTML(); } }); }
   else if (r.v==='settings'){ m.innerHTML = settingsPageHTML(); bindSettings(m.firstElementChild); applyTheme(); }
-  else m.innerHTML = r.v==='clients'?clients():r.v==='client'?client(r.id):r.v==='sessions'?sessions():r.v==='calendar'?calendar():r.v==='import'?importPage():r.v==='changelog'?changelog(r.page):r.v==='family'?familyPage(r.id, r.fid):r.v==='compare'?comparePage():home();
+  else m.innerHTML = r.v==='clients'||r.v==='friends'?clients(r.v):r.v==='client'?client(r.id):r.v==='sessions'?sessions():r.v==='calendar'?calendar():r.v==='import'?importPage():r.v==='changelog'?changelog(r.page):r.v==='family'?familyPage(r.id, r.fid):r.v==='compare'?comparePage():home();
   if (r.v==='home' && V.on!=='home') Home.play(m); V.on = r.v;
   if (location.hash!==last){ scrollTo(0,0); last = location.hash; }
 }
@@ -3931,7 +3941,7 @@ function leaveDialog(){
 addEventListener('hashchange', () => {
   if (location.hash !== last && SP_DIRTY){ leaveTo = location.hash; history.replaceState(null, '', last); leaveDialog(); return; }
   if (location.hash !== last && SP_NEW){ deleteSession(SP_NEW, false); SP_NEW = null; }
-  if (location.hash !== '#clients') { V.deletedName = null; V.note = null; } V.edit = null; hideTip(); render(); });
+  if (!['#clients','#friends'].includes(location.hash)) { V.deletedName = null; V.note = null; } V.edit = null; hideTip(); render(); });
 document.addEventListener('click', e => {
   const ap = e.target.closest('[data-appt]'); if (ap){ const s = findSession(ap.dataset.appt); e.preventDefault(); if (s) apptDialog(s); return; }
   const an = e.target.closest('[data-apptnew]'); if (an){ apptDialog(null, {date:an.dataset.apptnew, c:an.dataset.with}); return; }
@@ -3944,10 +3954,10 @@ document.addEventListener('click', e => {
     return;
   }
   if (n){ const s = newSession(n.dataset.new || undefined); if (!s){ V.note = 'Add a client first, then you can add a session with them.'; if (location.hash === '#clients') render(); else location.hash = 'clients'; return; } location.hash = 's-'+KEY(s); return; }
-  if (e.target.closest('[data-newclient]')){ const c = newClient(); V.tab = 'Profile'; location.hash = 'client-'+c.id; setTimeout(()=>{ V.edit='profile'; render(); document.querySelector('[name=name]')?.focus(); }); return; }
+  const nw = e.target.closest('[data-newclient]'); if (nw){ const c = newClient(nw.dataset.newclient); V.tab = 'Profile'; location.hash = 'client-'+c.id; setTimeout(()=>{ V.edit='profile'; render(); document.querySelector('[name=name]')?.focus(); }); return; }
   if (e.target.closest('[data-railtog]')){ V.collapsed = !V.collapsed; LS.set('railCollapsed', V.collapsed); rail(route()); document.querySelector('[data-railtog]').focus(); return; }
   if (e.target.closest('[data-backup-all]')){ V.out = {where:'wipe', ...exportFile('json')}; $('wipe-out').innerHTML = outHTML(V.out); return; }
-  if (e.target.closest('[data-wipe]')){ if (CLOUD) DB.wipe(); const gone = LS.get('deleted', []); CLIENTS.forEach(c => gone.push(c.id)); LS.set('deleted', [...new Set(gone)]); try { localStorage.setItem('ins.clients', '{}'); } catch {} LS.set('added', []); LS.set('edits', {}); CLIENTS.splice(0); SESSIONS.splice(0); V.deletedName = 'Everyone in My Circle'; location.hash = 'clients'; return; }
+  if (e.target.closest('[data-wipe]')){ if (CLOUD) DB.wipe(); const gone = LS.get('deleted', []); CLIENTS.forEach(c => gone.push(c.id)); LS.set('deleted', [...new Set(gone)]); try { localStorage.setItem('ins.clients', '{}'); } catch {} LS.set('added', []); LS.set('edits', {}); CLIENTS.splice(0); SESSIONS.splice(0); V.deletedName = 'Everyone'; location.hash = 'clients'; return; }
   if (e.target.closest('[data-dup]')){ const src = byId(route().id), c = JSON.parse(JSON.stringify(src)); c.id = 'c' + Date.now().toString(36); c.name = displayName(src) + ' (copy)'; c.nick = src.nick; CLIENTS.push(c); saveClient(c); V.tab = 'Profile'; location.hash = 'client-' + c.id; setTimeout(() => { V.edit = 'profile'; render(); const f = document.querySelector('[name=name]'); f?.focus(); f?.select(); }); return; }
   if (e.target.closest('[data-backup]')){ const c = byId(route().id); V.out = {where:'del', name:`${(c.name||'client').toLowerCase().replace(/[^a-z0-9]+/g,'-')}-backup.json`, type:'application/json', text: JSON.stringify({app:SETTINGS.appName, exported_at:new Date().toISOString(), client:c, sessions:SESSIONS.filter(s=>s.c===c.id)}, null, 2)}; $('del-out').innerHTML = outHTML(V.out); return; }
   if (e.target.closest('[data-delete]')){ removeClient(byId(route().id)); return; }
@@ -3974,7 +3984,7 @@ document.addEventListener('click', e => {
 document.addEventListener('submit', e => { const f = e.target.closest('[data-form]'); if (!f) return; e.preventDefault(); const c = subj(); saveForm(f, c); V.edit = null; render(); });
 document.addEventListener('change', e => {
   if (e.target.matches('[data-wipeok]')){ document.querySelector('[data-wipe]').disabled = ![...document.querySelectorAll('[data-wipeok]')].every(x => x.checked); return; }
-  if (e.target.matches('[data-kind]')){ V.kinds = KINDS.filter(k => document.querySelector(`[data-kind="${k}"]`).checked); V.kOpen = true; render(); return; }
+  if (e.target.matches('[data-kind]')){ V.kinds = ['Family','Friend'].filter(k => document.querySelector(`[data-kind="${k}"]`).checked); V.kOpen = true; render(); return; }
   if (e.target.matches('[data-phone]')){ e.target.value = fmtPhone(e.target.value); return; }
   if (e.target.matches('[data-cmp]')){ V.cmp[+e.target.dataset.cmp] = e.target.value; render(); return; }
   if (e.target.matches('[data-imp-pdf]') && e.target.files[0]){ const f = e.target.files[0], note = document.querySelector('[data-imp-pdf-note]'); note.textContent = `Reading ${f.name}\u2026`;
@@ -3991,7 +4001,7 @@ document.addEventListener('input', e => {
   if (e.target.matches('[data-who-q]')){ document.querySelector('[data-who-list]').innerHTML = whoResults(e.target.value); return; }
   if (/-unknown$/.test(e.target.name||'') && e.target.type==='checkbox'){ const nm = e.target.name.replace(/-unknown$/,''), inp = e.target.form && e.target.form.querySelector(`[name="${nm}"]`); if (inp){ const unk = e.target.checked; inp.disabled = unk; if (unk) inp.value = ''; else inp.focus(); inp.dispatchEvent(new Event('input', {bubbles:true})); } return; }
   if (e.target.name==='btime' && e.target.closest('[data-form=chart]')){ const f = e.target.form, on = !!e.target.value; f.querySelectorAll('[name=deg],[name=min]').forEach(x => x.disabled = !on); f.querySelectorAll('tr.angle select').forEach(x => x.disabled = !on); f.querySelector('[data-notime]').hidden = on; }
-  if (e.target.id==='cq' || e.target.id==='sq'){ const id = e.target.id; V[id] = e.target.value; const html = id==='cq'?clients():sessions(), tmp = document.createElement('div'); tmp.innerHTML = html; const box = id==='cq'?'clist':'slist'; $(box).replaceWith(tmp.querySelector('#'+box)); }
+  if (e.target.id==='cq' || e.target.id==='sq'){ const id = e.target.id; const pg = route().v; if (id==='cq') V.cq[pg] = e.target.value; else V[id] = e.target.value; const html = id==='cq'?clients(pg):sessions(), tmp = document.createElement('div'); tmp.innerHTML = html; const box = id==='cq'?'clist':'slist'; $(box).replaceWith(tmp.querySelector('#'+box)); }
 });
 document.addEventListener('keydown', e => { if ((e.key==='Enter'||e.key===' ') && e.target.matches?.('[data-body],tr[data-b]')){ e.preventDefault(); e.target.click(); } if (e.key==='Escape') hideTip(); });
 
