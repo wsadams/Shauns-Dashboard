@@ -166,6 +166,18 @@ dt{color:var(--mute)}dd{margin:0;font-weight:600}
 .numh{margin:16px 0 8px;font-size:15px}.nums.married .num{background:color-mix(in oklab,var(--panel) 70%,var(--bg))}
 .numset{border:1px solid var(--line);border-radius:12px;padding:12px 14px 14px;margin:0 0 12px}.numset legend{font-weight:700;padding:0 6px}
 .clog{display:grid;gap:18px;max-width:760px}.clog-e{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 22px}.clog-e header{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.clog-e h2{margin:0;font-size:18px}.clog-e time{color:var(--mute);font-size:13px;margin-left:auto}.clog-e ul{margin:12px 0 0;padding-left:20px;display:grid;gap:6px;line-height:1.5}
+.soon{max-width:760px;margin-bottom:24px;background:var(--panel);border-radius:14px}
+.soon summary{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 24px;border-radius:14px;cursor:pointer;list-style:none}.soon summary::-webkit-details-marker{display:none}
+.soon summary span{display:grid;gap:1px}.soon summary b{font-size:18px;color:var(--ink)}.soon summary small{font-size:14px;font-weight:500;color:var(--mute)}
+.soon summary::after{content:'';flex:none;width:9px;height:9px;margin:-5px 4px 0 0;border:solid var(--mute);border-width:0 2px 2px 0;rotate:45deg;transition:rotate .15s ease-out}.soon[open] summary::after{rotate:225deg;margin-top:5px}
+.soon summary:hover::after{border-color:var(--ink)}
+.soon dl{margin:0;padding:8px 24px 26px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 36px}
+.soon dl dt{font-size:16px;font-weight:700;color:var(--ink)}.soon dl dd{margin:2px 0 0;font-weight:400;font-size:14px;line-height:1.5;color:color-mix(in srgb,var(--ink) 78%,var(--panel))}
+.pager{max-width:760px;margin-top:24px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.pager a{display:inline-flex;align-items:center;justify-content:center;min-width:44px;height:44px;border-radius:10px;color:var(--ink);font-weight:650;text-decoration:none}
+.pager a:hover{background:var(--panel)}.pager a[aria-current=page]{background:var(--acc);color:var(--acc-ink)}
+.pg-step{min-width:84px}.pager a.pg-step{border:1px solid var(--line);padding:0 16px}.pg-nums{display:flex;flex-wrap:wrap;justify-content:center;gap:2px}.pg-of{display:none;color:var(--mute)}
+@media(max-width:700px){.soon summary{padding:14px 18px}.soon dl{padding:6px 18px 22px;grid-template-columns:minmax(0,1fr);gap:16px}.pg-nums{display:none}.pg-of{display:block}}
 .nav{display:flex;flex-direction:column;gap:2px}
 .nav a{display:flex;align-items:center;gap:11px;padding:0 12px;height:42px;border-radius:10px;color:var(--ink);text-decoration:none;font-weight:650}
 .nav a:hover{background:var(--panel)}
@@ -1515,7 +1527,7 @@ function setFavicon(){
   l.href = 'data:image/svg+xml,' + encodeURIComponent(iconSVG(64));
 }
 function brandHTML(cls='brand'){ return `<a class="${cls}" href="#settings" title="Change the name in Settings"><span class="brand-title"><b data-brand="appName">${esc(SETTINGS.appName)}</b><span class="ver">${APP_VERSION}</span></span><span class="brand-sub"><span data-brand="subtitle">${esc(SETTINGS.subtitle)}</span></span></a>`; }
-const APP_VERSION = 'v2.3';
+const APP_VERSION = 'v2.4';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; });
@@ -3007,6 +3019,7 @@ const route = () => {
   if (h.startsWith('family-')){ const [cid, fid] = h.slice(7).split('~'); if (fById(cid, fid)) return {v:'family', id:cid, fid}; }
   if (h === 'compare') return {v:'compare'};
   if (ADMIN_ONLY.includes(h) && !isAdmin()) return {v:'home'};
+  if (/^changelog-\d+$/.test(h)) return {v:'changelog', page:+h.slice(10)};
   if (['clients','sessions','calendar','import','settings','admin','changelog'].includes(h)) return {v:h};
   return {v:'home'};
 };
@@ -3039,7 +3052,22 @@ function rail(r){
 }
 
 // ---------- Changelog ----------
+// Planned features, shown above the newest changes. When one ships, take it out here and add it to CHANGELOG.
+const COMING = [
+  ['Mobile version', 'Every page laid out for your phone, so you can check a chart or write up a session anywhere.'],
+  ['Google login', 'Sign in with your Google account, with no extra password to remember.'],
+  ['Multiple logins and customers', 'More practitioners can use the app, each with their own login and their own private client list.'],
+  ['Google Calendar', 'Sessions you book in Google Calendar show up here, matched to the right client.'],
+  ['Automatic charts', 'Enter a birth date, time and place, and the chart fills itself in.'],
+  ['Client intake forms', 'Send a link before the first session, and new clients add their own details and birth information.'],
+  ['Online booking', 'Clients pick an open time on their own, without the back and forth.'],
+  ['Action items', 'Keep a list of next steps from each session, for you and for your client.']
+];
 const CHANGELOG = [
+  {v:'v2.4', date:'2026-12-23', title:'Coming soon, and a shorter Changelog', items:[
+    'Coming soon is new at the top of the Changelog. Click it to open the list of features planned next.',
+    'The Changelog is split into pages of 15 versions, newest first.'
+  ]},
   {v:'v2.3', date:'2026-12-23', title:'A clearer Settings page', items:[
     'Settings is split into five tabs: Practice, Look, Size and spacing, Sessions and billing, and Install and data. Each setting has its own row, in place of the three columns of boxes.',
     'What the app shows is now a set of on and off switches.',
@@ -3158,9 +3186,15 @@ const CHANGELOG = [
     'Starts empty, with your settings kept.'
   ]}
 ];
-function changelog(){
+const LOG_SIZE = 15; // versions on a page
+const logPages = () => Array.from({length: Math.ceil(CHANGELOG.length/LOG_SIZE)}, (_, i) => CHANGELOG.slice(i*LOG_SIZE, (i+1)*LOG_SIZE));
+function changelog(page = 1){
+  const ps = logPages(), p = Math.min(Math.max(page, 1), ps.length), href = n => n === 1 ? '#changelog' : '#changelog-'+n;
+  const step = (n, l, rel) => n < 1 || n > ps.length ? `<span class="pg-step" aria-hidden="true"></span>` : `<a class="pg-step" rel="${rel}" href="${href(n)}">${l}</a>`;
   return `<div class="pagehead"><div><h1>Changelog</h1><p>What changed in ${esc(SETTINGS.appName)}, newest first.</p></div></div>
-  <div class="clog">${CHANGELOG.map(e => `<section class="clog-e"><header><span class="ver">${esc(e.v)}</span><h2>${esc(e.title)}</h2><time datetime="${e.date}">${fmtDate(e.date,{month:'long',day:'numeric',year:'numeric'})}</time></header><ul>${e.items.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></section>`).join('')}</div>`;
+  ${p === 1 && COMING.length ? `<details class="soon"><summary><span><b>Coming soon</b><small>${COMING.length} features planned, no dates yet</small></span></summary><dl>${COMING.map(([t,d]) => `<div><dt>${esc(t)}</dt><dd>${esc(d)}</dd></div>`).join('')}</dl></details>` : ''}
+  <div class="clog">${ps[p-1].map(e => `<section class="clog-e"><header><span class="ver">${esc(e.v)}</span><h2>${esc(e.title)}</h2><time datetime="${e.date}">${fmtDate(e.date,{month:'long',day:'numeric',year:'numeric'})}</time></header><ul>${e.items.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></section>`).join('')}</div>
+  ${ps.length > 1 ? `<nav class="pager" aria-label="Changelog pages">${step(p-1,'Newer','prev')}<span class="pg-nums">${ps.map((_,i) => `<a href="${href(i+1)}" aria-label="Page ${i+1}"${i+1===p?' aria-current="page"':''}>${i+1}</a>`).join('')}</span><span class="pg-of">Page ${p} of ${ps.length}</span>${step(p+1,'Older','next')}</nav>` : ''}`;
 }
 
 // ---------- Home ----------
@@ -3680,7 +3714,7 @@ function render(){
   }
   else if (r.v==='admin'){ m.innerHTML = adminPageHTML(); bindAdmin(m, () => { if (route().v==='admin') { m.innerHTML = adminPageHTML(); } }); }
   else if (r.v==='settings'){ m.innerHTML = settingsPageHTML(); bindSettings(m.firstElementChild); applyTheme(); }
-  else m.innerHTML = r.v==='clients'?clients():r.v==='client'?client(r.id):r.v==='sessions'?sessions():r.v==='calendar'?calendar():r.v==='import'?importPage():r.v==='changelog'?changelog():r.v==='family'?familyPage(r.id, r.fid):r.v==='compare'?comparePage():home();
+  else m.innerHTML = r.v==='clients'?clients():r.v==='client'?client(r.id):r.v==='sessions'?sessions():r.v==='calendar'?calendar():r.v==='import'?importPage():r.v==='changelog'?changelog(r.page):r.v==='family'?familyPage(r.id, r.fid):r.v==='compare'?comparePage():home();
   if (r.v==='home' && V.on!=='home') Home.play(m); V.on = r.v;
   if (location.hash!==last){ scrollTo(0,0); last = location.hash; }
 }
