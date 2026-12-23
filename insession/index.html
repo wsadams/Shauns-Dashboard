@@ -779,7 +779,7 @@ function newClient(){
     birth:{date:'', time:'', place:'', phase:''}, goals:'', placements:[], hd:{type:'', strategy:'', authority:'', profile:'', definition:'', cross:'', defined:[], gifts:[]}, wins:[], isNew:true };
   CLIENTS.push(c); saveClient(c); return c;
 }
-const displayName = c => c.name || 'New client';
+const displayName = c => c.name || 'New person';
 function avatarHTML(c, cls='av'){
   return c.photo ? `<img class="${cls} av-img" src="${esc(c.photo)}" alt="">` : `<span class="${cls}">${esc(initials(displayName(c)))}</span>`;
 }
@@ -1536,7 +1536,7 @@ function setFavicon(){
   l.href = 'data:image/svg+xml,' + encodeURIComponent(iconSVG(64));
 }
 function brandHTML(cls='brand'){ return `<a class="${cls}" href="#settings" title="Change the name in Settings"><span class="brand-title"><b data-brand="appName">${esc(SETTINGS.appName)}</b><span class="ver">${APP_VERSION}</span></span><span class="brand-sub"><span data-brand="subtitle">${esc(SETTINGS.subtitle)}</span></span></a>`; }
-const APP_VERSION = 'v2.63';
+const APP_VERSION = 'v2.64';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; });
@@ -3131,7 +3131,7 @@ const isAdmin = () => !CLOUD || DB.role === 'admin';
 function rail(r){
   const cur = (r.v==='client'||r.v==='family'||r.v==='compare') ? 'clients' : r.v==='session' ? (V.from.startsWith('#client') ? 'clients' : V.from.slice(1)||'sessions') : r.v;
   $('rail').innerHTML = `<button type="button" class="railtog" data-railtog aria-label="${V.collapsed?'Expand menu':'Collapse menu'}" aria-expanded="${!V.collapsed}">${icon('panel')}</button>${brandHTML()}
-   <nav class="nav" aria-label="Main">${[['home','Home','home'],['clients','Clients','users'],['sessions','Sessions','note'],['calendar','Calendar','calendar'],['settings','Settings','gear'],['admin','Admin','shield'],['import','Import & export','swap'],['changelog','Changelog','log']].filter(([h]) => !ADMIN_ONLY.includes(h) || isAdmin()).map(([h,l,ic],i,arr)=>`${['settings','import','admin','changelog'].includes(h) && !['settings','import','admin','changelog'].includes((arr[i-1]||[])[0]) ? '<hr class="nav-hr">' : ''}<a href="#${h}" class="${['settings','import','admin','changelog'].includes(h)?'nav-sub':''}" aria-current="${cur===h?'page':'false'}" title="${l}">${icon(ic)}<span>${l}</span></a>`).join('')}${CLOUD && DB.user ? `<button type="button" class="nav-out" data-g-signout title="Log out ${esc(DB.user.email)}">${icon('logout')}<span>Log out</span></button>` : ''}</nav>
+   <nav class="nav" aria-label="Main">${[['home','Home','home'],['clients','My Circle','users'],['sessions','Sessions','note'],['calendar','Calendar','calendar'],['settings','Settings','gear'],['admin','Admin','shield'],['import','Import & export','swap'],['changelog','Changelog','log']].filter(([h]) => !ADMIN_ONLY.includes(h) || isAdmin()).map(([h,l,ic],i,arr)=>`${['settings','import','admin','changelog'].includes(h) && !['settings','import','admin','changelog'].includes((arr[i-1]||[])[0]) ? '<hr class="nav-hr">' : ''}<a href="#${h}" class="${['settings','import','admin','changelog'].includes(h)?'nav-sub':''}" aria-current="${cur===h?'page':'false'}" title="${l}">${icon(ic)}<span>${l}</span></a>`).join('')}${CLOUD && DB.user ? `<button type="button" class="nav-out" data-g-signout title="Log out ${esc(DB.user.email)}">${icon('logout')}<span>Log out</span></button>` : ''}</nav>
    ${themeSwitchHTML()}`;
   applyTheme(); document.querySelector('.app').classList.toggle('collapsed', !!V.collapsed);
 }
@@ -3149,6 +3149,10 @@ const COMING = [
   ['Action items', 'Keep a list of next steps from each session, for you and for your client.']
 ];
 const CHANGELOG = [
+  {v:'v2.64', date:'2026-12-23', title:'My Circle', items:[
+    'Clients is now called My Circle, since it holds your friends and family too. Everyone keeps their Client, Family or Friend label.',
+    'Profiles show only what you\'ve filled in. Empty fields are hidden, and Edit profile still lists every field when you want to add more.'
+  ]},
   {v:'v2.63', date:'2026-12-23', title:'A simpler login page', items:[
     'Connection settings is gone from the login page, along with its Use this browser only button, which disconnected the app. Both are on the Admin page.',
     'If the app can\'t reach your database when you log in, it says so and gives you a way to fix the connection.'
@@ -3322,11 +3326,11 @@ const lastOf = c => SESSIONS.filter(x=>x.c===c.id && !isAppt(x)).sort((a,b)=>b.d
 function clients(){
   V.kinds ||= [...KINDS];
   const q = V.cq.toLowerCase(), list = CLIENTS.filter(c => V.kinds.includes(kindOf(c))).filter(c => !q || [c.name,c.status,(c.services||[]).join(' '),c.email].join(' ').toLowerCase().includes(q));
-  const body = !list.length ? '<p class="mute">No clients match.</p>' : V.view==='list'
-   ? `<table class="table"><thead><tr><th>Client</th><th>Status</th>${SETTINGS.modules.astrology?'<th>Big three</th>':''}<th>Next session</th><th>Last session</th></tr></thead><tbody>${list.map(c=>{const nx=nextOf(c), ls=lastOf(c);return `<tr><td><a class="rowlink" href="#client-${c.id}">${avatarHTML(c,'av sm')}<span><b>${esc(displayName(c))}</b><span class="sub">${esc((c.services||[]).join(', '))}</span></span></a></td><td>${kindTag(c)} <span class="tag">${esc(c.status)}</span></td>${SETTINGS.modules.astrology?`<td>${big3txt(c)}</td>`:''}<td>${nx?fmtDate(nx.date,{weekday:'short',month:'short',day:'numeric'})+', '+fmtTime(nx.start):dash}</td><td>${ls?fmtDate(ls.date,{month:'short',day:'numeric'}):dash}</td></tr>`;}).join('')}</tbody></table>`
-   : `<div class="cards">${list.map(c=>{const nx=nextOf(c);return `<a class="ccard k-${kindOf(c).toLowerCase()}" href="#client-${c.id}"><span class="cc-top">${avatarHTML(c,'av lg')}<span><h3>${esc(displayName(c))}</h3><p>${esc((c.services||[]).join(', ')||'No services yet')}</p></span><span class="cc-tags">${kindTag(c)}<span class="tag">${esc(c.status)}</span></span></span>${SETTINGS.modules.astrology?`<p>${big3txt(c)}</p>`:''}<p class="mute">${nx?'Next: '+fmtDate(nx.date,{weekday:'short',month:'short',day:'numeric'})+', '+fmtTime(nx.start):'Nothing booked'}</p></a>`;}).join('')}</div>`;
-  return `${V.note?`<p class="toast" role="status">${esc(V.note)}</p>`:''}${V.deletedName?`<p class="toast" role="status">${esc(V.deletedName)} and their sessions were deleted.</p>`:''}<div class="pagehead"><div><h1>Clients</h1><p>${CLIENTS.length===1?'1 person':CLIENTS.length+' people'}${V.kinds&&V.kinds.length<3?`, showing ${list.length}`:''}</p></div><button class="btn" data-newclient>${icon('plus')}New client</button></div>
-   <div class="toolbar"><label class="search">${icon('search')}<input id="cq" type="search" placeholder="Search clients" aria-label="Search clients" value="${esc(V.cq)}"></label>
+  const body = !list.length ? '<p class="mute">No one matches.</p>' : V.view==='list'
+   ? `<table class="table"><thead><tr><th>Name</th><th>Status</th>${SETTINGS.modules.astrology?'<th>Big three</th>':''}<th>Next session</th><th>Last session</th></tr></thead><tbody>${list.map(c=>{const nx=nextOf(c), ls=lastOf(c);return `<tr><td><a class="rowlink" href="#client-${c.id}">${avatarHTML(c,'av sm')}<span><b>${esc(displayName(c))}</b><span class="sub">${esc((c.services||[]).join(', '))}</span></span></a></td><td>${kindTag(c)} ${c.status?`<span class="tag">${esc(c.status)}</span>`:''}</td>${SETTINGS.modules.astrology?`<td>${big3txt(c)}</td>`:''}<td>${nx?fmtDate(nx.date,{weekday:'short',month:'short',day:'numeric'})+', '+fmtTime(nx.start):dash}</td><td>${ls?fmtDate(ls.date,{month:'short',day:'numeric'}):dash}</td></tr>`;}).join('')}</tbody></table>`
+   : `<div class="cards">${list.map(c=>{const nx=nextOf(c);return `<a class="ccard k-${kindOf(c).toLowerCase()}" href="#client-${c.id}"><span class="cc-top">${avatarHTML(c,'av lg')}<span><h3>${esc(displayName(c))}</h3><p>${esc((c.services||[]).join(', ')||'No services yet')}</p></span><span class="cc-tags">${kindTag(c)}${c.status?`<span class="tag">${esc(c.status)}</span>`:''}</span></span>${SETTINGS.modules.astrology?`<p>${big3txt(c)}</p>`:''}<p class="mute">${nx?'Next: '+fmtDate(nx.date,{weekday:'short',month:'short',day:'numeric'})+', '+fmtTime(nx.start):'Nothing booked'}</p></a>`;}).join('')}</div>`;
+  return `${V.note?`<p class="toast" role="status">${esc(V.note)}</p>`:''}${V.deletedName?`<p class="toast" role="status">${esc(V.deletedName)} and their sessions were deleted.</p>`:''}<div class="pagehead"><div><h1>My Circle</h1><p>${CLIENTS.length===1?'1 person':CLIENTS.length+' people'}${V.kinds&&V.kinds.length<3?`, showing ${list.length}`:''}</p></div><button class="btn" data-newclient>${icon('plus')}Add person</button></div>
+   <div class="toolbar"><label class="search">${icon('search')}<input id="cq" type="search" placeholder="Search my circle" aria-label="Search my circle" value="${esc(V.cq)}"></label>
    <details class="kfilter" ${V.kOpen?'open':''}><summary>Showing: ${V.kinds.length===3?'All':V.kinds.length?V.kinds.join(', '):'None'}</summary><div class="kf-opts">${KINDS.map(k=>`<label class="st-check"><input type="checkbox" data-kind="${k}" ${V.kinds.includes(k)?'checked':''}><span class="kind kind-${k.toLowerCase()}">${k}</span> <small class="mute">${CLIENTS.filter(c=>kindOf(c)===k).length}</small></label>`).join('')}</div></details>
    <div class="seg" role="group" aria-label="Show clients as"><button type="button" data-view="cards" aria-pressed="${V.view==='cards'}">${icon('grid')}Cards</button><button type="button" data-view="list" aria-pressed="${V.view==='list'}">${icon('list')}List</button></div></div>
    <div id="clist">${body}</div>`;
@@ -3363,7 +3367,7 @@ function famDetails(c, f){
      <label>Birth place<input name="bplace" value="${esc(b.place||'')}"></label>
      <label class="wide">Notes<textarea name="notes" rows="4">${esc(f.notes||'')}</textarea></label></div></section>${formBtns()}</form>`; }
   return `<div class="panehead"><span></span>${editBtn('fam','Edit details')}</div>
-   <dl class="pdl"><dt>Name</dt><dd>${esc(f.name)}</dd><dt>Goes by</dt><dd>${esc(f.nick)||dash}</dd><dt>Relationship</dt><dd>${esc(f.relation)||dash}</dd><dt>Born</dt><dd>${bornLine(f)}</dd><dt>Notes</dt><dd class="pre">${esc(f.notes)||dash}</dd></dl>
+   <dl class="pdl">${ddRow('Name',f.name)}${ddRow('Goes by',f.nick)}${ddRow('Relationship',f.relation)}${bornLine(f)?`<dt>Born</dt><dd>${bornLine(f).replace(/^Born (in )?/,'')}</dd>`:''}${ddRow('Notes',f.notes,'pre')}</dl>
 `;
 }
 function familyPage(cid, fid){
@@ -3372,7 +3376,7 @@ function familyPage(cid, fid){
   const astro = SETTINGS.modules.astrology;
   return `<nav class="sp-crumbs"><a href="#client-${c.id}" data-famback>${icon('arrow','i sp-back')}${esc(displayName(c))}\u2019s family</a></nav>
   <div class="client ${astro?'':'noastro'}"><section class="c-left">
-   <div class="c-id">${avatarHTML(f,'av xl')}<div><h1>${esc(f.name||'New family member')}</h1><p>${esc(f.relation||'Family')} of ${esc(c.nick||displayName(c))}</p><p class="born">${bornLine(f)}</p></div></div>${f.isNew?'':`<div class="c-actions"><button type="button" class="btn ghost sm copybtn" data-copytext="f:${c.id}~${f.id}">${icon('note')}Copy as text</button><button type="button" class="btn sm" data-present="f:${c.id}~${f.id}">${icon('spark')}Presentation Mode</button></div>`}
+   <div class="c-id">${avatarHTML(f,'av xl')}<div><h1>${esc(f.name||'New family member')}</h1><p>${esc(f.relation||'Family')} of ${esc(c.nick||displayName(c))}</p>${bornLine(f)?`<p class="born">${bornLine(f)}</p>`:''}</div></div>${f.isNew?'':`<div class="c-actions"><button type="button" class="btn ghost sm copybtn" data-copytext="f:${c.id}~${f.id}">${icon('note')}Copy as text</button><button type="button" class="btn sm" data-present="f:${c.id}~${f.id}">${icon('spark')}Presentation Mode</button></div>`}
    ${astro?chartColumn(f):''}
   </section>
   <section class="c-right"><div class="ctabs" role="tablist">${tabs.map(t=>`<button role="tab" aria-selected="${t===V.ftab}" data-ftab="${t}">${t}</button>`).join('')}</div>
@@ -3385,7 +3389,7 @@ function familyPage(cid, fid){
 // ---------- Compare two charts ----------
 const personOf = k => { if (!k) return null; if (k.startsWith('c:')) return byId(k.slice(2)) || null; const [cid, fid] = k.slice(2).split('~'); return fById(cid, fid) || null; };
 const posTxt = (x, p) => p ? `<span class="sym">${SIGN_GLYPH[p[1]]}${VS}</span> ${esc(p[1])}${hasTime(x)&&hasDeg(p)?` ${p[2]}\u00b0${String(p[3]||0).padStart(2,'0')}\u2032`:''}${p[4]?' <span class="rx">\u211e</span>':''}` : dash;
-const cmpBackLabel = () => { const h = (V.cmpFrom||'').slice(1); if (h.startsWith('client-') && byId(h.slice(7))) return 'Back to ' + displayName(byId(h.slice(7))); if (h.startsWith('family-')){ const [cid, fid] = h.slice(7).split('~'), f = fById(cid, fid); if (f) return 'Back to ' + (f.name || 'family member'); } return 'All clients'; };
+const cmpBackLabel = () => { const h = (V.cmpFrom||'').slice(1); if (h.startsWith('client-') && byId(h.slice(7))) return 'Back to ' + displayName(byId(h.slice(7))); if (h.startsWith('family-')){ const [cid, fid] = h.slice(7).split('~'), f = fById(cid, fid); if (f) return 'Back to ' + (f.name || 'family member'); } return 'My Circle'; };
 // Side-by-side tables for Human Design and numerology. Only what was entered; nothing is calculated.
 const cmpRow = (label, a, z, tipA, tipZ) => { const same = a && z && String(a) === String(z); return `<tr class="${same?'same':''}"><th scope="row">${label}</th><td>${a ? (tipA ? tip(esc(a), tipA) : esc(a)) : dash}</td><td>${z ? (tipZ ? tip(esc(z), tipZ) : esc(z)) : dash}</td><td>${same?'Same':''}</td></tr>`; };
 function cmpHD(P){
@@ -3438,9 +3442,12 @@ function comparePage(){
 
 // ---------- Client page ----------
 function clientTabs(){ const m = SETTINGS.modules; return [m.astrology&&'Chart', m.humanDesign&&'Human Design', m.numerology&&'Numerology', 'Sessions', 'Family', 'Profile'].filter(Boolean); }
+// Profiles leave out anything that hasn't been filled in, label included. The edit forms still show every field.
+const filled = a => (a||[]).filter(v => v != null && String(v).trim());
+const ddRow = (l, v, cls='') => filled([v]).length ? `<dt>${l}</dt><dd${cls?` class="${cls}"`:''}>${esc(v)}</dd>` : '';
 const bornLine = c => {
-  const b = c.birth||{}; if (!b.date) return 'Birth details not added yet';
-  return `Born ${fmtDate(b.date,{month:'short',day:'numeric',year:'numeric'})}${b.time?` at ${fmtTime(b.time)}`:b.timeUnknown?', <span class="warn">time unknown</span>':', <span class="warn">time not added</span>'}${b.place?` \u00b7 ${esc(b.place)}`:''}`;
+  const b = c.birth||{}; if (!b.date) return b.place ? `Born in ${esc(b.place)}` : '';
+  return `Born ${fmtDate(b.date,{month:'short',day:'numeric',year:'numeric'})}${b.time?` at ${fmtTime(b.time)}`:b.timeUnknown?', <span class="warn">time unknown</span>':''}${b.place?` \u00b7 ${esc(b.place)}`:''}`;
 };
 function readoutHTML(c){
   const bodies = chartBodies(c); if (!bodies.length) return '';
@@ -3457,9 +3464,9 @@ function notesHTML(c){
 function client(id){
   const c = byId(id), tabs = clientTabs(); if (!tabs.includes(V.tab)) V.tab = tabs[0];
   const astro = SETTINGS.modules.astrology;
-  return `<nav class="sp-crumbs"><a href="#clients">${icon('arrow','i sp-back')}All clients</a></nav>
+  return `<nav class="sp-crumbs"><a href="#clients">${icon('arrow','i sp-back')}My Circle</a></nav>
   <div class="client ${astro?'':'noastro'}"><section class="c-left">
-   <div class="c-id">${avatarHTML(c,'av xl')}<div><h1>${esc(displayName(c))}</h1><p>${esc(c.status)}${(c.services||[]).length?' \u00b7 '+esc(c.services.join(', ')):''}</p><p class="born">${bornLine(c)}</p></div></div><div class="c-actions"><button type="button" class="btn ghost sm copybtn" data-copytext="c:${c.id}">${icon('note')}Copy as text</button><button type="button" class="btn sm" data-present="c:${c.id}">${icon('spark')}Presentation Mode</button></div>
+   <div class="c-id">${avatarHTML(c,'av xl')}<div><h1>${esc(displayName(c))}</h1>${filled([c.status, filled(c.services).join(', ')]).length?`<p>${esc(filled([c.status, filled(c.services).join(', ')]).join(' \u00b7 '))}</p>`:''}${bornLine(c)?`<p class="born">${bornLine(c)}</p>`:''}</div></div><div class="c-actions"><button type="button" class="btn ghost sm copybtn" data-copytext="c:${c.id}">${icon('note')}Copy as text</button><button type="button" class="btn sm" data-present="c:${c.id}">${icon('spark')}Presentation Mode</button></div>
    ${astro?chartColumn(c):''}
   </section>
   <section class="c-right"><div class="ctabs" role="tablist">${tabs.map(t=>`<button role="tab" aria-selected="${t===V.tab}" data-tab="${t}">${t}</button>`).join('')}</div><div class="cpane">${pane(c)}</div></section></div>`;
@@ -3507,7 +3514,7 @@ function hdView(c){
   const h = c.hd||{}, gifts = h.gifts||[];
   const giftsHTML = `<section class="gifts"><h3>Gifts</h3>${gifts.length?`<ul>${gifts.map(g=>{ const n = (String(g).match(/(?:gift|gate)?\s*(\d{1,2})\b/i)||[])[1]; const bare = String(g).match(/^gift\s+(\d{1,2})(\s*\(most important\))?$/i); const shown = bare && GATE[bare[1]] ? `Gift ${bare[1]}: ${GATE[bare[1]][0]}${bare[2]||''}` : g; return `<li>${GATE[n]?tip(esc(shown), gateTip(+n)):esc(shown)}</li>`; }).join('')}</ul>`:'<p class="mute">No gifts added yet. Add them with Edit Human Design.</p>'}</section>`;
   if (!h.type) return `<div class="panehead"><p class="mute">No Human Design added yet.</p>${editBtn('hd','Add Human Design')}</div>${gifts.length?giftsHTML:''}`;
-  const row = (k, v) => `<dt>${tip(esc(HD_LABEL[k][0]), HD_LABEL[k][0]+': '+HD_LABEL[k][1])}</dt><dd>${v?tip(esc(v), hdTip(k, v)):dash}</dd>`;
+  const row = (k, v) => filled([v]).length ? `<dt>${tip(esc(HD_LABEL[k][0]), HD_LABEL[k][0]+': '+HD_LABEL[k][1])}</dt><dd>${tip(esc(v), hdTip(k, v))}</dd>` : '';
   return `<div class="panehead"><p class="mute">Hover or tap any word to see what it means.</p>${editBtn('hd','Edit Human Design')}</div>
   <div class="hd">${bodygraphSVG(c)}<dl>${row('type',h.type)}${row('strategy',h.strategy)}${row('authority',h.authority)}${row('profile',h.profile)}${row('definition',h.definition)}${row('cross',h.cross)}${row('notSelf',h.notSelf)}${row('signature',h.signature)}${row('digestion',h.digestion)}${row('sense',h.sense)}${row('environment',h.environment)}
    ${(h.channels||[]).length?`<dt>${tip('Channels','Channels: a channel joins two gates and links two centers, defining both. It is a consistent life force they always carry.')}</dt><dd class="centers">${h.channels.map(ch=>tip(esc(String(ch)), channelTip(ch))).join('')}</dd>`:''}
@@ -3541,12 +3548,13 @@ function numForm(c){
    <p class="mute small">Leave a box empty and nothing shows for it.</p>${formBtns()}</form>`;
 }
 function profileView(c){
-  const b = c.birth||{}, row = (l,v) => `<dt>${l}</dt><dd>${v?esc(v):dash}</dd>`;
+  const b = c.birth||{}, row = ddRow;
+  const born = filled([b.date&&fmtDate(b.date,{month:'long',day:'numeric',year:'numeric'}), b.time?fmtTime(b.time):b.date&&b.timeUnknown?'time unknown':'', b.place]).join(', ');
   if (V.edit==='delete') return deleteHTML(c);
   return `<div class="panehead"><p class="mute">Contact details, birth data and goals.</p><span class="fbtns">${editBtn('profile','Edit profile')}<button type="button" class="btn ghost sm" data-dup>${icon('plus')}Duplicate</button><button type="button" class="btn ghost sm danger" data-edit="delete">Delete</button></span></div>
-  <dl><dt>Type</dt><dd>${kindTag(c)}</dd>${row('Status',c.status)}${row('Services',(c.services||[]).join(', '))}${row('Prefers',c.contact)}${row('Email',c.email)}${row('Phone',fmtPhone(c.phone))}${SETTINGS.modules.payments?row('Rate',c.rate)+row('Billing',c.billing):''}${row('Referred by',c.referral)}${row('Client since',c.start?fmtDate(c.start,{month:'long',year:'numeric'}):'')}
-   <dt>Born</dt><dd>${b.date?fmtDate(b.date,{month:'long',day:'numeric',year:'numeric'}):dash}${b.time?', '+fmtTime(b.time):b.date?', time unknown':''}${b.place?', '+esc(b.place):''}</dd></dl>
-  <h3>Goal</h3><p>${c.goals?esc(c.goals):'<span class="mute">Not added yet.</span>'}</p>`;
+  <dl><dt>Type</dt><dd>${kindTag(c)}</dd>${row('Status',c.status)}${row('Services',filled(c.services).join(', '))}${row('Prefers',c.contact)}${row('Email',c.email)}${row('Phone',fmtPhone(c.phone))}${SETTINGS.modules.payments?row('Rate',c.rate)+row('Billing',c.billing):''}${row('Referred by',c.referral)}${row('Client since',c.start?fmtDate(c.start,{month:'long',year:'numeric'}):'')}
+   ${row('Born',born)}</dl>
+  ${filled([c.goals]).length?`<h3>Goal</h3><p>${esc(c.goals)}</p>`:''}`;
 }
 function deleteHTML(c){
   const n = heldSessions().filter(s=>s.c===c.id).length, nm = esc(displayName(c));
@@ -3615,7 +3623,7 @@ function sessions(){
   const q = V.sq.toLowerCase();
   const all = heldSessions().filter(s => !V.sqc || s.c === V.sqc).filter(s => !q || [displayName(byId(s.c)), s.notes, s.extra, s.type, s.medium, V.sqTx ? s.transcript : ''].join(' ').toLowerCase().includes(q)).sort((a,b)=>(b.date+b.start).localeCompare(a.date+a.start));
   return `<div class="pagehead"><div><h1>Sessions</h1><p>Click a session to open its full page.</p></div><button class="btn" data-new>${icon('plus')}New session</button></div>
-  <div class="toolbar"><label class="search">${icon('search')}<input id="sq" type="search" placeholder="${V.sqc?'Search this client\u2019s summaries and notes':'Search clients, summaries and notes'}" aria-label="Search sessions" value="${esc(V.sq)}"></label><label class="sq-client"><span class="sr-only">Client</span><select id="sqc" aria-label="Only this client"><option value="">All clients</option>${[...CLIENTS].filter(c=>c.name && heldSessions().some(s=>s.c===c.id)).sort((a,b)=>displayName(a).localeCompare(displayName(b))).map(c=>`<option value="${esc(c.id)}" ${V.sqc===c.id?'selected':''}>${esc(displayName(c))}</option>`).join('')}</select></label><label class="txtog"><input type="checkbox" id="sqtx" ${V.sqTx?'checked':''}>Include transcripts</label></div>
+  <div class="toolbar"><label class="search">${icon('search')}<input id="sq" type="search" placeholder="${V.sqc?'Search this client\u2019s summaries and notes':'Search clients, summaries and notes'}" aria-label="Search sessions" value="${esc(V.sq)}"></label><label class="sq-client"><span class="sr-only">Client</span><select id="sqc" aria-label="Only this client"><option value="">Everyone</option>${[...CLIENTS].filter(c=>c.name && heldSessions().some(s=>s.c===c.id)).sort((a,b)=>displayName(a).localeCompare(displayName(b))).map(c=>`<option value="${esc(c.id)}" ${V.sqc===c.id?'selected':''}>${esc(displayName(c))}</option>`).join('')}</select></label><label class="txtog"><input type="checkbox" id="sqtx" ${V.sqTx?'checked':''}>Include transcripts</label></div>
   <div id="slist">${all.length?`<table class="table compact"><thead><tr><th>Date</th><th>Client</th><th>Summary</th><th>Medium</th>${SETTINGS.modules.payments?'<th>Payment</th>':''}</tr></thead><tbody>${all.map(s=>{const c=byId(s.c);return `<tr><td class="nowrap"><a href="#s-${KEY(s)}">${fmtDate(s.date,{weekday:'short',month:'short',day:'numeric'})}</a><span class="sub">${fmtTime(s.start)}</span></td><td class="nowrap"><a class="clink" href="#client-${esc(c.id)}">${esc(displayName(c))}</a></td><td><span class="sub ink">${esc((s.notes||'').replace(/\s+/g,' ').slice(0,150))}${(s.notes||'').length>150?'\u2026':''}</span></td><td class="nowrap">${mediumIcon(s.medium)} ${esc(s.medium)}</td>${SETTINGS.modules.payments?`<td class="nowrap">${paidLike(s.payment)?esc(s.payment):`<span class="warn">${esc(s.payment||'Not paid')}${s.amount?' $'+s.amount:''}</span>`}</td>`:''}</tr>`;}).join('')}</tbody></table>`:`<p class="mute">${q || V.sqc ? 'No sessions match.' : 'No sessions yet. After you meet with someone, add the session here.'}</p>`}</div>`;
 }
 
@@ -3939,7 +3947,7 @@ document.addEventListener('click', e => {
   if (e.target.closest('[data-newclient]')){ const c = newClient(); V.tab = 'Profile'; location.hash = 'client-'+c.id; setTimeout(()=>{ V.edit='profile'; render(); document.querySelector('[name=name]')?.focus(); }); return; }
   if (e.target.closest('[data-railtog]')){ V.collapsed = !V.collapsed; LS.set('railCollapsed', V.collapsed); rail(route()); document.querySelector('[data-railtog]').focus(); return; }
   if (e.target.closest('[data-backup-all]')){ V.out = {where:'wipe', ...exportFile('json')}; $('wipe-out').innerHTML = outHTML(V.out); return; }
-  if (e.target.closest('[data-wipe]')){ if (CLOUD) DB.wipe(); const gone = LS.get('deleted', []); CLIENTS.forEach(c => gone.push(c.id)); LS.set('deleted', [...new Set(gone)]); try { localStorage.setItem('ins.clients', '{}'); } catch {} LS.set('added', []); LS.set('edits', {}); CLIENTS.splice(0); SESSIONS.splice(0); V.deletedName = 'All clients'; location.hash = 'clients'; return; }
+  if (e.target.closest('[data-wipe]')){ if (CLOUD) DB.wipe(); const gone = LS.get('deleted', []); CLIENTS.forEach(c => gone.push(c.id)); LS.set('deleted', [...new Set(gone)]); try { localStorage.setItem('ins.clients', '{}'); } catch {} LS.set('added', []); LS.set('edits', {}); CLIENTS.splice(0); SESSIONS.splice(0); V.deletedName = 'Everyone in My Circle'; location.hash = 'clients'; return; }
   if (e.target.closest('[data-dup]')){ const src = byId(route().id), c = JSON.parse(JSON.stringify(src)); c.id = 'c' + Date.now().toString(36); c.name = displayName(src) + ' (copy)'; c.nick = src.nick; CLIENTS.push(c); saveClient(c); V.tab = 'Profile'; location.hash = 'client-' + c.id; setTimeout(() => { V.edit = 'profile'; render(); const f = document.querySelector('[name=name]'); f?.focus(); f?.select(); }); return; }
   if (e.target.closest('[data-backup]')){ const c = byId(route().id); V.out = {where:'del', name:`${(c.name||'client').toLowerCase().replace(/[^a-z0-9]+/g,'-')}-backup.json`, type:'application/json', text: JSON.stringify({app:SETTINGS.appName, exported_at:new Date().toISOString(), client:c, sessions:SESSIONS.filter(s=>s.c===c.id)}, null, 2)}; $('del-out').innerHTML = outHTML(V.out); return; }
   if (e.target.closest('[data-delete]')){ removeClient(byId(route().id)); return; }
