@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>My Healing Practice</title>
+<title>Akasha Charts</title>
 <meta name="theme-color" content="#a8606f">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="My Healing Practice">
-<meta name="claude:search" content="My Healing Practice (formerly In Session), a practice app prototype for a coach and astrologer, based on the Studio layout: Home with a greeting and practice stats, Clients as cards or a list, client pages with a natal chart wheel, chart notes, Human Design and numerology with hover meanings, a full-window 3D Presentation Mode, editable profiles and placements, full-page session notes and transcripts, a month calendar, and Settings with pastel palettes, name size and install as an app. Sample clients only.">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Akasha Charts">
+<meta name="claude:search" content="Akasha Charts (formerly My Healing Practice), a practice app prototype for a coach and astrologer, based on the Studio layout: Home with a greeting and practice stats, Clients as cards or a list, client pages with a natal chart wheel, chart notes, Human Design and numerology with hover meanings, a full-window 3D Presentation Mode, editable profiles and placements, full-page session notes and transcripts, a month calendar, and Settings with pastel palettes, name size and install as an app. Sample clients only.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Manrope:wght@400;500;600;700;800&family=Noto+Sans+Symbols:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -433,6 +433,25 @@ h1,h2,.brand b,.sp-title,.tile b,.num b,.greet,.ccard h3,.iecard h2,.calhead h1{
 .sq-client select{height:42px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);padding:0 10px;font:inherit;font-size:14px;max-width:240px}
 a.clink{color:var(--ink);text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px}a.clink:hover{color:var(--acc);text-decoration-color:var(--acc)}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* above the name, so the button stays clickable */
+.railtog{z-index:1}
+/* the app name: a band of light crosses the letters now and then, and a small star answers it */
+.rail .brand{padding-right:0;gap:5px}.rail .brand-title{padding-right:26px;position:relative;align-self:flex-start}
+.brand-title b{--glint:light-dark(color-mix(in srgb,var(--acc) 38%,#fff),#fff);background:linear-gradient(100deg,var(--acc) 42%,var(--glint) 50%,var(--acc) 58%) 100% 0/260% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:brand-light 9s linear var(--at,0s) infinite}
+@keyframes brand-light{0%,58%{background-position:100% 0}80%,100%{background-position:0 0}}
+.brand-title::after{content:'';position:absolute;right:24px;top:-7px;width:12px;height:12px;background:var(--acc);clip-path:polygon(50% 0,58% 42%,100% 50%,58% 58%,50% 100%,42% 58%,0 50%,42% 42%);opacity:0;animation:brand-star 9s ease-in-out var(--at,0s) infinite}
+@keyframes brand-star{0%,73%,92%,100%{opacity:0;transform:scale(.2) rotate(0)}81%{opacity:1;transform:scale(1) rotate(45deg)}}
+@media(prefers-reduced-motion:reduce){.brand-title b,.brand-title::after{animation:none}}
+@media(forced-colors:active){.brand-title b{background:none;color:LinkText}}
+.brand .brand-tag{font-size:var(--tag-size,13px);line-height:1.4;text-wrap:balance}
+/* the practice, at the bottom of the menu */
+.rail{padding-bottom:0}
+.acct{position:sticky;bottom:0;display:flex;align-items:center;gap:11px;margin:-6px -14px 0;padding:14px 16px 16px;border-top:1px solid var(--line);background:var(--rail);color:var(--ink);text-decoration:none;line-height:1.25}
+.acct:hover{background:var(--panel)}.acct:focus-visible{outline-offset:-3px}
+.acct .av{flex:none;width:38px;height:38px}.acct b{display:block;font-size:13.5px;font-weight:700}.acct small{display:block;margin-top:1px;font-size:12px;color:var(--mute)}
+.app.collapsed .rail{padding-bottom:0}.app.collapsed .acct{margin:auto -10px 0;padding:14px;align-self:stretch;justify-content:center}.app.collapsed .acct-t{display:none}
+@media(max-width:820px){.rail,.app.collapsed .rail{padding-bottom:8px}.acct,.app.collapsed .acct{position:absolute;top:var(--menu-top,36px);right:12px;bottom:auto;margin:0;padding:0;border:0;background:none}.acct-t{display:none}.rail .brand{padding-right:52px}}
 /* Presentation Mode */
 .pm-open{overflow:hidden}
 .pm{--pi:#fff3ee;--pm:#d9b9b1;--pa:#f0a9b6;position:fixed;inset:0;z-index:90;background:#0c0708;color:var(--pi);color-scheme:dark;display:grid;grid-template:auto minmax(0,1fr) auto/minmax(268px,19vw) minmax(0,1fr) minmax(290px,27vw);grid-template-areas:"top top top" "list free read" "bar bar bar";font:17px/1.55 Manrope,system-ui,sans-serif;overflow:hidden}
@@ -444,14 +463,16 @@ a.clink{color:var(--ink);text-decoration:underline;text-decoration-color:var(--l
 .pm-free{grid-area:free;pointer-events:none;margin:0 0 4px}
 .pm button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-align:left}
 .pm :focus-visible{outline:2px solid var(--pa);outline-offset:2px;border-radius:10px}
-.pm-top{grid-area:top;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:16px;padding:16px 24px 8px;pointer-events:none}.pm-top>*{pointer-events:auto}
-.pm-name{margin:0;font:400 24px/1.2 Marcellus,Georgia,serif}
+.pm-top{grid-area:top;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:16px;padding:26px 32px 12px;pointer-events:none}.pm-top>*{pointer-events:auto}
+.pm-name{margin:0;font:400 28px/1.15 Marcellus,Georgia,serif;text-shadow:0 0 12px #ffd9c6b3,0 0 32px #f0a9b6cc,0 0 70px #f0a9b699;animation:pmglow 6s ease-in-out infinite}@keyframes pmglow{50%{text-shadow:0 0 16px #ffd9c6,0 0 44px #f0a9b6,0 0 90px #f0a9b6cc}}
+.pm-by{margin:9px 0 0;font-size:14px;line-height:1.35;color:var(--pm)}
+.pm-right{justify-self:end;display:flex;align-items:center;gap:22px}
+.pm .pm-x{flex:none}.pm-who{text-align:right}.pm-who p{margin:0;font:400 24px/1.2 Marcellus,Georgia,serif;text-wrap:balance}.pm-who small{display:block;margin-top:5px;font-size:14px;line-height:1.35;color:var(--pm)}
 .pm-tabs{display:flex;gap:4px;padding:4px;border-radius:99px;background:#1b0f12d9;border:1px solid #ffffff1f}
 .pm .pm-tabs button{height:44px;padding:0 20px;border-radius:99px;font-weight:600;font-size:15.5px;color:var(--pm);white-space:nowrap}.pm .pm-tabs button:hover{color:var(--pi)}.pm .pm-tabs [aria-selected=true],.pm .pm-tabs [aria-selected=true]:hover{background:var(--pa);color:#2b1418}
-.pm .pm-x{justify-self:end}
 .pm .pm-x,.pm .pm-bar button{white-space:nowrap;display:inline-flex;align-items:center;gap:8px;height:44px;min-width:44px;justify-content:center;padding:0 14px;border-radius:99px;font-size:15px;font-weight:600;color:var(--pm)}.pm .pm-x:hover,.pm .pm-bar button:hover{background:#ffffff17;color:var(--pi)}.pm .pm-bar [aria-pressed=true]{color:var(--pa)}
-.pm-side{grid-area:list;display:flex;flex-direction:column;justify-content:center;min-height:0}.pm-groups{display:flex;flex-wrap:wrap;padding:0 0 4px 16px}.pm-groups[hidden]{display:none}.pm .pm-groups button{height:40px;padding:0 6px;border-radius:99px;font-size:14px;font-weight:600;color:var(--pm)}.pm .pm-groups button:hover{color:var(--pi);background:#ffffff14}.pm .pm-groups [aria-pressed=true]{color:var(--pi);background:#f0a9b638}
-.pm-list{overflow-y:auto;padding:8px 6px 16px 16px;display:flex;flex-direction:column;scrollbar-width:none;min-height:0;mask-image:linear-gradient(transparent,#000 14px calc(100% - 26px),transparent)}
+.pm-side{grid-area:list;padding-top:30px;display:flex;flex-direction:column;justify-content:center;min-height:0}.pm-groups{display:flex;flex-wrap:wrap;gap:2px;padding:0 0 8px 24px}.pm-groups[hidden]{display:none}.pm .pm-groups button{height:40px;padding:0 6px;border-radius:99px;font-size:14px;font-weight:600;color:var(--pm)}.pm .pm-groups button:hover{color:var(--pi);background:#ffffff14}.pm .pm-groups [aria-pressed=true]{color:var(--pi);background:#f0a9b638}
+.pm-list{overflow-y:auto;padding:8px 6px 16px 24px;display:flex;flex-direction:column;scrollbar-width:none;min-height:0;mask-image:linear-gradient(transparent,#000 14px calc(100% - 26px),transparent)}
 .pm .pm-list button{display:flex;gap:12px;align-items:center;min-height:44px;padding:4px 12px 4px 8px;border-radius:12px;flex:none;transition:background .2s}
 .pm-list b{display:block;font-weight:600;font-size:15px;line-height:1.25}.pm-list small{display:block;font-size:13.5px;line-height:1.3;color:var(--pm)}
 .pm-list i{flex:none;width:28px;text-align:center;font-style:normal;font-size:20px;line-height:1;color:#ffd9c6}.pm-list i.n{font:400 26px/1 Marcellus,Georgia,serif;width:32px}
@@ -475,8 +496,8 @@ a.clink{color:var(--ink);text-decoration:underline;text-decoration-color:var(--l
 .pm-title{position:absolute;inset:0;z-index:3;display:grid;place-content:center;text-align:center;padding:24px;pointer-events:none;background:radial-gradient(closest-side,#0c0708b3,transparent)}
 .pm-title h1{margin:0;font:400 min(var(--open-size,56px),10vw)/1.04 Marcellus,Georgia,serif!important;color:var(--pi)}.pm-title p{margin:16px auto 0;font-size:clamp(16px,1.6vw,22px);color:var(--pm);max-width:34em}
 .pm-ready .pm-title{animation:pmtitle 3s forwards}@keyframes pmtitle{0%{opacity:0;transform:scale(.94)}22%,62%{opacity:1}100%{opacity:0;transform:scale(1.12);visibility:hidden}}
-.pm-ready .pm-side,.pm-ready .pm-read,.pm-ready .pm-tabs,.pm-ready .pm-bar,.pm-ready .pm-name{animation:pmfade 1s 2.1s backwards}@keyframes pmfade{from{opacity:0}}
-.pm:not(.pm-ready) :is(.pm-side,.pm-read,.pm-tabs,.pm-bar,.pm-name){visibility:hidden}
+.pm-ready .pm-side,.pm-ready .pm-read,.pm-ready .pm-tabs,.pm-ready .pm-bar,.pm-ready .pm-who{animation:pmfade 1s 2.1s backwards}@keyframes pmfade{from{opacity:0}}
+.pm:not(.pm-ready) :is(.pm-side,.pm-read,.pm-tabs,.pm-bar,.pm-who){visibility:hidden}
 /* the opening screen when the app loads */
 .op{z-index:95;display:block;background:radial-gradient(90% 80% at 38% 30%,#2c1118,#0c0708 72%);cursor:pointer}.op .pm-free{position:absolute;inset:4vh 4vw}
 .op .pm-title{opacity:0;background:radial-gradient(closest-side,#0c0708c4,#0c070880 55%,transparent)}.op.named .pm-title{opacity:1;transition:opacity .7s;animation:none}
@@ -494,13 +515,13 @@ a.clink{color:var(--ink);text-decoration:underline;text-decoration-color:var(--l
 .pm .op-gate .btn{height:48px;padding:0 18px;border-radius:99px;background:var(--pa);color:#2b1418;font-weight:700;text-align:center}.pm .op-gate .btn.ghost{background:none;color:var(--pi);border:1px solid #f3cfc466}.pm .op-gate .btn:disabled{opacity:.7;cursor:default}
 .pm .op-gate .linkbtn{justify-self:center;min-height:44px;padding:0 12px;font-size:14px;color:var(--pm);text-decoration:underline;text-underline-offset:3px}.pm .op-gate .linkbtn:hover{color:var(--pi)}
 @media(max-width:940px){.pm-shade{background:linear-gradient(transparent 38%,#0c0708cc 56%,#0c0708f0)}.pm{grid-template:auto minmax(0,1fr) auto auto auto/minmax(0,1fr);grid-template-areas:"top" "free" "read" "list" "bar";font-size:16px}
- .pm-top{grid-template-columns:minmax(0,1fr) auto;padding:10px 12px 4px 16px;gap:8px}.pm-tabs{grid-row:2;grid-column:1/-1;justify-self:center;max-width:100%}.pm .pm-tabs button{padding:0 clamp(12px,3.4vw,20px)}.pm-name{font-size:21px}
+ .pm-top{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);padding:14px 12px 4px 20px;gap:14px 8px}.pm-tabs{grid-row:2;grid-column:1/-1;justify-self:center;max-width:100%}.pm .pm-tabs button{padding:0 clamp(12px,3.4vw,20px)}.pm-name{font-size:22px}.pm-by{margin-top:4px;font-size:13px}.pm-right{gap:8px}.pm-who p{font-size:18px}.pm-who small{display:none}.pm-top{align-items:start}.pm-right{align-items:start}.pm .pm-x{margin-top:-9px}.pm-who p{padding-top:2px}.pm-side{padding-top:0}
  .pm-groups{justify-content:center;flex-wrap:nowrap;padding:0 8px}.pm-list{flex-direction:row;overflow:auto hidden;margin:0;padding:4px 12px;gap:4px;mask-image:none}.pm .pm-list button{padding:4px 12px 4px 4px}.pm-list span{white-space:nowrap}
  .pm-read{align-self:end;padding:8px 20px;height:min(33dvh,300px);max-height:none;mask-image:linear-gradient(#000 calc(100% - 28px),transparent)}.pm-read p{margin-top:8px}.pm-read h2{font-size:30px}.pm-three .pm-link{min-height:48px}.pm-three{margin-top:8px!important}
  .pm-bar{padding:0 8px 8px 16px;justify-content:center}.pm-hint{display:none}}
-@media(max-width:480px){.pm .pm-bar :is([data-pm=mute],[data-pm=full]) span{display:none}.pm .pm-bar button{padding:0 9px;font-size:14px;gap:5px}}
-@media(max-height:560px) and (min-width:941px){.pm-top{padding-block:6px}.pm-bar{padding-bottom:6px}}
-@media(prefers-reduced-motion:reduce){.pm *{animation-duration:.01s!important;animation-delay:0s!important;transition:none!important}}
+@media(max-width:480px){.pm .pm-x span{display:none}.pm .pm-x{padding:0}.pm .pm-bar :is([data-pm=mute],[data-pm=full]) span{display:none}.pm .pm-bar button{padding:0 9px;font-size:14px;gap:5px}}
+@media(max-height:560px) and (min-width:941px){.pm-top{padding-block:10px 6px}.pm-side{padding-top:10px}.pm-bar{padding-bottom:6px}}
+@media(prefers-reduced-motion:reduce){.pm .pm-name{animation:none}.pm *{animation-duration:.01s!important;animation-delay:0s!important;transition:none!important}}
 
 /* Home: at a glance */
 .stats{container:stats/inline-size}
@@ -628,7 +649,7 @@ a.gl-next:hover .gl-who{text-decoration:underline;text-underline-offset:3px}
 </style>
 </head>
 <body>
-<div class="pm op" id="opening"><canvas class="pm-cv" aria-hidden="true"></canvas><div class="pm-free"></div><div class="pm-tag" hidden></div><div class="pm-title"><div class="op-in"><p class="op-name">My Healing Practice</p><p class="op-ver"></p><p class="op-note" role="status"></p><div class="op-gate" hidden></div></div></div></div>
+<div class="pm op" id="opening"><canvas class="pm-cv" aria-hidden="true"></canvas><div class="pm-free"></div><div class="pm-tag" hidden></div><div class="pm-title"><div class="op-in"><p class="op-name">Akasha Charts</p><p class="op-ver"></p><p class="op-note" role="status"></p><div class="op-gate" hidden></div></div></div></div>
 <div class="app">
  <aside class="rail" id="rail"></aside>
  <main id="main"></main>
@@ -1507,13 +1528,14 @@ const FONTS = {
 const fontLoaded = new Set(['modern']);
 function loadFont(k){ if (fontLoaded.has(k) || !FONTS[k]) return; fontLoaded.add(k); const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = `https://fonts.googleapis.com/css2?${FONTS[k].q}&display=swap`; document.head.appendChild(l); }
 const PAL_VARS = ['--bg','--rail','--panel','--ink','--mute','--line','--acc','--acc-ink'];
-const SETTINGS_DEFAULT = { appName:'My Healing Practice', subtitle:'Shaun Adams Coaching', owner:'Shaun Adams', email:'', timezone:'America/New_York', currency:'USD', rate:'150',
+const SETTINGS_DEFAULT = { appName:'Akasha Charts', subtitle:'Shaun Adams Coaching', owner:'Shaun Adams', email:'', timezone:'America/New_York', currency:'USD', rate:'150',
   services:'Coaching\nAstrology reading\nClarity call\nIEP Consulting', mediums:'In person\nZoom\nCall\nFaceTime\nGoogle Meet\nText\nMarco Polo',
-  modules:{astrology:true, humanDesign:true, numerology:true, transcripts:true, payments:true}, palette:'rose', font:'modern', accent:'', titleSize:24, openSize:56, presentSound:'star', presentVolume:60, menuTop:36, pageTop:44,
+  modules:{astrology:true, humanDesign:true, numerology:true, transcripts:true, payments:true}, palette:'rose', font:'modern', accent:'', titleSize:24, taglineSize:13, openSize:56, presentSound:'star', presentVolume:60, menuTop:36, pageTop:44,
   greeting:'', greetingSize:28, paymentOptions:'Paid\nNot paid\nOn plan\nComped\nRefunded', billingOptions:'Per session\nBiweekly\nMonthly\nPackage\nOne-time', referralOptions:'Instagram\nTikTok\nPodcast listener\nFriend or client referral\nParent group\nWebsite\nOther' };
 const SETTINGS = Object.assign({}, SETTINGS_DEFAULT, LS.get('settings', {}));
-// v1.92: the app is now called My Healing Practice. A title still on the old default is renamed; a custom one is kept.
-const renameOldTitle = () => { if (!SETTINGS.appName || SETTINGS.appName === 'In Session' || SETTINGS.appName === 'My Practice'){ SETTINGS.appName = 'My Healing Practice'; return true; } return false; };
+// v2.65: the app is now called Akasha Charts. A title still on an old default is renamed; a custom one is kept.
+const TAGLINE = 'Your Healing Practice, All in One Space';
+const renameOldTitle = () => { if (!SETTINGS.appName || ['In Session','My Practice','My Healing Practice'].includes(SETTINGS.appName)){ SETTINGS.appName = 'Akasha Charts'; return true; } return false; };
 if (renameOldTitle()) LS.set('settings', SETTINGS);
 SETTINGS.modules = Object.assign({}, SETTINGS_DEFAULT.modules, SETTINGS.modules);
 TYPES.splice(0, TYPES.length, ...lines(SETTINGS.services));
@@ -1524,7 +1546,7 @@ function applyAccent(){
   loadFont(SETTINGS.font); r.setProperty('--font-head', `"${F.head}", Georgia, serif`); r.setProperty('--font-body', `"${F.body}", system-ui, sans-serif`); r.setProperty('--head-w', F.w); r.setProperty('--head-ls', F.ls);
   PAL_VARS.forEach((v,i) => r.setProperty(v, `light-dark(${P.l[i]},${P.d[i]})`));
   if (SETTINGS.accent) { r.setProperty('--acc', SETTINGS.accent); r.setProperty('--acc-ink', '#ffffff'); }
-  r.setProperty('--title-size', (+SETTINGS.titleSize||24)+'px'); r.setProperty('--open-size', (+SETTINGS.openSize||56)+'px'); r.setProperty('--greet-size', (+SETTINGS.greetingSize||28)+'px'); r.setProperty('--menu-top', (SETTINGS.menuTop ?? 36)+'px'); r.setProperty('--page-top', (SETTINGS.pageTop ?? 44)+'px');
+  r.setProperty('--title-size', (+SETTINGS.titleSize||24)+'px'); r.setProperty('--tag-size', (+SETTINGS.taglineSize||13)+'px'); r.setProperty('--open-size', (+SETTINGS.openSize||56)+'px'); r.setProperty('--greet-size', (+SETTINGS.greetingSize||28)+'px'); r.setProperty('--menu-top', (SETTINGS.menuTop ?? 36)+'px'); r.setProperty('--page-top', (SETTINGS.pageTop ?? 44)+'px');
   setFavicon();
 }
 // The app icon: two overlapping circles, two people meeting, in the accent color
@@ -1536,8 +1558,15 @@ function setFavicon(){
   let l = document.querySelector('link[rel=icon]'); if (!l){ l = document.createElement('link'); l.rel='icon'; document.head.appendChild(l); }
   l.href = 'data:image/svg+xml,' + encodeURIComponent(iconSVG(64));
 }
-function brandHTML(cls='brand'){ return `<a class="${cls}" href="#settings" title="Change the name in Settings"><span class="brand-title"><b data-brand="appName">${esc(SETTINGS.appName)}</b><span class="ver">${APP_VERSION}</span></span><span class="brand-sub"><span data-brand="subtitle">${esc(SETTINGS.subtitle)}</span></span></a>`; }
-const APP_VERSION = 'v2.64';
+function brandHTML(cls='brand'){ return `<a class="${cls}" href="#settings" title="Change the name in Settings"><span class="brand-title" style="--at:-${Math.round(performance.now()%BRAND_LOOP)}ms"><b data-brand="appName">${esc(SETTINGS.appName)}</b></span><span class="brand-tag">${TAGLINE}</span></a>`; }
+// The light that crosses the name keeps its place in the loop when the menu is redrawn
+const BRAND_LOOP = 9000;
+// The practice at the bottom of the menu, with the owner's photo. It opens the owner's profile, or Settings when no one is marked as owner.
+function practiceHTML(o){
+  const name = SETTINGS.subtitle || SETTINGS.owner;
+  return `<a class="acct" href="${o ? '#client-'+o.id : '#settings'}" title="${esc(name)}">${avatarHTML(o || {name:SETTINGS.owner || name}, 'av')}<span class="acct-t"><b data-brand="subtitle">${esc(name)}</b><small>${APP_VERSION}</small></span></a>`;
+}
+const APP_VERSION = 'v2.65';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; });
@@ -1561,7 +1590,7 @@ function settingsPageHTML(){
    <div class="ctabs" role="tablist" aria-label="Settings">${SET_TABS.map(([k,l])=>`<button type="button" role="tab" id="stt-${k}" data-stab="${k}" aria-controls="stp-${k}" aria-selected="${k===cur}" tabindex="${k===cur?0:-1}">${l}</button>`).join('')}</div>
    ${panel('practice', `<div class="st-sec">
      ${t('appName','App name','Shown at the top of the menu.')}
-     ${t('subtitle','Subtitle','Your business name, under the app name.')}
+     ${t('subtitle','Practice name','At the bottom of the menu, and in Presentation Mode.')}
      ${t('owner','Your name','Your first name is used in the Home greeting.')}
      ${t('greeting','Home greeting','Leave blank for a greeting that changes with the time of day. Your first name is added after it.')}
      ${t('email','Contact email')}
@@ -1588,6 +1617,7 @@ function settingsPageHTML(){
     </div>`)}
    ${panel('size', `<div class="st-sec">
      ${size('titleSize','App name','At the top of the menu.',16,40,1)}
+     ${size('taglineSize','Tagline','Under the app name in the menu.',10,22,1)}
      ${size('greetingSize','Page titles','The Home greeting and the title of every page.',18,40,1)}
      ${size('openSize','Opening title','Your app name on the opening screen, and the client\u2019s name when Presentation Mode starts.',28,112,2)}
      ${size('menuTop','Space above the menu','',0,96,2)}
@@ -2861,9 +2891,9 @@ const full = () => document.fullscreenElement ? document.exitFullscreen() : (el.
 function shell(){
   const m = SETTINGS.modules, tabs = [m.astrology && c.placements.some(p => SIGNS.includes(p[1])) && 'chart', m.humanDesign && c.hd && (c.hd.type || (c.hd.gifts||[]).length) && 'hd', m.numerology && Object.values(numerology(c)).some(v => v != null) && 'num'].filter(Boolean), b = c.birth||{};
   const d = document.createElement('div'); d.className = 'pm'; d.setAttribute('role','dialog'); d.setAttribute('aria-modal','true'); d.setAttribute('aria-label', `Presentation Mode for ${displayName(c)}`);
-  const born = [b.date && fmtDate(b.date,{month:'long',day:'numeric',year:'numeric'}), b.time && fmtTime(b.time), b.place].filter(Boolean).join(', ');
+  const when = [b.date && fmtDate(b.date,{month:'long',day:'numeric',year:'numeric'}), b.time && fmtTime(b.time)].filter(Boolean).join(', '), born = [when, b.place].filter(Boolean).join(', ');
   d.innerHTML = `<canvas class="pm-cv" aria-hidden="true"></canvas><div class="pm-shade"></div><div class="pm-tag" hidden></div>
-   <header class="pm-top"><p class="pm-name">${esc(displayName(c))}</p><div class="pm-tabs" role="tablist">${tabs.map(t => `<button type="button" role="tab" data-pmview="${t}">${LABEL[t]}</button>`).join('')}</div><button type="button" class="pm-x" data-pm="close" aria-label="Leave Presentation Mode">${ic('<path d="M6 6l12 12M18 6 6 18"/>')}<span>Leave</span></button></header>
+   <header class="pm-top"><div class="pm-brand"><p class="pm-name">${esc(SETTINGS.appName)}</p>${SETTINGS.subtitle ? `<p class="pm-by">Presented by ${esc(SETTINGS.subtitle)}</p>` : ''}</div><div class="pm-tabs" role="tablist">${tabs.map(t => `<button type="button" role="tab" data-pmview="${t}">${LABEL[t]}</button>`).join('')}</div><div class="pm-right"><div class="pm-who"><p>${esc(displayName(c))}</p>${when ? `<small>${esc(when)}</small>` : ''}</div><button type="button" class="pm-x" data-pm="close" aria-label="Leave Presentation Mode">${ic('<path d="M6 6l12 12M18 6 6 18"/>')}<span>Leave</span></button></div></header>
    <div class="pm-side"><div class="pm-groups" role="group" aria-label="What to list"></div><nav class="pm-list" aria-label="Details to explore"></nav></div><div class="pm-free"></div><section class="pm-read" aria-live="polite"></section>
    <footer class="pm-bar"><p class="pm-hint"></p><div><button type="button" data-pm="prev" aria-label="Previous">${ic('<path d="M15 5l-7 7 7 7"/>')}</button><button type="button" data-pm="next" aria-label="Next">${ic('<path d="M9 5l7 7-7 7"/>')}</button><button type="button" data-pm="pause" aria-pressed="false">${ic('')}<span></span></button><button type="button" data-pm="flat" aria-pressed="false">${ic('<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="3"/>')}<span>Face on</span></button><button type="button" data-pm="mute" ${Sound.off ? 'hidden' : ''}>${ic('')}<span></span></button><button type="button" data-pm="full" aria-label="Full screen" ${document.fullscreenEnabled ? '' : 'hidden'}>${ic('<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>')}<span>Full screen</span></button></div></footer>
    <div class="pm-title"><h1>${esc(displayName(c))}</h1><p>${esc(born)}</p></div>`;
@@ -3142,7 +3172,7 @@ function rail(r){
   const cur = (r.v==='client'||r.v==='family') ? pageOf(byId(r.id)) : r.v==='compare' ? cmpPage() : r.v==='session' ? (V.from.startsWith('#client-') ? pageOf(byId(findSession(r.k).c)) : V.from.slice(1)||'sessions') : r.v;
   $('rail').innerHTML = `<button type="button" class="railtog" data-railtog aria-label="${V.collapsed?'Expand menu':'Collapse menu'}" aria-expanded="${!V.collapsed}">${icon('panel')}</button>${brandHTML()}
    <nav class="nav" aria-label="Main">${[['home','Home','home'],['clients',PAGE_NAME.clients,'users'],['friends',PAGE_NAME.friends,'heart'],['sessions','Sessions','note'],['calendar','Calendar','calendar'],['settings','Settings','gear'],['admin','Admin','shield'],['import','Import & export','swap'],['changelog','Changelog','log']].filter(([h]) => !ADMIN_ONLY.includes(h) || isAdmin()).map(([h,l,ic],i,arr)=>`${['settings','import','admin','changelog'].includes(h) && !['settings','import','admin','changelog'].includes((arr[i-1]||[])[0]) ? '<hr class="nav-hr">' : ''}<a href="#${h}" class="${['settings','import','admin','changelog'].includes(h)?'nav-sub':''}" aria-current="${cur===h?'page':'false'}" title="${esc(l)}">${icon(ic)}<span>${esc(l)}</span></a>`).join('')}${CLOUD && DB.user ? `<button type="button" class="nav-out" data-g-signout title="Log out ${esc(DB.user.email)}">${icon('logout')}<span>Log out</span></button>` : ''}</nav>
-   ${themeSwitchHTML()}`;
+   ${themeSwitchHTML()}${practiceHTML(ownerPerson())}`;
   applyTheme(); document.querySelector('.app').classList.toggle('collapsed', !!V.collapsed);
 }
 
@@ -3159,6 +3189,12 @@ const COMING = [
   ['Action items', 'Keep a list of next steps from each session, for you and for your client.']
 ];
 const CHANGELOG = [
+  {v:'v2.65', date:'2026-12-23', title:'Akasha Charts', items:[
+    'The app is now called Akasha Charts, with its tagline under the name in the menu. A name you set yourself in Settings is kept.',
+    'Your practice name is at the bottom of the menu, beside the owner\'s photo.',
+    'Presentation Mode shows the app name and your practice at the top left, and the person\'s name at the top right.',
+    'Settings has a size for the tagline, under Size and spacing.'
+  ]},
   {v:'v2.64', date:'2026-12-23', title:'Fam & Friends', items:[
     'Fam & Friends is new in the menu. Anyone labeled Family or Friend is there now, and Clients holds only your clients. Change someone\'s label and they move, with their chart and sessions.',
     'Mark your own card as Owner under Edit profile. It stays first on Fam & Friends.',
