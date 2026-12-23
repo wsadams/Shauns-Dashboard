@@ -3128,7 +3128,7 @@ const isAdmin = () => !CLOUD || DB.role === 'admin';
 function rail(r){
   const cur = (r.v==='client'||r.v==='family'||r.v==='compare') ? 'clients' : r.v==='session' ? (V.from.startsWith('#client') ? 'clients' : V.from.slice(1)||'sessions') : r.v;
   $('rail').innerHTML = `<button type="button" class="railtog" data-railtog aria-label="${V.collapsed?'Expand menu':'Collapse menu'}" aria-expanded="${!V.collapsed}">${icon('panel')}</button>${brandHTML()}
-   <nav class="nav" aria-label="Main">${[['home','Home','home'],['clients','Clients','users'],['sessions','Sessions','note'],['calendar','Calendar','calendar'],['settings','Settings','gear'],['import','Import & export','swap'],['admin','Admin','shield'],['changelog','Changelog','log']].filter(([h]) => !ADMIN_ONLY.includes(h) || isAdmin()).map(([h,l,ic],i,arr)=>`${['settings','import','admin','changelog'].includes(h) && !['settings','import','admin','changelog'].includes((arr[i-1]||[])[0]) ? '<hr class="nav-hr">' : ''}<a href="#${h}" class="${['settings','import','admin','changelog'].includes(h)?'nav-sub':''}" aria-current="${cur===h?'page':'false'}" title="${l}">${icon(ic)}<span>${l}</span></a>`).join('')}${CLOUD && DB.user ? `<button type="button" class="nav-out" data-g-signout title="Log out ${esc(DB.user.email)}">${icon('logout')}<span>Log out</span></button>` : ''}</nav>
+   <nav class="nav" aria-label="Main">${[['home','Home','home'],['clients','Clients','users'],['sessions','Sessions','note'],['calendar','Calendar','calendar'],['settings','Settings','gear'],['admin','Admin','shield'],['import','Import & export','swap'],['changelog','Changelog','log']].filter(([h]) => !ADMIN_ONLY.includes(h) || isAdmin()).map(([h,l,ic],i,arr)=>`${['settings','import','admin','changelog'].includes(h) && !['settings','import','admin','changelog'].includes((arr[i-1]||[])[0]) ? '<hr class="nav-hr">' : ''}<a href="#${h}" class="${['settings','import','admin','changelog'].includes(h)?'nav-sub':''}" aria-current="${cur===h?'page':'false'}" title="${l}">${icon(ic)}<span>${l}</span></a>`).join('')}${CLOUD && DB.user ? `<button type="button" class="nav-out" data-g-signout title="Log out ${esc(DB.user.email)}">${icon('logout')}<span>Log out</span></button>` : ''}</nav>
    ${themeSwitchHTML()}`;
   applyTheme(); document.querySelector('.app').classList.toggle('collapsed', !!V.collapsed);
 }
@@ -3148,6 +3148,7 @@ const COMING = [
 const CHANGELOG = [
   {v:'v2.62', date:'2026-12-23', title:'Log out, and a new login page', items:[
     'Log out is at the bottom of the menu, under Changelog. It finishes saving your latest changes first.',
+    'Admin now sits right under Settings in the menu, above Import & export.',
     'The login page now matches the opening screen: the turning zodiac wheel, with your app name above the email and password.'
   ]},
   {v:'v2.61', date:'2026-12-23', title:'Quotes removed', items:[
