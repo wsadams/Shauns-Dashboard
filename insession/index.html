@@ -489,7 +489,7 @@ a.clink{color:var(--ink);text-decoration:underline;text-decoration-color:var(--l
  .pm-groups{justify-content:center;flex-wrap:nowrap;padding:0 8px}.pm-list{flex-direction:row;overflow:auto hidden;margin:0;padding:4px 12px;gap:4px;mask-image:none}.pm .pm-list button{padding:4px 12px 4px 4px}.pm-list span{white-space:nowrap}
  .pm-read{align-self:end;padding:8px 20px;height:min(33dvh,300px);max-height:none;mask-image:linear-gradient(#000 calc(100% - 28px),transparent)}.pm-read p{margin-top:8px}.pm-read h2{font-size:30px}.pm-three .pm-link{min-height:48px}.pm-three{margin-top:8px!important}
  .pm-bar{padding:0 8px 8px 16px;justify-content:center}.pm-hint{display:none}}
-@media(max-width:480px){.pm .pm-bar button{padding:0 9px;font-size:14px;gap:5px}}
+@media(max-width:480px){.pm .pm-bar :is([data-pm=mute],[data-pm=full]) span{display:none}.pm .pm-bar button{padding:0 9px;font-size:14px;gap:5px}}
 @media(max-height:560px) and (min-width:941px){.pm-top{padding-block:6px}.pm-bar{padding-bottom:6px}}
 @media(prefers-reduced-motion:reduce){.pm *{animation-duration:.01s!important;animation-delay:0s!important;transition:none!important}}
 
@@ -575,6 +575,7 @@ a.gl-next:hover .gl-who{text-decoration:underline;text-underline-offset:3px}
 .st-txt b,.st-txt label{font-size:15px;font-weight:650}
 .st-txt small{color:var(--mute);font-size:13.5px;line-height:1.5;max-width:58ch}
 .st-ctl{display:flex;align-items:center;gap:14px}
+.st-ctl select{height:44px;width:100%;max-width:280px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);padding:0 12px;font:inherit;font-size:16px}
 .st input:not([type]),.st textarea{width:100%;height:44px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);padding:0 12px;font:inherit;font-size:16px;font-weight:500}
 .st textarea{height:auto;padding:10px 12px;line-height:1.6;resize:vertical}
 .st textarea[data-set]{field-sizing:content;min-height:120px}
@@ -1531,7 +1532,7 @@ function loadFont(k){ if (fontLoaded.has(k) || !FONTS[k]) return; fontLoaded.add
 const PAL_VARS = ['--bg','--rail','--panel','--ink','--mute','--line','--acc','--acc-ink'];
 const SETTINGS_DEFAULT = { appName:'My Healing Practice', subtitle:'Shaun Adams Coaching', owner:'Shaun Adams', email:'', timezone:'America/New_York', currency:'USD', rate:'150',
   services:'Coaching\nAstrology reading\nClarity call\nIEP Consulting', mediums:'In person\nZoom\nCall\nFaceTime\nGoogle Meet\nText\nMarco Polo',
-  modules:{astrology:true, humanDesign:true, numerology:true, transcripts:true, payments:true}, palette:'rose', font:'modern', accent:'', titleSize:24, openSize:56, menuTop:36, pageTop:44,
+  modules:{astrology:true, humanDesign:true, numerology:true, transcripts:true, payments:true}, palette:'rose', font:'modern', accent:'', titleSize:24, openSize:56, presentSound:'star', presentVolume:60, menuTop:36, pageTop:44,
   greeting:'', greetingSize:28, paymentOptions:'Paid\nNot paid\nOn plan\nComped\nRefunded', billingOptions:'Per session\nBiweekly\nMonthly\nPackage\nOne-time', quoteOn:true, quoteEvery:'30', referralOptions:'Instagram\nTikTok\nPodcast listener\nFriend or client referral\nParent group\nWebsite\nOther' };
 const SETTINGS = Object.assign({}, SETTINGS_DEFAULT, LS.get('settings', {}));
 // v1.92: the app is now called My Healing Practice. A title still on the old default is renamed; a custom one is kept.
@@ -1559,7 +1560,7 @@ function setFavicon(){
   l.href = 'data:image/svg+xml,' + encodeURIComponent(iconSVG(64));
 }
 function brandHTML(cls='brand'){ return `<a class="${cls}" href="#settings" title="Change the name in Settings"><span class="brand-title"><b data-brand="appName">${esc(SETTINGS.appName)}</b><span class="ver">${APP_VERSION}</span></span><span class="brand-sub"><span data-brand="subtitle">${esc(SETTINGS.subtitle)}</span></span></a>`; }
-const APP_VERSION = 'v2.5';
+const APP_VERSION = 'v2.6';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; });
@@ -1603,6 +1604,10 @@ function settingsPageHTML(){
      ${row('accent','Your own highlight color','Replaces the palette\u2019s highlight. Picking a palette clears it.', `<input type="color" ${by('accent',1)} value="${esc(SETTINGS.accent||(PALETTES[SETTINGS.palette]||PALETTES.lavender).l[6])}">`)}
      <div class="st-item wide"><div class="st-txt"><b>Fonts</b></div>
       <div class="fonts" role="radiogroup" aria-label="Fonts">${Object.entries(FONTS).map(([k,F])=>`<button type="button" role="radio" class="fontopt" data-font="${k}" aria-checked="${(SETTINGS.font||'modern')===k}"><b style="font-family:'${F.head}',serif;font-weight:${F.w};letter-spacing:${F.ls}">${esc(SETTINGS.appName)}</b><span style="font-family:'${F.body}',sans-serif">${F.label} \u00b7 ${F.head}${F.head!==F.body?' and '+F.body:''}</span></button>`).join('')}</div></div>
+    </div>
+    <div class="st-sec"><h2>Presentation Mode sound</h2><p>Plays while Presentation Mode is open, with small sounds when you hover and click. A Mute button there silences it at any time.</p>
+     ${row('presentSound','Sound','', `<select ${by('presentSound','')}>${[...Object.entries(Sound.KINDS).map(([k,o]) => [k,o.name]), ['off','No sound']].map(([k,l]) => `<option value="${k}" ${SETTINGS.presentSound===k?'selected':''}>${l}</option>`).join('')}</select>`)}
+     ${row('presentVolume','Volume','', `<input type="range" ${by('presentVolume','')} min="5" max="100" step="5" value="${SETTINGS.presentVolume}"><output for="set-presentVolume" data-out="presentVolume" data-unit="%">${SETTINGS.presentVolume}%</output>`)}
     </div>`)}
    ${panel('size', `<div class="st-sec">
      ${size('titleSize','App name','At the top of the menu.',16,40,1)}
@@ -1642,7 +1647,7 @@ function bindSettings(root, onChange){
     root.querySelector('.inst b').textContent = SETTINGS.appName; root.querySelectorAll('.fontopt b').forEach(b => b.textContent = SETTINGS.appName);
     root.querySelectorAll('[data-pal]').forEach(b => b.setAttribute('aria-checked', SETTINGS.palette===b.dataset.pal && !SETTINGS.accent));
     const ic = root.querySelector('[data-icon]'); if (ic) ic.innerHTML = iconSVG(60);
-    root.querySelectorAll('[data-out]').forEach(o => o.textContent = SETTINGS[o.dataset.out] + 'px');
+    root.querySelectorAll('[data-out]').forEach(o => o.textContent = SETTINGS[o.dataset.out] + (o.dataset.unit || 'px'));
     document.title = SETTINGS.appName; applyAccent();
   };
   root.addEventListener('input', e => {
@@ -2428,6 +2433,63 @@ num: {
 // Zodiac constellation figures, scaled to fit one sign each. From d3-celestial (BSD-3-Clause, (c) 2015 Olaf Frohn).
 const PM_CONST = [[[[1.0,0.219],[-0.404,0.154],[-0.895,-0.042],[-1.0,-0.219]]],[[[0.776,0.2],[0.084,0.049],[-0.001,0.032],[-0.1,0.037],[-0.051,0.118],[0.023,0.183],[0.674,0.55]],[[-0.1,0.037],[-0.339,-0.066],[-0.742,-0.105],[-0.372,-0.366]],[[-0.742,-0.105],[-0.776,-0.13],[-0.74,-0.55]]],[[[-0.539,-0.048],[-0.437,-0.044],[-0.184,0.113],[0.115,0.423],[0.377,0.55],[0.539,0.364],[0.437,0.284],[0.283,-0.009],[0.091,-0.111],[-0.23,-0.367],[-0.115,-0.55]],[[0.283,-0.009],[0.297,-0.307]]],[[[0.249,-0.274],[-0.012,0.0],[-0.075,0.166],[-0.139,0.55]],[[-0.012,0.0],[-0.249,-0.55]]],[[[-0.41,-0.449],[-0.534,-0.164],[-0.424,0.092],[0.334,0.449],[1.0,0.315],[0.47,0.147],[-0.41,-0.449]],[[-0.424,0.092],[-0.556,0.289],[-0.953,0.32],[-1.0,0.15]]],[[[-1.0,-0.128],[-0.869,-0.297],[-0.536,-0.268],[-0.305,-0.206],[0.048,-0.251],[0.291,-0.417],[0.724,-0.014],[1.0,0.093]],[[-0.313,0.378],[-0.247,0.047],[-0.305,-0.206]],[[0.048,-0.251],[0.217,0.048],[0.461,0.241],[0.93,0.417]]],[[[-0.091,-0.409],[-0.424,0.065],[-0.169,0.55],[0.174,0.306],[0.38,-0.46],[0.424,-0.55]],[[-0.424,0.065],[0.174,0.306]]],[[[-0.628,0.213],[-0.648,0.395],[-0.615,0.55]],[[-0.648,0.395],[-0.376,0.288],[-0.274,0.26],[-0.186,0.18],[0.015,-0.112],[0.058,-0.303],[0.114,-0.522],[0.296,-0.55],[0.548,-0.522],[0.648,-0.37],[0.593,-0.314],[0.495,-0.218]]],[[[-0.387,-0.209],[-0.33,-0.118],[-0.35,0.06],[-0.282,0.229],[-0.403,0.404]],[[0.086,-0.55],[0.12,-0.403],[0.003,0.033],[-0.131,0.159],[-0.282,0.229]],[[0.351,-0.492],[0.441,-0.248],[0.479,0.101],[0.323,0.186],[0.225,0.216],[0.136,0.199],[-0.046,0.178],[-0.131,0.159],[-0.35,0.06],[-0.479,0.04],[-0.33,-0.118],[0.003,0.033],[0.05,0.114],[-0.046,0.178],[0.056,0.346],[0.105,0.369],[0.187,0.439],[0.23,0.477],[0.24,0.55]],[[0.056,0.346],[-0.004,0.377],[-0.042,0.317],[-0.046,0.178]]],[[[-0.682,0.55],[-0.663,0.385],[-0.586,0.151],[-0.448,-0.417],[-0.393,-0.55],[0.226,-0.414],[0.682,-0.111],[0.561,-0.108],[0.278,-0.026],[0.013,0.028],[-0.682,0.55]]],[[[-0.797,0.438],[-0.74,0.445],[-0.293,0.462],[0.138,0.55],[0.283,0.445],[0.378,0.472],[0.442,0.441],[0.493,0.072],[0.716,-0.096],[0.426,-0.537]],[[-0.293,0.462],[-0.063,-0.001]],[[0.138,0.55],[0.134,0.206]],[[0.378,0.472],[0.364,0.542]],[[0.574,-0.55],[0.716,-0.096],[0.797,-0.538]]],[[[0.645,0.357],[0.714,0.55],[0.731,0.429],[0.645,0.357],[0.574,0.244],[0.658,-0.017],[0.693,-0.275],[0.753,-0.55],[0.684,-0.508],[0.61,-0.389],[0.522,-0.329],[0.402,-0.223],[0.315,-0.175],[0.191,-0.135],[-0.236,0.019],[-0.418,0.049],[-0.509,0.118],[-0.589,0.112],[-0.647,0.052],[-0.594,-0.052],[-0.457,-0.089],[-0.396,-0.048],[-0.418,0.049]],[[-0.647,0.052],[-0.753,0.119]]]];
 
+// ---------- the sound of Presentation Mode ----------
+// Every sound is made in the browser as it plays, so there are no audio files to load or license.
+// Each kind opens with a few rising notes, then holds a soft bed that never repeats exactly.
+// scale: the notes hover and click sounds are drawn from, so they are always in tune with the bed.
+const Sound = (() => {
+const A = [1318.5,1479.98,1760,1975.5,2217.46,2637];
+const KINDS = {
+  star:{name:'Starlight', level:1.25, scale:A},
+  moon:{name:'Moonlight', level:1.35, scale:[1174.66,1318.5,1567.98,1760,1975.5,2349.3]} };
+const rnd = (a, b) => a + Math.random()*(b-a), pick = l => l[Math.floor(Math.random()*l.length)];
+const CHIME = [[1,1,1],[2.003,.25,.6],[3.01,.08,.35]], GLASS = [[1,1,1],[2.76,.12,.35]]; // each part of a note: pitch, loudness, length
+
+function hall(x){ const n = Math.floor(x.sampleRate*4.5), b = x.createBuffer(2, n, x.sampleRate); // a large, dark room that fades over 4.5 seconds
+  for (let ch = 0; ch < 2; ch++){ const d = b.getChannelData(ch); let y = 0; for (let i = 0; i < n; i++){ const t = i/n, k = .5 - .42*t; y += (Math.random()*2-1 - y)*k; d[i] = y*Math.pow(1-t, 3)*Math.min(1, i/900); } } return b; }
+
+// one place to mix: dry and room sound, then a limiter so nothing can jump out
+function desk(x, to){ const out = x.createGain(), lim = x.createDynamicsCompressor(), dry = x.createGain(), wet = x.createGain(), room = x.createConvolver(); room.buffer = hall(x); lim.threshold.value = -10; lim.ratio.value = 12; lim.attack.value = .004; lim.release.value = .3; dry.gain.value = .55; wet.gain.value = .8;
+  dry.connect(out); wet.connect(room).connect(out); out.connect(lim).connect(to); return {x, dry, wet}; }
+const send = (m, g) => { const n = m.x.createGain(); n.gain.value = g; n.connect(m.dry); n.connect(m.wet); return n; };
+
+function ring(x, to, t, f, g, len, parts, p = 0, soft = .03){ const s = x.createStereoPanner(); s.pan.value = p; s.connect(to);
+  for (const [r, k, l] of parts){ const o = x.createOscillator(), a = x.createGain(), e = t+soft+len*l; o.frequency.value = f*r; a.gain.setValueAtTime(0, t); a.gain.linearRampToValueAtTime(g*k, t+soft); a.gain.exponentialRampToValueAtTime(1e-4, e); a.gain.linearRampToValueAtTime(0, e+.05); o.connect(a).connect(s); o.start(t); o.stop(e+.1); } }
+
+function voice(m, kind, t0){ const x = m.x, L = KINDS[kind].level, bus = send(m, L), nodes = [], bed = x.createGain(); bed.gain.setValueAtTime(0, t0); bed.gain.linearRampToValueAtTime(1, t0+3.5); bed.connect(bus);
+  const run = n => { n.start(t0); nodes.push(n); };
+  const lfo = (param, hz, depth) => { const o = x.createOscillator(), g = x.createGain(); o.frequency.value = hz; g.gain.value = depth; o.connect(g).connect(param); run(o); };
+  // a held tone that slowly breathes: two sines a hair apart
+  const hold = (f, g, spread = .25, p = 0, depth = .4) => { const a = x.createGain(), s = x.createStereoPanner(); s.pan.value = p; a.gain.value = g; for (const d of [-spread, spread]){ const o = x.createOscillator(); o.frequency.value = f+d; o.connect(a); run(o); } lfo(a.gain, rnd(.045,.11), g*depth); a.connect(s).connect(bed); };
+  const note = (t, f, g, len, p, soft) => ring(x, bus, t, f, g, len, CHIME, p, soft);
+  const rise = (notes, g, gap, len) => notes.forEach((f, i) => note(t0+.2+i*gap, f, g, len, (i%2 ? 1 : -1)*.12*i, .04));
+  let next = Infinity, strike;
+  if (kind==='star'){ rise([440,659.26,880,987.77,1318.5], .05, .2, 6);
+    hold(220,.05,.2,0); hold(329.63,.042,.25,-.35); hold(440,.032,.35,.35); hold(493.88,.022,.3,-.6,.8); hold(659.26,.014,.4,.6,.9); hold(1318.5,.0035,.8,0,.95);
+    next = t0+5; strike = t => { note(t, pick([880,987.77,1318.5,1479.98,1760]), rnd(.012,.024), 5, rnd(-.7,.7), .04); return rnd(1.6,4.6); }; }
+  if (kind==='moon'){ rise([293.66,440,587.33,659.26], .06, .34, 9);
+    hold(146.83,.026,.2,0); hold(220,.05,.2,-.25); hold(293.66,.036,.25,.3); hold(329.63,.022,.25,-.5,.8); hold(440,.016,.3,.5,.9);
+    next = t0+6; strike = t => { const f = pick([440,493.88,587.33,659.26,783.99]); note(t, f, rnd(.028,.045), 9, rnd(-.5,.5), .07); if (Math.random()<.35) note(t+rnd(.7,1.1), f*1.5, .014, 8, rnd(-.6,.6), .08); return rnd(3.6,7); }; }
+  return { upTo(t){ while (next < t) next += strike(next); }, end(t, fade){ bus.gain.setValueAtTime(L, t); bus.gain.linearRampToValueAtTime(0, t+fade); nodes.forEach(n => n.stop(t+fade+.05)); setTimeout(() => bus.disconnect(), (fade+.3)*1000); } };
+}
+// the small sounds under the mouse: a faint glint on hover, a rounder two-note chime on click
+let step = 0;
+const glint = (m, kind, t) => { const s = KINDS[kind].scale; step = (step + 1 + Math.floor(rnd(0, s.length-1))) % s.length; ring(m.x, m.touch, t, s[step], .036, .5, GLASS, rnd(-.25,.25), .006); };
+const tap = (m, kind, t) => { const s = KINDS[kind].scale, i = Math.floor(rnd(0,3)); ring(m.x, m.touch, t, s[i]/2, .07, 1.3, CHIME, 0, .006); ring(m.x, m.touch, t+.07, s[i+2]/2, .05, 1.6, CHIME, 0, .006); };
+
+let x, m, vol, v = null, timer, rest, kind = 'star', on = true, last = 0;
+const glide = s => { const t = x.currentTime; vol.gain.cancelScheduledValues(t); vol.gain.setTargetAtTime(on && !document.hidden ? (SETTINGS.presentVolume/100)**2*2.2 : 0, t, s); };
+function begin(){ v = voice(m, kind, x.currentTime+.06); clearInterval(timer); timer = setInterval(() => v?.upTo(x.currentTime+2.5), 1000); v.upTo(x.currentTime+2.5); }
+return { KINDS, get on(){ return on; }, get off(){ return !KINDS[SETTINGS.presentSound]; },
+  // must be called from a click or key press, or browsers keep it silent
+  start(){ const AC = window.AudioContext || window.webkitAudioContext; if (!AC || v || this.off) return; kind = SETTINGS.presentSound; try { if (!x){ x = new AC(); vol = x.createGain(); vol.gain.value = 0; vol.connect(x.destination); m = desk(x, vol); m.touch = send(m, 1); document.addEventListener('visibilitychange', () => v && glide(.25)); } clearTimeout(rest); x.resume(); begin(); glide(.05); } catch (e){ console.warn('No sound:', e.message); v = null; } },
+  stop(fade = .9){ if (!v) return; clearInterval(timer); v.end(x.currentTime, fade); vol.gain.setTargetAtTime(0, x.currentTime+fade*.7, fade/4); v = null; rest = setTimeout(() => x.suspend(), fade*2000+500); },
+  hover(){ if (!v || !on || x.currentTime-last < .09) return; last = x.currentTime; glint(m, kind, last+.005); },
+  click(){ if (!v || !on) return; last = x.currentTime+.15; tap(m, kind, x.currentTime+.005); },
+  set on(b){ on = b; if (v) glide(.18); } };
+})();
+
+
 // Presentation Mode: a full-window, moving view of one person's chart, Human Design and numbers.
 // Open with Present.open(client, fromElement). Uses the app's own data helpers (data.js, astro.js, meanings.js).
 const Present = (() => {
@@ -2802,11 +2864,12 @@ function read(it){ const k = S.view.key + (it ? it.id : ''); if (k===readKey) re
 function mark(it){ el.querySelectorAll('.pm-list [data-go]').forEach(b => { const on = !!it && b.dataset.go===it.id; b.classList.toggle('on', on); if (on && !b.matches(':hover')){ const L = b.parentElement, a = b.getBoundingClientRect(), p = L.getBoundingClientRect(); if (a.top < p.top || a.bottom > p.bottom || a.left < p.left || a.right > p.right) L.scrollBy({top:a.top < p.top || a.bottom > p.bottom ? a.top - p.top - p.height/2 : 0, left:a.left - p.left - p.width/2 + a.width/2, behavior:NOMOVE?'auto':'smooth'}); } }); }
 const find = id => S.view.items.find(i => i.id===id);
 function hover(it){ if (S.hover===it) return; S.hover = it; el.querySelector('.pm-cv').style.cursor = it ? 'pointer' : ''; if (it) read(it); else if (S.lock) read(S.lock); }
-let dwell; function hoverAt(x, y){ const it = pick(x, y); if (it===S.pend) return; S.pend = it; clearTimeout(dwell); dwell = setTimeout(() => S && hover(it), it ? 60 : 160); }
+let dwell; function hoverAt(x, y){ const it = pick(x, y); if (it===S.pend) return; S.pend = it; clearTimeout(dwell); dwell = setTimeout(() => { if (!S) return; if (it && it !== S.hover) Sound.hover(); hover(it); }, it ? 60 : 160); }
 function lock(it){ S.lock = it; S.hover = null; S.pend = null; S.ghost = null; if (!it){ S.idx = -1; read(null); return; } S.idx = S.view.items.indexOf(it); if (it.grp) group(it.grp); read(it); if (S.view.key==='chart' && it.pts && it.id!=='p:phase' && !S.flatOn){ const o = it.pts()[0]; S.spinTo = -Math.PI/2 - Math.atan2(o.position.y, o.position.x); } }
 function step(d){ const l = S.view.list; if (!l.length) return; let i = l.indexOf(S.lock); i = i < 0 ? (d > 0 ? 0 : l.length-1) : (i+d+l.length)%l.length; lock(l[i]); }
 function setPause(v){ S.paused = v; const b = el.querySelector('[data-pm=pause]'); b.setAttribute('aria-pressed', v); b.querySelector('span').textContent = v ? 'Play' : 'Pause'; b.querySelector('svg').innerHTML = v ? '<path d="M8 5.5v13l10-6.5z"/>' : '<path d="M9 6v12M15 6v12"/>'; }
 function setFlat(v){ S.flatOn = v; if (v){ S.spinTo = 0; S.pit = S.yaw = 0; } el.querySelector('[data-pm=flat]').setAttribute('aria-pressed', v); }
+function setSound(v){ Sound.on = v; const b = el.querySelector('[data-pm=mute]'); b.querySelector('span').textContent = v ? 'Mute' : 'Unmute'; b.setAttribute('aria-label', v ? 'Mute the sound' : 'Turn the sound on'); b.querySelector('svg').innerHTML = '<path d="M5 9.5v5h3.2l4.3 3.8V5.7L8.2 9.5z"/>' + (v ? '<path d="M16 9.2a4 4 0 0 1 0 5.6M18.6 6.8a7.6 7.6 0 0 1 0 10.4"/>' : '<path d="m16 10 4.5 4.5M20.5 10 16 14.5"/>'); }
 const ic = d => `<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
 const full = () => document.fullscreenElement ? document.exitFullscreen() : (el.requestFullscreen ? el.requestFullscreen() : Promise.reject());
 
@@ -2817,25 +2880,26 @@ function shell(){
   d.innerHTML = `<canvas class="pm-cv" aria-hidden="true"></canvas><div class="pm-shade"></div><div class="pm-tag" hidden></div>
    <header class="pm-top"><p class="pm-name">${esc(displayName(c))}</p><div class="pm-tabs" role="tablist">${tabs.map(t => `<button type="button" role="tab" data-pmview="${t}">${LABEL[t]}</button>`).join('')}</div><button type="button" class="pm-x" data-pm="close" aria-label="Leave Presentation Mode">${ic('<path d="M6 6l12 12M18 6 6 18"/>')}<span>Leave</span></button></header>
    <div class="pm-side"><div class="pm-groups" role="group" aria-label="What to list"></div><nav class="pm-list" aria-label="Details to explore"></nav></div><div class="pm-free"></div><section class="pm-read" aria-live="polite"></section>
-   <footer class="pm-bar"><p class="pm-hint"></p><div><button type="button" data-pm="prev" aria-label="Previous">${ic('<path d="M15 5l-7 7 7 7"/>')}</button><button type="button" data-pm="next" aria-label="Next">${ic('<path d="M9 5l7 7-7 7"/>')}</button><button type="button" data-pm="pause" aria-pressed="false">${ic('')}<span></span></button><button type="button" data-pm="flat" aria-pressed="false">${ic('<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="3"/>')}<span>Face on</span></button><button type="button" data-pm="full" ${document.fullscreenEnabled ? '' : 'hidden'}>${ic('<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>')}<span>Full screen</span></button></div></footer>
+   <footer class="pm-bar"><p class="pm-hint"></p><div><button type="button" data-pm="prev" aria-label="Previous">${ic('<path d="M15 5l-7 7 7 7"/>')}</button><button type="button" data-pm="next" aria-label="Next">${ic('<path d="M9 5l7 7-7 7"/>')}</button><button type="button" data-pm="pause" aria-pressed="false">${ic('')}<span></span></button><button type="button" data-pm="flat" aria-pressed="false">${ic('<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="3"/>')}<span>Face on</span></button><button type="button" data-pm="mute" ${Sound.off ? 'hidden' : ''}>${ic('')}<span></span></button><button type="button" data-pm="full" aria-label="Full screen" ${document.fullscreenEnabled ? '' : 'hidden'}>${ic('<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>')}<span>Full screen</span></button></div></footer>
    <div class="pm-title"><h1>${esc(displayName(c))}</h1><p>${esc(born)}</p></div>`;
   return [d, tabs];
 }
 function bind(){
   const cv = el.querySelector('.pm-cv'); let down = null;
-  el.addEventListener('click', e => { e.stopPropagation(); const b = e.target.closest('button'); if (!b) return; if (b.dataset.pmview) return show(b.dataset.pmview); if (b.dataset.grp){ group(b.dataset.grp); el.querySelector(`[data-grp="${b.dataset.grp}"]`)?.focus(); return; } if (b.dataset.go){ const it = find(b.dataset.go); return lock(it===S.lock && b.closest('.pm-list') ? null : it); }
-    ({close, prev:() => step(-1), next:() => step(1), pause:() => setPause(!S.paused), flat:() => setFlat(!S.flatOn), full:() => full()?.catch?.(() => { el.querySelector('.pm-hint').textContent = 'Your browser blocked full screen here. The window view still works.'; })})[b.dataset.pm]?.(); });
+  el.addEventListener('click', e => { e.stopPropagation(); const b = e.target.closest('button'); if (!b) return; Sound.click(); if (b.dataset.pmview) return show(b.dataset.pmview); if (b.dataset.grp){ group(b.dataset.grp); el.querySelector(`[data-grp="${b.dataset.grp}"]`)?.focus(); return; } if (b.dataset.go){ const it = find(b.dataset.go); return lock(it===S.lock && b.closest('.pm-list') ? null : it); }
+    ({close, prev:() => step(-1), next:() => step(1), pause:() => setPause(!S.paused), flat:() => setFlat(!S.flatOn), mute:() => setSound(!Sound.on), full:() => full()?.catch?.(() => { el.querySelector('.pm-hint').textContent = 'Your browser blocked full screen here. The window view still works.'; })})[b.dataset.pm]?.(); });
+  let over = null; el.addEventListener('pointerover', e => { const b = e.target.closest('button'); if (b && b !== over && e.pointerType==='mouse') Sound.hover(); over = b; });
   el.querySelector('.pm-list').addEventListener('pointerover', e => { const b = e.target.closest('[data-go]'); if (b && e.pointerType==='mouse') hover(find(b.dataset.go)); });
   el.querySelector('.pm-list').addEventListener('pointerleave', () => hover(null));
   const xy = e => { const r = cv.getBoundingClientRect(); S.px = e.clientX - r.left; S.py = e.clientY - r.top; };
   cv.addEventListener('pointerdown', e => { xy(e); down = {x:S.px, y:S.py, far:false}; cv.setPointerCapture(e.pointerId); });
   cv.addEventListener('pointermove', e => { const ox = S.px, oy = S.py; xy(e); if (e.pointerType==='mouse'){ S.mx = S.px/S.w*2-1; S.my = S.py/S.h*2-1; } if (down){ if (Math.hypot(S.px-down.x, S.py-down.y) > 6) down.far = S.drag = true; if (down.far){ const dx = (S.px-ox)/S.w, dy = (S.py-oy)/S.h; S.spinTo = null; if (S.flatOn) setFlat(false); if (S.view.key==='chart') S.spin += dx*3.4*(S.py > S.free.y+S.free.h/2 ? 1 : -1); else S.yaw += dx*4; S.pit = clamp(S.pit + dy*2.2, -.7, .9); } } else S.moved = e.pointerType==='mouse'; });
-  const up = e => { if (down && !down.far && e.type==='pointerup'){ const it = pick(S.px, S.py); lock(it && it!==S.lock ? it : null); } down = null; S.drag = false; }; cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up);
+  const up = e => { if (down && !down.far && e.type==='pointerup'){ const it = pick(S.px, S.py); if (it) Sound.click(); lock(it && it!==S.lock ? it : null); } down = null; S.drag = false; }; cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up);
   cv.addEventListener('pointerleave', () => { S.mx = S.my = 0; S.pend = null; clearTimeout(dwell); hover(null); });
   cv.addEventListener('wheel', e => { e.preventDefault(); S.zoom = clamp((S.zoom||1)*(1 + e.deltaY*.0012), .55, 1.35); }, {passive:false});
 }
 function onKey(e){ if (!el) return; const k = e.key; if (k==='Escape'){ e.stopPropagation(); return close(); } if (k==='Tab'){ const f = [...el.querySelectorAll('button')].filter(b => b.offsetParent), i = f.indexOf(document.activeElement); if (e.shiftKey ? i <= 0 : i===f.length-1){ e.preventDefault(); f[e.shiftKey ? f.length-1 : 0].focus(); } return; } if (!S || e.metaKey || e.ctrlKey || e.altKey) return; const btn = document.activeElement?.matches?.('.pm button');
-  if (k==='ArrowRight' || k==='ArrowDown' || k==='PageDown') step(1); else if (k==='ArrowLeft' || k==='ArrowUp' || k==='PageUp') step(-1); else if (k===' ' && !btn) setPause(!S.paused); else if (k==='f') full()?.catch?.(() => {}); else if ('123'.includes(k)) el.querySelectorAll('[data-pmview]')[k-1]?.click(); else return; e.preventDefault(); }
+  if (k==='ArrowRight' || k==='ArrowDown' || k==='PageDown') step(1); else if (k==='ArrowLeft' || k==='ArrowUp' || k==='PageUp') step(-1); else if (k===' ' && !btn) setPause(!S.paused); else if (k==='m') setSound(!Sound.on); else if (k==='f') full()?.catch?.(() => {}); else if ('123'.includes(k)) el.querySelectorAll('[data-pmview]')[k-1]?.click(); else return; e.preventDefault(); }
 
 let ro, back, origin;
 const drop = s => { s.on = false; cancelAnimationFrame(s.raf); s.scene.traverse(o => { o.geometry?.dispose?.(); o.material?.dispose?.(); }); Object.values(texCache).forEach(t => t.dispose()); Object.keys(texCache).forEach(k => delete texCache[k]); glowTex = null; s.renderer.dispose(); s.renderer.forceContextLoss(); if (S===s) S = null; };
@@ -2856,18 +2920,18 @@ const opening = (() => {
       catch (e){ console.warn('Opening screen without 3D:', e.message); await wait(600); } release(); } };
 })();
 async function open(client, from){
-  opening.stop(); if (el) return; c = client; back = document.activeElement; const [d, tabs] = shell(); el = d;
+  opening.stop(); if (el) return; c = client; back = document.activeElement; const [d, tabs] = shell(); el = d; if (tabs.length){ Sound.start(); setSound(Sound.on); }
   const r = from ? from.getBoundingClientRect() : {left:innerWidth/2, top:innerHeight/2, width:0, height:0}; origin = `${r.left + r.width/2}px ${r.top + r.height/2}px`; const start = Math.min(r.width, r.height)/2;
   document.body.appendChild(d); document.documentElement.classList.add('pm-open'); document.querySelectorAll('.app').forEach(a => a.inert = true); addEventListener('keydown', onKey, true); d.querySelector('[data-pm=close]').addEventListener('click', () => { if (!S) close(); });
   if (!NOMOVE && d.animate){ d.animate([{clipPath:`circle(${start*.05}px at ${origin})`},{clipPath:`circle(${start}px at ${origin})`, offset:.35, easing:'cubic-bezier(.7,0,.2,1)'},{clipPath:`circle(${Math.hypot(innerWidth,innerHeight)}px at ${origin})`}], {duration:1500, easing:'cubic-bezier(.2,.8,.2,1)'}); }
   d.querySelector('[data-pm=close]').focus({preventScroll:true});
   if (!tabs.length){ d.classList.add('pm-fail'); d.querySelector('.pm-title p').textContent = 'Add a chart, Human Design or numbers first, and they will appear here.'; return; }
   try { await loadThree(); T = window.THREE; tmp.c = new T.Color(); if (el !== d) return; S = makeStage(d.querySelector('.pm-cv')); }
-  catch (e){ console.error(e); S = null; d.classList.add('pm-fail'); d.querySelector('.pm-title p').textContent = e.message==='offline' ? 'The 3D view could not load. Check the internet connection and try again.' : 'This browser cannot show the 3D view. Turn on graphics acceleration, or try another browser.'; return; }
+  catch (e){ console.error(e); S = null; Sound.stop(); d.classList.add('pm-fail'); d.querySelector('.pm-title p').textContent = e.message==='offline' ? 'The 3D view could not load. Check the internet connection and try again.' : 'This browser cannot show the 3D view. Turn on graphics acceleration, or try another browser.'; return; }
   readKey = ''; bind(); setPause(NOMOVE); S.size(); show(tabs[0]); S.size(); S.on = true; ro = new ResizeObserver(() => S && S.size()); ro.observe(d); d.classList.add('pm-ready'); if (!Present.manual) S.raf = requestAnimationFrame(loop);
 }
 function close(){
-  if (!el) return; const d = el; removeEventListener('keydown', onKey, true); ro?.disconnect(); clearTimeout(dwell); if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+  if (!el) return; const d = el; Sound.stop(); removeEventListener('keydown', onKey, true); ro?.disconnect(); clearTimeout(dwell); if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
   document.documentElement.classList.remove('pm-open'); document.querySelectorAll('.app').forEach(a => a.inert = false);
   const s = S, done = () => { if (s) drop(s); d.remove(); if (el===d) el = null; back?.focus?.({preventScroll:true}); };
   if (NOMOVE || !d.animate) done(); else { d.style.pointerEvents = 'none'; d.animate([{clipPath:`circle(${Math.hypot(innerWidth,innerHeight)}px at ${origin})`},{clipPath:`circle(0px at ${origin})`}], {duration:650, easing:'cubic-bezier(.6,0,.3,1)', fill:'forwards'}).onfinish = done; }
@@ -3216,6 +3280,10 @@ const COMING = [
   ['Action items', 'Keep a list of next steps from each session, for you and for your client.']
 ];
 const CHANGELOG = [
+  {v:'v2.6', date:'2026-12-23', title:'Sound in Presentation Mode', items:[
+    'Presentation Mode opens with a few rising notes and plays a soft, airy sound while you share it. There are small sounds when you hover and click.',
+    'Choose Starlight, Moonlight or no sound, and set the volume, in Settings under Look. A Mute button sits at the bottom of Presentation Mode, or press M.'
+  ]},
   {v:'v2.5', date:'2026-12-23', title:'Quotes on Home', items:[
     'An inspirational quote sits under your greeting on Home and changes by itself. The arrow shows another one, and the box can be collapsed.',
     'Quotes is new in the menu. Add, edit, hide or delete quotes there, and choose how often they change. Eleven are there to start.',
