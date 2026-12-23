@@ -503,14 +503,14 @@ a.clink{color:var(--ink);text-decoration:underline;text-decoration-color:var(--l
 .pm-bar{grid-area:bar;display:flex;justify-content:space-between;align-items:center;gap:12px 20px;padding:4px 16px 14px 24px;pointer-events:none}.pm-bar>div{display:flex;pointer-events:auto}.pm-hint{margin:0;font-size:14.5px;line-height:1.4;color:var(--pm)}
 .pm-tag{position:absolute;left:0;top:0;z-index:1;pointer-events:none;font-weight:700;font-size:15px;line-height:1.25;text-align:center;white-space:nowrap;padding:5px 12px;border-radius:10px;background:#1b0f12d9}.pm-tag small{display:block;font-weight:500;font-size:13.5px;color:#f3cfc4}.pm-tag[hidden],.pm .pm-bar button[hidden]{display:none}
 .pm-title{position:absolute;inset:0;z-index:3;display:grid;place-content:center;text-align:center;padding:24px;pointer-events:none;background:radial-gradient(closest-side,#0c0708b3,transparent)}
-.pm-title h1{margin:0;font:400 clamp(44px,8vw,112px)/1 Marcellus,Georgia,serif!important;color:var(--pi)}.pm-title p{margin:16px auto 0;font-size:clamp(16px,1.6vw,22px);color:var(--pm);max-width:34em}
+.pm-title h1{margin:0;font:400 min(var(--open-size,56px),10vw)/1.04 Marcellus,Georgia,serif!important;color:var(--pi)}.pm-title p{margin:16px auto 0;font-size:clamp(16px,1.6vw,22px);color:var(--pm);max-width:34em}
 .pm-ready .pm-title{animation:pmtitle 3s forwards}@keyframes pmtitle{0%{opacity:0;transform:scale(.94)}22%,62%{opacity:1}100%{opacity:0;transform:scale(1.12);visibility:hidden}}
 .pm-ready .pm-side,.pm-ready .pm-read,.pm-ready .pm-tabs,.pm-ready .pm-bar,.pm-ready .pm-name{animation:pmfade 1s 2.1s backwards}@keyframes pmfade{from{opacity:0}}
 .pm:not(.pm-ready) :is(.pm-side,.pm-read,.pm-tabs,.pm-bar,.pm-name){visibility:hidden}
 /* the opening screen when the app loads */
 .op{z-index:95;display:block;background:radial-gradient(90% 80% at 38% 30%,#2c1118,#0c0708 72%);cursor:pointer}.op .pm-free{position:absolute;inset:4vh 4vw}
 .op .pm-title{opacity:0;background:radial-gradient(closest-side,#0c0708c4,#0c070880 55%,transparent)}.op.named .pm-title{opacity:1;transition:opacity .7s;animation:none}
-.op .op-name{margin:0 auto;max-width:12em;font:400 clamp(44px,8vw,112px)/1.04 Marcellus,Georgia,serif;color:var(--pi);text-wrap:balance}.op .op-ver{margin-top:18px;font-size:clamp(18px,1.7vw,24px)}.op .op-note{margin-top:10px;min-height:1.6em;font-size:16px}
+.op .op-name{margin:0 auto;max-width:12em;font:400 min(var(--open-size,56px),10vw)/1.04 Marcellus,Georgia,serif;color:var(--pi);text-wrap:balance}.op .op-ver{margin-top:18px;font-size:clamp(18px,1.7vw,24px)}.op .op-note{margin-top:10px;min-height:1.6em;font-size:16px}
 .op.leaving{pointer-events:none;opacity:0;transition:opacity .8s .1s}.op.leaving .pm-title{opacity:0;transform:scale(1.14);transition:opacity .5s,transform .9s}
 @media(max-width:940px){.pm-shade{background:linear-gradient(transparent 38%,#0c0708cc 56%,#0c0708f0)}.pm{grid-template:auto minmax(0,1fr) auto auto auto/minmax(0,1fr);grid-template-areas:"top" "free" "read" "list" "bar";font-size:16px}
  .pm-top{grid-template-columns:minmax(0,1fr) auto;padding:10px 12px 4px 16px;gap:8px}.pm-tabs{grid-row:2;grid-column:1/-1;justify-self:center;max-width:100%}.pm .pm-tabs button{padding:0 clamp(12px,3.4vw,20px)}.pm-name{font-size:21px}
@@ -1387,7 +1387,7 @@ function loadFont(k){ if (fontLoaded.has(k) || !FONTS[k]) return; fontLoaded.add
 const PAL_VARS = ['--bg','--rail','--panel','--ink','--mute','--line','--acc','--acc-ink'];
 const SETTINGS_DEFAULT = { appName:'My Healing Practice', subtitle:'Shaun Adams Coaching', owner:'Shaun Adams', email:'', timezone:'America/New_York', currency:'USD', rate:'150',
   services:'Coaching\nAstrology reading\nClarity call\nIEP Consulting', mediums:'In person\nZoom\nCall\nFaceTime\nGoogle Meet\nText\nMarco Polo',
-  modules:{astrology:true, humanDesign:true, numerology:true, transcripts:true, payments:true}, palette:'rose', font:'modern', accent:'', titleSize:24, menuTop:36, pageTop:44,
+  modules:{astrology:true, humanDesign:true, numerology:true, transcripts:true, payments:true}, palette:'rose', font:'modern', accent:'', titleSize:24, openSize:56, menuTop:36, pageTop:44,
   greeting:'', greetingSize:28, paymentOptions:'Paid\nNot paid\nOn plan\nComped\nRefunded', billingOptions:'Per session\nBiweekly\nMonthly\nPackage\nOne-time', referralOptions:'Instagram\nTikTok\nPodcast listener\nFriend or client referral\nParent group\nWebsite\nOther' };
 const SETTINGS = Object.assign({}, SETTINGS_DEFAULT, LS.get('settings', {}));
 // v1.92: the app is now called My Healing Practice. A title still on the old default is renamed; a custom one is kept.
@@ -1402,7 +1402,7 @@ function applyAccent(){
   loadFont(SETTINGS.font); r.setProperty('--font-head', `"${F.head}", Georgia, serif`); r.setProperty('--font-body', `"${F.body}", system-ui, sans-serif`); r.setProperty('--head-w', F.w); r.setProperty('--head-ls', F.ls);
   PAL_VARS.forEach((v,i) => r.setProperty(v, `light-dark(${P.l[i]},${P.d[i]})`));
   if (SETTINGS.accent) { r.setProperty('--acc', SETTINGS.accent); r.setProperty('--acc-ink', '#ffffff'); }
-  r.setProperty('--title-size', (+SETTINGS.titleSize||24)+'px'); r.setProperty('--greet-size', (+SETTINGS.greetingSize||28)+'px'); r.setProperty('--menu-top', (SETTINGS.menuTop ?? 36)+'px'); r.setProperty('--page-top', (SETTINGS.pageTop ?? 44)+'px');
+  r.setProperty('--title-size', (+SETTINGS.titleSize||24)+'px'); r.setProperty('--open-size', (+SETTINGS.openSize||56)+'px'); r.setProperty('--greet-size', (+SETTINGS.greetingSize||28)+'px'); r.setProperty('--menu-top', (SETTINGS.menuTop ?? 36)+'px'); r.setProperty('--page-top', (SETTINGS.pageTop ?? 44)+'px');
   setFavicon();
 }
 // The app icon: two overlapping circles, two people meeting, in the accent color
@@ -1415,7 +1415,7 @@ function setFavicon(){
   l.href = 'data:image/svg+xml,' + encodeURIComponent(iconSVG(64));
 }
 function brandHTML(cls='brand'){ return `<a class="${cls}" href="#settings" title="Change the name in Settings"><span class="brand-title"><b data-brand="appName">${esc(SETTINGS.appName)}</b><span class="ver">${APP_VERSION}</span></span><span class="brand-sub"><span data-brand="subtitle">${esc(SETTINGS.subtitle)}</span></span></a>`; }
-const APP_VERSION = 'v2.1';
+const APP_VERSION = 'v2.11';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; });
@@ -1446,6 +1446,7 @@ function settingsPageHTML(){
       <div class="fonts" role="radiogroup" aria-label="Fonts">${Object.entries(FONTS).map(([k,F])=>`<button type="button" role="radio" class="fontopt" data-font="${k}" aria-checked="${(SETTINGS.font||'modern')===k}"><b style="font-family:'${F.head}',serif;font-weight:${F.w};letter-spacing:${F.ls}">${esc(SETTINGS.appName)}</b><span style="font-family:'${F.body}',sans-serif">${F.label} \u00b7 ${F.head}${F.head!==F.body?' and '+F.body:''}</span></button>`).join('')}</div></div>
      <label class="st-inline">Or pick your own highlight color<input type="color" data-set="accent" value="${esc(SETTINGS.accent||(PALETTES[SETTINGS.palette]||PALETTES.lavender).l[6])}"></label>
      <label>App name size <output data-out="titleSize">${SETTINGS.titleSize}px</output><input type="range" min="16" max="40" step="1" data-set="titleSize" value="${SETTINGS.titleSize}"></label>
+     <label>Opening title size <small>Your app name on the opening screen, and the client's name when Presentation Mode starts.</small><output data-out="openSize">${SETTINGS.openSize ?? 56}px</output><input type="range" min="28" max="112" step="2" data-set="openSize" value="${SETTINGS.openSize ?? 56}"></label>
      <label>Space above the menu <output data-out="menuTop">${SETTINGS.menuTop ?? 36}px</output><input type="range" min="0" max="96" step="2" data-set="menuTop" value="${SETTINGS.menuTop ?? 36}"></label>
      <label>Space above each page <output data-out="pageTop">${SETTINGS.pageTop ?? 44}px</output><input type="range" min="0" max="120" step="2" data-set="pageTop" value="${SETTINGS.pageTop ?? 44}"></label>
      <div class="st-preview" aria-hidden="true"><b>${esc(SETTINGS.appName)}</b><span>${esc(SETTINGS.subtitle)}</span></div>
@@ -2777,6 +2778,9 @@ function rail(r){
 
 // ---------- Changelog ----------
 const CHANGELOG = [
+  {v:'v2.11', date:'2026-12-23', title:'Opening title size', items:[
+    'The name on the opening screen is smaller. A new Opening title size slider in Settings changes it, along with the client\'s name when Presentation Mode starts.'
+  ]},
   {v:'v2.1', date:'2026-12-22', title:'Opening screen', items:[
     'The app opens on the turning zodiac wheel with its name and version, in place of the plain loading card. Click, tap or press any key to skip it.'
   ]},
