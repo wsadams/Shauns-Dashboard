@@ -452,6 +452,17 @@ a.clink{color:var(--ink);text-decoration:underline;text-decoration-color:var(--l
 .acct .av{flex:none;width:38px;height:38px}.acct b{display:block;font-size:13.5px;font-weight:700}.acct small{display:block;margin-top:1px;font-size:12px;color:var(--mute)}
 .app.collapsed .rail{padding-bottom:0}.app.collapsed .acct{margin:auto -10px 0;padding:14px;align-self:stretch;justify-content:center}.app.collapsed .acct-t{display:none}
 @media(max-width:820px){.rail,.app.collapsed .rail{padding-bottom:8px}.acct,.app.collapsed .acct{position:absolute;top:var(--menu-top,36px);right:12px;bottom:auto;margin:0;padding:0;border:0;background:none}.acct-t{display:none}.rail .brand{padding-right:52px}}
+
+/* drawn avatars */
+.av-pick>summary{list-style:none;display:inline-flex;align-items:center;color:var(--ink);font-size:14px;font-weight:650}.av-pick>summary::-webkit-details-marker{display:none}
+.av-pick[open]{flex:1 0 100%;order:9}.photo-row small{order:10;flex-basis:100%}
+.av-box{margin-top:12px;padding:16px;border:1px solid var(--line);border-radius:14px;display:grid;gap:14px;max-width:360px}
+.av-dots{display:flex;flex-wrap:wrap;align-items:center;gap:4px}.av-dots span{flex-basis:100%;font-size:14px;font-weight:650}
+.av-dots button{width:36px;height:36px;padding:5px;border:0;border-radius:50%;background:none;cursor:pointer}.av-dots button::before{content:'';display:block;width:26px;height:26px;border-radius:50%;background:var(--c);box-shadow:inset 0 0 0 1px #0002}
+.av-dots button[aria-pressed=true]{box-shadow:inset 0 0 0 2px var(--acc)}
+.av-grid{display:grid;grid-template-columns:repeat(4,minmax(0,72px));gap:12px}
+.av-grid button{padding:0;border:0;border-radius:50%;background:none;cursor:pointer;aspect-ratio:1}.av-grid img{display:block;width:100%;height:100%;border-radius:50%}
+.av-grid button:hover{box-shadow:0 0 0 2px var(--line)}.av-grid button[aria-pressed=true]{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--acc)}
 /* Presentation Mode */
 .pm-open{overflow:hidden}
 .pm{--pi:#fff3ee;--pm:#d9b9b1;--pa:#f0a9b6;position:fixed;inset:0;z-index:90;background:#0c0708;color:var(--pi);color-scheme:dark;display:grid;grid-template:auto minmax(0,1fr) auto/minmax(268px,19vw) minmax(0,1fr) minmax(290px,27vw);grid-template-areas:"top top top" "list free read" "bar bar bar";font:17px/1.55 Manrope,system-ui,sans-serif;overflow:hidden}
@@ -465,9 +476,9 @@ a.clink{color:var(--ink);text-decoration:underline;text-decoration-color:var(--l
 .pm :focus-visible{outline:2px solid var(--pa);outline-offset:2px;border-radius:10px}
 .pm-top{grid-area:top;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:16px;padding:26px 32px 12px;pointer-events:none}.pm-top>*{pointer-events:auto}
 .pm-name{margin:0;font:400 28px/1.15 Marcellus,Georgia,serif;text-shadow:0 0 12px #ffd9c6b3,0 0 32px #f0a9b6cc,0 0 70px #f0a9b699;animation:pmglow 6s ease-in-out infinite}@keyframes pmglow{50%{text-shadow:0 0 16px #ffd9c6,0 0 44px #f0a9b6,0 0 90px #f0a9b6cc}}
-.pm-by{margin:9px 0 0;font-size:14px;line-height:1.35;color:var(--pm)}
+.pm-by{margin:3px 0 0;font-size:12.5px;line-height:1.35;color:var(--pm)}
 .pm-right{justify-self:end;display:flex;align-items:center;gap:22px}
-.pm .pm-x{flex:none}.pm-who{text-align:right}.pm-who p{margin:0;font:400 24px/1.2 Marcellus,Georgia,serif;text-wrap:balance}.pm-who small{display:block;margin-top:5px;font-size:14px;line-height:1.35;color:var(--pm)}
+.pm .pm-x{flex:none}.pm-who{text-align:right}.pm-who p{margin:0;font:400 19px/1.2 Marcellus,Georgia,serif;text-wrap:balance}.pm-who small{display:block;margin-top:4px;font-size:13px;line-height:1.35;color:var(--pm)}.pm-who small+small{margin-top:1px}
 .pm-tabs{display:flex;gap:4px;padding:4px;border-radius:99px;background:#1b0f12d9;border:1px solid #ffffff1f}
 .pm .pm-tabs button{height:44px;padding:0 20px;border-radius:99px;font-weight:600;font-size:15.5px;color:var(--pm);white-space:nowrap}.pm .pm-tabs button:hover{color:var(--pi)}.pm .pm-tabs [aria-selected=true],.pm .pm-tabs [aria-selected=true]:hover{background:var(--pa);color:#2b1418}
 .pm .pm-x,.pm .pm-bar button{white-space:nowrap;display:inline-flex;align-items:center;gap:8px;height:44px;min-width:44px;justify-content:center;padding:0 14px;border-radius:99px;font-size:15px;font-weight:600;color:var(--pm)}.pm .pm-x:hover,.pm .pm-bar button:hover{background:#ffffff17;color:var(--pi)}.pm .pm-bar [aria-pressed=true]{color:var(--pa)}
@@ -515,7 +526,7 @@ a.clink{color:var(--ink);text-decoration:underline;text-decoration-color:var(--l
 .pm .op-gate .btn{height:48px;padding:0 18px;border-radius:99px;background:var(--pa);color:#2b1418;font-weight:700;text-align:center}.pm .op-gate .btn.ghost{background:none;color:var(--pi);border:1px solid #f3cfc466}.pm .op-gate .btn:disabled{opacity:.7;cursor:default}
 .pm .op-gate .linkbtn{justify-self:center;min-height:44px;padding:0 12px;font-size:14px;color:var(--pm);text-decoration:underline;text-underline-offset:3px}.pm .op-gate .linkbtn:hover{color:var(--pi)}
 @media(max-width:940px){.pm-shade{background:linear-gradient(transparent 38%,#0c0708cc 56%,#0c0708f0)}.pm{grid-template:auto minmax(0,1fr) auto auto auto/minmax(0,1fr);grid-template-areas:"top" "free" "read" "list" "bar";font-size:16px}
- .pm-top{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);padding:14px 12px 4px 20px;gap:14px 8px}.pm-tabs{grid-row:2;grid-column:1/-1;justify-self:center;max-width:100%}.pm .pm-tabs button{padding:0 clamp(12px,3.4vw,20px)}.pm-name{font-size:22px}.pm-by{margin-top:4px;font-size:13px}.pm-right{gap:8px}.pm-who p{font-size:18px}.pm-who small{display:none}.pm-top{align-items:start}.pm-right{align-items:start}.pm .pm-x{margin-top:-9px}.pm-who p{padding-top:2px}.pm-side{padding-top:0}
+ .pm-top{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);padding:14px 12px 4px 20px;gap:14px 8px}.pm-tabs{grid-row:2;grid-column:1/-1;justify-self:center;max-width:100%}.pm .pm-tabs button{padding:0 clamp(12px,3.4vw,20px)}.pm-name{font-size:22px}.pm-by{margin-top:2px;font-size:12px}.pm-right{gap:8px}.pm-who p{font-size:17px}.pm-who small{font-size:12px;margin-top:2px}.pm-who small:not(.pm-city){display:none}.pm-top{align-items:start}.pm-right{align-items:start}.pm .pm-x{margin-top:-9px}.pm-who p{padding-top:2px}.pm-side{padding-top:0}
  .pm-groups{justify-content:center;flex-wrap:nowrap;padding:0 8px}.pm-list{flex-direction:row;overflow:auto hidden;margin:0;padding:4px 12px;gap:4px;mask-image:none}.pm .pm-list button{padding:4px 12px 4px 4px}.pm-list span{white-space:nowrap}
  .pm-read{align-self:end;padding:8px 20px;height:min(33dvh,300px);max-height:none;mask-image:linear-gradient(#000 calc(100% - 28px),transparent)}.pm-read p{margin-top:8px}.pm-read h2{font-size:30px}.pm-three .pm-link{min-height:48px}.pm-three{margin-top:8px!important}
  .pm-bar{padding:0 8px 8px 16px;justify-content:center}.pm-hint{display:none}}
@@ -786,6 +797,35 @@ function bodygraphSVG(c) {
   return `<svg class="bodygraph" viewBox="0 0 100 100" role="img" aria-label="Human Design centers for ${esc(c.name)}">${g}</svg>`;
 }
 
+// Drawn avatars, for anyone without a photo. A pick is saved in the photo field as avatar:style.skin.hair and drawn when shown.
+const AV_SKIN = [['Porcelain','#f7dcca','#e2b79f'],['Fair','#ecc4a5','#d3a283'],['Honey','#dba67f','#bd865f'],['Tan','#cf8f70','#b97a5e'],['Bronze','#ae7049','#8f5835'],['Brown','#87513a','#6b3d2a'],['Deep','#5b3529','#43251c']];
+const AV_HAIR = [['Black','#23141f'],['Brown','#54301f'],['Auburn','#94452a'],['Blonde','#dcb266'],['Gray','#b9b2b6']];
+// [name, behind the head, in front of the face], given the hair color
+const AV_STYLE = {
+  short:['Short hair', () => '', h => `<path d="M31 40c-2-18 8-25 18-25s18 8 16 25c-3-8-6-13-10-14-8 3-17 3-20 3-2 2-3 6-4 11z" fill="${h}"/>`],
+  curls:['Curls', h => `<g fill="${h}"><circle cx="48" cy="25" r="16"/><circle cx="31" cy="29" r="12"/><circle cx="65" cy="29" r="12"/><circle cx="26" cy="43" r="11"/><circle cx="70" cy="43" r="11"/><circle cx="30" cy="56" r="8"/><circle cx="66" cy="56" r="8"/></g>`, h => `<g fill="${h}"><circle cx="37" cy="27" r="7"/><circle cx="48" cy="24" r="8"/><circle cx="59" cy="27" r="7"/></g>`],
+  long:['Long hair', h => `<path d="M26 82c2-12 1-26 2-42 1-17 9-26 20-26s19 9 20 26c1 16 0 30 2 42-12 5-32 5-44 0z" fill="${h}"/>`, h => `<path d="M31 44c-1-17 7-25 17-25s18 8 17 25c-3-9-9-15-17-19-8 4-14 10-17 19z" fill="${h}"/>`],
+  bob:['Bob', h => `<path d="M27 62c-1-8 0-15 1-23 1-16 9-24 20-24s19 8 20 24c1 8 2 15 1 23-11 5-31 5-42 0z" fill="${h}"/>`, h => `<path d="M31 41c-1-16 7-23 17-23s18 7 17 23c-2-3-3-5-4-7-8 2-18 2-26 0-1 2-2 4-4 7z" fill="${h}"/>`],
+  bun:['Bun', h => `<circle cx="48" cy="14" r="9" fill="${h}"/>`, h => `<path d="M31 42c-2-16 7-23 17-23s19 7 17 23c-2-7-6-12-17-13-11 1-15 6-17 13z" fill="${h}"/>`],
+  locs:['Locs', h => `<g stroke="${h}" stroke-width="4.6" stroke-linecap="round" fill="none"><path d="M34 30c-6 10-9 22-9 38M36 30c-4 12-6 26-5 44M39 30c-2 14-3 28-2 40M62 30c6 10 9 22 9 38M60 30c4 12 6 26 5 44M57 30c2 14 3 28 2 40"/></g><circle cx="48" cy="33" r="18" fill="${h}"/>`, h => `<path d="M31 42c-2-16 7-24 17-24s19 8 17 24c-2-7-6-13-17-14-11 1-15 7-17 14z" fill="${h}"/>`],
+  beard:['Beard', () => '', h => `<path d="M32 40c0 0 1 9 5 11 4-2 7-3 11-3s7 1 11 3c4-2 5-11 5-11 2 17-5 27-16 27s-18-10-16-27z" fill="${h}"/><path d="M42 54.5c4-1.5 8-1.5 12 0-3 2.5-9 2.5-12 0z" fill="#0003"/>`],
+  scarf:['Headscarf', () => '<path d="M24 78c4-10 2-22 3-36 1-18 10-27 21-27s20 9 21 27c1 14-1 26 3 36-14 8-34 8-48 0z" fill="#7d5a86"/>', () => '<path fill-rule="evenodd" d="M28 44c0-19 9-28 20-28s20 9 20 28c0 14-8 27-20 27s-20-13-20-27zm6 0c0 10 6 19 14 19s14-9 14-19c0-11-6-17-14-17s-14 6-14 17z" fill="#93709c"/><path d="M35 60c8 6 18 6 26 0l6 12c-10 8-28 8-38 0z" fill="#93709c"/>']
+};
+const avParts = t => { const m = /^avatar:([a-z]+)\.(\d)\.(\d)$/.exec(t || ''); return m && AV_STYLE[m[1]] && AV_SKIN[m[2]] && AV_HAIR[m[3]] ? {style:m[1], skin:+m[2], hair:+m[3]} : null; };
+const avCache = {};
+function avSrc(t){
+  const a = avParts(t); if (!a) return t; if (avCache[t]) return avCache[t];
+  const [, face, neck] = AV_SKIN[a.skin], hair = AV_HAIR[a.hair][1], [, back, front] = AV_STYLE[a.style];
+  return avCache[t] = 'data:image/svg+xml,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96"><defs><linearGradient id="g" x2="0" y2="1"><stop stop-color="#5b3650"/><stop offset="1" stop-color="#e2a08f"/></linearGradient></defs><rect width="96" height="96" fill="url(#g)"/><circle cx="76" cy="20" r="7" fill="#ffe9c9"/>${back(hair)}<path d="M12 96c2-22 16-32 36-32s34 10 36 32z" fill="#2c1a29"/><path d="M40 54h16v14a8 8 0 0 1-16 0z" fill="${neck}"/><ellipse cx="48" cy="42" rx="16" ry="19" fill="${face}"/>${front(hair)}</svg>`);
+}
+let avPick = {skin:3, hair:0}; // the last colors picked, so the next person starts from them
+function avatarPicker(x, open){
+  const cur = avParts(x.photo); if (cur) avPick = {skin:cur.skin, hair:cur.hair};
+  const dots = (kind, l, all) => `<div class="av-dots" role="group" aria-label="${l}"><span>${l}</span>${all.map(([n, c], i) => `<button type="button" data-av-${kind}="${i}" style="--c:${c}" aria-label="${n}" title="${n}" aria-pressed="${avPick[kind]===i}"></button>`).join('')}</div>`;
+  return `<details class="av-pick" ${open ? 'open' : ''}><summary class="btn ghost sm">Choose an avatar</summary><div class="av-box">${dots('skin', 'Complexion', AV_SKIN)}${dots('hair', 'Hair', AV_HAIR)}
+   <div class="av-grid" role="group" aria-label="Avatars">${Object.entries(AV_STYLE).map(([k, [n]]) => { const t = `avatar:${k}.${avPick.skin}.${avPick.hair}`; return `<button type="button" data-av="${t}" aria-label="${n}" title="${n}" aria-pressed="${x.photo===t}"><img src="${avSrc(t)}" alt=""></button>`; }).join('')}</div></div></details>`;
+}
+
 // Meanings, calculations and saved client edits. Everything here is general, broad-brush guidance.
 
 // Saved client edits and new clients live in localStorage until the real Supabase build
@@ -803,7 +843,7 @@ function newClient(kind = 'Client'){
 }
 const displayName = c => c.name || 'New person';
 function avatarHTML(c, cls='av'){
-  return c.photo ? `<img class="${cls} av-img" src="${esc(c.photo)}" alt="">` : `<span class="${cls}">${esc(initials(displayName(c)))}</span>`;
+  return c.photo ? `<img class="${cls} av-img" src="${esc(avSrc(c.photo))}" alt="">` : `<span class="${cls}">${esc(initials(displayName(c)))}</span>`;
 }
 
 // ---------- Numerology, calculated from birth name and birth date ----------
@@ -2893,7 +2933,7 @@ function shell(){
   const d = document.createElement('div'); d.className = 'pm'; d.setAttribute('role','dialog'); d.setAttribute('aria-modal','true'); d.setAttribute('aria-label', `Presentation Mode for ${displayName(c)}`);
   const when = [b.date && fmtDate(b.date,{month:'long',day:'numeric',year:'numeric'}), b.time && fmtTime(b.time)].filter(Boolean).join(', '), born = [when, b.place].filter(Boolean).join(', ');
   d.innerHTML = `<canvas class="pm-cv" aria-hidden="true"></canvas><div class="pm-shade"></div><div class="pm-tag" hidden></div>
-   <header class="pm-top"><div class="pm-brand"><p class="pm-name">${esc(SETTINGS.appName)}</p>${SETTINGS.subtitle ? `<p class="pm-by">Presented by ${esc(SETTINGS.subtitle)}</p>` : ''}</div><div class="pm-tabs" role="tablist">${tabs.map(t => `<button type="button" role="tab" data-pmview="${t}">${LABEL[t]}</button>`).join('')}</div><div class="pm-right"><div class="pm-who"><p>${esc(displayName(c))}</p>${when ? `<small>${esc(when)}</small>` : ''}</div><button type="button" class="pm-x" data-pm="close" aria-label="Leave Presentation Mode">${ic('<path d="M6 6l12 12M18 6 6 18"/>')}<span>Leave</span></button></div></header>
+   <header class="pm-top"><div class="pm-brand"><p class="pm-name">${esc(SETTINGS.appName)}</p>${SETTINGS.subtitle ? `<p class="pm-by">Presented by ${esc(SETTINGS.subtitle)}</p>` : ''}</div><div class="pm-tabs" role="tablist">${tabs.map(t => `<button type="button" role="tab" data-pmview="${t}">${LABEL[t]}</button>`).join('')}</div><div class="pm-right"><div class="pm-who"><p>${esc(displayName(c))}</p>${when ? `<small>${esc(when)}</small>` : ''}${b.place ? `<small class="pm-city">${esc(b.place)}</small>` : ''}</div><button type="button" class="pm-x" data-pm="close" aria-label="Leave Presentation Mode">${ic('<path d="M6 6l12 12M18 6 6 18"/>')}<span>Leave</span></button></div></header>
    <div class="pm-side"><div class="pm-groups" role="group" aria-label="What to list"></div><nav class="pm-list" aria-label="Details to explore"></nav></div><div class="pm-free"></div><section class="pm-read" aria-live="polite"></section>
    <footer class="pm-bar"><p class="pm-hint"></p><div><button type="button" data-pm="prev" aria-label="Previous">${ic('<path d="M15 5l-7 7 7 7"/>')}</button><button type="button" data-pm="next" aria-label="Next">${ic('<path d="M9 5l7 7-7 7"/>')}</button><button type="button" data-pm="pause" aria-pressed="false">${ic('')}<span></span></button><button type="button" data-pm="flat" aria-pressed="false">${ic('<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="3"/>')}<span>Face on</span></button><button type="button" data-pm="mute" ${Sound.off ? 'hidden' : ''}>${ic('')}<span></span></button><button type="button" data-pm="full" aria-label="Full screen" ${document.fullscreenEnabled ? '' : 'hidden'}>${ic('<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>')}<span>Full screen</span></button></div></footer>
    <div class="pm-title"><h1>${esc(displayName(c))}</h1><p>${esc(born)}</p></div>`;
@@ -3193,6 +3233,7 @@ const CHANGELOG = [
     'The app is now called Akasha Charts, with its tagline under the name in the menu. A name you set yourself in Settings is kept.',
     'Your practice name is at the bottom of the menu, beside the owner\'s photo.',
     'Presentation Mode shows the app name and your practice at the top left, and the person\'s name at the top right.',
+    'No photo? Choose a drawn avatar under Edit profile, with your pick of complexion and hair color. You can still upload a photo or keep the initials.',
     'Settings has a size for the tagline, under Size and spacing.'
   ]},
   {v:'v2.64', date:'2026-12-23', title:'Fam & Friends', items:[
@@ -3619,7 +3660,16 @@ function deleteHTML(c){
    <div id="del-out"></div>
    <div class="fbtns"><button type="button" class="btn dangerbtn" data-delete disabled>Delete ${nm} and all their data</button><button type="button" class="btn ghost" data-cancel>Cancel</button></div></section>`;
 }
-const photoRow = x => `<div class="photo-row">${avatarHTML(x,'av xl')}<label class="btn ghost sm">${icon('plus')}${x.photo?'Change photo':'Upload photo'}<input type="file" name="photo" accept="image/*" hidden></label>${x.photo?'<button type="button" class="linkbtn" data-rmphoto>Remove photo</button>':''}<small class="mute">Saved privately in your storage.</small></div>`;
+const photoRow = (x, open) => `<div class="photo-row">${avatarHTML(x,'av xl')}<label class="btn ghost sm">${icon('plus')}${x.photo && !avParts(x.photo)?'Change photo':'Upload photo'}<input type="file" name="photo" accept="image/*" hidden></label>${avatarPicker(x, open)}${x.photo?`<button type="button" class="linkbtn" data-rmphoto>Use initials</button>`:''}<small class="mute">Saved privately in your storage.</small></div>`;
+// Saves a new photo or avatar (or none, for initials) and redraws it wherever it shows
+function setPhoto(photo){
+  const x = subj(); if (photo) x.photo = photo; else delete x.photo;
+  saveSubj(x); if (isOwner(x)) rail(route()); redrawPhoto(x);
+}
+function redrawPhoto(x){
+  document.querySelectorAll('.c-id .av').forEach(el => el.outerHTML = avatarHTML(x, 'av xl'));
+  const row = document.querySelector('.photo-row'); if (row) row.outerHTML = photoRow(x, !!row.querySelector('.av-pick[open]'));
+}
 function profileForm(c){
   const b = c.birth||{}, f = (n,l,v,extra='') => `<label>${l}<input name="${n}" value="${esc(v||'')}" ${extra}></label>`;
   return `<form class="form" data-form="profile">
@@ -4022,7 +4072,12 @@ document.addEventListener('click', e => {
   const t = e.target.closest('[data-tab]'); if (t){ V.tab = t.dataset.tab; V.edit = null; render(); document.querySelector(`[data-tab="${V.tab}"]`)?.focus(); return; }
   const ed = e.target.closest('[data-edit]'); if (ed){ V.edit = ed.dataset.edit; render(); document.querySelector('.form input:not([type=file]),.form select')?.focus(); return; }
   if (e.target.closest('[data-cancel]')){ const r = route(), c = subj(); if (r.v==='family' && c && c.isNew && !c.name){ const o = byId(r.id); o.family = o.family.filter(x => x !== c); V.tab = 'Family'; V.edit = null; location.hash = 'client-'+o.id; return; } if (c && c.isNew && !c.name){ CLIENTS.splice(CLIENTS.indexOf(c),1); } V.edit = null; render(); return; }
-  if (e.target.closest('[data-rmphoto]')){ const x = subj(); delete x.photo; saveSubj(x); if (isOwner(x)) rail(route()); document.querySelectorAll('.photo-row .av, .c-id .av').forEach(el => el.outerHTML = avatarHTML(x, 'av xl')); e.target.closest('[data-rmphoto]').remove(); return; }
+  if (e.target.closest('[data-rmphoto]')){ setPhoto(''); document.querySelector('.av-pick summary')?.focus(); return; }
+  const av = e.target.closest('[data-av],[data-av-skin],[data-av-hair]');
+  if (av){ const d = av.dataset, x = subj(), cur = avParts(x.photo), key = d.av ? `[data-av^="${d.av.split('.')[0]}."]` : d.avSkin ? `[data-av-skin="${d.avSkin}"]` : `[data-av-hair="${d.avHair}"]`;
+    if (d.avSkin) avPick.skin = +d.avSkin; if (d.avHair) avPick.hair = +d.avHair;
+    if (d.av) setPhoto(d.av); else if (cur) setPhoto(`avatar:${cur.style}.${avPick.skin}.${avPick.hair}`); else redrawPhoto(x);
+    document.querySelector('.photo-row '+key)?.focus(); return; }
   const b = e.target.closest('[data-body]') || e.target.closest('tr[data-b]'); if (b && !e.target.closest('.tip:not(.quiet)')){ V.body = b.dataset.body||b.dataset.b; render(); return; }
 });
 document.addEventListener('submit', e => { const f = e.target.closest('[data-form]'); if (!f) return; e.preventDefault(); const c = subj(); saveForm(f, c); V.edit = null; render(); });
@@ -4038,7 +4093,7 @@ document.addEventListener('change', e => {
   if (e.target.matches('[data-delok]')){ const all = [...document.querySelectorAll('[data-delok]')].every(x => x.checked); document.querySelector('[data-delete]').disabled = !all; return; }
   if (e.target.id==='sqc'){ V.sqc = e.target.value; const tmp = document.createElement('div'); tmp.innerHTML = sessions(); $('slist').replaceWith(tmp.querySelector('#slist')); $('sq').placeholder = V.sqc ? 'Search this client\u2019s summaries and notes' : 'Search clients, summaries and notes'; return; }
   if (e.target.id==='sqtx'){ V.sqTx = e.target.checked; const tmp = document.createElement('div'); tmp.innerHTML = sessions(); $('slist').replaceWith(tmp.querySelector('#slist')); return; }
-  if (e.target.name==='photo' && e.target.files[0]){ const file = e.target.files[0]; e.target.value = ''; cropPhoto(file, data => { const x = subj(); x.photo = data; saveSubj(x); if (isOwner(x)) rail(route()); document.querySelectorAll('.photo-row .av, .c-id .av').forEach(el => el.outerHTML = avatarHTML(x,'av xl')); }); }
+  if (e.target.name==='photo' && e.target.files[0]){ const file = e.target.files[0]; e.target.value = ''; cropPhoto(file, setPhoto); }
 });
 document.addEventListener('input', e => {
   if (e.target.matches('form input[name=bplace], form input[name=place]')) citySuggest(e.target);
