@@ -530,7 +530,8 @@ a.clink{color:var(--ink);text-decoration:underline;text-decoration-color:var(--l
  .pm-groups{justify-content:center;flex-wrap:nowrap;padding:0 8px}.pm-list{flex-direction:row;overflow:auto hidden;margin:0;padding:4px 12px;gap:4px;mask-image:none}.pm .pm-list button{padding:4px 12px 4px 4px}.pm-list span{white-space:nowrap}
  .pm-read{align-self:end;padding:8px 20px;height:min(33dvh,300px);max-height:none;mask-image:linear-gradient(#000 calc(100% - 28px),transparent)}.pm-read p{margin-top:8px}.pm-read h2{font-size:30px}.pm-three .pm-link{min-height:48px}.pm-three{margin-top:8px!important}
  .pm-bar{padding:0 8px 8px 16px;justify-content:center}.pm-hint{display:none}}
-@media(max-width:480px){.pm .pm-x span{display:none}.pm .pm-x{padding:0}.pm .pm-bar :is([data-pm=mute],[data-pm=full]) span{display:none}.pm .pm-bar button{padding:0 9px;font-size:14px;gap:5px}}
+@media(max-width:480px){.pm .pm-x span{display:none}.pm .pm-x{padding:0}.pm .pm-bar :is([data-pm=mute],[data-pm=full],[data-pm=pdf]:not(.say)) span{display:none}.pm .say span{position:absolute;right:10px;bottom:62px;padding:6px 14px;border-radius:99px;background:#2c171c}.pm .pm-bar button{padding:0 9px;font-size:14px;gap:5px}}
+@media(max-width:350px){.pm .pm-bar button{min-width:40px;padding:0 6px}}
 @media(max-height:560px) and (min-width:941px){.pm-top{padding-block:10px 6px}.pm-side{padding-top:10px}.pm-bar{padding-bottom:6px}}
 @media(prefers-reduced-motion:reduce){.pm .pm-name{animation:none}.pm *{animation-duration:.01s!important;animation-delay:0s!important;transition:none!important}}
 
@@ -1682,7 +1683,7 @@ function practiceHTML(o){
   const name = SETTINGS.subtitle || SETTINGS.owner;
   return `<a class="acct" href="${o ? '#client-'+o.id : '#settings'}" title="${esc(name)}">${avatarHTML(o || {name:SETTINGS.owner || name}, 'av')}<span class="acct-t"><b data-brand="subtitle">${esc(name)}</b><small>${APP_VERSION}</small></span></a>`;
 }
-const APP_VERSION = 'v2.66';
+const APP_VERSION = 'v2.67';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; });
@@ -2818,6 +2819,7 @@ function buildFigure(n){
    vC=mix(vec3(.95,.42,.36),vec3(1.,.8,.62),f)+sweep*vec3(.5,.35,.25);vA=(.07+f*1.5+sweep*.4)*g*(.7+.3*sin(t+ph*50.));gl_PointSize=max(1.,(.85+ph*.95)*px*18./-m.z);gl_Position=projectionMatrix*m;}`});
   const o = new T.Points(geo, m); o.frustumCulled = false; return o;
 }
+const factsOf = h => [['type','Type',h.type],['strategy','Strategy',h.strategy],['authority','Authority',h.authority],['profile','Profile',h.profile],['definition','Definition',h.definition],['cross','Life theme',h.cross]].filter(x => x[2]).map(([k,l,v]) => ({id:'f:'+k, name:l, sub:String(v).replace(/\s*\(.*\)/,''), v}));
 function buildHD(c){
   const h = c.hd || {}, G = new T.Group(), W = new T.Group(); G.add(W); const items = [], anim = [], mats = [], mine = new Set((h.gates||[]).map(g => +(String(g).match(/\d+/)||[])[0])), def = new Set(h.defined||[]), chs = new Set((h.channels||[]).map(channelKey));
   chs.forEach(k => k && k.split('-').forEach(g => mine.add(+g)));
@@ -2844,7 +2846,7 @@ function buildHD(c){
     const cen = x.n ? centerOfGate(x.n) : 'G', end = hx(...centreOf(cen), .1), tm = flowMat(hue, {k:.12, sp:.18}), geo = new T.TubeGeometry(new T.LineCurve3(v3(0,0,0), v3(0,0,1)), 40, .016, 5), th = new T.Mesh(geo, tm); th.frustumCulled = false; W.add(th); mats.push(tm); anim.push(g => { tm.uniforms.g.value = clamp(g*2 - 1); it.k = ease(g*2 - .9 - i/all.length*.5); });
     const base = geo.attributes.position.array.slice(), it = {id:'g:'+i, grp:'Gifts', name:x.name, sub:x.imp ? 'Most important gift' : x.n ? `Gift ${x.n}` : 'Gift', gift:x, r:36, pts:() => [H], obj:W, H, gm:mat, gl2:gl, lab, th:tm, geo, base, end, cen, a:Math.PI/2 - i/all.length*TAU}; return it; });
   items.push(...gifts); let gs = 0;
-  const facts = [['type','Type',h.type],['strategy','Strategy',h.strategy],['authority','Authority',h.authority],['profile','Profile',h.profile],['definition','Definition',h.definition],['cross','Life theme',h.cross]].filter(x => x[2]).map(([k,l,v]) => ({id:'f:'+k, name:l, sub:String(v).replace(/\s*\(.*\)/,''), v}));
+  const facts = factsOf(h);
   const authC = {Emotional:'Solar Plexus', Sacral:'Sacral', Splenic:'Spleen', Ego:'Heart', 'Self-projected':'G', Mental:'Ajna'}[h.authority];
   items.push(...facts); const cl = items.filter(i => i.id[0]==='c'), nl = items.filter(i => i.id[0]==='n'); const list = [...facts, ...gifts, ...cl.filter(i => i.on), ...cl.filter(i => !i.on), ...nl]; facts.forEach(i => i.grp = 'Design'); [...cl].forEach(i => i.grp = 'Centers'); nl.forEach(i => i.grp = 'Channels'); cl.forEach(i => i.sub = i.on ? 'Defined' : 'Open'); nl.forEach(i => { i.sub = i.name; i.name = CHANNEL[i.id.slice(2)][0]; });
   return { key:'hd', G, W, items:list, list, anim, mats, fit:6.5, tilt:0, tint:[1.1,.9,.8], base:v3(0,.15,0),
@@ -2907,14 +2909,17 @@ function readChart(it){
     ${x && x.bodies.length ? `<h3>${x.bodies.length > 1 ? 'Who lives here' : 'Living here'}</h3><ul class="pm-asp">${x.bodies.map(row).join('')}</ul>` : x && x.ruler ? `${P(`No planets live here, so this part of life tends to run quietly. Its ruler is ${x.ruler.body}, over in your ${ORD(x.ruler.house)} house, and that is where the story continues.`)}<ul class="pm-asp"><li>${linkTo('b:'+x.ruler.body, `<i class="sym">${BODY_GLYPH[x.ruler.body]}${VS}</i><span><b>Go to ${x.ruler.body}</b><small>${x.ruler.sign}, ${ORD(x.ruler.house)} house</small></span>`)}</li></ul>` : ''}`;
 }
 const giftLink = i => `<li>${linkTo(i.id, `<i class="dot on gift"></i><span><b>${esc(i.name)}</b>${i.gift.imp ? '<small>Most important</small>' : ''}</span>`)}</li>`;
+const giftItems = h => (h.gifts||[]).map(giftInfo).filter(x => x.name).map((x, i) => ({id:'g:'+i, name:x.name, gift:x, cen:x.n ? centerOfGate(x.n) : 'G'}));
+// saved values and the wording can differ in capitals, such as Self-Projected
+const wordFor = (t, k) => t[k] || t[Object.keys(t).find(x => x.toLowerCase()===String(k||'').toLowerCase())];
 function readHD(it){
-  const h = c.hd||{}; if (!it) it = S.view.items[0]; if (!it) return '<h2>No Human Design yet</h2>'; const k = it.id[0], n = it.id.slice(2), gl = S.view.items.filter(i => i.grp==='Gifts');
+  const h = c.hd||{}; if (!it) it = S.view.items[0]; if (!it) return '<h2>No Human Design yet</h2>'; const k = it.id[0], n = it.id.slice(2), gl = giftItems(h);
   if (k==='c'){ const t = PM.center[n], g = gl.filter(x => x.gift.n && x.cen===n); return `<h2>${it.name}</h2>${P(it.on ? 'Defined in you' : 'Open in you', 'where')}${P(t[it.on?1:2], 'lead')}${P(t[0]+'.')}${g.length ? `<h3>Your gifts here</h3><ul class="pm-asp">${g.map(giftLink).join('')}</ul>` : ''}`; }
-  if (k==='g'){ const x = it.gift; return `<h2>${esc(x.name)}</h2>${P(`${x.imp ? 'Your most important gift' : 'One of your gifts'}${x.n ? `, number ${x.n}` : ''}`, 'where')}${P(PM.gift[x.n] || 'One of the gifts you were born with.', 'lead')}${x.n ? P(`It lives in your ${it.cen==='G' ? 'G center' : it.cen+' center'}, the place of ${PM.center[it.cen][0].toLowerCase()}.`) : ''}${gl.length > 1 ? `<h3>Your other gifts</h3><ul class="pm-asp">${gl.filter(q => q!==it).slice(0,6).map(giftLink).join('')}</ul>` : ''}`; }
+  if (k==='g'){ const x = it.gift; return `<h2>${esc(x.name)}</h2>${P(`${x.imp ? 'Your most important gift' : 'One of your gifts'}${x.n ? `, number ${x.n}` : ''}`, 'where')}${P(PM.gift[x.n] || 'One of the gifts you were born with.', 'lead')}${x.n ? P(`It lives in your ${it.cen==='G' ? 'G center' : it.cen+' center'}, the place of ${PM.center[it.cen][0].toLowerCase()}.`) : ''}${gl.length > 1 ? `<h3>Your other gifts</h3><ul class="pm-asp">${gl.filter(q => q.id!==it.id).slice(0,6).map(giftLink).join('')}</ul>` : ''}`; }
   if (k==='n'){ const [a,b] = n.split('-'); return `<h2>${esc(CHANNEL[n][0].replace(/^The /,'The '))}</h2>${P(`Channel ${n}`, 'where')}${P(PM.channel[n], 'lead')}${P(`It joins your ${centerOfGate(a)} and ${centerOfGate(b)} centers.`)}`; }
   const v = it.v; if (n==='profile'){ const l = String(v).match(/\d/g)||[]; return `<h2>${esc(v)} profile</h2>${P('How you move through life', 'where')}${P(`You are ${PM.line[l[0]]}.`, 'lead')}${P(`Underneath, you are ${PM.line[l[1]]}.`)}`; }
   if (n==='cross') { return `<h2>${esc(String(v).replace(/\s*\(.*\)/,''))}</h2>${P('Your life theme', 'where')}${P(/^Left/.test(v) ? 'Your purpose unfolds through the people you meet and change.' : /^Right/.test(v) ? 'Your purpose unfolds through your own path, one experience at a time.' : 'You walk a steady, particular path that is yours alone.', 'lead')}`; }
-  const d = n==='type' ? [v, 'Your energy type', PM.type[v]] : n==='strategy' ? [v, 'How life works best for you', PM.strategy[h.type]] : n==='authority' ? [v+' authority', 'How you make good decisions', PM.authority[v]] : [v+(/split|single/i.test(v)?' definition':''), 'How your energy connects', PM.definition[v]];
+  const d = n==='type' ? [v, 'Your energy type', PM.type[v]] : n==='strategy' ? [v, 'How life works best for you', PM.strategy[h.type]] : n==='authority' ? [v+' authority', 'How you make good decisions', wordFor(PM.authority, v)] : [v+(/split|single/i.test(v)?' definition':''), 'How your energy connects', wordFor(PM.definition, v)];
   return `<h2>${esc(d[0])}</h2>${P(d[1], 'where')}${P(d[2]||'', 'lead')}${n==='type' && h.signature ? `<dl class="pm-pair"><div><dt>When you are on track</dt><dd>${esc(h.signature)}</dd></div><div><dt>When you are off track</dt><dd>${esc(h.notSelf||'')}</dd></div></dl>` : ''}`;
 }
 function readNum(it){
@@ -2922,6 +2927,20 @@ function readNum(it){
   if (/lifePath|birthDay|personalYear/.test(k) && date){ const [y,m,d] = date.split('-').map(Number), use = k==='lifePath' ? [m,d,y] : k==='birthDay' ? [d] : [m,d,TODAY.getFullYear()]; tiles = `<h3>From</h3><div class="pm-let">${[...(k==='birthDay' ? fmtDate(date,{day:'numeric'}) : `${use[0]}.${use[1]}.${use[2]}`)].map(x => x==='.' ? '<em></em>' : `<span class="on"><b>${x}</b></span>`).join('')}</div>`; }
   else if (nm){ const on = ch => LETTER(ch) && (/expression/.test(k) || (/soul/.test(k) ? isVowel(ch) : !isVowel(ch))); tiles = `<h3>From</h3>${nm.split(' ').map(w => `<div class="pm-let">${[...w].map(ch => `<span class="${on(ch)?'on':''}"><b>${esc(ch)}</b><small>${LETTER(ch)||''}</small></span>`).join('')}</div>`).join('')}`; }
   return `<h2>${v}, ${t[0].replace(/^The /,'the ')}</h2>${P(NUM_LABEL[k][0], 'where')}${P(t[1], 'lead')}${P(PM.numKey[k])}${tiles}`;
+}
+// Everything the panels say about one person, as HTML by section. The PDF report is made from this.
+function words(who){
+  const keep = c; c = who; try {
+    const tabs = tabsOf(c), h = c.hd||{}, N = numerology(c), on = k => tabs.includes(k), timed = hasTime(c), def = new Set(h.defined||[]), ph = moonPhase(c).phase, w = (id, x = {}) => ({...x, html:readHD({id, ...x})});
+    const chs = [...new Set((h.channels||[]).map(channelKey))].filter(k => CHANNEL[k]);
+    return { tabs,
+      placements:on('chart') ? chartBodies(c).filter(p => SIGNS.includes(p[1]) && (LOOK[p[0]] || (timed && hasDeg(p) && ['ASC','MC'].includes(p[0])))).map(p => ({id:p[0], p, html:readChart({id:'b:'+p[0], p})})) : [],
+      phase:on('chart') && PM.phase[ph] ? {v:ph, html:readChart({id:'p:phase', v:ph})} : null,
+      houses:on('chart') && timed ? PM.house.map((_, i) => ({n:i+1, html:readChart({id:'h:'+(i+1)})})) : [], signs:on('chart') ? SIGNS.map(s => ({s, html:readChart({id:'s:'+s})})) : [],
+      facts:on('hd') ? factsOf(h).map(f => ({...f, html:readHD(f)})) : [], gifts:on('hd') ? giftItems(h).map(g => ({...g, n:g.gift.n, imp:g.gift.imp, html:readHD(g)})) : [],
+      centers:on('hd') && def.size ? [...CN.filter(n => def.has(n)), ...CN.filter(n => !def.has(n))].map(n => ({n, ...w('c:'+n, {name:n==='G' ? 'G center' : n+' center', on:def.has(n)})})) : [], channels:on('hd') ? chs.map(k => w('n:'+k)) : [],
+      num:on('num') ? NORDER.filter(k => N[k] != null).map(k => ({v:N[k], key:k, label:NUM_LABEL[k][0], html:readNum({v:N[k], key:k})})) : [] };
+  } finally { c = keep; }
 }
 const READ = {chart:readChart, hd:readHD, num:readNum}, BUILD = {chart:buildChart, hd:buildHD, num:buildNum}, LABEL = {chart:'Chart', hd:'Human Design', num:'Numerology'};
 const HINT = {chart:'Move over a planet, house or sign. Click to bring it closer. Drag to turn the sky.', hd:'Move over a gift, a center or a glowing channel. Click to stay on it. Drag to turn.', num:'Move over a number to change the pattern. Drag to turn.'};
@@ -3004,21 +3023,27 @@ function setSound(v){ Sound.on = v; const b = el.querySelector('[data-pm=mute]')
 const ic = d => `<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
 const full = () => document.fullscreenElement ? document.exitFullscreen() : (el.requestFullscreen ? el.requestFullscreen() : Promise.reject());
 
+const tabsOf = c => { const m = SETTINGS.modules; return [m.astrology && c.placements.some(p => SIGNS.includes(p[1])) && 'chart', m.humanDesign && c.hd && (c.hd.type || (c.hd.gifts||[]).length) && 'hd', m.numerology && Object.values(numerology(c)).some(v => v != null) && 'num'].filter(Boolean); };
 function shell(){
-  const m = SETTINGS.modules, tabs = [m.astrology && c.placements.some(p => SIGNS.includes(p[1])) && 'chart', m.humanDesign && c.hd && (c.hd.type || (c.hd.gifts||[]).length) && 'hd', m.numerology && Object.values(numerology(c)).some(v => v != null) && 'num'].filter(Boolean), b = c.birth||{};
+  const tabs = tabsOf(c), b = c.birth||{};
   const d = document.createElement('div'); d.className = 'pm'; d.setAttribute('role','dialog'); d.setAttribute('aria-modal','true'); d.setAttribute('aria-label', `Presentation Mode for ${displayName(c)}`);
   const when = [b.date && fmtDate(b.date,{month:'long',day:'numeric',year:'numeric'}), b.time && fmtTime(b.time)].filter(Boolean).join(', '), born = [when, b.place].filter(Boolean).join(', ');
   d.innerHTML = `<canvas class="pm-cv" aria-hidden="true"></canvas><div class="pm-shade"></div><div class="pm-tag" hidden></div>
    <header class="pm-top"><div class="pm-brand"><p class="pm-name">${esc(SETTINGS.appName)}</p>${SETTINGS.subtitle ? `<p class="pm-by">Presented by ${esc(SETTINGS.subtitle)}</p>` : ''}</div><div class="pm-tabs" role="tablist">${tabs.map(t => `<button type="button" role="tab" data-pmview="${t}">${LABEL[t]}</button>`).join('')}</div><div class="pm-right"><div class="pm-who"><p>${esc(displayName(c))}</p>${when ? `<small>${esc(when)}</small>` : ''}${b.place ? `<small class="pm-city">${esc(b.place)}</small>` : ''}</div><button type="button" class="pm-x" data-pm="close" aria-label="Leave Presentation Mode">${ic('<path d="M6 6l12 12M18 6 6 18"/>')}<span>Leave</span></button></div></header>
    <div class="pm-side"><div class="pm-groups" role="group" aria-label="What to list"></div><nav class="pm-list" aria-label="Details to explore"></nav></div><div class="pm-free"></div><section class="pm-read" aria-live="polite"></section>
-   <footer class="pm-bar"><p class="pm-hint"></p><div><button type="button" data-pm="prev" aria-label="Previous">${ic('<path d="M15 5l-7 7 7 7"/>')}</button><button type="button" data-pm="next" aria-label="Next">${ic('<path d="M9 5l7 7-7 7"/>')}</button><button type="button" data-pm="pause" aria-pressed="false">${ic('')}<span></span></button><button type="button" data-pm="flat" aria-pressed="false">${ic('<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="3"/>')}<span>Face on</span></button><button type="button" data-pm="mute" ${Sound.off ? 'hidden' : ''}>${ic('')}<span></span></button><button type="button" data-pm="full" aria-label="Full screen" ${document.fullscreenEnabled ? '' : 'hidden'}>${ic('<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>')}<span>Full screen</span></button></div></footer>
+   <footer class="pm-bar"><p class="pm-hint"></p><div><button type="button" data-pm="prev" aria-label="Previous">${ic('<path d="M15 5l-7 7 7 7"/>')}</button><button type="button" data-pm="next" aria-label="Next">${ic('<path d="M9 5l7 7-7 7"/>')}</button><button type="button" data-pm="pause" aria-pressed="false">${ic('')}<span></span></button><button type="button" data-pm="flat" aria-pressed="false">${ic('<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="3"/>')}<span>Face on</span></button><button type="button" data-pm="mute" ${Sound.off ? 'hidden' : ''}>${ic('')}<span></span></button><button type="button" data-pm="full" aria-label="Full screen" ${document.fullscreenEnabled ? '' : 'hidden'}>${ic('<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>')}<span>Full screen</span></button><button type="button" data-pm="pdf" aria-label="Download a PDF report" ${tabs.length ? '' : 'hidden'}>${ic('<path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 19.5h14"/>')}<span>PDF report</span></button></div></footer>
    <div class="pm-title"><h1>${esc(displayName(c))}</h1><p>${esc(born)}</p></div>`;
   return [d, tabs];
+}
+// Makes the PDF and says how it went on the button itself
+async function pdf(){
+  const b = el.querySelector('[data-pm=pdf]'), t = b.querySelector('span'), say = (x, k) => { t.textContent = x; b.classList.toggle('say', !!k); }; if (b.ariaBusy==='true') return; b.ariaBusy = 'true'; say('Making the PDF', 1); await new Promise(r => setTimeout(r, 60));
+  try { await Report.download(c); say('PDF ready', 1); } catch (e){ console.error(e); say(e.message==='offline' ? 'Needs internet, try again' : 'The PDF didn\u2019t work', 1); } b.ariaBusy = 'false'; setTimeout(() => b.ariaBusy==='false' && say('PDF report'), 4000);
 }
 function bind(){
   const cv = el.querySelector('.pm-cv'); let down = null;
   el.addEventListener('click', e => { e.stopPropagation(); const b = e.target.closest('button'); if (!b) return; Sound.click(); if (b.dataset.pmview) return show(b.dataset.pmview); if (b.dataset.grp){ group(b.dataset.grp); el.querySelector(`[data-grp="${b.dataset.grp}"]`)?.focus(); return; } if (b.dataset.go){ const it = find(b.dataset.go); return lock(it===S.lock && b.closest('.pm-list') ? null : it); }
-    ({close, prev:() => step(-1), next:() => step(1), pause:() => setPause(!S.paused), flat:() => setFlat(!S.flatOn), mute:() => setSound(!Sound.on), full:() => full()?.catch?.(() => { el.querySelector('.pm-hint').textContent = 'Your browser blocked full screen here. The window view still works.'; })})[b.dataset.pm]?.(); });
+    ({close, prev:() => step(-1), next:() => step(1), pause:() => setPause(!S.paused), flat:() => setFlat(!S.flatOn), mute:() => setSound(!Sound.on), pdf, full:() => full()?.catch?.(() => { el.querySelector('.pm-hint').textContent = 'Your browser blocked full screen here. The window view still works.'; })})[b.dataset.pm]?.(); });
   let over = null; el.addEventListener('pointerover', e => { const b = e.target.closest('button'); if (b && b !== over && e.pointerType==='mouse') Sound.hover(); over = b; });
   el.querySelector('.pm-list').addEventListener('pointerover', e => { const b = e.target.closest('[data-go]'); if (b && e.pointerType==='mouse') hover(find(b.dataset.go)); });
   el.querySelector('.pm-list').addEventListener('pointerleave', () => hover(null));
@@ -3071,7 +3096,194 @@ function close(){
   const s = S, done = () => { if (s) drop(s); d.remove(); if (el===d) el = null; back?.focus?.({preventScroll:true}); };
   if (NOMOVE || !d.animate) done(); else { d.style.pointerEvents = 'none'; d.animate([{clipPath:`circle(${Math.hypot(innerWidth,innerHeight)}px at ${origin})`},{clipPath:`circle(0px at ${origin})`}], {duration:650, easing:'cubic-bezier(.6,0,.3,1)', fill:'forwards'}).onfinish = done; }
 }
-return {open, close, opening, get stage(){ return S; }, frame:dt => frame(dt), lock:id => lock(find(id)), hover:id => hover(id ? find(id) : null), show:k => show(k), manual:false};
+return {open, close, opening, words, aspectsOf, body:{gates:GP, centers:CSHAPE}, get stage(){ return S; }, frame:dt => frame(dt), lock:id => lock(find(id)), hover:id => hover(id ? find(id) : null), show:k => show(k), manual:false};
+})();
+
+// The chart report: one person's chart, Human Design and numbers as a PDF, made in the browser.
+// Every description comes from Present.words(), so the report always says what Presentation Mode says.
+const Report = (() => {
+const W = 612, H = 792, M = 50, GAP = 22, CW = (W - M*2 - GAP)/2, TOP = 58, END = H - 48;
+const INK = '#2c1c20', TXT = '#4a383c', SOFT = '#75605f', ROSE = '#a04f61', LINE = '#ead9d9', NIGHT = '#0c0708', CREAM = '#fff1ea', DIM = '#d9b9b1', GOLD = '#e9b98f', PINK = '#f0a9b6';
+const EL_NIGHT = {fire:'#ff8a6b', earth:'#cfc87c', air:'#8fc6ee', water:'#72b2dc'}, EL_DAY = {fire:'#b8452a', earth:'#77701f', air:'#2f6f9f', water:'#25708f'};
+const ASP = {Conjunction:['#a8683a','#ffe1c4'], Sextile:['#2b7f96','#9fd4e6'], Trine:['#2f6f9f','#8fc6ee'], Square:['#b8452a','#ff8f7a'], Opposition:['#b03457','#ff7f9b']};
+const CENTER_COL = {Head:'#ffd36b', Ajna:'#8fd08a', Throat:'#e2a06a', G:'#ffcf5e', Heart:'#ff6d6d', Spleen:'#d6905c', 'Solar Plexus':'#e0925a', Sacral:'#ff5a55', Root:'#d98a5b'};
+let kit = null, d, p; // d: the document, p: the person
+
+const loadKit = () => kit ||= new Promise((ok, no) => { if (window.jspdf && window.REPORT_FONTS) return ok(); const s = document.createElement('script'); s.src = 'report-kit.js'; s.onload = () => ok(); s.onerror = () => { kit = null; s.remove(); no(new Error('offline')); }; document.head.appendChild(s); });
+const hex = h => [1,3,5].map(i => parseInt(h.slice(i, i+2), 16));
+const mix = (a, b, k) => '#' + hex(a).map((v, i) => Math.round(v + (hex(b)[i]-v)*k).toString(16).padStart(2,'0')).join('');
+const stroke = (h, w) => { d.setDrawColor(h); d.setLineWidth(w); }, fill = h => d.setFillColor(h);
+const poly = (pts, how, close = true) => d.lines(pts.slice(1).map((q, i) => [q[0]-pts[i][0], q[1]-pts[i][1]]), pts[0][0], pts[0][1], [1,1], how, close);
+
+// ---------- text ----------
+const clean = s => String(s).replace(/\ufe0e/g,'').replace(/\u2032/g,"'").replace(/\s+/g,' ').trim();
+const has = (font, s) => { d.setFont(font); const m = d.getFont().metadata; return [...s].every(ch => ch === ' ' || m.characterToGlyph(ch.codePointAt(0))); };
+// Marcellus and Manrope cover Latin, Greek and Cyrillic. A name in any other script is drawn by the browser and placed as a picture.
+const pick = (font, s) => has(font, s) ? font : has('Sans7', s) ? 'Sans7' : null;
+const rasters = {}, raster = (s, size, color) => rasters[s+size+color] ||= (() => { const k = 4, cv = document.createElement('canvas'), g = cv.getContext('2d'), f = `500 ${size*k}px Manrope,system-ui,sans-serif`; g.font = f; const w = g.measureText(s).width; cv.width = Math.ceil(w + 8); cv.height = Math.ceil(size*k*1.7); g.font = f; g.fillStyle = color; g.textBaseline = 'alphabetic'; g.fillText(s, 4, size*k*1.2); return {url:cv.toDataURL('image/png'), w:cv.width/k, h:cv.height/k, up:size*1.2}; })();
+const width = (s, font, size) => { const f = pick(font, s); if (!f) return raster(s, size, '#000000').w; d.setFont(f); d.setFontSize(size); return d.getTextWidth(s); };
+function line(s, x, y, font, size, color, align = 'left'){
+  s = clean(s); if (!s) return; const f = pick(font, s), w = width(s, font, size), X = align==='center' ? x - w/2 : align==='right' ? x - w : x;
+  if (!f){ const r = raster(s, size, color); d.addImage(r.url, 'PNG', X, y - r.up, r.w, r.h); return; }
+  d.setFont(f); d.setFontSize(size); d.setTextColor(color); d.text(s, X, y);
+}
+function wrap(s, font, size, w){ const out = []; let cur = ''; for (let word of clean(s).split(' ')){ const next = cur ? cur + ' ' + word : word; if (!cur || width(next, font, size) <= w) cur = next; else { out.push(cur); cur = word; } } if (cur) out.push(cur); return out; }
+// Shrinks a long name until it fits on one line, then lets it wrap
+const fit = (s, font, size, w, min) => { while (size > min && width(clean(s), font, size) > w) size--; return [size, wrap(s, font, size, w)]; };
+// Astrology symbols, centered on a point. The Sun and the Lot of Fortune are drawn, since the symbol font lacks them.
+function glyph(g, x, y, size, color){
+  g = clean(g); const r = size*.36;
+  if (g === '\u2609' || g === '\u2297'){ stroke(color, size*.06); d.circle(x, y, r, 'S'); fill(color); if (g === '\u2609') d.circle(x, y, size*.075, 'F'); else { const k = r*.707; d.line(x-k, y-k, x+k, y+k); d.line(x-k, y+k, x+k, y-k); } return; }
+  const sym = has('Sym', g); d.setFont(sym ? 'Sym' : 'Sans7'); const s = sym ? size : size*.62; d.setFontSize(s); d.setTextColor(color); d.text(g, x - d.getTextWidth(g)/2, y + s*(sym ? .35 : .36));
+}
+function moon(phase, x, y, r, dark){
+  const i = PHASES.indexOf(phase); if (i < 0) return; const wax = i <= 4, k = [0,.25,.5,.75,1,.75,.5,.25][i], rim = [], N = 40;
+  fill(dark ? '#4b3a3e' : '#5d474d'); d.circle(x, y, r, 'F'); if (!k) return;
+  for (let j = 0; j <= N; j++){ const a = -Math.PI/2 + j/N*Math.PI; rim.push([x + (wax?1:-1)*r*Math.cos(a), y + r*Math.sin(a)]); }
+  for (let j = N; j >= 0; j--){ const a = -Math.PI/2 + j/N*Math.PI; rim.push([x + (wax?1:-1)*(1-2*k)*r*Math.cos(a), y + r*Math.sin(a)]); }
+  fill(dark ? CREAM : '#f7dccb'); poly(rim, 'F'); if (!dark){ stroke('#5d474d', .5); d.circle(x, y, r, 'S'); }
+}
+
+// ---------- the night sky behind the cover and the section openers ----------
+const skies = {};
+// quiet: boxes left without stars, so none sit behind the words
+function sky(h, cx, cy, r, quiet = []){
+  const key = [h, cx, cy, r].join(); if (!skies[key]){ const k = 2, cv = document.createElement('canvas'); cv.width = W*k; cv.height = h*k; const g = cv.getContext('2d'); g.scale(k, k); g.fillStyle = NIGHT; g.fillRect(0, 0, W, h);
+    const glow = (x, y, R, c, a) => { const q = g.createRadialGradient(x, y, 0, x, y, R); q.addColorStop(0, c + a); q.addColorStop(.5, c + '1c'); q.addColorStop(1, c + '00'); g.fillStyle = q; g.fillRect(0, 0, W, h); };
+    glow(cx, cy, r*1.7, '#7a2438', '88'); glow(W*.86, h*.1, 260, '#1d3a4d', '70'); glow(W*.08, h*.95, 300, '#5b2a1c', '70');
+    let n = 7; const rnd = () => (n = (n*16807) % 2147483647)/2147483647; for (let i = 0; i < W*h/900; i++){ const s = .25 + Math.pow(rnd(), 7)*1.3, x = rnd()*W, v = rnd()*h; if (quiet.some(q => x > q[0] && x < q[0]+q[2] && v > q[1] && v < q[1]+q[3])) continue; g.globalAlpha = .25 + rnd()*.6; g.fillStyle = ['#fff4ee','#ffd9cf','#cfe2ff','#ffe9c9'][i%4]; g.beginPath(); g.arc(x, v, s, 0, 7); g.fill(); }
+    skies[key] = cv.toDataURL('image/jpeg', .9); }
+  d.addImage(skies[key], 'JPEG', 0, 0, W, h, key, 'FAST');
+}
+
+// ---------- drawings ----------
+function wheel(cx, cy, R, stars){
+  const timed = hasTime(p), asc = timed ? lon(place(p,'ASC')) : 0, nums = [], at = (L, r) => { const a = Math.PI + (L - asc)*Math.PI/180; return [cx + r*R*Math.cos(a), cy - r*R*Math.sin(a)]; }, seg = (L, a, b) => d.line(...at(L, a), ...at(L, b));
+  const R1 = .824, RP = .6, RA = .47, arc = (a, b, r) => Array.from({length:16}, (_, i) => at(a + (b-a)*i/15, r));
+  SIGNS.forEach((s, i) => { const c = EL_NIGHT[ELEMENT[s]]; fill(mix(NIGHT, c, .2)); poly([...arc(i*30, i*30+30, 1), ...arc(i*30+30, i*30, R1)], 'F'); });
+  SIGNS.forEach((s, i) => { const c = EL_NIGHT[ELEMENT[s]]; stroke(mix(NIGHT, c, .6), .6); seg(i*30, R1, 1); glyph(SIGN_GLYPH[s], ...at(i*30+15, .912), R*.115, c);
+    if (stars){ const a = Math.PI + (i*30+15 - asc)*Math.PI/180, o = at(i*30+15, 1.33), k = R*.2, q = v => [o[0] + k*(-v[0]*Math.sin(a) + v[1]*Math.cos(a)), o[1] - k*(v[0]*Math.cos(a) + v[1]*Math.sin(a))]; stroke(mix(NIGHT, c, .42), .45); PM_CONST[i].forEach(l => l.forEach((v, j) => j && d.line(...q(l[j-1]), ...q(v)))); fill(mix(c, '#ffffff', .6)); PM_CONST[i].forEach(l => l.forEach((v, j) => d.circle(...q(v), .75 + ((i*7+j*5)%4)*.22, 'F'))); } });
+  stroke(mix(NIGHT, GOLD, .6), .4); for (let i = 0; i < 360; i += 2) seg(i, 1.012, i%30===0 ? 1.06 : i%10===0 ? 1.042 : 1.026);
+  stroke(GOLD, 1.1); d.circle(cx, cy, R, 'S'); stroke(GOLD, .8); d.circle(cx, cy, R*R1, 'S');
+  if (timed){ const cu = cuspLons(p) || Array.from({length:12}, (_, h) => asc + h*30); cu.forEach((L, h) => { const next = (cu[(h+1)%12] - L + 360) % 360; if (h%3===0) stroke(mix(NIGHT, GOLD, .8), .9); else stroke(mix(NIGHT, PINK, .36), .5); seg(L, h%3 ? .19 : 0, R1); nums.push([h+1, at(L + next/2, .755)]); }); }
+  // planets sit a little apart when they crowd together
+  const ps = chartBodies(p).filter(b => SIGNS.includes(b[1]) && !['ASC','MC'].includes(b[0])).map(b => ({b, L:lon(b)})).sort((a, b) => a.L - b.L), pos = ps.map(x => x.L), G = Math.min(13, 330/ps.length);
+  for (let k = 0; k < 30; k++) for (let i = 0; i < pos.length && pos.length > 1; i++){ const j = (i+1)%pos.length, e = (pos[j]-pos[i]+360)%360; if (e < G || (e > 180 && pos.length > 2)){ const x = (e > 180 ? G - e + 360 : G - e)/2; pos[i] -= x; pos[j] += x; } }
+  const spot = Object.fromEntries(ps.map((x, i) => [x.b[0], pos[i]]));
+  Present.aspectsOf(p).forEach(a => { if (spot[a.a] == null || spot[a.b] == null) return; stroke(mix(NIGHT, ASP[a.n][1], .5), .5); d.line(...at(spot[a.a], RA), ...at(spot[a.b], RA)); });
+  ps.forEach((x, i) => { const el = EL_NIGHT[ELEMENT[x.b[1]]], o = at(pos[i], RP); stroke(mix(NIGHT, el, .7), .6); d.line(...at(x.L, R1), ...at(pos[i], RP + .06)); }); nums.forEach(([n, o]) => { fill('#1a0c10'); d.circle(...o, R*.042, 'F'); line(String(n), o[0], o[1] + R*.018, 'Sans7', R*.05, mix(NIGHT, '#ffd9cc', .8), 'center'); });
+  ps.forEach((x, i) => { const o = at(pos[i], RP); fill('#1c0f13'); stroke(EL_NIGHT[ELEMENT[x.b[1]]], .8); d.circle(...o, R*.064, 'FD'); glyph(BODY_GLYPH[x.b[0]], ...o, R*.095, CREAM); });
+  if (timed) [['ASC','AC'],['MC','MC']].forEach(([k, t]) => { const b = place(p, k); if (!b || !hasDeg(b)) return; const o = at(lon(b), 1.062); fill(NIGHT); stroke(GOLD, 1); d.circle(...o, R*.062, 'FD'); line(t, o[0], o[1] + R*.018, 'Sans7', R*.052, CREAM, 'center'); });
+}
+function bodygraph(cx, top, h){
+  const k = h/156, P = q => [cx + (q[0]-50)*k*1.05, top + q[1]*k], B = Present.body, hd = p.hd || {}, def = new Set(hd.defined||[]), on = new Set((hd.channels||[]).map(channelKey));
+  const curve = g => { const [a, b] = g.split('-').map(x => P(B.gates[x])), m = [(a[0]+b[0])/2 + ({'20-34':-12, '20-57':-5, '10-34':-4}[g]||0)*k, (a[1]+b[1])/2], c1 = [a[0]+(m[0]-a[0])*2/3, a[1]+(m[1]-a[1])*2/3], c2 = [b[0]+(m[0]-b[0])*2/3, b[1]+(m[1]-b[1])*2/3]; d.lines([[c1[0]-a[0], c1[1]-a[1], c2[0]-a[0], c2[1]-a[1], b[0]-a[0], b[1]-a[1]]], ...a, [1,1], 'S'); };
+  d.setLineCap('round'); d.setLineJoin('round'); Object.keys(CHANNEL).filter(g => !on.has(g)).forEach(g => { stroke(mix(NIGHT, '#e8b9ac', .3), .7); curve(g); }); Object.keys(CHANNEL).filter(g => on.has(g)).forEach(g => { stroke(mix(NIGHT, '#ffb59a', .4), 6); curve(g); stroke('#ffc9b0', 2.6); curve(g); });
+  Object.entries(B.centers).forEach(([n, pts]) => { const o = def.has(n), c = CENTER_COL[n]; fill(o ? c : '#1c0f13'); stroke(o ? mix(c, '#ffffff', .45) : mix(NIGHT, '#e9c4ba', .6), o ? 2.4 : 1.4); poly(pts.map(P), 'FD'); }); d.setLineCap('butt'); d.setLineJoin('miter');
+}
+function numberStar(cx, cy, R, n){
+  const q = i => [cx + R*Math.cos(-Math.PI/2 + i/n*Math.PI*2), cy + R*Math.sin(-Math.PI/2 + i/n*Math.PI*2)];
+  stroke(mix(NIGHT, GOLD, .55), .8); d.circle(cx, cy, R*1.12, 'S'); if (n < 1) return; stroke(mix(NIGHT, '#ffd9a8', n > 9 ? .3 : .6), n > 9 ? .3 : .7); for (let i = 0; i < n; i++) for (let j = i+1; j < n; j++) d.line(...q(i), ...q(j)); if (n===1) d.line(cx, cy-R, cx, cy+R);
+  fill('#fff2e2'); for (let i = 0; i < n; i++) d.circle(...q(i), n > 9 ? 1.4 : 2.2, 'F');
+}
+
+// ---------- entries ----------
+// Turns one Presentation Mode panel into plain parts the page can set
+function parse(html){
+  const n = new DOMParser().parseFromString(html, 'text/html').body, t = x => clean(x ? x.textContent : ''), e = {title:t(n.querySelector('h2')), where:'', paras:[], lists:[], tiles:[], pairs:[]};
+  let head = ''; [...n.children].forEach(x => { if (x.matches('p.where')) { if (e.where) e.paras.push({t:t(x)}); else e.where = t(x); } else if (x.matches('p')) e.paras.push({t:t(x), lead:x.className==='lead'}); else if (x.matches('h3')) head = t(x);
+    else if (x.matches('ul')) e.lists.push({head, rows:[...x.children].map(li => ({g:t(li.querySelector('i')), b:t(li.querySelector('b')), s:t(li.querySelector('small'))}))}); else if (x.matches('dl')) x.querySelectorAll('div').forEach(v => t(v.querySelector('dd')) && e.pairs.push([t(v.querySelector('dt')), t(v.querySelector('dd'))]));
+    else if (x.matches('.pm-let')) e.tiles.push([...x.children].map(v => v.matches('em') ? null : {b:t(v.querySelector('b')), s:t(v.querySelector('small')), on:v.matches('.on')})); });
+  e.paras = e.paras.filter(x => x.t); return e;
+}
+// Sets one entry and returns its height. With dry on it only measures.
+function entry(e, x, y, w, dry){
+  const y0 = y, pad = e.mark ? 31 : 0, X = x + pad, w2 = w - pad, put = (s, f, z, c, lh) => wrap(s, f, z, w2).forEach(l => { y += lh; if (!dry) line(l, X, y, f, z, c); });
+  if (e.mark && !dry) e.mark(x + 11, y + 12);
+  put(e.title, 'Serif', 16.5, INK, 18); y += 1; if (e.where){ put(e.where, 'Sans7', 8.8, ROSE, 13); y += 1; }
+  e.paras.forEach(q => { y += 3; put(q.t, 'Sans5', q.lead ? 10.2 : 9.4, q.lead ? INK : TXT, q.lead ? 14.4 : 13.4); });
+  e.pairs.forEach(([a, b]) => { y += 3; put(`${a}: ${b}`, 'Sans7', 9.4, TXT, 13.4); });
+  e.tiles.forEach((row, i) => { if (!i) y += 8; let tx = X; const s = 15, h = row.some(t => t && t.s) ? 25 : 18; row.forEach(t => { if (!t){ tx += 5; return; } if (tx + s > x + w){ tx = X; y += h + 3; } if (!dry){ if (t.on){ fill('#f8e6e6'); d.roundedRect(tx, y, s, h, 3, 3, 'F'); } line(t.b, tx + s/2, y + 12.5, 'Serif', 11, t.on ? INK : '#b9a6a6', 'center'); if (t.s) line(t.s, tx + s/2, y + 21.5, 'Sans7', 6.6, t.on ? ROSE : '#c4b3b3', 'center'); } tx += s + 2; }); y += h + 3; });
+  e.lists.forEach(l => { y += 6; if (l.head) put(l.head, 'Sans7', 8.4, SOFT, 12); l.rows.forEach(r => { y += 1.5; const c = r.c || ROSE, z = 8.2, bx = r.g ? 15 : 0, bw = width(r.b, 'Sans7', z), ls = r.s ? wrap(r.s, 'Sans5', z, w2 - bx - bw - 6) : ['']; if (!dry && r.g) glyph(r.g, X + 5, y + 9, 11, c); if (!dry) line(r.b, X + bx, y + 11.6, 'Sans7', z, INK); ls.forEach(s => { y += 11.6; if (!dry && s) line(s, X + bx + bw + 6, y, 'Sans5', z, SOFT); }); }); });
+  return y - y0;
+}
+
+// ---------- pages ----------
+let y = 0;
+const newPage = () => { d.addPage(); y = TOP; };
+const mark = (title, parent = null) => d.outline.add(parent, title, {pageNumber:d.getNumberOfPages()});
+// Two columns, row by row, so the entries line up and read left to right
+function grid(list, title, bookmark, parent){
+  const rows = []; for (let i = 0; i < list.length; i += 2) rows.push({a:list[i], b:list[i+1], h:Math.max(entry(list[i], 0, 0, CW, true), list[i+1] ? entry(list[i+1], 0, 0, CW, true) : 0)});
+  const HEAD = title ? 48 : 0; if (title){ if (y + 14 + HEAD + rows[0].h > END) newPage(); else if (y > TOP) y += 14; }
+  if (bookmark) mark(bookmark, parent);
+  // the widest spacing that still needs the fewest pages, so a section doesn't spill one entry onto a page of its own
+  const pages = gap => { let n = 1, q = y + HEAD; rows.forEach((r, i) => { if (i && q + r.h > END){ n++; q = TOP; } q += r.h + gap; }); return n; }, gaps = [22, 18, 15, 12, 10], least = pages(10), gap = gaps.find(g => pages(g)===least);
+  if (title){ line(title, M, y + 22, 'Serif', 25, INK); stroke(LINE, .8); d.line(M, y + 34, W - M, y + 34); y += HEAD; }
+  rows.forEach((r, i) => { if (y + r.h > END && y > TOP) newPage(); entry(r.a, M, y, CW); if (r.b) entry(r.b, M + CW + GAP, y, CW); y += r.h + gap; });
+}
+function opener(h, cx, cy, r, quiet){ newPage(); sky(h, cx, cy, r, [quiet, [cx-r*.75, cy-r*.95, r*1.5, r*1.9]]); y = h + 26; }
+const symMark = (g, c) => (x, cy) => { fill('#fbf1f0'); d.circle(x, cy, 12, 'F'); glyph(g, x, cy, 15, c); };
+const sub = s => s[0].toUpperCase() + s.slice(1);
+
+function cover(tabs){
+  const b = p.birth || {}, cy = tabs.includes('chart') ? 372 : 330, R = 176; sky(H, W/2, cy, R, [[60,34,492,58],[40,620,532,152],[W/2-R*.8, cy-R*.8, R*1.6, R*1.6]]);
+  line(SETTINGS.appName, W/2, 62, 'Serif', 21, CREAM, 'center'); if (SETTINGS.subtitle) line('Presented by ' + SETTINGS.subtitle, W/2, 80, 'Sans5', 9.5, DIM, 'center');
+  if (tabs.includes('chart')) wheel(W/2, cy, R, true); else if (tabs.includes('hd')) bodygraph(W/2, 140, 390); else numberStar(W/2, cy, 130, Object.values(numerology(p)).find(v => v != null) || 1);
+  const [z, ls] = fit(displayName(p), 'Serif', 46, W - M*2, 28); let q = 668 - (ls.length-1)*z; ls.forEach(l => { line(l, W/2, q, 'Serif', z, CREAM, 'center'); q += z*1.08; });
+  const when = [b.date && fmtDate(b.date, {month:'long', day:'numeric', year:'numeric'}), b.time && fmtTime(b.time)].filter(Boolean).join(', '); q = 694; [when, b.place].filter(Boolean).forEach(s => wrap(s, 'Sans5', 12.5, W - M*2).forEach(l => { line(l, W/2, q, 'Sans5', 12.5, DIM, 'center'); q += 18; }));
+  line('Prepared ' + TODAY.toLocaleDateString('en-US', {month:'long', day:'numeric', year:'numeric'}), W/2, 758, 'Sans5', 9, mix(NIGHT, DIM, .8), 'center'); mark('Cover');
+}
+function chartPages(w){
+  const timed = hasTime(p), first = p.nick || displayName(p).split(' ')[0], big = w.placements.filter(x => ['Sun','Moon','ASC'].includes(x.id)), h = 246;
+  opener(h, W/2, 130, 150, [60,30,492,185]); const top = mark('Birth chart'); line(first + '\u2019s sky', W/2, 66, 'Serif', 34, CREAM, 'center'); line('The planets, exactly where they were when you arrived.', W/2, 88, 'Sans5', 11, DIM, 'center');
+  const ph = w.phase, cols = [...big.map(x => ({g:SIGN_GLYPH[x.p[1]], c:EL_NIGHT[ELEMENT[x.p[1]]], a:x.p[1] + ' ' + ({Sun:'Sun', Moon:'Moon', ASC:'rising'})[x.id], b:({Sun:'at the core', Moon:'underneath', ASC:'at the door'})[x.id]})), ...(ph ? [{ph:ph.v, a:phaseName(ph.v) + (/Moon/.test(phaseName(ph.v)) ? '' : ' Moon'), b:'the light that night'}] : [])], cw = Math.min(150, (W - M*2)/cols.length);
+  cols.forEach((o, i) => { const x = W/2 + (i - (cols.length-1)/2)*cw; if (o.ph) moon(o.ph, x, 140, 16, true); else glyph(o.g, x, 140, 38, o.c); line(o.a, x, 186, 'Serif', width(o.a, 'Serif', 15) > cw - 8 ? 12.5 : 15, CREAM, 'center'); line(o.b, x, 202, 'Sans5', 9.5, DIM, 'center'); });
+  // every placement at a glance
+  line('Your chart at a glance', M, y + 14, 'Serif', 21, INK); y += 28; const cx = [M + 13, M + 34, M + 190, M + 330, M + 420], heads = ['', 'Placement', 'Sign', timed ? 'Position' : '', timed ? 'House' : '']; heads.forEach((t, i) => t && line(t, cx[i] + (i===4 ? 42 : 0), y + 8, 'Sans7', 8.4, SOFT)); y += 15;
+  const rh = Math.min(26, (END - 6 - y)/w.placements.length); w.placements.forEach(({p:b}) => { stroke(LINE, .6); d.line(M, y, W - M, y); const m = y + rh/2, t = m + 3.6, el = EL_DAY[ELEMENT[b[1]]], hs = houseOf(p, b), ax = ['ASC','MC'].includes(b[0]); glyph(BODY_GLYPH[b[0]], cx[0], m, 15, ROSE); line(({ASC:'Rising', MC:'Midheaven'})[b[0]] || b[0], cx[1], t, 'Sans7', 10.5, INK); glyph(SIGN_GLYPH[b[1]], cx[2] + 6, m, 14, el); line(b[1], cx[2] + 20, t, 'Sans5', 10.5, INK);
+    if (timed && hasDeg(b)) line(`${b[2]}\u00b0${String(b[3]||0).padStart(2,'0')}'${b[4] ? ' retrograde' : ''}`, cx[3], t, 'Sans5', 10, TXT); if (hs && !ax) line(ORD(hs), cx[4] + 42, t, 'Sans5', 10, TXT); y += rh; }); stroke(LINE, .6); d.line(M, y, W - M, y);
+  newPage(); const list = w.placements.map(x => ({...x.e, mark:symMark(BODY_GLYPH[x.id], ROSE)})); if (ph) list.splice(w.placements.findIndex(x => x.id==='Moon') + 1, 0, {...ph.e, mark:(x, cy) => moon(ph.v, x, cy, 11)}); grid(list, 'Your placements', 'Placements', top);
+  if (w.houses.length){ newPage(); grid(w.houses.map(x => ({...x.e, mark:(a, cy) => { fill('#fbf1f0'); d.circle(a, cy, 12, 'F'); line(String(x.n), a, cy + 5, 'Serif', 14, ROSE, 'center'); }})), 'Your houses', 'Houses', top); }
+  if (w.signs.length){ if (y > H*.55) newPage(); grid(w.signs.map(x => ({...x.e, mark:symMark(SIGN_GLYPH[x.s], EL_DAY[ELEMENT[x.s]])})), 'The signs in your chart', 'Signs', top); }
+}
+function hdPages(w){
+  const h = 342; opener(h, 188, 170, 175, [328,46,284,320]); const top = mark('Human Design'); bodygraph(188, 24, 288);
+  line('Your Human Design', 338, 58, 'Serif', 24, CREAM); let q = 84; w.facts.forEach(f => { line(f.name, 338, q, 'Sans5', 9, DIM); q += 15; wrap(clean(f.sub), 'Serif', 15, W - 338 - 34).forEach(l => { line(l, 338, q, 'Serif', 15, CREAM); q += 17; }); q += 7; });
+  if (w.centers.length) line('Filled shapes are defined in you. Outlined shapes are open.', 188, h - 12, 'Sans5', 8.6, DIM, 'center');
+  if (w.facts.length) grid(w.facts.map(f => f.e), 'How your energy works');
+  if (w.gifts.length){ grid(w.gifts.map(g => ({...g.e, mark:(x, cy) => { fill(g.imp ? '#f3cf8e' : '#f6d5cb'); d.circle(x, cy, 10, 'F'); if (g.imp){ stroke('#c08a34', .9); d.circle(x, cy, 12.5, 'S'); } if (g.n) line(String(g.n), x, cy + 3.4, 'Sans7', 9.5, INK, 'center'); }})), 'Your gifts', 'Gifts', top); }
+  if (w.centers.length){ grid(w.centers.map(c => ({...c.e, mark:(x, cy) => { const pts = Present.body.centers[c.n], xs = pts.map(a => a[0]), ys = pts.map(a => a[1]), ox = (Math.min(...xs)+Math.max(...xs))/2, oy = (Math.min(...ys)+Math.max(...ys))/2, k = 19/Math.max(Math.max(...xs)-Math.min(...xs), Math.max(...ys)-Math.min(...ys)); fill(c.on ? CENTER_COL[c.n] : '#ffffff'); stroke(c.on ? mix(CENTER_COL[c.n], '#5a2a20', .35) : '#b59c98', 1); poly(pts.map(a => [x + (a[0]-ox)*k, cy + (a[1]-oy)*k]), 'FD'); }})), 'Your centers', 'Centers', top); }
+  if (w.channels.length){ grid(w.channels.map(c => ({...c.e, mark:(x, cy) => { stroke('#dc8a6f', 2.6); d.line(x, cy - 5, x, cy + 5); fill('#dc8a6f'); d.circle(x, cy - 7, 3.4, 'F'); d.circle(x, cy + 7, 3.4, 'F'); }})), 'Your channels', 'Channels', top); }
+}
+function numPages(w){
+  const h = 268, a = w.num[0]; opener(h, 170, 134, 130, [328,40,284,220]); mark('Numerology'); numberStar(170, 134, 98, a.v); const cv = document.createElement('canvas'); cv.width = cv.height = 200; const g = cv.getContext('2d'), r = g.createRadialGradient(100,100,0,100,100,100); r.addColorStop(0, '#0c0708f5'); r.addColorStop(.6, '#0c0708cc'); r.addColorStop(1, '#0c070800'); g.fillStyle = r; g.fillRect(0,0,200,200); d.addImage(cv.toDataURL('image/png'), 'PNG', 115, 79, 110, 110);
+  line(String(a.v), 170, 156, 'Serif', 64, CREAM, 'center'); line('Your numbers', 338, 70, 'Serif', 27, CREAM); const nw = 122; w.num.slice(0, 9).forEach((n, i) => { const x = 338 + (i%2)*nw, q = 108 + Math.floor(i/2)*38; line(String(n.v), x, q, 'Serif', 24, GOLD); wrap(n.label, 'Sans5', 9, nw - 46).forEach((l, j, all) => line(l, x + 34, q - 3 - (all.length-1)*5.5 + j*11, 'Sans5', 9, DIM)); });
+  grid(w.num.map(n => n.e));
+}
+const CALM = /^Go to /;
+function gather(){
+  const w = Present.words(p), P = x => { x.e = parse(x.html); return x; };
+  w.placements.forEach(x => { P(x); x.e.lists.forEach(l => l.rows.forEach(r => { r.c = (ASP[r.s.split(',')[0]]||[ROSE])[0]; })); }); if (w.phase) P(w.phase); w.houses.forEach(x => { P(x); x.e.lists = x.e.lists.filter(l => !l.rows.some(r => CALM.test(r.b))); }); w.signs = w.signs.map(P).filter(x => x.e.lists.length);
+  [w.facts, w.gifts, w.centers, w.channels, w.num].forEach(l => l.forEach(P)); w.gifts.forEach(x => { x.e.lists = []; }); w.centers.forEach(x => x.e.lists.forEach(l => l.rows.forEach(r => { r.g = ''; }))); return w;
+}
+function build(person){
+  p = person; d = new window.jspdf.jsPDF({unit:'pt', format:'letter', compress:true, putOnlyUsedFonts:true}); Object.entries(window.REPORT_FONTS).forEach(([k, v]) => { d.addFileToVFS(k + '.ttf', v); d.addFont(k + '.ttf', k, 'normal'); });
+  const w = gather(); d.setProperties({title:`${displayName(p)}, chart report`, author:SETTINGS.subtitle || SETTINGS.appName, creator:SETTINGS.appName}); d.setLanguage('en-US');
+  cover(w.tabs); if (w.tabs.includes('chart')) chartPages(w); if (w.tabs.includes('hd')) hdPages(w); if (w.tabs.includes('num')) numPages(w);
+  let foot = displayName(p); while (foot.length > 4 && width(foot, 'Sans5', 8.4) > 190) foot = foot.replace(/\u2026$/,'').slice(0, -1).trimEnd() + '\u2026';
+  const n = d.getNumberOfPages(); for (let i = 2; i <= n; i++){ d.setPage(i); line(foot, M, H - 28, 'Sans5', 8.4, SOFT); line(SETTINGS.appName, W/2, H - 28, 'Serif', 10, ROSE, 'center'); line(String(i), W - M, H - 28, 'Sans5', 8.4, SOFT, 'right'); }
+  return d;
+}
+const fileName = c => `${displayName(c)} - ${SETTINGS.appName}.pdf`.replace(/[\\/:*?"<>|]/g, '');
+// An installed iPhone or iPad app has no downloads folder to hand, so it opens the share sheet, which offers Save to Files.
+async function save(blob, name){
+  const file = new File([blob], name, {type:'application/pdf'});
+  if (navigator.standalone && navigator.canShare?.({files:[file]})){ try { return await navigator.share({files:[file]}); } catch (e){ if (e.name==='AbortError') return; } }
+  const a = document.createElement('a'), u = URL.createObjectURL(blob); a.href = u; a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 60000);
+}
+async function download(c){ await loadKit(); const blob = build(c).output('blob'); await api.save(blob, fileName(c)); }
+const api = {download, save, build, loadKit}; return api;
 })();
 
 // Home: the "At a glance" panel and the "Worth a hello" list
@@ -3305,6 +3517,10 @@ const COMING = [
   ['Action items', 'Keep a list of next steps from each session, for you and for your client.']
 ];
 const CHANGELOG = [
+  {v:'v2.67', date:'2026-12-23', title:'PDF report', items:[
+    'Presentation Mode has a PDF report button. It downloads a report to give to your client: a cover with their chart, then every placement, house, gift, center, channel and number, with what each one means.',
+    'The report uses the same words as Presentation Mode, and your practice name is on the cover. Anything you haven\'t filled in is left out.'
+  ]},
   {v:'v2.66', date:'2026-12-23', title:'Clearer descriptions', items:[
     'Every description you see on hover in Astrology, Human Design and Numerology is rewritten in full, plain sentences.',
     'A house now tells you what it is about, how they tend to handle it, and what each planet there means.',
