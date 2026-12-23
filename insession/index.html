@@ -123,10 +123,7 @@ dt{color:var(--mute)}dd{margin:0;font-weight:600}
 .brand .brand-sub{display:flex;align-items:center;gap:5px;flex-wrap:nowrap;white-space:nowrap}
 .ver{display:inline-block;flex:none;font-size:10.5px!important;font-weight:700!important;letter-spacing:.02em;padding:0 6px;border-radius:999px;background:color-mix(in oklab,var(--acc) 16%,transparent);color:var(--ink)!important;line-height:1.5}
 .gifts{margin-top:22px}.gifts h3{margin:0 0 8px}.gifts ul{margin:0;padding-left:20px;display:grid;gap:4px}
-.gate[hidden],.app[hidden],#syncnote[hidden]{display:none!important}
-.gate{position:fixed;inset:0;display:grid;place-items:center;background:var(--bg);padding:24px;z-index:50;overflow:auto}
-.gate-card{width:min(420px,100%);background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:28px;display:grid;gap:16px;box-shadow:0 10px 40px rgb(0 0 0 / .06)}
-.gate-brand{padding:0!important;pointer-events:none}
+.app[hidden],#syncnote[hidden]{display:none!important}
 .gate-form{display:grid;gap:12px}.gate-form label{display:grid;gap:6px;font-weight:600;font-size:14px}
 .gate-form input,.addmem input,.addmem select{font:inherit;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
 .gate-row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
@@ -151,7 +148,6 @@ dt{color:var(--mute)}dd{margin:0;font-weight:600}
 .cmp-wheel svg{width:100%;height:auto;max-width:420px;display:block;margin:6px auto}
 .cmp-h{margin:26px 0 10px;font-size:18px}.cmp-t tr.same td,.cmp-t tr.same th{background:color-mix(in oklab,var(--acc) 10%,transparent)}.cmp-el{max-width:520px;margin-top:18px}
 @media(max-width:900px){.cmp{grid-template-columns:1fr}}
-.railout{font-size:12.5px;margin:8px 10px 0;overflow-wrap:anywhere;text-align:left}.app.collapsed .railout{display:none}
 .nav-hr{border:0;border-top:1px solid var(--line);margin:8px 12px}
 .kind{display:inline-block;font-size:11.5px;font-weight:700;border-radius:999px;padding:2px 9px;white-space:nowrap;line-height:1.5}
 .kind-client{background:color-mix(in oklab,var(--acc) 16%,transparent);color:var(--ink)}
@@ -180,7 +176,8 @@ details.soon dl dt{font-size:16px;font-weight:700;color:var(--ink)}details.soon 
 @media(max-width:700px){details.soon summary{padding:14px 18px}details.soon dl{padding:6px 18px 22px;grid-template-columns:minmax(0,1fr);gap:16px}.pg-nums{display:none}.pg-of{display:block}}
 .nav{display:flex;flex-direction:column;gap:2px}
 .nav a{display:flex;align-items:center;gap:11px;padding:0 12px;height:42px;border-radius:10px;color:var(--ink);text-decoration:none;font-weight:650}
-.nav a:hover{background:var(--panel)}
+.nav a:hover,.nav-out:hover{background:var(--panel)}
+.nav-out{display:flex;align-items:center;gap:11px;padding:0 12px;height:42px;flex:none;border:0;border-radius:10px;background:none;color:var(--ink);font:inherit;font-weight:800;text-align:left;white-space:nowrap;cursor:pointer}.nav-out .i{stroke-width:2.2}
 .nav a[aria-current=page]{background:color-mix(in srgb,var(--acc) 16%,var(--rail));color:var(--ink)}
 .nav a[aria-current=page] .i{color:var(--acc)}
 .rail .themesw{margin-top:auto;display:flex}.rail .themesw button{flex:1}
@@ -323,7 +320,7 @@ h3{font-size:15px;margin:18px 0 6px}
  .app{grid-template-columns:minmax(0,1fr)}
  .rail{position:sticky;top:0;z-index:5;height:auto;flex-direction:column;gap:8px;padding:12px 12px 8px;border-right:0;border-bottom:1px solid var(--line)}
  .rail .themesw{display:none}.brand{padding:0 4px}
- .nav{flex-direction:row;overflow-x:auto;scrollbar-width:none}.nav a{flex:none;height:38px;padding:0 10px;gap:7px}
+ .nav{flex-direction:row;overflow-x:auto;scrollbar-width:none}.nav a,.nav-out{flex:none;height:38px;padding:0 10px;gap:7px}
  main{padding:20px 16px 48px}h1{font-size:27px}
  .table thead{display:none}.table tr{display:grid;padding:8px 0;border-bottom:1px solid var(--line)}.table td{border:0;padding:2px 4px}
  .cal{display:none}.agenda{display:flex;flex-direction:column;gap:8px}.agenda h3{margin:14px 0 2px;font-size:14px;color:var(--mute)}.key{margin-left:0;width:100%}
@@ -371,12 +368,12 @@ details{font-size:14px}details summary{cursor:pointer;color:var(--mute);font-wei
 .app{transition:grid-template-columns .2s ease}
 .app.collapsed{grid-template-columns:68px minmax(0,1fr)}
 .app.collapsed .rail{padding:20px 10px 18px;align-items:center}
-.app.collapsed .brand,.app.collapsed .nav a span,.app.collapsed .themesw{display:none}
+.app.collapsed .brand,.app.collapsed .nav :is(a,.nav-out) span,.app.collapsed .themesw{display:none}
 .app.collapsed .railtog{position:static}
-.app.collapsed .nav a{width:44px;padding:0;justify-content:center}
+.app.collapsed .nav :is(a,.nav-out){width:44px;padding:0;justify-content:center}
 .sp-tx{min-height:22vh!important}
 .sp-mid{min-height:130px}
-@media(max-width:820px){.railtog{display:none}.app.collapsed{grid-template-columns:minmax(0,1fr)}.app.collapsed .brand{display:flex}.app.collapsed .nav a span{display:inline}}
+@media(max-width:820px){.railtog{display:none}.app.collapsed{grid-template-columns:minmax(0,1fr)}.app.collapsed .brand{display:flex}.app.collapsed .nav :is(a,.nav-out) span{display:inline}}
 /* fonts and palettes */
 body{font-family:var(--font-body,Manrope),system-ui,sans-serif}
 h1,h2,.brand b,.sp-title,.tile b,.num b,.greet,.ccard h3,.iecard h2,.calhead h1{font-family:var(--font-head,Manrope);font-weight:var(--head-w,800);letter-spacing:var(--head-ls,-.02em)}
@@ -484,6 +481,17 @@ a.clink{color:var(--ink);text-decoration:underline;text-decoration-color:var(--l
 .op .pm-title{opacity:0;background:radial-gradient(closest-side,#0c0708c4,#0c070880 55%,transparent)}.op.named .pm-title{opacity:1;transition:opacity .7s;animation:none}
 .op .op-name{margin:0 auto;max-width:12em;font:400 min(var(--open-size,56px),10vw)/1.04 Marcellus,Georgia,serif;color:var(--pi);text-wrap:balance}.op .op-ver{margin-top:18px;font-size:clamp(18px,1.7vw,24px)}.op .op-note{margin-top:10px;min-height:1.6em;font-size:16px}
 .op.leaving{pointer-events:none;opacity:0;transition:opacity .8s .1s}.op.leaving .pm-title{opacity:0;transform:scale(1.14);transition:opacity .5s,transform .9s}
+.op.gated{cursor:default}.op.gated .op-note{display:none}
+.op.gated .pm-title{display:block;overflow-y:auto;pointer-events:auto;padding:24px;background:radial-gradient(closest-side,#0c0708e0,#0c0708a6 60%,transparent)}
+.op-in{min-height:100%;display:flex;flex-direction:column;justify-content:center;align-items:center}
+.op.gated .op-ver{margin-top:12px;font-size:16px}
+.op-gate{width:min(360px,100%);margin-top:28px;display:grid;gap:14px;text-align:left;font-size:16px;line-height:1.5;animation:pmin .7s cubic-bezier(.2,.8,.2,1)}
+.op-gate p{margin:0;font-size:16px;color:#ecd7d0}.op-gate p.small{font-size:14px;color:var(--pm)}.op-gate p.gate-err{color:#ffb3a6}
+.op-gate .gate-form{gap:14px}.op-gate .gate-form label{color:var(--pi)}
+.op-gate .gate-form input{height:48px;font-size:16px;padding:0 14px;border-radius:12px;border:1px solid #f3cfc466;background:#1b0f12e6;color:var(--pi)}.op-gate input::placeholder{color:var(--pm)}
+.op-gate input:-webkit-autofill{-webkit-text-fill-color:#fff3ee;box-shadow:inset 0 0 0 60px #2c171c;caret-color:#fff3ee}
+.pm .op-gate .btn{height:48px;padding:0 18px;border-radius:99px;background:var(--pa);color:#2b1418;font-weight:700;text-align:center}.pm .op-gate .btn.ghost{background:none;color:var(--pi);border:1px solid #f3cfc466}.pm .op-gate .btn:disabled{opacity:.7;cursor:default}
+.pm .op-gate .linkbtn{justify-self:center;min-height:44px;padding:0 12px;font-size:14px;color:var(--pm);text-decoration:underline;text-underline-offset:3px}.pm .op-gate .linkbtn:hover{color:var(--pi)}
 @media(max-width:940px){.pm-shade{background:linear-gradient(transparent 38%,#0c0708cc 56%,#0c0708f0)}.pm{grid-template:auto minmax(0,1fr) auto auto auto/minmax(0,1fr);grid-template-areas:"top" "free" "read" "list" "bar";font-size:16px}
  .pm-top{grid-template-columns:minmax(0,1fr) auto;padding:10px 12px 4px 16px;gap:8px}.pm-tabs{grid-row:2;grid-column:1/-1;justify-self:center;max-width:100%}.pm .pm-tabs button{padding:0 clamp(12px,3.4vw,20px)}.pm-name{font-size:21px}
  .pm-groups{justify-content:center;flex-wrap:nowrap;padding:0 8px}.pm-list{flex-direction:row;overflow:auto hidden;margin:0;padding:4px 12px;gap:4px;mask-image:none}.pm .pm-list button{padding:4px 12px 4px 4px}.pm-list span{white-space:nowrap}
@@ -619,7 +627,7 @@ a.gl-next:hover .gl-who{text-decoration:underline;text-underline-offset:3px}
 </style>
 </head>
 <body>
-<div class="pm op" id="opening" role="status" aria-label="Opening"><canvas class="pm-cv" aria-hidden="true"></canvas><div class="pm-free"></div><div class="pm-tag" hidden></div><div class="pm-title"><p class="op-name">My Healing Practice</p><p class="op-ver"></p><p class="op-note"></p></div></div>
+<div class="pm op" id="opening"><canvas class="pm-cv" aria-hidden="true"></canvas><div class="pm-free"></div><div class="pm-tag" hidden></div><div class="pm-title"><div class="op-in"><p class="op-name">My Healing Practice</p><p class="op-ver"></p><p class="op-note" role="status"></p><div class="op-gate" hidden></div></div></div></div>
 <div class="app">
  <aside class="rail" id="rail"></aside>
  <main id="main"></main>
@@ -1528,7 +1536,7 @@ function setFavicon(){
   l.href = 'data:image/svg+xml,' + encodeURIComponent(iconSVG(64));
 }
 function brandHTML(cls='brand'){ return `<a class="${cls}" href="#settings" title="Change the name in Settings"><span class="brand-title"><b data-brand="appName">${esc(SETTINGS.appName)}</b><span class="ver">${APP_VERSION}</span></span><span class="brand-sub"><span data-brand="subtitle">${esc(SETTINGS.subtitle)}</span></span></a>`; }
-const APP_VERSION = 'v2.61';
+const APP_VERSION = 'v2.62';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; });
@@ -2007,9 +2015,19 @@ const DB = {
     return this.queue;
   },
   async must(p){ const r = await p; if (r.error) throw r.error; return r.data; },
-  saved(){ this.status = ''; syncNote(''); },
+  saved(){ this.status = ''; this.warned = false; syncNote(''); },
   failed(label, e){ console.error(label, e); this.status = `Couldn\u2019t save ${label} to Supabase: ${e.message || e}`; syncNote(this.status, true); },
-  later(key, ms, fn){ clearTimeout(this.timers[key]); this.timers[key] = setTimeout(fn, ms); },
+  later(key, ms, fn){ clearTimeout(this.timers[key]?.id); const go = () => { delete this.timers[key]; fn(); }; this.timers[key] = {go, id:setTimeout(go, ms)}; },
+  // Logs out on this device: saves anything still waiting, then reloads so no client data stays on the page.
+  async logOut(){
+    if (this.leaving) return; this.leaving = true;
+    Object.values(this.timers).forEach(t => { clearTimeout(t.id); t.go(); });
+    const slow = await Promise.race([this.queue.then(() => ''), new Promise(r => setTimeout(r, 8000, 'Your last changes are still saving'))]), problem = this.status || slow;
+    if (problem && !this.warned){ this.leaving = false; this.warned = true; return syncNote(`${problem}. You\u2019re still logged in. Press Log out again to leave without saving.`, true); }
+    try { await this.sb.auth.signOut({scope:'local'}); } catch (e) { console.error('log out', e); }
+    this.toLogin();
+  },
+  toLogin(){ try { localStorage.removeItem('ins.auth'); } catch {} history.replaceState(null, '', '#home'); location.reload(); },
   // ----- rows from app objects -----
   rowsFor(c){
     const pid = personId(c), cid = clientRowId(c), b = c.birth||{}, h = c.hd||{}, N = numerology(c);
@@ -2103,11 +2121,11 @@ const DB = {
   // ----- sign-in flow -----
   async boot(render){
     this.render = render;
-    gate('<p class="mute">Connecting\u2026</p>', 'Connecting\u2026');
+    gate('', 'Connecting\u2026');
     try { await this.lib(); }
     catch { return gate(`<p>Couldn\u2019t load the sign-in library. Check your internet connection and try again.</p><div class="gate-row"><button class="btn" data-g-retry>Try again</button><button class="btn ghost" data-g-config>Connection settings</button></div>`); }
     this.sb = window.supabase.createClient(CLOUD.url, CLOUD.key, {auth:{persistSession:true, autoRefreshToken:true, storageKey:'ins.auth'}});
-    this.sb.auth.onAuthStateChange(ev => { if (ev === 'SIGNED_OUT') this.signInForm(); });
+    this.sb.auth.onAuthStateChange(ev => { if (ev === 'SIGNED_OUT' && !this.leaving){ if (this.user) this.toLogin(); else this.signInForm(); } });
     const { data } = await this.sb.auth.getSession();
     if (data && data.session) return this.afterSignIn(data.session.user);
     this.signInForm();
@@ -2118,28 +2136,26 @@ const DB = {
       <label>Email<input type="email" name="email" autocomplete="username" required></label>
       <label>Password<input type="password" name="password" autocomplete="current-password" required></label>
       ${msg?`<p class="gate-err" role="alert">${esc(msg)}</p>`:''}
-      <button class="btn" type="submit">Sign in</button>
+      <button class="btn" type="submit">Log in</button>
       <p class="small mute">Forgot your password? Your admin can reset it in Supabase under Authentication, Users.</p>
      </form><button class="linkbtn" data-g-config>Connection settings</button>`);
-    setTimeout(() => document.querySelector('.gate [name=email]')?.focus());
   },
   async afterSignIn(user){
     this.user = user;
     const aal = await this.sb.auth.mfa.getAuthenticatorAssuranceLevel();
     if (aal.data && aal.data.nextLevel === 'aal2' && aal.data.currentLevel !== 'aal2') return this.codeForm();
     const { data:role, error } = await this.sb.rpc('clidash_my_role');
-    if (error) return gate(`<p class="gate-err">Signed in, but the database answered: ${esc(error.message)}</p><p class="small">If the tables aren\u2019t set up yet, run clidash-schema.sql in the Supabase SQL editor.</p><div class="gate-row"><button class="btn" data-g-retry>Try again</button><button class="btn ghost" data-g-signout>Sign out</button></div>`);
-    if (!role) return gate(`<p>You\u2019re signed in as <b>${esc(user.email)}</b>, but that email isn\u2019t on the list of people who can use ${esc(SETTINGS.appName)}.</p><p class="small mute">Ask the admin to add it on the Admin page.</p><div class="gate-row"><button class="btn ghost" data-g-signout>Sign out</button></div>`);
+    if (error) return gate(`<p class="gate-err">Signed in, but the database answered: ${esc(error.message)}</p><p class="small">If the tables aren\u2019t set up yet, run clidash-schema.sql in the Supabase SQL editor.</p><div class="gate-row"><button class="btn" data-g-retry>Try again</button><button class="btn ghost" data-g-signout>Log out</button></div>`);
+    if (!role) return gate(`<p>You\u2019re signed in as <b>${esc(user.email)}</b>, but that email isn\u2019t on the list of people who can use ${esc(SETTINGS.appName)}.</p><p class="small mute">Ask the admin to add it on the Admin page.</p><div class="gate-row"><button class="btn ghost" data-g-signout>Log out</button></div>`);
     this.role = role;
-    gate('<p class="mute">Loading your clients\u2026</p>', 'Loading your clients\u2026');
+    gate('', 'Loading your clients\u2026');
     try { await this.load(); }
-    catch (e) { return gate(`<p class="gate-err">Couldn\u2019t load your data: ${esc(e.message||e)}</p><div class="gate-row"><button class="btn" data-g-retry>Try again</button><button class="btn ghost" data-g-signout>Sign out</button></div>`); }
+    catch (e) { return gate(`<p class="gate-err">Couldn\u2019t load your data: ${esc(e.message||e)}</p><div class="gate-row"><button class="btn" data-g-retry>Try again</button><button class="btn ghost" data-g-signout>Log out</button></div>`); }
     ungate(); applyAccent(); document.title = SETTINGS.appName; this.render();
   },
   codeForm(msg=''){
     gate(`<form class="gate-form" data-g-code><label>6-digit code from your authenticator app<input name="code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" required></label>
-      ${msg?`<p class="gate-err" role="alert">${esc(msg)}</p>`:''}<button class="btn" type="submit">Continue</button></form><button class="linkbtn" data-g-signout>Sign out</button>`);
-    setTimeout(() => document.querySelector('.gate [name=code]')?.focus());
+      ${msg?`<p class="gate-err" role="alert">${esc(msg)}</p>`:''}<button class="btn" type="submit">Continue</button></form><button class="linkbtn" data-g-signout>Log out</button>`);
   },
   async verifyCode(code){
     const f = await this.sb.auth.mfa.listFactors(), totp = f.data && f.data.totp && f.data.totp[0];
@@ -2156,15 +2172,12 @@ function syncNote(msg, bad){
   if (!el){ el = document.createElement('p'); el.id = 'syncnote'; el.setAttribute('role', 'status'); document.body.appendChild(el); }
   el.textContent = msg; el.hidden = !msg; el.classList.toggle('bad', !!bad);
 }
-// busy: a short note while the app is working; the opening screen stays up and shows it instead of the card
+// Everything before the app opens shows on the opening screen. busy: a short note while the app is working, in place of a form
 function gate(inner, busy){
-  if (busy) Present.opening.note(busy); else Present.opening.ready();
-  let g = document.getElementById('gate');
-  if (!g){ g = document.createElement('div'); g.id = 'gate'; g.className = 'gate'; document.body.appendChild(g); }
   document.querySelector('.app')?.setAttribute('hidden', '');
-  g.innerHTML = `<div class="gate-card">${brandHTML('brand gate-brand')}${inner}</div>`; g.hidden = false;
+  if (busy) Present.opening.note(busy); else Present.opening.gate(inner);
 }
-function ungate(){ const g = document.getElementById('gate'); if (g) g.hidden = true; document.querySelector('.app')?.removeAttribute('hidden'); }
+function ungate(){ document.querySelector('.app')?.removeAttribute('hidden'); }
 function connectForm(msg=''){
   return `<form class="gate-form" data-g-connect>
     <label>Project URL<input name="url" placeholder="https://abcdefgh.supabase.co" value="${esc(CLOUD?CLOUD.url:'')}" required></label>
@@ -2183,18 +2196,18 @@ function disconnect(){ try { localStorage.removeItem('ins.cloud'); localStorage.
 
 document.addEventListener('submit', async e => {
   const f = e.target;
-  if (f.matches('[data-g-signin]')){ e.preventDefault(); const b = f.querySelector('button'); b.disabled = true; b.textContent = 'Signing in\u2026';
+  if (f.matches('[data-g-signin]')){ e.preventDefault(); const b = f.querySelector('button'); b.disabled = true; b.textContent = 'Logging in\u2026';
     const r = await DB.sb.auth.signInWithPassword({email:f.email.value.trim(), password:f.password.value});
     if (r.error) return DB.signInForm(/invalid/i.test(r.error.message) ? 'That email and password don\u2019t match.' : r.error.message);
     DB.afterSignIn(r.data.user); }
   if (f.matches('[data-g-code]')){ e.preventDefault(); DB.verifyCode(f.code.value.trim()); }
-  if (f.matches('[data-g-connect]')){ e.preventDefault(); const p = saveConnection(f); if (p) { const host = f.closest('.gate-card') ? 'gate' : 'admin'; if (host === 'gate') gate(connectForm(p)); else { V_ADMIN.connMsg = p; adminRerender(); } } }
+  if (f.matches('[data-g-connect]')){ e.preventDefault(); const p = saveConnection(f); if (p) { const host = f.closest('.op-gate') ? 'gate' : 'admin'; if (host === 'gate') gate(connectForm(p)); else { V_ADMIN.connMsg = p; adminRerender(); } } }
 });
 document.addEventListener('click', async e => {
   if (e.target.closest('[data-g-retry]')) return location.reload();
   if (e.target.closest('[data-g-config]')) return gate(connectForm());
   if (e.target.closest('[data-g-local]')) return disconnect();
-  if (e.target.closest('[data-g-signout]')){ await DB.sb.auth.signOut(); return DB.signInForm(); }
+  if (e.target.closest('[data-g-signout]')) return DB.logOut();
 });
 
 // ---------- Admin page ----------
@@ -2218,7 +2231,7 @@ function adminPageHTML(){
   return `${head}<div class="admin">
    <section class="acard"><h2>Your account</h2>
     <dl class="kv"><dt>Signed in as</dt><dd>${esc(DB.user?.email||'')}</dd><dt>Role</dt><dd>${esc(DB.role||'')}</dd><dt>Database</dt><dd>${esc(CLOUD.url.replace(/^https:\/\//,''))}</dd></dl>
-    <div class="gate-row"><button class="btn ghost" data-g-signout>Sign out</button></div></section>
+    <div class="gate-row"><button class="btn ghost" data-g-signout>Log out</button></div></section>
    <section class="acard"><h2>Change password</h2>
     <form class="gate-form" data-a-pw><label>New password<input type="password" name="pw" autocomplete="new-password" minlength="10" required></label><label>Type it again<input type="password" name="pw2" autocomplete="new-password" minlength="10" required></label>
      ${V_ADMIN.pwMsg?`<p class="small" role="status">${esc(V_ADMIN.pwMsg)}</p>`:''}<button class="btn" type="submit">Change password</button></form></section>
@@ -2876,14 +2889,18 @@ const drop = s => { s.on = false; cancelAnimationFrame(s.raf); s.scene.traverse(
 // The same turning wheel, with the app's name and version, while the app connects and loads. The sky is decorative, not anyone's chart.
 const SKY = { id:'sky', name:'', birth:{}, hd:{}, num:{}, cusps:{}, placements:[['Sun','Leo',12,0],['Moon','Pisces',8,0],['Mercury','Virgo',4,0],['Venus','Cancer',10,0],['Mars','Aries',20,0],['Jupiter','Sagittarius',14,0],['Saturn','Aquarius',6,0],['Uranus','Taurus',22,0],['Neptune','Scorpio',9,0],['Pluto','Capricorn',12,0]] };
 const opening = (() => {
-  const d = document.getElementById('opening'); let ready = false, held = true, over = !d, st = null, obs, note = '';
+  const d = document.getElementById('opening'); let ready = false, held = true, over = !d, gated = false, st = null, obs, note = '';
   const q = k => d.querySelector(k), wait = ms => new Promise(r => setTimeout(r, ms));
   const gone = () => { obs?.disconnect(); if (st) drop(st); st = null; d.remove(); if (el===d) el = null; };
-  const leave = () => { if (over) return; over = true; removeEventListener('keydown', leave, true); if (st) st.leaving = true; d.classList.add('leaving'); setTimeout(gone, NOMOVE ? 60 : 950); };
+  const leave = () => { if (over) return; over = true; removeEventListener('keydown', skip, true); if (st) st.leaving = true; d.classList.add('leaving'); setTimeout(gone, NOMOVE ? 60 : 950); };
   const check = () => { if (ready && !held) leave(); };
-  return { ready(){ ready = true; check(); }, note(t){ note = t; if (!over && !held) q('.op-note').textContent = t; }, stop(){ if (d && d.isConnected){ over = true; gone(); } },
-    async start(name, version){ if (over) return; q('.op-name').textContent = name; q('.op-ver').textContent = version; d.classList.add('named'); d.addEventListener('click', leave); addEventListener('keydown', leave, true);
-      const release = () => { held = false; if (!over) q('.op-note').textContent = note; check(); }; setTimeout(leave, 15000); const slow = setTimeout(release, 3500); el = d; c = SKY;
+  // A click or key skips the wait. While the app is still connecting the screen stays, because the login may be next.
+  const skip = () => { if (gated || over) return; if (!CLOUD) return leave(); held = false; q('.op-note').textContent = note; check(); };
+  return { ready(){ ready = true; check(); }, note(t){ note = t; if (over) return; if (gated){ gated = false; held = false; d.classList.remove('gated'); q('.op-gate').hidden = true; q('.op-gate').innerHTML = ''; } if (!held) q('.op-note').textContent = t; },
+    // the login and anything else to answer before the app opens, under the name with the wheel still turning
+    gate(html){ if (over) return; gated = true; d.classList.add('gated'); const g = q('.op-gate'); g.innerHTML = html; g.hidden = false; if (matchMedia('(pointer:fine)').matches) g.querySelector('input')?.focus({preventScroll:true}); }, stop(){ if (d && d.isConnected){ over = true; gone(); } },
+    async start(name, version){ if (over) return; q('.op-name').textContent = name; q('.op-ver').textContent = version; d.classList.add('named'); d.addEventListener('click', skip); addEventListener('keydown', skip, true);
+      const release = () => { held = false; if (!over) q('.op-note').textContent = note; check(); }; setTimeout(() => { if (!CLOUD) leave(); }, 15000); const slow = setTimeout(release, 3500); el = d; c = SKY;
       try { await loadThree(); if (over) return; T = window.THREE; tmp.c = new T.Color(); S = st = makeStage(q('.pm-cv')); st.views.chart = buildChart(c); const v = st.view = st.views.chart; v.grow = 0; st.root.add(v.G); st.spin = -.5; st.paused = NOMOVE; st.size(); st.on = true; obs = new ResizeObserver(() => S===st && st.size()); obs.observe(d); d.classList.add('pm-ready'); if (!Present.manual) st.raf = requestAnimationFrame(loop); clearTimeout(slow); await wait(NOMOVE ? 1200 : 3200); }
       catch (e){ console.warn('Opening screen without 3D:', e.message); await wait(600); } release(); } };
 })();
@@ -3066,6 +3083,7 @@ Object.assign(ICON, {
   shield:'<path d="M12 3.5 5 6v5.5c0 4.3 3 7.8 7 9 4-1.2 7-4.7 7-9V6z"/><path d="m9 12 2 2 4-4"/>',
   log:'<path d="M7 4h10a2 2 0 0 1 2 2v14H7a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/><path d="M9 9h6M9 13h6M9 17h3"/>',
   swap:'<path d="M4 8h13l-3.5-3.5M20 16H7l3.5 3.5"/>',
+  logout:'<path d="M14 4.5H7a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h7"/><path d="M10.5 12H20M16.5 8.5 20 12l-3.5 3.5"/>',
   panel:'<rect x="3.5" y="4.5" width="17" height="15" rx="2"/><path d="M9 4.5v15"/>',
   spark:'<path d="M12 3.5c.6 4.7 3.3 7.6 8.5 8.5-5.2.9-7.9 3.8-8.5 8.5-.6-4.7-3.3-7.6-8.5-8.5 5.2-.9 7.9-3.8 8.5-8.5z"/>',
   clock:'<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>'
@@ -3110,8 +3128,8 @@ const isAdmin = () => !CLOUD || DB.role === 'admin';
 function rail(r){
   const cur = (r.v==='client'||r.v==='family'||r.v==='compare') ? 'clients' : r.v==='session' ? (V.from.startsWith('#client') ? 'clients' : V.from.slice(1)||'sessions') : r.v;
   $('rail').innerHTML = `<button type="button" class="railtog" data-railtog aria-label="${V.collapsed?'Expand menu':'Collapse menu'}" aria-expanded="${!V.collapsed}">${icon('panel')}</button>${brandHTML()}
-   <nav class="nav" aria-label="Main">${[['home','Home','home'],['clients','Clients','users'],['sessions','Sessions','note'],['calendar','Calendar','calendar'],['settings','Settings','gear'],['import','Import & export','swap'],['admin','Admin','shield'],['changelog','Changelog','log']].filter(([h]) => !ADMIN_ONLY.includes(h) || isAdmin()).map(([h,l,ic],i,arr)=>`${['settings','import','admin','changelog'].includes(h) && !['settings','import','admin','changelog'].includes((arr[i-1]||[])[0]) ? '<hr class="nav-hr">' : ''}<a href="#${h}" class="${['settings','import','admin','changelog'].includes(h)?'nav-sub':''}" aria-current="${cur===h?'page':'false'}" title="${l}">${icon(ic)}<span>${l}</span></a>`).join('')}</nav>
-   ${themeSwitchHTML()}${CLOUD && DB.user && !isAdmin() ? `<button type="button" class="linkbtn railout" data-g-signout>Sign out ${esc(DB.user.email)}</button>` : ''}`;
+   <nav class="nav" aria-label="Main">${[['home','Home','home'],['clients','Clients','users'],['sessions','Sessions','note'],['calendar','Calendar','calendar'],['settings','Settings','gear'],['import','Import & export','swap'],['admin','Admin','shield'],['changelog','Changelog','log']].filter(([h]) => !ADMIN_ONLY.includes(h) || isAdmin()).map(([h,l,ic],i,arr)=>`${['settings','import','admin','changelog'].includes(h) && !['settings','import','admin','changelog'].includes((arr[i-1]||[])[0]) ? '<hr class="nav-hr">' : ''}<a href="#${h}" class="${['settings','import','admin','changelog'].includes(h)?'nav-sub':''}" aria-current="${cur===h?'page':'false'}" title="${l}">${icon(ic)}<span>${l}</span></a>`).join('')}${CLOUD && DB.user ? `<button type="button" class="nav-out" data-g-signout title="Log out ${esc(DB.user.email)}">${icon('logout')}<span>Log out</span></button>` : ''}</nav>
+   ${themeSwitchHTML()}`;
   applyTheme(); document.querySelector('.app').classList.toggle('collapsed', !!V.collapsed);
 }
 
@@ -3128,6 +3146,10 @@ const COMING = [
   ['Action items', 'Keep a list of next steps from each session, for you and for your client.']
 ];
 const CHANGELOG = [
+  {v:'v2.62', date:'2026-12-23', title:'Log out, and a new login page', items:[
+    'Log out is at the bottom of the menu, under Changelog. It finishes saving your latest changes first.',
+    'The login page now matches the opening screen: the turning zodiac wheel, with your app name above the email and password.'
+  ]},
   {v:'v2.61', date:'2026-12-23', title:'Quotes removed', items:[
     'The quote on Home and the Quotes page are gone for now. Any quotes you added stay saved with your settings.'
   ]},
