@@ -521,6 +521,74 @@ a.clink{color:var(--ink);text-decoration:underline;text-decoration-color:var(--l
 @media(max-height:560px) and (min-width:941px){.pm-top{padding-block:6px}.pm-bar{padding-bottom:6px}}
 @media(prefers-reduced-motion:reduce){.pm *{animation-duration:.01s!important;animation-delay:0s!important;transition:none!important}}
 
+/* Home: at a glance */
+.stats{container:stats/inline-size}
+.stats>h2{margin-bottom:-2px}
+.gl-sky{--w:light-dark(var(--ink),#fff);--w2:light-dark(color-mix(in oklab,var(--ink) 78%,var(--bg)),rgb(255 255 255/.76));
+ --sky-1:light-dark(color-mix(in oklab,var(--acc) 9%,#fffaf3),#17111d);--sky-2:light-dark(color-mix(in oklab,var(--acc) 26%,#fff6ee),color-mix(in oklab,var(--acc) 16%,#17111d));--sky-3:light-dark(color-mix(in oklab,var(--acc) 42%,#fff),color-mix(in oklab,var(--acc) 30%,#17111d));
+ position:relative;overflow:hidden;border-radius:18px;padding:20px 22px;display:flex;align-items:center;justify-content:space-between;gap:16px;color:var(--w);min-height:178px;
+ background:radial-gradient(95% 130% at 86% 34%,var(--sky-3),transparent 68%),linear-gradient(150deg,var(--sky-1),var(--sky-2))}
+.gl-dark{fill:light-dark(color-mix(in oklab,var(--acc) 46%,#fff),color-mix(in oklab,#fff 10%,#17111d))}
+.gm-hs{stop-color:light-dark(#fff,#ffeeda)}
+.gl-add{align-self:flex-start;height:38px;padding:0 14px;border-radius:10px;border:1px solid color-mix(in srgb,var(--w) 40%,transparent);background:none;color:var(--w);font:inherit;font-size:14px;font-weight:700;cursor:pointer}.gl-add:hover{border-color:var(--w)}
+.gl-stars{position:absolute;inset:0}.gl-stars i.q{width:1px;height:1px;opacity:.3;animation:none}
+.gl-stars i{position:absolute;width:var(--s);height:var(--s);border-radius:50%;background:#fff;opacity:.55;animation:gl-tw 6s ease-in-out var(--d) infinite}
+@keyframes gl-tw{50%{opacity:.12}}
+.gl-next{position:relative;display:flex;flex-direction:column;color:inherit;text-decoration:none;flex:1}
+.gl-sky :focus-visible{outline-color:var(--w);outline-offset:6px}
+.gl-k{font-size:13px;font-weight:600;color:var(--w2)}
+.gl-count{font-size:22px;font-weight:700;line-height:1.2;margin:4px 0 10px;text-wrap:balance}
+.gl-count b{font-size:38px;font-weight:800;letter-spacing:-.02em;line-height:1.05;font-family:var(--font-head,Manrope)}
+.gl-who{font-weight:700;font-size:16px}.gl-when{font-size:14px;color:var(--w2)}
+a.gl-next:hover .gl-who{text-decoration:underline;text-underline-offset:3px}
+.gl-moonbox{position:relative;flex:none;width:136px;display:flex;flex-direction:column;align-items:center;text-align:center;font-size:12.5px;line-height:1.4;color:var(--w2)}
+.gl-moonbox b{color:var(--w);font-size:14px}
+.gl-moon{width:112px;height:112px;margin:-8px 0 -2px;overflow:visible}.gl-halo{transform-origin:0 0;animation:gl-halo 7s ease-in-out infinite}
+@keyframes gl-halo{50%{transform:scale(1.09)}}
+.gl-month{background:var(--panel);border-radius:18px;padding:16px 20px 18px}
+.gl-month h3{margin:0 0 4px;font-size:15px}
+.gl-row{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:20px;align-items:center}
+.gl-orbit svg{display:block;width:100%;max-width:290px;margin:0 auto;height:auto;overflow:visible}
+.gl-orbit .legend{justify-content:center;margin-top:2px;flex-wrap:wrap;gap:4px 14px}
+.or-track{fill:none;stroke:color-mix(in srgb,var(--acc) 20%,var(--panel));stroke-width:2}
+.or-gone{fill:none;stroke:var(--acc);stroke-width:3;stroke-linecap:round;filter:drop-shadow(0 0 5px color-mix(in srgb,var(--acc) 55%,transparent))}
+.or-day{fill:color-mix(in srgb,var(--acc) 55%,var(--panel))}.or-day.past{fill:var(--panel)}
+.or-n{font-size:11px;fill:var(--mute)}
+.or-big{font-size:50px;font-weight:800;fill:var(--ink);letter-spacing:-.03em;font-family:var(--font-head,Manrope)}.or-l{font-size:13px;font-weight:600;fill:var(--mute)}
+.or-p{outline:none;cursor:pointer}.or-hit{fill:transparent}
+.or-b{fill:var(--acc);stroke:var(--panel);stroke-width:2.5}.or-p.next .or-b{fill:var(--panel);stroke:var(--acc);stroke-width:2.5}
+.or-c{font-size:12px;font-weight:800;fill:var(--acc-ink)}.or-p.next .or-c{fill:var(--ink)}
+.or-p:hover .or-b,.or-p:focus-visible .or-b{stroke:var(--ink)}
+.or-sun{fill:var(--sun)}.or-pulse{fill:color-mix(in srgb,var(--sun) 38%,transparent);animation:or-pulse 3.6s ease-in-out infinite}
+.gl-orbit{--sun:light-dark(#d98a1f,#f5bd62)}
+@keyframes or-pulse{50%{transform:scale(1.35);opacity:.45}}
+.or-k{width:11px;height:11px;border-radius:50%;background:var(--acc)}.or-k.next{background:none;border:2px solid var(--acc)}.or-k.now{background:var(--sun)}
+.gl-figs{display:flex;flex-direction:column}
+.gl-fig{display:flex;flex-direction:column;padding:12px 0;border-bottom:1px solid color-mix(in srgb,var(--acc) 18%,var(--panel))}.gl-fig:first-child{padding-top:0}
+.gl-fig b{font-size:36px;font-weight:800;line-height:1.05;letter-spacing:-.02em;font-family:var(--font-head,Manrope)}
+.gl-fig span{font-weight:650;font-size:14px}.gl-fig small,.gl-cmp{font-size:13px;color:var(--mute)}.gl-cmp{margin:12px 0 0;text-wrap:balance}
+.gl-odd{display:flex;gap:10px;align-items:flex-start;margin-top:14px;padding:10px 12px;border-radius:10px;background:var(--bg);color:var(--ink);text-decoration:none;font-size:13.5px}.gl-odd .i{color:var(--warn);margin-top:1px}.gl-odd u{font-weight:700;text-underline-offset:3px}
+.bar-booked{fill:var(--bg);stroke:var(--acc);stroke-width:1.5}
+.hello{margin-top:32px}.hl-tag{display:inline-flex;align-items:center;gap:5px;font-size:12.5px;font-weight:650;color:var(--mute);white-space:nowrap}.hl-tag .i{width:15px;height:15px;color:var(--acc)}
+.sp-len{margin:0;font-size:13.5px;font-weight:650;color:var(--warn)}.sp-len[hidden]{display:none}
+.stats.wait .or-p,.stats.wait .bar-grow{opacity:0}.stats.wait .or-gone{stroke-dashoffset:var(--len)}
+.stats.play .or-gone{animation:or-draw 1.1s cubic-bezier(.22,1,.36,1) backwards}
+.stats.play .or-p{animation:or-in .5s cubic-bezier(.22,1,.36,1) calc(.25s + var(--i)*.07s) backwards}
+.stats.play .bar-grow{animation:bar-in .6s cubic-bezier(.22,1,.36,1) calc(.2s + var(--i)*.06s) backwards}
+@keyframes or-draw{from{stroke-dashoffset:var(--len)}}@keyframes or-in{from{opacity:0;transform:scale(.2)}}@keyframes bar-in{from{transform:scaleY(0)}}
+@container stats (max-width:430px){.gl-row{grid-template-columns:minmax(0,1fr);gap:16px}.gl-figs{display:grid;grid-template-columns:1fr 1fr;column-gap:16px}.gl-fig{border-bottom:0;padding:0!important}.gl-cmp{grid-column:1/-1}
+ .gl-sky{padding:18px 16px}.gl-count{font-size:18px}.gl-count b{font-size:32px}.gl-moonbox{width:112px}.gl-moon{width:94px;height:94px}}
+@media(max-width:1180px){.cols.homecols{gap:28px}.homecols>section:first-child{display:contents}.homecols .soon{order:1}.homecols>.stats{order:2}.homecols .hello{order:3;margin-top:0}}
+@media(prefers-reduced-motion:reduce){.stats *{animation:none!important}}
+/* Appointments */
+.dlg-f input{height:42px;border:1px solid var(--line);border-radius:9px;background:var(--bg);color:var(--ink);padding:0 10px;font:inherit;font-size:15px;width:100%}.ap-2 .dlg-f select{min-width:0;width:100%}.leave-card .fbtns{flex-wrap:wrap}
+.headbtns{display:flex;gap:10px;flex-wrap:wrap}
+.wu-h{margin:28px 0 12px}.wu{cursor:default}.wu:hover{border-color:var(--line)}.wu-b{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.ap-h{margin:18px 0 8px}.ap-h:first-child{margin-top:0}
+.ap-2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}.ap-who{display:flex;align-items:center;gap:10px}
+.dn{display:flex;align-items:center}.dayadd{margin-left:auto;width:24px;height:24px;display:grid;place-items:center;border:0;border-radius:7px;background:none;color:var(--mute);cursor:pointer;opacity:0}.dayadd .i{width:15px;height:15px}.day:hover .dayadd,.dayadd:focus-visible{opacity:1}.dayadd:hover{background:color-mix(in srgb,var(--acc) 16%,transparent);color:var(--ink)}
+@media(max-width:560px){.wu{grid-template-columns:auto minmax(0,1fr)}.wu-b{grid-column:1/-1;justify-content:flex-start}}
+
 </style>
 </head>
 <body>
@@ -573,7 +641,7 @@ const chartBodies = c => { const ps = c.placements.slice(), nn = place(c,'North 
 const cuspLons = c => { const k = c.cusps || {}; if (Object.keys(k).length < 12) return null; const out = []; for (let h = 1; h <= 12; h++){ const x = k[h]; if (!x || !SIGNS.includes(x.sign)) return null; out.push(SIGNS.indexOf(x.sign)*30 + (+x.deg||0) + (+x.min||0)/60); } return out; };
 const houseFromCusps = (cl, L) => { for (let h = 0; h < 12; h++){ const a = cl[h], b = cl[(h+1)%12], span = (b - a + 360) % 360, d = (L - a + 360) % 360; if (d < span) return h + 1; } return null; };
 const houseOf = (c, p) => { if (!hasTime(c) || !hasDeg(p)) return null; if (p[5]) return p[5]; if (p[0]==='ASC') return 1; if (p[0]==='MC') return 10; const cl = cuspLons(c); return cl ? houseFromCusps(cl, lon(p)) : Math.floor(((lon(p) - lon(place(c,'ASC')) + 360) % 360) / 30) + 1; };
-const sessionsFor = id => SESSIONS.filter(s => s.c === id).sort((a,b) => b.date.localeCompare(a.date));
+const sessionsFor = id => SESSIONS.filter(s => s.c === id && !isAppt(s)).sort((a,b) => b.date.localeCompare(a.date));
 const virtual = m => m !== 'In person';
 const elementCounts = c => { const e={fire:0,earth:0,air:0,water:0}; c.placements.filter(p=>SIGNS.includes(p[1])&&!['ASC','MC','North Node','Chiron'].includes(p[0])).forEach(p=>e[ELEMENT[p[1]]]++); return e; };
 
@@ -1241,8 +1309,13 @@ SESSIONS.forEach(s => {
 Object.entries(CLOUD ? {} : LS.get('edits', {})).forEach(([k, e]) => { const s = SESSIONS.find(x => KEY(x)===k); if (s) Object.assign(s, e); });
 // Booked = today or later
 // Booked = still ahead: a later day, or today with the end time not yet passed
+// An appointment is a planned meeting. It shares the sessions table but has a number below zero, because it isn't a session yet:
+// writing it up makes a real, numbered session and removes the appointment.
+const localDay = (d = new Date()) => `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const isAppt = s => s.n < 0;
+const heldSessions = () => SESSIONS.filter(s => !isAppt(s));
 function isUpcoming(s){
-  if (!s.date) return false;
+  if (!s.date || !isAppt(s)) return false;
   const now = new Date(), today = `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}-${String(now.getDate()).padStart(2,'0')}`;
   if (s.date !== today) return s.date > today;
   const hm = `${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}`;
@@ -1253,11 +1326,12 @@ refreshUpcoming();
 const paidLike = v => !!v && !/not paid|unpaid|due|owed|pending/i.test(v);
 const findSession = k => SESSIONS.find(s => KEY(s) === k);
 function saveSession(s){
-  delete s.isNew; s.upcoming = isUpcoming(s);
-  if (CLOUD) return DB.pushSession(s);
+  const appt = s.appt && findSession(s.appt); delete s.appt; delete s.isNew; s.upcoming = isUpcoming(s);
+  if (CLOUD){ const p = DB.pushSession(s, appt && !appt.isNew ? appt : null); if (appt) SESSIONS.splice(SESSIONS.indexOf(appt), 1); return p; }
   const a = LS.get('added', []), i = a.findIndex(x => KEY(x)===KEY(s));
   if (i >= 0) a[i] = s; else a.push(s); LS.set('added', a);
   const edits = LS.get('edits', {}); delete edits[KEY(s)]; LS.set('edits', edits);
+  if (appt) deleteSession(appt);
 }
 // Removes a session everywhere. A new, never-saved session only leaves memory.
 function deleteSession(s, saved = true){
@@ -1275,6 +1349,15 @@ function newSession(clientId){
   const s = {c, n, date: ds, start:'10:00', end:'11:00', medium: cl.contact==='In person'?'In person':cl.contact, type: '', headline:'', summary:'', notes:'', transcript:'', breakthrough:'', theirs:'', mine:'', follow: ds, payment: plan ? 'On plan' : 'Not paid', extra:'', email:'', paid: plan, amount: plan?0:(parseInt((cl.rate||SETTINGS.rate||'').replace(/[^0-9]/g,''))||0), upcoming:false, isNew:true};
   SESSIONS.push(s); // saved only when Save is pressed
   return s;
+}
+function newAppointment(o){
+  const s = {c:o.c, n:Math.min(0, ...SESSIONS.filter(x => x.c===o.c).map(x => x.n)) - 1, headline:'', summary:'', notes:'', transcript:'', breakthrough:'', theirs:'', mine:'', follow:'', payment:'', extra:'', email:'', paid:false, amount:'', upcoming:false, ...o};
+  SESSIONS.push(s); saveSession(s); return s;
+}
+// Opens a new session with the appointment's details filled in. The appointment goes only when that session is saved.
+function sessionFromAppointment(a){
+  const s = newSession(a.c); if (!s) return null;
+  return Object.assign(s, {date:a.date, start:a.start, end:a.end, medium:a.medium, type:a.type, follow:a.date, appt:KEY(a)});
 }
 const MEDIUMS = ['In person','Zoom','Call','FaceTime','Google Meet','Text','Marco Polo'];
 const TYPES = ['Coaching','Astrology reading','Clarity call','IEP Consulting'];
@@ -1304,6 +1387,7 @@ function sessionPageHTML(s, o = {}){
     <label>Follow up on<input type="date" data-f="follow" value="${esc(s.follow||'')}"></label>
     ${SETTINGS.modules.payments?`<label class="sp-pay">Payment<select data-f="payment">${opt([...new Set([...lines(SETTINGS.paymentOptions), ...(s.payment?[s.payment]:[])])], s.payment)}</select></label><label>Amount<input type="number" min="0" step="1" data-f="amount" value="${s.amount??''}"></label>`:''}
    </section>
+   <p class="sp-len" role="status" hidden></p>
    <div class="sp-body">
     <section class="sp-main">
      <div class="sp-field"><div class="sp-lab"><label for="f-notes-${KEY(s)}">Session summary</label><span class="sp-hint">Paste from Granola or write your own.</span></div>
@@ -1348,7 +1432,9 @@ function bindSessionPage(root, s, onChange){
     if (e.target.closest('[data-sdel-yes]')){ const back = root.querySelector('.sp-crumbs a'); deleteSession(s, !s.isNew); SP_DIRTY = null; SP_NEW = null; location.hash = back ? back.getAttribute('href') : '#sessions'; return; }
     const b = e.target.closest('[data-copy-field]'); if (!b) return; const ta = document.getElementById(b.dataset.copyField), out = ta.parentElement.querySelector('[data-copied]'); try { await navigator.clipboard.writeText(ta.value); out.textContent = 'Copied. Paste it into your email.'; } catch { ta.focus(); ta.select(); out.textContent = 'Selected. Press \u2318C to copy.'; } });
   root.querySelectorAll('select,input[type=date],input[type=time]').forEach(el => el.addEventListener('change', () => el.dispatchEvent(new Event('input', {bubbles:true}))));
-  mark();
+  // A session this long usually means AM and PM are swapped
+  const lenNote = () => { const x = Object.assign({}, s, draft), el = root.querySelector('.sp-len'); ahead = x.date && x.date > localDay(); el.hidden = !Home.oddTimes(x) && !ahead; if (ahead) el.textContent = 'This date hasn\u2019t happened yet. To plan ahead, use New appointment on the Calendar.'; else if (!el.hidden) el.textContent = `${fmtTime(x.start)} to ${fmtTime(x.end)} is ${Math.round(Home.hoursOf(x)*10)/10} hours. Check AM and PM, or it won\u2019t count toward your hours on Home.`; };
+  root.addEventListener('input', lenNote); lenNote(); mark();
 }
 addEventListener('beforeunload', e => { if (SP_DIRTY && !SP_DIRTY.isNew) { e.preventDefault(); e.returnValue = ''; } });
 
@@ -1415,7 +1501,7 @@ function setFavicon(){
   l.href = 'data:image/svg+xml,' + encodeURIComponent(iconSVG(64));
 }
 function brandHTML(cls='brand'){ return `<a class="${cls}" href="#settings" title="Change the name in Settings"><span class="brand-title"><b data-brand="appName">${esc(SETTINGS.appName)}</b><span class="ver">${APP_VERSION}</span></span><span class="brand-sub"><span data-brand="subtitle">${esc(SETTINGS.subtitle)}</span></span></a>`; }
-const APP_VERSION = 'v2.11';
+const APP_VERSION = 'v2.2';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; });
@@ -1768,7 +1854,7 @@ const toCSV = rows => rows.map(r => r.map(csvCell).join(',')).join('\r\n');
 function exportFile(kind){
   if (kind==='sql') return {name:'in-session-export.sql', type:'text/plain', text: sqlWrap([sqlSettings(), ...CLIENTS.filter(c=>c.name).map(c => sqlForClient(c, {sessions:true}))].join('\n\n'), `full export of ${CLIENTS.length} clients and ${SESSIONS.length} sessions`)};
   if (kind==='json') return {name:'in-session-backup.json', type:'application/json', text: JSON.stringify({app:SETTINGS.appName, exported_at:new Date().toISOString(), settings:SETTINGS, clients:CLIENTS.map(c => ({...c, numerology:numerology(c)})), sessions:SESSIONS}, null, 2)};
-  if (kind==='sessions') return {name:'in-session-sessions.csv', type:'text/csv', text: toCSV([['Date','Start','End','Client','Session','Service','Medium','Payment','Amount','Follow up on','Summary','Additional notes','Email follow-up','Transcript'], ...[...SESSIONS].sort((a,b)=>(a.date+a.start).localeCompare(b.date+b.start)).map(s => [s.date, s.start, s.end, displayName(byId(s.c)), s.n, s.type, s.medium, s.payment, s.amount, s.follow, s.notes, s.extra, s.email, s.transcript])])};
+  if (kind==='sessions') return {name:'in-session-sessions.csv', type:'text/csv', text: toCSV([['Date','Start','End','Client','Session','Service','Medium','Payment','Amount','Follow up on','Summary','Additional notes','Email follow-up','Transcript'], ...heldSessions().sort((a,b)=>(a.date+a.start).localeCompare(b.date+b.start)).map(s => [s.date, s.start, s.end, displayName(byId(s.c)), s.n, s.type, s.medium, s.payment, s.amount, s.follow, s.notes, s.extra, s.email, s.transcript])])};
   if (kind==='clients') return {name:'in-session-clients.csv', type:'text/csv', text: toCSV([['Name','Goes by','Type','Status','Services','Email','Phone','Prefers','Rate','Billing','Referred by','Client since','Birth date','Birth time','Birth place','Sun','Moon','Rising','HD type','HD authority','HD profile','Life path','Goal'], ...CLIENTS.filter(c=>c.name).map(c => { const [s,m,a] = big3(c), N = numerology(c); return [c.name, c.nick, c.kind||'Client', c.status, (c.services||[]).join('; '), c.email, c.phone, c.contact, c.rate, c.billing, c.referral, c.start, c.birth.date, c.birth.time, c.birth.place, s&&s[1], m&&m[1], a&&a[1], c.hd.type, c.hd.authority, c.hd.profile, N.lifePath, c.goals]; })])};
 }
 
@@ -1922,7 +2008,7 @@ const DB = {
     await this.must(del);
   },
   pushClient(c){ const snap = JSON.parse(JSON.stringify(c)); this.later('c:'+c.id, 300, () => this.run(displayName(c) || 'the client', () => this.writeClient(snap))); },
-  pushSession(s){ const snap = {...s}; this.later('s:'+KEY(s), 300, () => this.run('the session', () => this.must(this.sb.from(T.sessions).upsert(this.sessionRow(snap))))); },
+  pushSession(s, appt){ const snap = {...s}, k = 's:'+KEY(s); if (appt) (this.fromAppt ||= {})[k] = appt; this.later(k, 300, () => this.run(isAppt(snap) ? 'the appointment' : 'the session', async () => { await this.must(this.sb.from(T.sessions).upsert(this.sessionRow(snap))); const a = (this.fromAppt||{})[k]; if (a){ await this.must(this.sb.from(T.sessions).delete().eq('id', sessionRowId(a))); delete this.fromAppt[k]; } })); },
   pushSettings(){ this.later('settings', 600, () => this.run('settings', () => this.must(this.sb.from(T.settings).upsert({id:'default', data:SETTINGS})))); },
   deleteSession(s){ return this.run('the deletion', () => this.must(this.sb.from(T.sessions).delete().eq('id', sessionRowId(s)))); },
   deleteClient(c){ return this.run('the deletion', () => this.must(this.sb.from(T.people).delete().eq('id', personId(c)))); },
@@ -2716,6 +2802,153 @@ function close(){
 return {open, close, opening, get stage(){ return S; }, frame:dt => frame(dt), lock:id => lock(find(id)), hover:id => hover(id ? find(id) : null), show:k => show(k), manual:false};
 })();
 
+// Home: the "At a glance" panel and the "Worth a hello" list
+const Home = (() => {
+const DAY = 864e5, LONG = 10; // a session longer than this many hours almost always has AM and PM swapped
+const kind = c => c.kind || 'Client', isClient = c => kind(c) === 'Client';
+const ymd = d => `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const plural = (n, one, many = one + 's') => `${n} ${n === 1 ? one : many}`;
+const num = n => String(Math.round(n*10)/10);
+const mins = t => { const [h, m] = t.split(':').map(Number); return h*60 + m; };
+const at = (date, t) => { const d = parseDate(date), m = mins(t || '0:00'); d.setHours(Math.floor(m/60), m%60); return d; };
+// Length in hours. A session that ends "before" it starts ran past midnight.
+const hoursOf = s => { if (!s.start || !s.end) return 0; return ((mins(s.end) - mins(s.start) + 1440) % 1440) / 60; };
+const oddTimes = s => hoursOf(s) > LONG;
+const firstOf = c => c.nick || displayName(c).split(' ')[0];
+
+// ---------- tonight's Moon: phase angle from the Moon's mean elements and main corrections (Meeus, ch. 48) ----------
+const moonAngle = date => {
+  const T = (date.getTime()/DAY + 2440587.5 - 2451545)/36525, r = Math.PI/180, S = x => Math.sin(x*r);
+  const D = 297.8501921 + 445267.1114034*T, M = 357.5291092 + 35999.0502909*T, P = 134.9633964 + 477198.8675055*T;
+  return (((D + 6.289*S(P) - 2.1*S(M) + 1.274*S(2*D - P) + .658*S(2*D) + .214*S(2*P) + .11*S(D)) % 360) + 360) % 360;
+};
+const MAIN = {0:'New Moon', 90:'First Quarter', 180:'Full Moon', 270:'Last Quarter'};
+const midnight = (d, add = 0) => new Date(d.getFullYear(), d.getMonth(), d.getDate() + add);
+// The main phase that falls on this calendar day, if any
+const mainPhase = d => { const a = moonAngle(midnight(d)), b = moonAngle(midnight(d, 1)), n = (Math.floor(a/90) + 1)*90; return a + ((b - a + 360) % 360) >= n ? n % 360 : null; };
+function moonOn(now){
+  const a = moonAngle(now), m = mainPhase(now), lit = Math.round((1 - Math.cos(a*Math.PI/180))/2*100);
+  const name = m !== null ? MAIN[m] : a < 90 ? 'Waxing Crescent' : a < 180 ? 'Waxing Gibbous' : a < 270 ? 'Waning Gibbous' : 'Waning Crescent';
+  let next = ''; for (let i = 1; i < 32 && !next; i++){ const d = midnight(now, i), p = mainPhase(d); if (p === 0 || p === 180) next = `${MAIN[p]} ${d.toLocaleDateString('en-US',{month:'short', day:'numeric'})}`; }
+  return {angle:a, lit, name, next};
+}
+function moonSVG(a){
+  const R = 44, wane = a > 180, b = wane ? 360 - a : a, rx = Math.abs(Math.cos(b*Math.PI/180))*R;
+  const lit = `M0,${-R} A${R},${R} 0 0 1 0,${R} A${rx.toFixed(2)},${R} 0 0 ${b < 90 ? 0 : 1} 0,${-R}Z`;
+  const maria = [[-14,-16,13,10],[8,-20,9,7],[17,-3,8,9],[-20,6,9,13],[2,17,10,6],[-4,30,4,3],[25,16,4,5]];
+  return `<svg class="gl-moon" viewBox="-60 -60 120 120" aria-hidden="true"><defs><radialGradient id="gm-l" cx="42%" cy="36%" r="70%"><stop offset="0" stop-color="#fffaf0"/><stop offset=".7" stop-color="#efe3d3"/><stop offset="1" stop-color="#cdbba9"/></radialGradient><radialGradient id="gm-h"><stop offset=".62" class="gm-hs" stop-opacity=".34"/><stop offset="1" class="gm-hs" stop-opacity="0"/></radialGradient><clipPath id="gm-c"><path d="${lit}"/></clipPath></defs>
+  <circle r="60" fill="url(#gm-h)" opacity="${(.25 + .75*(1 - Math.cos(b*Math.PI/180))/2).toFixed(2)}" class="gl-halo"/><circle r="${R}" class="gl-dark"/>
+  <g transform="scale(${wane ? -1 : 1},1)"><path d="${lit}" fill="url(#gm-l)"/><g clip-path="url(#gm-c)" fill="#b5a393" opacity=".38"><g transform="scale(${wane ? -1 : 1},1)">${maria.map(m => `<ellipse cx="${m[0]}" cy="${m[1]}" rx="${m[2]}" ry="${m[3]}"/>`).join('')}</g></g></g></svg>`;
+}
+const STARS = Array.from({length:34}, (_, i) => { const f = k => { const x = Math.sin((i+1)*k)*43758.5453; return x - Math.floor(x); }; const l = f(12.99)*100, t = f(78.23)*100, quiet = t > 8 && t < 92 && (l < 60 || l > 68); return `<i${quiet ? ' class="q"' : ''} style="left:${(f(12.99)*100).toFixed(1)}%;top:${(f(78.23)*100).toFixed(1)}%;--s:${(1 + f(37.7)*1.6).toFixed(1)}px;--d:${(-f(9.1)*6).toFixed(1)}s"></i>`; }).join('');
+
+// ---------- the next session, counting down ----------
+function countdown(s, now = new Date()){
+  const from = at(s.date, s.start), left = Math.ceil((from - now)/6e4);
+  if (left <= 0) return 'Happening now';
+  const d = Math.floor(left/1440), h = Math.floor(left%1440/60), m = left%60, u = (n, w) => `<b>${n}</b> ${n === 1 ? w : w + 's'}`;
+  return d ? u(d,'day') + (h ? ' ' + u(h,'hour') : '') : h ? u(h,'hour') + (m ? ' ' + u(m,'minute') : '') : u(m,'minute');
+}
+// How a session or appointment opens: appointments in a small dialog, sessions on their page
+const link = s => isAppt(s) ? `href="#calendar" data-appt="${esc(KEY(s))}"` : `href="#s-${esc(KEY(s))}"`;
+const held = s => !isAppt(s) && s.date <= ymd(TODAY);
+function writeUps(){
+  const l = SESSIONS.filter(s => isAppt(s) && !isUpcoming(s) && byId(s.c)).sort((a,b) => (a.date+a.start).localeCompare(b.date+b.start)); if (!l.length) return '';
+  return `<h2 class="wu-h">Ready to write up</h2><div class="slist">${l.map(s => { const c = byId(s.c); return `<div class="hcard wu">${avatarHTML(c)}<span class="hc-b"><b>${esc(displayName(c))}</b><span>${fmtDate(s.date,{weekday:'short', month:'short', day:'numeric'})}, ${fmtTime(s.start)}</span></span><span class="wu-b"><button type="button" class="btn sm" data-apptdone="${esc(KEY(s))}">Write it up</button><button type="button" class="btn ghost sm" data-apptoff="${esc(KEY(s))}">Didn\u2019t happen</button></span></div>`; }).join('')}</div>`;
+}
+const upcoming = () => SESSIONS.filter(s => isUpcoming(s) && byId(s.c)).sort((a,b) => (a.date+a.start).localeCompare(b.date+b.start));
+function sky(){
+  const s = upcoming()[0], c = s && byId(s.c), moon = SETTINGS.modules.astrology ? moonOn(new Date()) : null;
+  const text = s ? `<span class="gl-k">Next appointment</span><span class="gl-count" data-count="${esc(KEY(s))}">${countdown(s)}</span><span class="gl-who">with ${esc(displayName(c))}</span><span class="gl-when">${fmtDate(s.date,{weekday:'long', month:'short', day:'numeric'})}${s.start ? ' at ' + fmtTime(s.start) : ''}</span>`
+    : `<span class="gl-k">Next appointment</span><span class="gl-count">Nothing booked yet</span><button type="button" class="gl-add" data-apptnew>New appointment</button>`;
+  return `<div class="gl-sky"><div class="gl-stars" aria-hidden="true">${STARS}</div>${s ? `<a class="gl-next" ${link(s)}>${text}</a>` : `<div class="gl-next">${text}</div>`}
+   ${moon ? `<div class="gl-moonbox" tabindex="0" data-tip="The Moon in the sky right now. It isn\u2019t part of anyone\u2019s chart.">${moonSVG(moon.angle)}<b>${moon.name}</b><span>${moon.lit}% lit</span><span>${moon.next ? 'Next: ' + moon.next : ''}</span></div>` : ''}</div>`;
+}
+
+// ---------- this month as an orbit: one lap is the month, each planet a day with sessions ----------
+function orbit(month, mName){
+  const Y = TODAY.getFullYear(), Mo = TODAY.getMonth(), N = new Date(Y, Mo+1, 0).getDate(), today = TODAY.getDate(), C = 130, R = 92;
+  const pt = (d, r) => { const a = (d-1)/N*2*Math.PI - Math.PI/2; return [C + r*Math.cos(a), C + r*Math.sin(a)].map(v => +v.toFixed(2)); };
+  const days = {}; month.forEach(s => (days[+s.date.slice(8)] ||= []).push(s));
+  const len = 2*Math.PI*R, gone = (today-1)/N, held = month.filter(s => !s.upcoming).length, booked = month.length - held;
+  const ticks = Array.from({length:N}, (_, i) => { const [x,y] = pt(i+1, R); return days[i+1] || i+1 === today ? '' : `<circle cx="${x}" cy="${y}" r="1.6" class="or-day${i+1 < today ? ' past' : ''}"/>`; }).join('');
+  const nums = [1,8,15,22].map(d => { const [x,y] = pt(d, R+24); return `<text x="${x}" y="${y+4}" text-anchor="middle" class="or-n">${d}</text>`; }).join('');
+  const planets = Object.entries(days).sort((a,b) => a[0]-b[0]).map(([d, l], i) => { const [x,y] = pt(+d, R), done = l.every(s => !s.upcoming), r = l.length > 1 ? 11 : 8;
+    const t = `${fmtDate(l[0].date,{weekday:'short', month:'short', day:'numeric'})}: ${l.map(s => { const c = byId(s.c); return `${c ? displayName(c) : 'Session'}${s.start ? ' at ' + fmtTime(s.start) : ''}`; }).join(', ')}${done ? '' : ' (booked)'}`;
+    return `<a ${l.length === 1 ? link(l[0]) : 'href="#calendar"'} class="or-p${done ? '' : ' next'}" style="--i:${i};transform-origin:${x}px ${y}px" data-tip="${esc(t)}" aria-label="${esc(t)}"><circle cx="${x}" cy="${y}" r="15" class="or-hit"/><circle cx="${x}" cy="${y}" r="${r}" class="or-b"/>${l.length > 1 ? `<text x="${x}" y="${y+4}" text-anchor="middle" class="or-c">${l.length}</text>` : ''}</a>`; }).join('');
+  const [tx,ty] = pt(today, R);
+  return `<div class="gl-orbit"><svg viewBox="0 0 260 260" role="group" aria-label="${mName}: ${plural(held,'session')} held, ${booked} still booked">
+   <circle cx="${C}" cy="${C}" r="${R}" class="or-track"/><circle cx="${C}" cy="${C}" r="${R}" class="or-gone" transform="rotate(-90 ${C} ${C})" stroke-dasharray="${(gone*len).toFixed(1)} ${len.toFixed(1)}" style="--len:${(gone*len).toFixed(1)}"/>${ticks}${nums}
+   <g class="or-now" data-tip="Today, ${fmtDate(ymd(TODAY))}"><circle cx="${tx}" cy="${ty}" r="${days[today] ? 17 : 12}" class="or-pulse" style="transform-origin:${tx}px ${ty}px"/>${days[today] ? '' : `<circle cx="${tx}" cy="${ty}" r="5" class="or-sun"/>`}</g>${planets}
+   <text x="${C}" y="${C+8}" text-anchor="middle" class="or-big" data-up="${held}">${held}</text><text x="${C}" y="${C+30}" text-anchor="middle" class="or-l">${held === 1 ? 'session' : 'sessions'} held</text></svg>
+   <div class="legend">${held ? '<span><i class="or-k"></i>Held</span>' : ''}${booked ? `<span><i class="or-k next"></i>Booked ${booked}</span>` : ''}<span><i class="or-k now"></i>Today</span></div></div>`;
+}
+function compare(){
+  const last = new Date(TODAY.getFullYear(), TODAY.getMonth(), 0), day = Math.min(TODAY.getDate(), last.getDate()), lk = ymd(last).slice(0,7), k = ymd(TODAY).slice(0,7);
+  const now = SESSIONS.filter(s => s.date.startsWith(k) && held(s)).length, then = SESSIONS.filter(s => held(s) && s.date.startsWith(lk) && +s.date.slice(8) <= day).length, m = last.toLocaleDateString('en-US',{month:'long'});
+  if (!now && !then) return ''; const d = now - then;
+  return d === 0 ? `Even with this point in ${m}` : `${Math.abs(d)} ${d > 0 ? 'more' : 'fewer'} ${Math.abs(d) === 1 ? 'session' : 'sessions'} than by this point in ${m}`;
+}
+
+// ---------- sessions per month ----------
+function bars(){
+  const ms = Array.from({length:6}, (_, i) => { const d = new Date(TODAY.getFullYear(), TODAY.getMonth()-5+i, 1), l = SESSIONS.filter(s => s.date.startsWith(ymd(d).slice(0,7))); return {label:d.toLocaleDateString('en-US',{month:'short'}), held:l.filter(held).length, booked:l.filter(s => s.upcoming).length}; });
+  const W = 360, H = 118, base = H-22, top = Math.max(4, ...ms.map(m => m.held + m.booked)), sc = v => v/top*(base-20), bw = W/6, w = 18;
+  const col = (x, y0, h, cls) => { const r = Math.min(4, h); return `<path d="M${x},${y0} V${y0-h+r} q0,${-r} ${r},${-r} h${w-2*r} q${r},0 ${r},${r} V${y0}Z" class="${cls}"/>`; };
+  return `<div class="chartcard"><h3>Sessions per month</h3><svg viewBox="0 0 ${W} ${H}" class="bars" role="group" aria-label="Sessions per month"><line x1="0" x2="${W}" y1="${base}" y2="${base}" class="gl"/>${ms.map((m, i) => { const x = i*bw + (bw-w)/2, h = sc(m.held), b = sc(m.booked), n = m.held + m.booked, t = `${m.label}: ${plural(n,'session')}${m.booked ? `, ${m.booked} still booked` : ''}`;
+    return `<g class="bar" tabindex="0" role="img" aria-label="${t}" data-tip="${t}"><rect x="${i*bw}" y="0" width="${bw}" height="${base}" class="bar-hit"/><g class="bar-grow" style="--i:${i};transform-origin:0 ${base}px">${m.held ? col(x, base, h, 'bar-fill' + (i === 5 ? ' now' : '')) : ''}${m.booked ? col(x, base - h - (m.held ? 2 : 0), Math.max(3, b - 2), 'bar-booked') : ''}</g><text x="${x+w/2}" y="${base - h - b - 6}" text-anchor="middle" class="${n ? 'bar-val' : 'ax'}">${n}</text><text x="${x+w/2}" y="${H-5}" text-anchor="middle" class="ax">${m.label}</text></g>`; }).join('')}</svg></div>`;
+}
+
+function stats(){
+  refreshUpcoming();
+  const k = ymd(TODAY).slice(0,7), mName = TODAY.toLocaleDateString('en-US',{month:'long'}), month = SESSIONS.filter(s => s.date.startsWith(k) && (held(s) || s.upcoming));
+  const odd = month.filter(oddTimes), ok = month.filter(s => !oddTimes(s)), sum = l => l.reduce((a,s) => a + hoursOf(s), 0), hrs = sum(ok.filter(s => !s.upcoming)), more = sum(ok.filter(s => s.upcoming));
+  const cl = CLIENTS.filter(isClient), active = cl.filter(c => c.status === 'Active').length, pros = cl.filter(c => c.status === 'Prospect').length, others = CLIENTS.length - cl.length;
+  const fig = (v, label, sub, t) => `<div class="gl-fig" tabindex="0" data-tip="${esc(t)}"><b data-up="${num(v)}">${num(v)}</b><span>${label}</span>${sub ? `<small>${sub}</small>` : ''}</div>`;
+  const cmp = compare();
+  return `<section class="stats" aria-label="Practice at a glance"><h2>At a glance</h2>${sky()}
+   <div class="gl-month"><h3>Your ${mName}</h3><div class="gl-row">${orbit(month, mName)}<div class="gl-figs">
+    ${fig(hrs, `${num(hrs) === '1' ? 'hour' : 'hours'} in session`, more ? `${num(more)} more booked` : '', 'Time in sessions you\u2019ve already held this month, from their start and end times.')}
+    ${fig(active, `active ${active === 1 ? 'client' : 'clients'}`, pros ? plural(pros,'prospect') : others ? 'Friends and family not included' : '', 'People marked Client with the status Active. Friends and family aren\u2019t counted.')}
+    ${cmp ? `<p class="gl-cmp">${cmp}</p>` : ''}</div></div>
+    ${odd.map(s => { const c = byId(s.c); return `<a class="gl-odd" href="#s-${esc(KEY(s))}">${icon('clock')}<span>${c ? esc(firstOf(c)) + '\u2019s' : 'A'} session on ${fmtDate(s.date)} runs ${fmtTime(s.start)} to ${fmtTime(s.end)}, so it isn\u2019t in your hours. <u>Check its times</u></span></a>`; }).join('')}</div>
+   ${bars()}</section>`;
+}
+
+// ---------- people worth a hello: follow-up dates, birthdays, clients not seen in a while ----------
+const AWAY = 30, AHEAD = 30;
+function hellos(){
+  const out = [], days = d => Math.round((midnight(d) - TODAY)/DAY), when = n => n === 0 ? 'today' : n === 1 ? 'tomorrow' : n < 7 ? `in ${n} days` : '';
+  const bday = (p, href, own) => { const b = p.birth && p.birth.date; if (!/^\d{4}-\d\d-\d\d$/.test(b || '')) return; const d = parseDate(b), y = TODAY.getFullYear(); let n = new Date(y, d.getMonth(), d.getDate()); if (n < TODAY) n = new Date(y+1, d.getMonth(), d.getDate());
+    const k = days(n), turns = n.getFullYear() - d.getFullYear(); if (k <= AHEAD && turns > 0) out.push({k, p, href, tag:'Birthday', ic:'spark', text:`${own ? esc(firstOf(own)) + '\u2019s ' + esc((p.relation || 'family').toLowerCase()) + ' turns' : 'Turns'} ${turns} ${when(k) || fmtDate(ymd(n),{weekday:'short', month:'short', day:'numeric'})}`}); };
+  CLIENTS.forEach(c => { bday(c, '#client-' + c.id); (c.family || []).forEach(f => bday(f, `#family-${c.id}~${f.id}`, c));
+    const ss = SESSIONS.filter(s => s.c === c.id && s.date), past = ss.filter(held).sort((a,b) => b.date.localeCompare(a.date))[0], booked = ss.some(isAppt);
+    // The follow-up date starts out as the session's own day, so only a later one was really chosen
+    const f = past && past.follow > past.date ? daysFrom(past.follow) : null;
+    if (f !== null && f <= 7) return out.push({k:f, p:c, href:'#s-' + KEY(past), tag:'Follow up', ic:'message', text:f < 0 ? `Was due ${fmtDate(past.follow)}` : `Due ${when(f) || fmtDate(past.follow)}`});
+    if (isClient(c) && c.status === 'Active' && past && !booked && (f === null || f <= 0)){ const g = -daysFrom(past.date); if (g >= AWAY) out.push({k:15 - Math.min(14, (g-AWAY)/7), p:c, href:'#client-' + c.id, tag:'Been a while', ic:'clock', text:`Last session ${g < 60 ? Math.floor(g/7) + ' weeks' : Math.floor(g/30.4) + ' months'} ago, nothing booked`}); }
+  });
+  return out.sort((a,b) => a.k - b.k);
+}
+function hello(){
+  const l = hellos(), n = 5;
+  return `<div class="hello"><h2>Worth a hello</h2>${l.length ? `<div class="slist">${l.slice(0,n).map(x => `<a class="hcard" href="${esc(x.href)}">${avatarHTML(x.p)}<span class="hc-b"><b>${esc(displayName(x.p))}</b><span>${x.text}</span></span><span class="hl-tag">${icon(x.ic)}${x.tag}</span></a>`).join('')}</div>${l.length > n ? `<p class="mute small">And ${l.length - n} more.</p>` : ''}` : '<p class="mute">No one right now. Birthdays in the next 30 days, follow-up dates, and clients you haven\u2019t seen in a month show up here.</p>'}</div>`;
+}
+
+// ---------- motion: plays when you arrive on Home, once the opening screen is gone ----------
+const calm = matchMedia('(prefers-reduced-motion:reduce)');
+function play(root){
+  const el = root.querySelector('.stats'); if (!el || calm.matches) return;
+  el.classList.add('wait');
+  const go = () => { if (!el.isConnected) return; const o = document.getElementById('opening'); if (o && !o.hidden) return setTimeout(go, 150); el.classList.replace('wait', 'play');
+    el.querySelectorAll('[data-up]').forEach(b => { const end = +b.dataset.up, fin = b.dataset.up; if (!end || document.hidden) return; const t0 = performance.now(), dp = fin.includes('.') ? 1 : 0;
+      const step = t => { const p = Math.min(1, Math.max(0, (t - t0)/900)); b.textContent = p < 1 ? (end*(1 - Math.pow(1-p, 3))).toFixed(dp) : fin; if (p < 1) requestAnimationFrame(step); }; requestAnimationFrame(step); setTimeout(() => { b.textContent = fin; }, 1200); }); };
+  go();
+}
+setInterval(() => { const el = document.querySelector('[data-count]'), s = el && findSession(el.dataset.count); if (!s) return; if (isUpcoming(s)) el.innerHTML = countdown(s); else el.closest('.gl-sky').outerHTML = sky(); }, 15000);
+return {stats, hello, writeUps, play, hoursOf, oddTimes, moonOn};
+})();
+
 // In Session: the app shell, pages and editors
 Object.assign(ICON, {
   home:'<path d="M4 11 12 4l8 7"/><path d="M6 10v10h12V10"/><path d="M10 20v-5h4v5"/>',
@@ -2740,7 +2973,7 @@ const V = { collapsed: LS.get('railCollapsed', false), tab:'Chart', body:'Sun', 
 const iso = d => `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
 const route = () => {
   const h = decodeURIComponent(location.hash.slice(1));
-  if (h.startsWith('s-') && findSession(h.slice(2))) return {v:'session', k:h.slice(2)};
+  if (h.startsWith('s-') && findSession(h.slice(2)) && !isAppt(findSession(h.slice(2)))) return {v:'session', k:h.slice(2)};
   if (h.startsWith('client-') && byId(h.slice(7))) return {v:'client', id:h.slice(7)};
   if (h.startsWith('family-')){ const [cid, fid] = h.slice(7).split('~'); if (fById(cid, fid)) return {v:'family', id:cid, fid}; }
   if (h === 'compare') return {v:'compare'};
@@ -2778,6 +3011,15 @@ function rail(r){
 
 // ---------- Changelog ----------
 const CHANGELOG = [
+  {v:'v2.2', date:'2026-12-23', title:'A livelier Home', items:[
+    'At a glance is new: a countdown to your next session with tonight\'s Moon, and your month drawn as an orbit with a planet for each day you have sessions. Click a planet to open it.',
+    'Appointments are new. New appointment on the Calendar or Home plans a meeting ahead: who, when and how. Sessions now holds only meetings that have happened.',
+    'When an appointment has passed, Home asks you to write it up. That opens a new session with the details filled in.',
+    'Worth a hello lists birthdays in the next 30 days, follow-up dates, and clients you haven\'t seen in a month with nothing booked.',
+    'Active clients no longer counts friends and family. Hours in session counts only sessions you\'ve held.',
+    'A session longer than 10 hours is left out of your hours, and the app asks you to check its AM and PM.',
+    'How you met this month is gone.'
+  ]},
   {v:'v2.11', date:'2026-12-23', title:'Opening title size', items:[
     'The name on the opening screen is smaller. A new Opening title size slider in Settings changes it, along with the client\'s name when Presentation Mode starts.'
   ]},
@@ -2890,34 +3132,19 @@ function changelog(){
 // ---------- Home ----------
 const GREET = { morning:['Good morning','Morning','Rise and shine'], afternoon:['Good afternoon','Hello','Welcome back'], evening:['Good evening','Evening','Welcome back'], night:['Hello, night owl','Still up','Good evening'] };
 const greeting = (() => { const h = new Date().getHours(), k = h<5?'night':h<12?'morning':h<17?'afternoon':h<22?'evening':'night'; const g = GREET[k]; return g[Math.floor(Math.random()*g.length)]; })();
-const ARCHIVE = {};
-const hoursOf = s => { const [a,b] = [s.start,s.end].map(t => { const [h,m] = (t||'0:0').split(':').map(Number); return h*60+m; }); return Math.max(0,(b-a)/60); };
 function home(){
   const up = SESSIONS.filter(s=>s.upcoming).sort((a,b)=>(a.date+a.start).localeCompare(b.date+b.start));
-  const mk = iso(TODAY).slice(0,7), month = SESSIONS.filter(s=>s.date.startsWith(mk));
-  const unpaid = SESSIONS.filter(s=>!s.paid && s.amount>0), unpaidAmt = unpaid.reduce((a,s)=>a+s.amount,0);
-  const months = []; for (let i=5;i>=0;i--){ const d = new Date(TODAY.getFullYear(), TODAY.getMonth()-i, 1); const k = iso(d).slice(0,7); months.push({k, label:d.toLocaleDateString('en-US',{month:'short'}), n:(ARCHIVE[k]||0) + SESSIONS.filter(s=>s.date.startsWith(k)).length}); }
-  const max = Math.max(...months.map(m=>m.n), 1), top = Math.ceil(max/5)*5;
-  const W=360, H=150, pl=26, pb=22, bw=(W-pl)/months.length;
-  const bars = months.map((m,i)=>{ const h = (m.n/top)*(H-pb-8), x = pl + i*bw + bw*.22, w = bw*.56, y = H-pb-h; return `<g class="bar" tabindex="0" data-tip="${esc(m.label)}: ${m.n} sessions${i===5?' (including booked)':''}"><rect x="${pl+i*bw}" y="0" width="${bw}" height="${H-pb}" class="bar-hit"/><path d="M${x},${H-pb} V${y+4} q0,-4 4,-4 h${w-8} q4,0 4,4 V${H-pb}Z" class="bar-fill${i===5?' now':''}"/><text x="${x+w/2}" y="${H-6}" text-anchor="middle" class="ax">${esc(m.label)}</text>${i===5?`<text x="${x+w/2}" y="${y-6}" text-anchor="middle" class="bar-val">${m.n}</text>`:''}</g>`; }).join('');
-  const grid = [0, top/2, top].map(v=>{ const y = H-pb-(v/top)*(H-pb-8); return `<line x1="${pl}" x2="${W}" y1="${y}" y2="${y}" class="gl"/><text x="${pl-6}" y="${y+4}" text-anchor="end" class="ax">${v}</text>`; }).join('');
-  const virt = month.filter(s=>virtual(s.medium)).length, inp = month.length - virt;
-  const tiles = [['Sessions this month', month.length, `${month.filter(s=>s.upcoming).length} still booked`],['Active clients', CLIENTS.filter(c=>c.status==='Active').length, `${CLIENTS.filter(c=>c.status==='Prospect').length} prospect`],['Hours in session', month.reduce((a,s)=>a+hoursOf(s),0).toFixed(1), TODAY.toLocaleDateString('en-US',{month:'long'})]];
-  return `<div class="pagehead"><div><h1 class="greet">${esc((SETTINGS.greeting||'').trim() || greeting)}, ${esc(firstName())}</h1><p class="date">${TODAY.toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric',year:'numeric'})}</p></div><button class="btn" data-new>${icon('plus')}New session</button></div>
-  <div class="cols">
-   <section><h2>Coming up</h2><div class="slist">${up.map(s=>{const c=byId(s.c);return `<a class="hcard" href="#s-${KEY(s)}">${avatarHTML(c)}<span class="hc-b"><b>${esc(displayName(c))}</b><span>${s.type?esc(s.type)+' \u00b7 ':''}${mediumIcon(s.medium)} ${esc(s.medium)}</span></span><span class="hc-d"><b>${fmtDate(s.date,{weekday:'short',month:'short',day:'numeric'})}</b><span>${fmtTime(s.start)}</span></span></a>`;}).join('') || '<p class="mute">Nothing booked.</p>'}</div></section>
-   <section class="stats" aria-label="Practice at a glance"><h2>At a glance</h2>
-    <div class="tiles">${tiles.map(([l,v,s])=>`<div class="tile"><span>${l}</span><b>${v}</b><small>${esc(s)}</small></div>`).join('')}</div>
-    <div class="chartcard"><h3>Sessions per month</h3><svg viewBox="0 0 ${W} ${H}" class="bars" role="img" aria-label="Sessions per month: ${months.map(m=>m.label+' '+m.n).join(', ')}">${grid}${bars}</svg></div>
-    <div class="chartcard"><h3>How you met this month</h3>${month.length?`<div class="split" role="img" aria-label="${virt} virtual, ${inp} in person"><span class="sv" style="flex:${virt}" data-tip="Virtual: ${virt} sessions" tabindex="0"></span><span class="sp2" style="flex:${inp}" data-tip="In person: ${inp} sessions" tabindex="0"></span></div><div class="legend"><span><i class="sw sv"></i>Virtual ${virt}</span><span><i class="sw sp2"></i>In person ${inp}</span></div>`:'<p class="mute">No sessions yet this month.</p>'}</div>
-   </section>
+  return `<div class="pagehead"><div><h1 class="greet">${esc((SETTINGS.greeting||'').trim() || greeting)}, ${esc(firstName())}</h1><p class="date">${TODAY.toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric',year:'numeric'})}</p></div><span class="headbtns"><button class="btn ghost" data-apptnew>${icon('calendar')}New appointment</button><button class="btn" data-new>${icon('plus')}New session</button></span></div>
+  <div class="cols homecols">
+   <section><div class="soon"><h2>Coming up</h2><div class="slist">${up.map(s=>{const c=byId(s.c);return `<a class="hcard" ${apptLink(s)}>${avatarHTML(c)}<span class="hc-b"><b>${esc(displayName(c))}</b><span>${s.type?esc(s.type)+' \u00b7 ':''}${mediumIcon(s.medium)} ${esc(s.medium)}</span></span><span class="hc-d"><b>${fmtDate(s.date,{weekday:'short',month:'short',day:'numeric'})}</b><span>${fmtTime(s.start)}</span></span></a>`;}).join('') || '<p class="mute">Nothing booked. Add an appointment and it shows up here.</p>'}</div>${Home.writeUps()}</div>${Home.hello()}</section>
+   ${Home.stats()}
   </div>`;
 }
 
 // ---------- Clients ----------
 const big3txt = c => { const b = big3(c).filter(Boolean); return b.length ? b.map((p,i)=>`<span class="sym">${SIGN_GLYPH[p[1]]}${VS}</span> ${esc(p[1])}${['',' Moon',' Rising'][['Sun','Moon','ASC'].indexOf(p[0])]}`).join(' \u00b7 ') : '<span class="mute">Chart not added</span>'; };
 const nextOf = c => SESSIONS.filter(x=>x.c===c.id && x.upcoming).sort((a,b)=>a.date.localeCompare(b.date))[0];
-const lastOf = c => SESSIONS.filter(x=>x.c===c.id && !x.upcoming).sort((a,b)=>b.date.localeCompare(a.date))[0];
+const lastOf = c => SESSIONS.filter(x=>x.c===c.id && !isAppt(x)).sort((a,b)=>b.date.localeCompare(a.date))[0];
 function clients(){
   V.kinds ||= [...KINDS];
   const q = V.cq.toLowerCase(), list = CLIENTS.filter(c => V.kinds.includes(kindOf(c))).filter(c => !q || [c.name,c.status,(c.services||[]).join(' '),c.email].join(' ').toLowerCase().includes(q));
@@ -3068,7 +3295,7 @@ const formBtns = () => `<div class="fbtns"><button type="submit" class="btn">Sav
 const optList = (arr, v, blank) => (blank?`<option value="">${blank}</option>`:'') + arr.map(x=>`<option ${x===v?'selected':''}>${esc(x)}</option>`).join('');
 function pane(c, tab = V.tab){
   if (tab==='Family') return familyPane(c);
-  if (tab==='Sessions'){ const ss = sessionsFor(c.id); return `<div class="slist">${ss.map(s=>sessionCard(s)).join('') || '<p class="mute">No sessions yet.</p>'}<button class="addsess" data-new="${c.id}">${icon('plus')}New session with ${esc(c.nick||displayName(c))}</button></div>`; }
+  if (tab==='Sessions'){ const ss = sessionsFor(c.id), ap = SESSIONS.filter(s => s.c===c.id && isAppt(s)).sort((a,b)=>(a.date+a.start).localeCompare(b.date+b.start)); return `${ap.length?`<h3 class="ap-h">Appointments</h3><div class="slist">${ap.map(s=>`<a class="scard up" ${apptLink(s)}><span class="scard-b"><b>${fmtDate(s.date,{weekday:'long',month:'long',day:'numeric',year:'numeric'})}</b><span>${fmtTime(s.start)} \u00b7 ${esc(s.medium)}${s.upcoming?'':' \u00b7 ready to write up'}</span></span></a>`).join('')}</div><h3 class="ap-h">Sessions</h3>`:''}<div class="slist">${ss.map(s=>sessionCard(s)).join('') || '<p class="mute">No sessions yet.</p>'}<button class="addsess" data-new="${c.id}">${icon('plus')}New session with ${esc(c.nick||displayName(c))}</button><button class="addsess" data-apptnew data-with="${c.id}">${icon('calendar')}New appointment with ${esc(c.nick||displayName(c))}</button></div>`; }
   if (tab==='Chart') return V.edit==='chart' ? chartForm(c) : chartView(c);
   if (tab==='Human Design') return V.edit==='hd' ? hdForm(c) : hdView(c);
   if (tab==='Numerology') return numView(c);
@@ -3148,9 +3375,9 @@ function profileView(c){
   <h3>Goal</h3><p>${c.goals?esc(c.goals):'<span class="mute">Not added yet.</span>'}</p>`;
 }
 function deleteHTML(c){
-  const n = SESSIONS.filter(s=>s.c===c.id).length, nm = esc(displayName(c));
+  const n = heldSessions().filter(s=>s.c===c.id).length, nm = esc(displayName(c));
   return `<section class="delbox" aria-labelledby="delh"><h3 id="delh">Delete ${nm}?</h3>
-   <p>This removes ${nm} and everything attached to them: their profile, chart, Human Design, numerology, and <b>${n} session${n===1?'':'s'}</b> with every summary, note and transcript. It can\u2019t be undone.</p>
+   <p>This removes ${nm} and everything attached to them: their profile, chart, Human Design, numerology, and <b>${n} session${n===1?'':'s'}</b> with every summary, note and transcript, plus any appointments. It can\u2019t be undone.</p>
    <label class="st-check"><input type="checkbox" data-delok>I understand ${nm} and all ${n} of their sessions will be permanently deleted.</label>
    <label class="st-check"><input type="checkbox" data-delok>I have a backup of ${nm}\u2019s data.</label>
    <p class="small mute">No backup yet? <button type="button" class="linkbtn" data-backup>Download ${nm}\u2019s data</button> first.</p>
@@ -3212,10 +3439,41 @@ function saveForm(form, c){
 // ---------- Sessions ----------
 function sessions(){
   const q = V.sq.toLowerCase();
-  const all = [...SESSIONS].filter(s => !V.sqc || s.c === V.sqc).filter(s => !q || [displayName(byId(s.c)), s.notes, s.extra, s.type, s.medium, V.sqTx ? s.transcript : ''].join(' ').toLowerCase().includes(q)).sort((a,b)=>(b.date+b.start).localeCompare(a.date+a.start));
+  const all = heldSessions().filter(s => !V.sqc || s.c === V.sqc).filter(s => !q || [displayName(byId(s.c)), s.notes, s.extra, s.type, s.medium, V.sqTx ? s.transcript : ''].join(' ').toLowerCase().includes(q)).sort((a,b)=>(b.date+b.start).localeCompare(a.date+a.start));
   return `<div class="pagehead"><div><h1>Sessions</h1><p>Click a session to open its full page.</p></div><button class="btn" data-new>${icon('plus')}New session</button></div>
-  <div class="toolbar"><label class="search">${icon('search')}<input id="sq" type="search" placeholder="${V.sqc?'Search this client\u2019s summaries and notes':'Search clients, summaries and notes'}" aria-label="Search sessions" value="${esc(V.sq)}"></label><label class="sq-client"><span class="sr-only">Client</span><select id="sqc" aria-label="Only this client"><option value="">All clients</option>${[...CLIENTS].filter(c=>c.name && SESSIONS.some(s=>s.c===c.id)).sort((a,b)=>displayName(a).localeCompare(displayName(b))).map(c=>`<option value="${esc(c.id)}" ${V.sqc===c.id?'selected':''}>${esc(displayName(c))}</option>`).join('')}</select></label><label class="txtog"><input type="checkbox" id="sqtx" ${V.sqTx?'checked':''}>Include transcripts</label></div>
-  <div id="slist">${all.length?`<table class="table compact"><thead><tr><th>Date</th><th>Client</th><th>Summary</th><th>Medium</th>${SETTINGS.modules.payments?'<th>Payment</th>':''}</tr></thead><tbody>${all.map(s=>{const c=byId(s.c);return `<tr><td class="nowrap"><a href="#s-${KEY(s)}">${fmtDate(s.date,{weekday:'short',month:'short',day:'numeric'})}</a><span class="sub">${fmtTime(s.start)}${s.upcoming?' \u00b7 booked':''}</span></td><td class="nowrap"><a class="clink" href="#client-${esc(c.id)}">${esc(displayName(c))}</a></td><td><span class="sub ink">${esc((s.notes||'').replace(/\s+/g,' ').slice(0,150))}${(s.notes||'').length>150?'\u2026':''}</span></td><td class="nowrap">${mediumIcon(s.medium)} ${esc(s.medium)}</td>${SETTINGS.modules.payments?`<td class="nowrap">${paidLike(s.payment)?esc(s.payment):`<span class="warn">${esc(s.payment||'Not paid')}${s.amount?' $'+s.amount:''}</span>`}</td>`:''}</tr>`;}).join('')}</tbody></table>`:'<p class="mute">No sessions match.</p>'}</div>`;
+  <div class="toolbar"><label class="search">${icon('search')}<input id="sq" type="search" placeholder="${V.sqc?'Search this client\u2019s summaries and notes':'Search clients, summaries and notes'}" aria-label="Search sessions" value="${esc(V.sq)}"></label><label class="sq-client"><span class="sr-only">Client</span><select id="sqc" aria-label="Only this client"><option value="">All clients</option>${[...CLIENTS].filter(c=>c.name && heldSessions().some(s=>s.c===c.id)).sort((a,b)=>displayName(a).localeCompare(displayName(b))).map(c=>`<option value="${esc(c.id)}" ${V.sqc===c.id?'selected':''}>${esc(displayName(c))}</option>`).join('')}</select></label><label class="txtog"><input type="checkbox" id="sqtx" ${V.sqTx?'checked':''}>Include transcripts</label></div>
+  <div id="slist">${all.length?`<table class="table compact"><thead><tr><th>Date</th><th>Client</th><th>Summary</th><th>Medium</th>${SETTINGS.modules.payments?'<th>Payment</th>':''}</tr></thead><tbody>${all.map(s=>{const c=byId(s.c);return `<tr><td class="nowrap"><a href="#s-${KEY(s)}">${fmtDate(s.date,{weekday:'short',month:'short',day:'numeric'})}</a><span class="sub">${fmtTime(s.start)}</span></td><td class="nowrap"><a class="clink" href="#client-${esc(c.id)}">${esc(displayName(c))}</a></td><td><span class="sub ink">${esc((s.notes||'').replace(/\s+/g,' ').slice(0,150))}${(s.notes||'').length>150?'\u2026':''}</span></td><td class="nowrap">${mediumIcon(s.medium)} ${esc(s.medium)}</td>${SETTINGS.modules.payments?`<td class="nowrap">${paidLike(s.payment)?esc(s.payment):`<span class="warn">${esc(s.payment||'Not paid')}${s.amount?' $'+s.amount:''}</span>`}</td>`:''}</tr>`;}).join('')}</tbody></table>`:`<p class="mute">${q || V.sqc ? 'No sessions match.' : 'No sessions yet. After you meet with someone, add the session here.'}</p>`}</div>`;
+}
+
+// ---------- Appointments ----------
+const apptLink = s => isAppt(s) ? `href="#calendar" data-appt="${esc(KEY(s))}"` : `href="#s-${esc(KEY(s))}"`;
+const addMins = (t, n) => { const [h, m] = t.split(':').map(Number), x = (h*60 + m + n + 1440) % 1440; return `${String(Math.floor(x/60)).padStart(2,'0')}:${String(x%60).padStart(2,'0')}`; };
+function writeUp(a){ const s = sessionFromAppointment(a); if (s) location.hash = 's-' + KEY(s); }
+function removeAppt(a){ dialog(`<p><b>Remove this appointment?</b></p><p class="mute">${esc(displayName(byId(a.c)))}, ${fmtDate(a.date)} at ${fmtTime(a.start)}. Nothing is added to Sessions.</p>`, [['Remove','go',''],['Keep it','no','ghost']], v => { if (v==='go'){ deleteSession(a); render(); } }, 'Remove appointment'); }
+function apptDialog(a, o = {}){
+  if (!CLIENTS.some(c => c.name)){ V.note = 'Add a client first, then you can make an appointment with them.'; if (location.hash === '#clients') render(); else location.hash = 'clients'; return; }
+  const x = a || {c:o.c || '', date:o.date || localDay(), start:'10:00', end:'11:00', medium:'', type:''}, past = a && !isUpcoming(a);
+  const who = a ? `<p class="ap-who">${avatarHTML(byId(a.c))}<b>${esc(displayName(byId(a.c)))}</b></p>` : `<label class="dlg-f">Who is it with?<select data-ap="c"><option value="">Choose someone</option>${CLIENTS.filter(c=>c.name).sort((p,q)=>displayName(p).localeCompare(displayName(q))).map(c=>`<option value="${esc(c.id)}" ${c.id===x.c?'selected':''}>${esc(displayName(c))}${kindOf(c)!=='Client'?' ('+esc(kindOf(c))+')':''}</option>`).join('')}</select></label>`;
+  const opts = (l, v, none) => `${none?`<option value="">${none}</option>`:''}${[...new Set([...l, ...(v?[v]:[])])].map(m=>`<option ${m===v?'selected':''}>${esc(m)}</option>`).join('')}`;
+  const prefers = id => { const c = byId(id); return (c && c.contact) || 'Zoom'; };
+  dialog(`<p><b>${a ? 'Appointment' : 'New appointment'}</b></p>${who}
+    <label class="dlg-f">Date<input type="date" data-ap="date" value="${esc(x.date)}"></label>
+    <div class="ap-2"><label class="dlg-f">Start<input type="time" data-ap="start" value="${esc(x.start)}"></label><label class="dlg-f">End<input type="time" data-ap="end" value="${esc(x.end)}"></label></div>
+    <div class="ap-2"><label class="dlg-f">Meeting by<select data-ap="medium">${opts(MEDIUMS, x.medium || prefers(x.c))}</select></label><label class="dlg-f">Service<select data-ap="type">${opts(serviceList(), x.type, 'Not set')}</select></label></div>
+    <p class="sp-len" role="alert" data-ap-msg hidden></p>`,
+    a ? [...(past ? [['Write it up','up','']] : []), ['Save','save',past?'ghost':''], ['Remove','del','ghost'], ['Cancel','no','ghost']] : [['Save appointment','save',''],['Cancel','no','ghost']],
+    (v, d) => { if (v==='no') return; if (v==='del'){ setTimeout(() => removeAppt(a)); return; }
+      const g = k => { const el = d.querySelector(`[data-ap="${k}"]`); return el ? el.value : a[k]; }, f = {c:g('c'), date:g('date'), start:g('start'), end:g('end'), medium:g('medium'), type:g('type')}, msg = d.querySelector('[data-ap-msg]');
+      const bad = !f.c ? 'Choose who it\u2019s with.' : !f.date ? 'Pick a date.' : !f.start ? 'Pick a start time.' : Home.oddTimes(f) ? `That\u2019s ${Math.round(Home.hoursOf(f)*10)/10} hours. Check AM and PM.` : '';
+      if (bad){ msg.textContent = bad; msg.hidden = false; return true; }
+      const s = a ? Object.assign(a, f) : newAppointment(f); if (a) saveSession(a);
+      if (v==='up') return writeUp(s);
+      const dt = parseDate(s.date); V.y = dt.getFullYear(); V.m = dt.getMonth(); render(); }, a ? 'Appointment' : 'New appointment');
+  const d = [...document.querySelectorAll('.leave-dlg')].pop(), el = k => d.querySelector(`[data-ap="${k}"]`); let st = x.start;
+  // Moving the start keeps the length, so a change from AM to PM can't leave the end behind
+  el('start').addEventListener('change', e => { const v = e.target.value; if (!v) return; if (st && el('end').value){ const len = (Home.hoursOf({start:st, end:el('end').value})*60) || 60; el('end').value = addMins(v, len); } st = v; });
+  d.addEventListener('input', () => { d.querySelector('[data-ap-msg]').hidden = true; });
+  el('c')?.addEventListener('change', e => { el('medium').value = prefers(e.target.value); });
 }
 
 // ---------- Calendar ----------
@@ -3225,11 +3483,11 @@ function calendar(){
   const inMonth = SESSIONS.filter(s => { const d = parseDate(s.date); return d.getFullYear()===V.y && d.getMonth()===V.m; }).sort((a,b)=>(a.date+a.start).localeCompare(b.date+b.start));
   const byDay = {}; inMonth.forEach(s => (byDay[s.date] ||= []).push(s));
   const title = first.toLocaleDateString('en-US',{month:'long',year:'numeric'});
-  const chip = s => { const c = byId(s.c); return `<a class="chip ${virtual(s.medium)?'v':'p'} ${s.upcoming?'up':''}" href="#s-${KEY(s)}"><b>${mediumIcon(s.medium)}${fmtTime(s.start)} ${esc(c.nick||displayName(c))}</b><span>${esc(s.type)}</span></a>`; };
+  const chip = s => { const c = byId(s.c); return `<a class="chip ${virtual(s.medium)?'v':'p'} ${isAppt(s)?'up':''}" ${apptLink(s)}><b>${mediumIcon(s.medium)}${fmtTime(s.start)} ${esc(c.nick||displayName(c))}</b><span>${esc(s.type)}</span></a>`; };
   return `<div class="calhead"><h1>${title}</h1><button class="navbtn prev" data-mv="-1" aria-label="Previous month">${icon('arrow')}</button><button class="navbtn" data-mv="1" aria-label="Next month">${icon('arrow')}</button><button class="btn ghost" data-mv="0">Today</button>
-   <span class="key"><span><i class="sw sv"></i>Virtual</span><span><i class="sw sp2"></i>In person</span><span><i class="sw dashed"></i>Booked</span><span>${inMonth.length} sessions</span></span><button class="btn" data-new>${icon('plus')}New session</button></div>
-   <div class="cal" role="grid" aria-label="${title}">${['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].map(d=>`<div class="dow">${d}</div>`).join('')}${days.map(d=>{const k=iso(d);return `<div class="day ${d.getMonth()!==V.m?'out':''} ${k===iso(TODAY)?'today':''}"><span class="dn"><b>${d.getDate()}</b></span>${(byDay[k]||[]).map(chip).join('')}</div>`;}).join('')}</div>
-   <div class="agenda">${Object.entries(byDay).map(([k,ss])=>`<h3>${fmtDate(k,{weekday:'long',month:'short',day:'numeric'})}</h3>${ss.map(chip).join('')}`).join('') || '<p class="mute">No sessions this month.</p>'}</div>`;
+   <span class="key"><span><i class="sw sv"></i>Virtual</span><span><i class="sw sp2"></i>In person</span><span><i class="sw dashed"></i>Appointment</span></span><button class="btn" data-apptnew>${icon('plus')}New appointment</button></div>
+   <div class="cal" role="grid" aria-label="${title}">${['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].map(d=>`<div class="dow">${d}</div>`).join('')}${days.map(d=>{const k=iso(d);return `<div class="day ${d.getMonth()!==V.m?'out':''} ${k===iso(TODAY)?'today':''}"><span class="dn"><b>${d.getDate()}</b><button type="button" class="dayadd" data-apptnew="${k}" aria-label="New appointment on ${fmtDate(k,{month:'long',day:'numeric'})}">${icon('plus')}</button></span>${(byDay[k]||[]).map(chip).join('')}</div>`;}).join('')}</div>
+   <div class="agenda">${Object.entries(byDay).map(([k,ss])=>`<h3>${fmtDate(k,{weekday:'long',month:'short',day:'numeric'})}</h3>${ss.map(chip).join('')}`).join('') || '<p class="mute">Nothing on the calendar this month.</p>'}</div>`;
 }
 
 // ---------- Import and export ----------
@@ -3271,7 +3529,7 @@ function importPage(){
     <div id="imp-review">${V.imp ? reviewHTML() : ''}</div>
    </section>
    <section class="iecard"><h2>Export</h2>
-    <p class="mute">Everything in ${esc(SETTINGS.appName)}: ${CLIENTS.filter(c=>c.name).length} clients and ${SESSIONS.length} sessions, notes and transcripts included.</p>
+    <p class="mute">Everything in ${esc(SETTINGS.appName)}: ${CLIENTS.filter(c=>c.name).length} clients and ${heldSessions().length} sessions, notes and transcripts included.</p>
     <div class="exgrid">
      <button type="button" class="exbtn" data-export="sql"><b>SQL for Supabase</b><span>Clients, charts, Human Design, numerology and sessions. Paste into the SQL editor and run.</span></button>
      <button type="button" class="exbtn" data-export="json"><b>Full backup</b><span>One JSON file with everything, including settings. Good for safekeeping.</span></button>
@@ -3389,6 +3647,7 @@ function render(){
   else if (r.v==='admin'){ m.innerHTML = adminPageHTML(); bindAdmin(m, () => { if (route().v==='admin') { m.innerHTML = adminPageHTML(); } }); }
   else if (r.v==='settings'){ m.innerHTML = settingsPageHTML(); bindSettings(m.firstElementChild); applyTheme(); }
   else m.innerHTML = r.v==='clients'?clients():r.v==='client'?client(r.id):r.v==='sessions'?sessions():r.v==='calendar'?calendar():r.v==='import'?importPage():r.v==='changelog'?changelog():r.v==='family'?familyPage(r.id, r.fid):r.v==='compare'?comparePage():home();
+  if (r.v==='home' && V.on!=='home') Home.play(m); V.on = r.v;
   if (location.hash!==last){ scrollTo(0,0); last = location.hash; }
 }
 // Small in-page dialog. buttons: [[label, value, cls]]; body may hold form controls; onPick(value, dlg)
@@ -3462,7 +3721,7 @@ function personText(x, o = {}){
   if (nk.length){ L.push('', 'Numerology (Pythagorean):'); if (x.marriedName) add('- Married name', x.marriedName); nk.forEach(k => add(`- ${NUM_LABEL[k][0]}`, N[k])); }
   if (!own && x.goals) { L.push(''); add('Goal', x.goals.replace(/\s+/g,' ').trim()); }
   if (own && x.notes) { L.push(''); add('Notes', x.notes.replace(/\s+/g,' ').trim()); }
-  if (!own && o.sessions){ const ss = SESSIONS.filter(s => s.c === x.id && !s.upcoming).sort((a,b) => a.date.localeCompare(b.date)); if (ss.length){ L.push('', 'Sessions:'); ss.forEach(s => { L.push(`- ${s.date}${s.type?`, ${s.type}`:''}`); if (s.notes) L.push(`  Summary: ${s.notes.replace(/\s+/g,' ').trim()}`); if (s.extra) L.push(`  Notes: ${s.extra.replace(/\s+/g,' ').trim()}`); }); } }
+  if (!own && o.sessions){ const ss = SESSIONS.filter(s => s.c === x.id && !isAppt(s)).sort((a,b) => a.date.localeCompare(b.date)); if (ss.length){ L.push('', 'Sessions:'); ss.forEach(s => { L.push(`- ${s.date}${s.type?`, ${s.type}`:''}`); if (s.notes) L.push(`  Summary: ${s.notes.replace(/\s+/g,' ').trim()}`); if (s.extra) L.push(`  Notes: ${s.extra.replace(/\s+/g,' ').trim()}`); }); } }
   return L.join('\n').replace(/\n{3,}/g,'\n\n');
 }
 function copyTextDialog(key){
@@ -3492,13 +3751,17 @@ addEventListener('hashchange', () => {
   if (location.hash !== last && SP_NEW){ deleteSession(SP_NEW, false); SP_NEW = null; }
   if (location.hash !== '#clients') { V.deletedName = null; V.note = null; } V.edit = null; hideTip(); render(); });
 document.addEventListener('click', e => {
+  const ap = e.target.closest('[data-appt]'); if (ap){ const s = findSession(ap.dataset.appt); e.preventDefault(); if (s) apptDialog(s); return; }
+  const an = e.target.closest('[data-apptnew]'); if (an){ apptDialog(null, {date:an.dataset.apptnew, c:an.dataset.with}); return; }
+  const aw = e.target.closest('[data-apptdone]'); if (aw){ const s = findSession(aw.dataset.apptdone); if (s) writeUp(s); return; }
+  const ax = e.target.closest('[data-apptoff]'); if (ax){ const s = findSession(ax.dataset.apptoff); if (s) removeAppt(s); return; }
   const n = e.target.closest('[data-new]');
   if (n && !n.dataset.new && CLIENTS.length > 1){
     const opts = [...CLIENTS].sort((a,b)=>displayName(a).localeCompare(displayName(b))).map(c=>`<option value="${c.id}">${esc(displayName(c))}${kindOf(c)!=='Client'?' ('+esc(kindOf(c))+')':''}</option>`).join('');
     dialog(`<p><b>New session</b></p><label class="dlg-f">Who is it with?<select data-dlg-client>${opts}</select></label>`, [['Start session','go',''],['Cancel','no','ghost']], (v, d) => { if (v!=='go') return; const s = newSession(d.querySelector('[data-dlg-client]').value); if (s) location.hash = 's-'+KEY(s); }, 'New session');
     return;
   }
-  if (n){ const s = newSession(n.dataset.new || undefined); if (!s){ V.note = 'Add a client first, then you can book a session with them.'; if (location.hash === '#clients') render(); else location.hash = 'clients'; return; } location.hash = 's-'+KEY(s); return; }
+  if (n){ const s = newSession(n.dataset.new || undefined); if (!s){ V.note = 'Add a client first, then you can add a session with them.'; if (location.hash === '#clients') render(); else location.hash = 'clients'; return; } location.hash = 's-'+KEY(s); return; }
   if (e.target.closest('[data-newclient]')){ const c = newClient(); V.tab = 'Profile'; location.hash = 'client-'+c.id; setTimeout(()=>{ V.edit='profile'; render(); document.querySelector('[name=name]')?.focus(); }); return; }
   if (e.target.closest('[data-railtog]')){ V.collapsed = !V.collapsed; LS.set('railCollapsed', V.collapsed); rail(route()); document.querySelector('[data-railtog]').focus(); return; }
   if (e.target.closest('[data-backup-all]')){ V.out = {where:'wipe', ...exportFile('json')}; $('wipe-out').innerHTML = outHTML(V.out); return; }
