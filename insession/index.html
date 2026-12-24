@@ -535,7 +535,7 @@ a.clink{color:var(--ink);text-decoration:underline;text-decoration-color:var(--l
 /* the opening screen when the app loads */
 .op{z-index:95;display:block;background:radial-gradient(90% 80% at 38% 30%,#2c1118,#0c0708 72%);cursor:pointer}.op .pm-free{position:absolute;inset:4vh 4vw}
 .op .pm-title{opacity:0;background:radial-gradient(closest-side,#0c0708c4,#0c070880 55%,transparent)}.op.named .pm-title{opacity:1;transition:opacity .7s;animation:none}
-.op .op-name{margin:0 auto;max-width:12em;font:400 min(var(--open-size,56px),10vw)/1.04 Marcellus,Georgia,serif;color:var(--pi);text-wrap:balance}.op .op-note{margin-top:10px;min-height:1.6em;font-size:16px}
+.op .op-name{margin:0 auto;max-width:12em;font:400 min(var(--open-size,56px),10vw)/1.04 Marcellus,Georgia,serif;color:var(--pi);text-wrap:balance}.op .op-by{margin:12px auto 0;font-size:16px;line-height:1.4;color:var(--pm)}.op .op-note{margin-top:10px;min-height:1.6em;font-size:16px}
 .op.leaving{pointer-events:none;opacity:0;transition:opacity .8s .1s}.op.leaving .pm-title{opacity:0;transform:scale(1.14);transition:opacity .5s,transform .9s}
 .op.gated{cursor:default}.op.gated .op-note{display:none}
 .op.gated .pm-title{display:block;overflow-y:auto;pointer-events:auto;padding:24px;background:radial-gradient(closest-side,#0c0708e0,#0c0708a6 60%,transparent)}
@@ -702,7 +702,7 @@ a.gl-next:hover .gl-who{text-decoration:underline;text-underline-offset:3px}
 </style>
 </head>
 <body>
-<div class="pm op" id="opening"><canvas class="pm-cv" aria-hidden="true"></canvas><div class="pm-free"></div><div class="pm-tag" hidden></div><div class="pm-title"><div class="op-in"><p class="op-name">Akasha Charts</p><p class="op-note" role="status"></p><div class="op-gate" hidden></div></div></div></div>
+<div class="pm op" id="opening"><canvas class="pm-cv" aria-hidden="true"></canvas><div class="pm-free"></div><div class="pm-tag" hidden></div><div class="pm-title"><div class="op-in"><p class="op-name">Akasha Charts</p><p class="op-by">by 11:11 Tribe Software, LLC</p><p class="op-note" role="status"></p><div class="op-gate" hidden></div></div></div></div>
 <div class="app">
  <aside class="rail" id="rail"></aside>
  <button type="button" class="railtog" data-railtog></button>
@@ -1761,7 +1761,7 @@ const wipeHTML = () => `<section class="acard wide st-danger"><h2>Delete all dat
      <label class="st-check"><input type="checkbox" data-wipeok>I understand all ${CLIENTS.length} clients and ${SESSIONS.length} sessions will be permanently deleted.</label>
      <label class="st-check"><input type="checkbox" data-wipeok>I have a backup of my data.</label>
      <button type="button" class="btn dangerbtn" data-wipe disabled>Delete all data</button></div></section>`;
-const APP_VERSION = 'v3.06';
+const APP_VERSION = 'v3.07';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; });
@@ -1848,7 +1848,7 @@ function settingsPageHTML(){
     </div>
     <div class="st-sec"><h2>Auto logout</h2><p>Locks the app when you\u2019re gone longer. You need your password to get back in.</p>
      ${sw('logoutOn','Log out automatically',CLOUD ? 'Session notes and profile changes are saved first.' : 'Starts once your database is connected on the Admin page.')}
-     ${mins('logoutMins','Log out after','Presentation Mode stays open for at least 3 hours. Client logins always end after 30 minutes.',[5,10,15,20,30,45,60,90,120,240])}
+     ${mins('logoutMins','Log out after','Presentation Mode follows this too. Client logins end after 30 minutes, or sooner if you pick less.',[5,10,15,20,30,45,60,90,120,240])}
     </div>`)}
    ${panel('app', `<div class="st-sec"><h2>Install as an app</h2>
      <div class="inst"><span class="inst-icon" data-icon>${iconSVG(60)}</span><div class="st-txt"><b>${esc(SETTINGS.appName)}</b><small>Opens in its own window from your Dock or taskbar, like a regular app.</small></div><button type="button" class="btn" data-install>Install in Chrome</button></div>
@@ -2585,12 +2585,12 @@ document.addEventListener('click', async e => {
 // The last sign of life is kept in this browser as {t, mins}, so every open tab agrees, and a login left behind in a closed tab has run out by the time it's opened again.
 const Idle = {
   who:'', off:false, at:null, warned:false,
-  CLIENT:30, PRESENT:180, // minutes. A client login has no settings of its own, and Presentation Mode waits much longer so it never ends in the middle of a session
+  CLIENT:30, // minutes: the longest a client login can sit idle. A shorter Log out after time in Settings applies to them too
   read(){ try { return JSON.parse(localStorage.getItem('ins.active')); } catch { return null; } },
   write(t){ this.at = {t, mins:this.mins()}; localSet('active', this.at); },
   presenting:() => document.documentElement.classList.contains('pm-open'),
   // minutes until auto logout; 0 is never
-  mins(){ if (!CLOUD || !this.who) return 0; if (this.who === 'client') return this.CLIENT; if (!SETTINGS.logoutOn) return 0; const m = +SETTINGS.logoutMins || SETTINGS_DEFAULT.logoutMins; return this.presenting() ? Math.max(m, this.PRESENT) : m; },
+  mins(){ if (!CLOUD || !this.who) return 0; const m = SETTINGS.logoutOn ? +SETTINGS.logoutMins || SETTINGS_DEFAULT.logoutMins : 0; return this.who === 'client' ? Math.min(m || this.CLIENT, this.CLIENT) : m; },
   ranOut(){ const a = this.read(); return !!(a && a.mins && Date.now() - a.t >= a.mins*60000); },
   // who: 'staff', 'client' (a client login) or 'local' (no login, everything in this browser)
   start(who){
@@ -3478,7 +3478,7 @@ const saver = (() => {
     show(onWake){
       wake = onWake; if (d) return; opening.stop(); focus = document.activeElement;
       d = document.createElement('div'); d.className = 'pm op named sv'; d.tabIndex = -1; d.setAttribute('role', 'dialog'); d.setAttribute('aria-label', 'Screensaver. Click or press a key to go back.');
-      d.innerHTML = `<canvas class="pm-cv" aria-hidden="true"></canvas><div class="pm-free"></div><div class="pm-tag" hidden></div><div class="pm-title"><div class="op-in"><p class="op-name">${esc(SETTINGS.appName)}</p><div class="op-gate" hidden></div></div></div>`;
+      d.innerHTML = `<canvas class="pm-cv" aria-hidden="true"></canvas><div class="pm-free"></div><div class="pm-tag" hidden></div><div class="pm-title"><div class="op-in"><p class="op-name">${esc(SETTINGS.appName)}</p><p class="op-by">by 11:11 Tribe Software, LLC</p><div class="op-gate" hidden></div></div></div>`;
       document.body.appendChild(d); document.documentElement.classList.add('sv-on'); d.focus({preventScroll:true}); d.addEventListener('click', e => { e.stopPropagation(); wake?.(); }); addEventListener('keydown', key, true);
       const me = d; skyStage(me, () => d===me).then(s => { st = s; }).catch(e => console.warn('Screensaver without 3D:', e.message));
     },
@@ -4023,6 +4023,11 @@ document.addEventListener('pointerdown', e => {
   addEventListener('pointermove', move); addEventListener('pointerup', end); addEventListener('pointercancel', end); raf = requestAnimationFrame(tick);
 });
 const CHANGELOG = [
+  {v:'v3.07', date:'2026-12-24', title:'Presentation Mode logs out on time', items:[
+    'Presentation Mode now logs out after the time you set under Settings > Security, like the rest of the app.',
+    'Client logins follow a shorter time too. They never stay open past 30 minutes without a touch.',
+    'The login page and screensaver say who makes the app.'
+  ]},
   {v:'v3.06', date:'2026-12-24', title:'Logins for family members', items:[
     'Family members can have their own login. Open one from a client\'s Family tab, add their email under Details, and turn on Can log in.',
     'They go straight to Presentation Mode and see only their own chart.',
