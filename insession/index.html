@@ -690,6 +690,14 @@ a.gl-next:hover .gl-who{text-decoration:underline;text-underline-offset:3px}
 .st-danger-b #wipe-out{width:100%}.st-danger-b #wipe-out:empty{display:none}
 .st-check{display:flex;gap:10px;align-items:flex-start;font-size:15px;font-weight:600;cursor:pointer}
 .st-danger .st-check input{width:20px;height:20px;margin:2px 0 0;accent-color:var(--warn);flex:none}
+/* Sound: play button, then the row that picks it, with its frequency at the end */
+.snds{margin-top:14px;border-bottom:1px solid var(--line)}
+.snd{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;align-items:center;border-top:1px solid var(--line)}
+.snd-play{width:44px;height:44px;border:1px solid var(--line);border-radius:50%;background:var(--bg);color:var(--acc);padding:0;display:grid;place-items:center;cursor:pointer}
+.snd-play svg{width:22px;height:22px}.snd-play:hover{border-color:var(--acc)}.snd-play.on{background:var(--acc);border-color:var(--acc);color:var(--acc-ink)}
+.snd label{display:flex;align-items:center;gap:14px;padding:14px 0;min-height:44px;cursor:pointer}
+.snd input{width:20px;height:20px;margin:0;flex:none;accent-color:var(--acc);cursor:pointer}
+.snd .st-txt{flex:1}.snd-opens{font-size:14.5px;line-height:1.45}.snd-hz{flex:none;font-size:18px;font-weight:650;font-variant-numeric:tabular-nums}
 @media(max-width:1100px){.fonts{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:700px){
  .st-item:not(.st-switch){grid-template-columns:minmax(0,1fr);gap:10px}
@@ -1761,7 +1769,7 @@ const wipeHTML = () => `<section class="acard wide st-danger"><h2>Delete all dat
      <label class="st-check"><input type="checkbox" data-wipeok>I understand all ${CLIENTS.length} clients and ${SESSIONS.length} sessions will be permanently deleted.</label>
      <label class="st-check"><input type="checkbox" data-wipeok>I have a backup of my data.</label>
      <button type="button" class="btn dangerbtn" data-wipe disabled>Delete all data</button></div></section>`;
-const APP_VERSION = 'v3.06';
+const APP_VERSION = 'v3.08';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; });
@@ -1770,7 +1778,7 @@ const isInstalled = () => matchMedia('(display-mode: standalone)').matches || na
 if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost') && window.top === window) navigator.serviceWorker.register('sw.js', {scope:'./'}).catch(() => {});
 const saverFirst = () => !SETTINGS.saverOn || !SETTINGS.logoutOn || +SETTINGS.saverMins < +SETTINGS.logoutMins;
 let setTab = 'practice'; // the open tab, kept while the app is open
-const SET_TABS = [['practice','Practice'],['look','Look'],['size','Size and spacing'],['sessions','Sessions and billing'],['security','Security'],['app','Install']];
+const SET_TABS = [['practice','Practice'],['look','Look'],['sound','Sound'],['size','Size and spacing'],['sessions','Sessions and billing'],['security','Security'],['app','Install']];
 function settingsPageHTML(){
   Object.keys(FONTS).forEach(loadFont);
   const cur = setTab;
@@ -1814,10 +1822,10 @@ function settingsPageHTML(){
      ${row('accent','Your own highlight color','Replaces the palette\u2019s highlight. Picking a palette clears it.', `<input type="color" ${by('accent',1)} value="${esc(SETTINGS.accent||(PALETTES[SETTINGS.palette]||PALETTES.lavender).l[6])}">`)}
      <div class="st-item wide"><div class="st-txt"><b>Fonts</b></div>
       <div class="fonts" role="radiogroup" aria-label="Fonts">${Object.entries(FONTS).map(([k,F])=>`<button type="button" role="radio" class="fontopt" data-font="${k}" aria-checked="${(SETTINGS.font||'modern')===k}"><b style="font-family:'${F.head}',serif;font-weight:${F.w};letter-spacing:${F.ls}">${esc(SETTINGS.appName)}</b><span style="font-family:'${F.body}',sans-serif">${F.label} \u00b7 ${F.head}${F.head!==F.body?' and '+F.body:''}</span></button>`).join('')}</div></div>
-    </div>
-    <div class="st-sec"><h2>Presentation Mode sound</h2><p>Plays while Presentation Mode is open, with small sounds when you hover and click. A Mute button there silences it at any time.</p>
-     ${row('presentSound','Sound','', `<select ${by('presentSound','')}>${[...Object.entries(Sound.KINDS).map(([k,o]) => [k,o.name]), ['off','No sound']].map(([k,l]) => `<option value="${k}" ${SETTINGS.presentSound===k?'selected':''}>${l}</option>`).join('')}</select>`)}
-     ${row('presentVolume','Volume','', `<input type="range" ${by('presentVolume','')} min="5" max="100" step="5" value="${SETTINGS.presentVolume}"><output for="set-presentVolume" data-out="presentVolume" data-unit="%">${SETTINGS.presentVolume}%</output>`)}
+    </div>`)}
+   ${panel('sound', `<div class="st-sec"><h2>Presentation Mode sound</h2><p>Plays while Presentation Mode is open, with small sounds when you hover and click. Press play to hear a sample. Under each name is what it\u2019s said to unlock.</p>
+     <div class="snds" role="radiogroup" aria-label="Presentation Mode sound">${[...Object.entries(Sound.KINDS), ['off', {name:'No sound', about:'Presentation Mode stays silent'}]].map(([k,o]) => `<div class="snd">${o.hz ? `<button type="button" class="snd-play" data-play="${k}"></button>` : '<span></span>'}<label><input type="radio" name="presentSound" data-set="presentSound" value="${k}" ${SETTINGS.presentSound===k?'checked':''}><span class="st-txt"><b>${o.name}</b>${o.opens ? `<span class="snd-opens">${o.opens}</span>` : ''}<small>${o.about}</small></span>${o.hz ? `<span class="snd-hz">${o.hz} Hz</span>` : ''}</label></div>`).join('')}</div>
+     ${row('presentVolume','Volume','Also changes the sample while it plays.', `<input type="range" ${by('presentVolume',1)} min="5" max="100" step="5" value="${SETTINGS.presentVolume}"><output for="set-presentVolume" data-out="presentVolume" data-unit="%">${SETTINGS.presentVolume}%</output>`)}
     </div>`)}
    ${panel('size', `<div class="st-sec">
      ${size('titleSize','App name','At the top of the menu.',16,40,1)}
@@ -1867,7 +1875,7 @@ function bindSettings(root, onChange){
   };
   root.addEventListener('input', e => {
     const k = e.target.dataset.set, md = e.target.dataset.mod, on = e.target.dataset.on;
-    if (k){ SETTINGS[k] = e.target.value; }
+    if (k){ SETTINGS[k] = e.target.value; if (k==='presentVolume') Sound.level(); }
     else if (on){ SETTINGS[on] = e.target.checked; }
     else if (md){ SETTINGS.modules[md] = e.target.checked; }
     else return;
@@ -1875,8 +1883,10 @@ function bindSettings(root, onChange){
     TYPES.splice(0, TYPES.length, ...lines(SETTINGS.services)); MEDIUMS.splice(0, MEDIUMS.length, ...lines(SETTINGS.mediums));
     refresh(); root.querySelector('[data-saver-note]').hidden = saverFirst(); onChange && onChange(k||on||md);
   });
+  const playing = () => root.querySelectorAll('[data-play]').forEach(b => { const on = Sound.sampling===b.dataset.play; b.classList.toggle('on', on); b.setAttribute('aria-label', `${on ? 'Stop' : 'Play'} ${Sound.KINDS[b.dataset.play].name}`); b.innerHTML = `<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">${on ? '<rect x="7" y="7" width="10" height="10" rx="1.5"/>' : '<path d="M8.5 5.8v12.4a.6.6 0 0 0 .9.5l9.8-6.2a.6.6 0 0 0 0-1L9.4 5.3a.6.6 0 0 0-.9.5z"/>'}</svg>`; });
+  playing();
   const tabs = [...root.querySelectorAll('[data-stab]')];
-  const showTab = b => { setTab = b.dataset.stab; tabs.forEach(x => { const on = x===b; x.setAttribute('aria-selected', on); x.tabIndex = on ? 0 : -1; root.querySelector('#stp-'+x.dataset.stab).hidden = !on; }); b.scrollIntoView({block:'nearest', inline:'nearest'}); };
+  const showTab = b => { if (b.dataset.stab!=='sound' && Sound.sampling) Sound.stop(); setTab = b.dataset.stab; tabs.forEach(x => { const on = x===b; x.setAttribute('aria-selected', on); x.tabIndex = on ? 0 : -1; root.querySelector('#stp-'+x.dataset.stab).hidden = !on; }); b.scrollIntoView({block:'nearest', inline:'nearest'}); };
   root.querySelector('[role=tablist]').addEventListener('keydown', e => {
     const i = tabs.indexOf(e.target), n = tabs.length, to = {ArrowRight:(i+1)%n, ArrowLeft:(i-1+n)%n, Home:0, End:n-1}[e.key];
     if (i < 0 || to === undefined) return; e.preventDefault(); showTab(tabs[to]); tabs[to].focus();
@@ -1885,6 +1895,7 @@ function bindSettings(root, onChange){
     const st = e.target.closest('[data-stab]'); if (st){ showTab(st); return; }
     // puts the original intro back; pressing again brings their own words back
     const ir = e.target.closest('[data-intro-reset]'); if (ir){ const ks = Object.keys(INTRO_DEFAULT), own = ir.own; ir.own = own ? null : Object.fromEntries(ks.map(k => [k, SETTINGS[k]])); ks.forEach(k => { SETTINGS[k] = (own || INTRO_DEFAULT)[k]; root.querySelector(`[data-set=${k}]`).value = SETTINGS[k]; }); LS.set('settings', SETTINGS); ir.textContent = own ? 'Use the original words' : 'Undo'; ir.nextElementSibling.textContent = own ? 'Your words are back.' : 'The original words are back.'; return; }
+    const pl = e.target.closest('[data-play]'); if (pl){ const k = pl.dataset.play; if (Sound.sampling===k) Sound.stop(); else Sound.play(k, playing); playing(); return; }
     if (e.target.closest('[data-saver-now]')){ Idle.rest(); return; }
     const pal = e.target.closest('[data-pal]');
     const fo = e.target.closest('[data-font]'); if (fo){ SETTINGS.font = fo.dataset.font; LS.set('settings', SETTINGS); root.querySelectorAll('[data-font]').forEach(b => b.setAttribute('aria-checked', b.dataset.font===SETTINGS.font)); applyAccent(); return; }
@@ -2948,9 +2959,11 @@ const PM_CONST = [[[[1.0,0.219],[-0.404,0.154],[-0.895,-0.042],[-1.0,-0.219]]],[
 // scale: the notes hover and click sounds are drawn from, so they are always in tune with the bed.
 const Sound = (() => {
 const A = [1318.5,1479.98,1760,1975.5,2217.46,2637];
+// hz: the pitch a sound is built on, shown in Settings. Sunlight holds that exact tone and tunes every other note to it. opens: what it is said to unlock.
 const KINDS = {
-  star:{name:'Starlight', level:1.25, scale:A},
-  moon:{name:'Moonlight', level:1.35, scale:[1174.66,1318.5,1567.98,1760,1975.5,2349.3]} };
+  star:{name:'Starlight', hz:220, opens:'Intuition and insight. Third eye chakra.', about:'Airy shimmer, on the note A', level:1.25, scale:A},
+  moon:{name:'Moonlight', hz:146.83, opens:'Emotion, creativity and flow. Sacral chakra.', about:'Low and warm, on the note D', level:1.35, scale:[1174.66,1318.5,1567.98,1760,1975.5,2349.3]},
+  sun:{name:'Sunlight', hz:888, opens:'Abundance and prosperity.', about:'Bright and golden', level:1.25, scale:[1332,1480,1776,1998,2220,2664]} };
 const rnd = (a, b) => a + Math.random()*(b-a), pick = l => l[Math.floor(Math.random()*l.length)];
 const CHIME = [[1,1,1],[2.003,.25,.6],[3.01,.08,.35]], GLASS = [[1,1,1],[2.76,.12,.35]]; // each part of a note: pitch, loudness, length
 
@@ -2979,6 +2992,10 @@ function voice(m, kind, t0){ const x = m.x, L = KINDS[kind].level, bus = send(m,
   if (kind==='moon'){ rise([293.66,440,587.33,659.26], .06, .34, 9);
     hold(146.83,.026,.2,0); hold(220,.05,.2,-.25); hold(293.66,.036,.25,.3); hold(329.63,.022,.25,-.5,.8); hold(440,.016,.3,.5,.9);
     next = t0+6; strike = t => { const f = pick([440,493.88,587.33,659.26,783.99]); note(t, f, rnd(.028,.045), 9, rnd(-.5,.5), .07); if (Math.random()<.35) note(t+rnd(.7,1.1), f*1.5, .014, 8, rnd(-.6,.6), .08); return rnd(3.6,7); }; }
+  // 888 Hz is held exactly (no spread), and the rest are simple ratios of it
+  if (kind==='sun'){ rise([444,555,666,888,1110,1332], .045, .17, 7); hold(888,.026,0,0,.25);
+    hold(222,.05,.2,0); hold(333,.036,.25,-.35); hold(444,.03,.3,.35); hold(555,.02,.3,-.6,.8); hold(1332,.005,.6,.5,.9);
+    next = t0+5; strike = t => { const up = pick([[888,1110,1332],[666,888,1110],[1110,1332,1776],[888,1332]]), p = rnd(-.6,.6); up.forEach((f, i) => note(t+i*.16, f, .02-i*.004, 6, p*(1-i*.6), .04)); return rnd(3.2,6); }; }
   return { upTo(t){ while (next < t) next += strike(next); }, end(t, fade){ bus.gain.setValueAtTime(L, t); bus.gain.linearRampToValueAtTime(0, t+fade); nodes.forEach(n => n.stop(t+fade+.05)); setTimeout(() => bus.disconnect(), (fade+.3)*1000); } };
 }
 // the small sounds under the mouse: a faint glint on hover, a rounder two-note chime on click
@@ -2986,13 +3003,20 @@ let step = 0;
 const glint = (m, kind, t) => { const s = KINDS[kind].scale; step = (step + 1 + Math.floor(rnd(0, s.length-1))) % s.length; ring(m.x, m.touch, t, s[step], .036, .5, GLASS, rnd(-.25,.25), .006); };
 const tap = (m, kind, t) => { const s = KINDS[kind].scale, i = Math.floor(rnd(0,3)); ring(m.x, m.touch, t, s[i]/2, .07, 1.3, CHIME, 0, .006); ring(m.x, m.touch, t+.07, s[i+2]/2, .05, 1.6, CHIME, 0, .006); };
 
-let x, m, vol, v = null, timer, rest, kind = 'star', on = true, last = 0;
+const SAMPLE = 20; // seconds each sound plays in Settings
+let x, m, vol, v = null, sample = null, over, timer, rest, kind = 'star', on = true, last = 0;
 const glide = s => { const t = x.currentTime; vol.gain.cancelScheduledValues(t); vol.gain.setTargetAtTime(on && !document.hidden ? (SETTINGS.presentVolume/100)**2*2.2 : 0, t, s); };
 function begin(){ v = voice(m, kind, x.currentTime+.06); clearInterval(timer); timer = setInterval(() => v?.upTo(x.currentTime+2.5), 1000); v.upTo(x.currentTime+2.5); }
+// makes the audio the first time it is needed; false where the browser has none
+function ready(){ const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return false; if (!x){ x = new AC(); vol = x.createGain(); vol.gain.value = 0; vol.connect(x.destination); m = desk(x, vol); m.touch = send(m, 1); document.addEventListener('visibilitychange', () => v && glide(.25)); } clearTimeout(rest); x.resume(); return true; }
 return { KINDS, get on(){ return on; }, get off(){ return !KINDS[SETTINGS.presentSound]; },
   // must be called from a click or key press, or browsers keep it silent
-  start(){ const AC = window.AudioContext || window.webkitAudioContext; if (!AC || v || this.off) return; kind = SETTINGS.presentSound; try { if (!x){ x = new AC(); vol = x.createGain(); vol.gain.value = 0; vol.connect(x.destination); m = desk(x, vol); m.touch = send(m, 1); document.addEventListener('visibilitychange', () => v && glide(.25)); } clearTimeout(rest); x.resume(); begin(); glide(.05); } catch (e){ console.warn('No sound:', e.message); v = null; } },
-  stop(fade = .9){ if (!v) return; clearInterval(timer); v.end(x.currentTime, fade); vol.gain.setTargetAtTime(0, x.currentTime+fade*.7, fade/4); v = null; rest = setTimeout(() => x.suspend(), fade*2000+500); },
+  start(){ if (sample) this.stop(.3); if (v || this.off) return; kind = SETTINGS.presentSound; try { if (!ready()) return; begin(); glide(.05); } catch (e){ console.warn('No sound:', e.message); v = null; } },
+  // Settings: plays one sound for a little while. done runs when it ends, whether by itself, by Stop or because another took over.
+  get sampling(){ return sample?.kind || null; },
+  play(k, done){ this.stop(.5); try { if (!ready()) return false; kind = k; on = true; begin(); glide(.05); sample = {kind:k, done}; over = setTimeout(() => this.stop(2.5), SAMPLE*1000); return true; } catch (e){ console.warn('No sound:', e.message); v = null; return false; } },
+  level(){ if (v) glide(.08); },
+  stop(fade = .9){ if (!v) return; clearTimeout(over); const s = sample; sample = null; s?.done?.(); clearInterval(timer); v.end(x.currentTime, fade); vol.gain.setTargetAtTime(0, x.currentTime+fade*.7, fade/4); v = null; rest = setTimeout(() => x.suspend(), fade*2000+500); },
   // a chart that opens by itself has no click to start the sound, so the first press does it
   wake(){ x?.resume(); },
   hover(){ if (!v || !on || x.currentTime-last < .09) return; last = x.currentTime; glint(m, kind, last+.005); },
@@ -4023,6 +4047,12 @@ document.addEventListener('pointerdown', e => {
   addEventListener('pointermove', move); addEventListener('pointerup', end); addEventListener('pointercancel', end); raf = requestAnimationFrame(tick);
 });
 const CHANGELOG = [
+  {v:'v3.08', date:'2026-12-24', title:'A Sound tab and a new sound', items:[
+    'Settings has a Sound tab for the Presentation Mode sound and volume.',
+    'Press play to hear a sample of each sound.',
+    'Each sound shows its frequency and what it\u2019s said to unlock.',
+    'New sound: Sunlight, 888 Hz, for abundance.'
+  ]},
   {v:'v3.06', date:'2026-12-24', title:'Logins for family members', items:[
     'Family members can have their own login. Open one from a client\'s Family tab, add their email under Details, and turn on Can log in.',
     'They go straight to Presentation Mode and see only their own chart.',
@@ -4757,7 +4787,7 @@ function dropAbandonedFamily(r){
     if (keep.length !== (o.family||[]).length){ o.family = keep; saveClient(o); } }
 }
 function render(){
-  const r = route(); dropAbandonedFamily(r); rail(r); const m = $('main');
+  const r = route(); dropAbandonedFamily(r); if (Sound.sampling && r.v!=='settings') Sound.stop(); rail(r); const m = $('main');
   if (r.v!=='session' && r.v!=='settings' && r.v!=='admin') V.from = location.hash || '#home';
   if (r.v==='session'){
     const s = findSession(r.k), back = V.from.startsWith('#client') ? ['Back to '+displayName(byId(s.c)), V.from] : V.from==='#calendar' ? ['Back to calendar','#calendar'] : V.from==='#home' ? ['Back to home','#home'] : ['Back to sessions','#sessions'];
