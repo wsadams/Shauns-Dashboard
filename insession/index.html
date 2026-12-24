@@ -551,10 +551,13 @@ a.clink{color:var(--ink);text-decoration:underline;text-decoration-color:var(--l
 @media(max-width:350px){.pm .pm-bar button{min-width:40px;padding:0 6px}}
 @media(max-height:560px) and (min-width:941px){.pm-top{padding-block:10px 6px}.pm-side{padding-top:10px}.pm-bar{padding-bottom:6px}}
 @media(prefers-reduced-motion:reduce){.pm .pm-name{animation:none}.pm *{animation-duration:.01s!important;animation-delay:0s!important;transition:none!important}}
-/* a client login: choose whose chart, and log out */
+/* choose whose chart, and a client login's Log out */
 .pm-pick{position:relative;display:inline-flex;align-items:center;max-width:100%}.pm-pick select{appearance:none;font:400 19px/1.2 Marcellus,Georgia,serif;color:var(--pi);background:#1b0f12d9;border:1px solid #f3cfc466;border-radius:12px;min-height:44px;padding:0 38px 0 14px;max-width:100%;text-overflow:ellipsis;cursor:pointer}.pm-pick select:hover{border-color:var(--pa)}.pm-pick option{font:16px Manrope,system-ui,sans-serif;background:#1b0f12;color:#fff3ee}.pm-pick svg{position:absolute;right:11px;pointer-events:none;color:var(--pm)}
-.pm-portal.pm-fail .pm-who{visibility:visible}
-@media(max-width:940px){.pm-portal .pm-top{grid-template-columns:minmax(0,1fr) auto}.pm-pick select{font-size:17px;max-width:46vw}.pm-portal .pm-x{margin-top:0}}
+@media(min-width:941px){.pm-pick select{max-width:min(290px,calc(50vw - 325px))}}
+@media(min-width:941px) and (max-width:1180px){.pm-many .pm-tabs button{padding:0 12px}}
+.pm-ready .pm-title.again{animation-duration:2s}
+:is(.pm-portal,.pm-many).pm-fail .pm-who{visibility:visible}
+@media(max-width:940px){:is(.pm-portal,.pm-many) .pm-top{grid-template-columns:minmax(0,1fr) auto}.pm-pick select{font-size:17px;max-width:46vw}:is(.pm-portal,.pm-many) .pm-x{margin-top:0}}
 /* a practitioner viewing as a client: the bar at the top says whose view it is */
 .pm-as{padding-top:48px}.pm-asbar{position:absolute;inset:0 0 auto;z-index:4;height:48px;display:flex;align-items:center;justify-content:center;gap:16px;padding:0 16px;background:var(--pa);color:#2b1418;font-size:15px}.pm-asbar span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.pm .pm-asbar button{flex:none;height:32px;padding:0 16px;border-radius:99px;background:#2b1418;color:#fff3ee;font-weight:700}.pm .pm-asbar :focus-visible{outline-color:#2b1418}
 
@@ -1729,7 +1732,7 @@ const wipeHTML = () => `<section class="acard wide st-danger"><h2>Delete all dat
      <label class="st-check"><input type="checkbox" data-wipeok>I understand all ${CLIENTS.length} clients and ${SESSIONS.length} sessions will be permanently deleted.</label>
      <label class="st-check"><input type="checkbox" data-wipeok>I have a backup of my data.</label>
      <button type="button" class="btn dangerbtn" data-wipe disabled>Delete all data</button></div></section>`;
-const APP_VERSION = 'v3.02';
+const APP_VERSION = 'v3.03';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; });
@@ -2574,7 +2577,7 @@ const Portal = {
   // The practitioner's look at what a client sees. The database builds it with the same function the client gets.
   async viewAs(c, from){
     await DB.flush(); const d = await DB.must(DB.sb.rpc('clidash_view_as', {p_client:clientRowId(c)})), people = this.people(d);
-    const show = (x, el) => Present.open(x, el, {people, as:displayName(c), pick:id => { Present.close(true); show(people.find(p => p.id === id)); }, logOut:() => Present.close()}); show(people[0], from);
+    Present.open(people[0], from, {as:displayName(c), logOut:() => Present.close()}, people);
   },
   people(d){ const chartOf = chartsFrom(d.people, d.placements, d.cusps, d.eso); return d.people.map(p => ({id:p.id, ...chartOf(p.id)})); },
   async fetch(){ const {data, error} = await DB.sb.rpc('clidash_my_charts'); if (error) throw error; return data; },
@@ -2582,8 +2585,7 @@ const Portal = {
   open(d){
     const set = d.settings || {}; Object.assign(SETTINGS, set, {modules:Object.assign({}, SETTINGS_DEFAULT.modules, set.modules)}); applyAccent(); document.title = SETTINGS.appName;
     const people = this.people(d);
-    const show = x => Present.open(x, null, {people, pick:id => { Present.close(true); show(people.find(p => p.id === id)); }, logOut:() => DB.logOut()});
-    show(people[0]);
+    Present.open(people[0], null, {logOut:() => DB.logOut()}, people);
     // if the login is switched off while the chart is open, close it
     const check = async () => { if (document.hidden) return; try { if (!await this.fetch()) DB.logOut(); } catch {} };
     document.addEventListener('visibilitychange', check); setInterval(check, 300000);
@@ -2838,7 +2840,7 @@ const EL_COL = {fire:'#ff8a6b', earth:'#b9b36a', air:'#8fc6ee', water:'#5f9fc9'}
 const ROSE = '#f0a9b6', GOLD = '#e9b98f', CREAM = '#fff1ea';
 const NOMOVE = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), ease = x => 1 - Math.pow(1 - clamp(x), 3), TAU = Math.PI*2;
-let T, S = null, el = null, c = null, loading = null, portal = null; // portal: set for a client login, with {people, pick, logOut}, plus as: the client's name when a practitioner is viewing as them
+let T, S = null, el = null, c = null, loading = null, people = [], portal = null; // people: whose charts can be switched between. portal: set for a client login, with {logOut}, plus as: the client's name when a practitioner is viewing as them
 
 const loadThree = () => loading ||= new Promise((ok, no) => {
   if (window.THREE) return ok();
@@ -3231,15 +3233,19 @@ const ic = d => `<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentC
 const full = () => document.fullscreenElement ? document.exitFullscreen() : (el.requestFullscreen ? el.requestFullscreen() : Promise.reject());
 
 const tabsOf = c => { const m = SETTINGS.modules; return [m.astrology && c.placements.some(p => SIGNS.includes(p[1])) && 'chart', m.humanDesign && c.hd && (c.hd.type || (c.hd.gifts||[]).length) && 'hd', m.numerology && Object.values(numerology(c)).some(v => v != null) && 'num'].filter(Boolean); };
+const tabsHTML = tabs => tabs.map(t => `<button type="button" role="tab" data-pmview="${t}">${LABEL[t]}</button>`).join('');
+const bornParts = () => { const b = c.birth||{}, when = [b.date && fmtDate(b.date,{month:'long',day:'numeric',year:'numeric'}), b.time && fmtTime(b.time)].filter(Boolean).join(', '); return [when, b.place].filter(Boolean); };
+const bornHTML = () => { const b = c.birth||{}, [when] = b.date || b.time ? bornParts() : ['']; return `${when ? `<small>${esc(when)}</small>` : ''}${b.place ? `<small class="pm-city">${esc(b.place)}</small>` : ''}`; };
+const titleHTML = () => `<h1>${esc(displayName(c))}</h1><p>${esc(bornParts().join(', '))}</p>`;
+const dialogName = () => `Presentation Mode for ${displayName(c)}`;
 function shell(){
-  const tabs = tabsOf(c), b = c.birth||{};
-  const d = document.createElement('div'); d.className = 'pm'; d.setAttribute('role','dialog'); d.setAttribute('aria-modal','true'); d.setAttribute('aria-label', `Presentation Mode for ${displayName(c)}`);
-  const when = [b.date && fmtDate(b.date,{month:'long',day:'numeric',year:'numeric'}), b.time && fmtTime(b.time)].filter(Boolean).join(', '), born = [when, b.place].filter(Boolean).join(', ');
+  const tabs = tabsOf(c);
+  const d = document.createElement('div'); d.className = 'pm'; d.setAttribute('role','dialog'); d.setAttribute('aria-modal','true'); d.setAttribute('aria-label', dialogName());
   d.innerHTML = `<canvas class="pm-cv" aria-hidden="true"></canvas><div class="pm-shade"></div><div class="pm-tag" hidden></div>
-   <header class="pm-top"><div class="pm-brand"><p class="pm-name">${esc(SETTINGS.appName)}</p>${SETTINGS.subtitle ? `<p class="pm-by">Presented by ${esc(SETTINGS.subtitle)}</p>` : ''}</div><div class="pm-tabs" role="tablist">${tabs.map(t => `<button type="button" role="tab" data-pmview="${t}">${LABEL[t]}</button>`).join('')}</div><div class="pm-right"><div class="pm-who">${portal && portal.people.length > 1 ? `<label class="pm-pick"><select aria-label="Whose chart">${portal.people.map(p => `<option value="${esc(p.id)}" ${p.id===c.id?'selected':''}>${esc(displayName(p))}</option>`).join('')}</select>${ic('<path d="m7 10 5 5 5-5"/>')}</label>` : `<p>${esc(displayName(c))}</p>`}${when ? `<small>${esc(when)}</small>` : ''}${b.place ? `<small class="pm-city">${esc(b.place)}</small>` : ''}</div><button type="button" class="pm-x" data-pm="close" aria-label="${portal ? 'Log out' : 'Leave Presentation Mode'}">${ic(portal ? ICON.logout : '<path d="M6 6l12 12M18 6 6 18"/>')}<span>${portal ? 'Log out' : 'Leave'}</span></button></div></header>
+   <header class="pm-top"><div class="pm-brand"><p class="pm-name">${esc(SETTINGS.appName)}</p>${SETTINGS.subtitle ? `<p class="pm-by">Presented by ${esc(SETTINGS.subtitle)}</p>` : ''}</div><div class="pm-tabs" role="tablist">${tabsHTML(tabs)}</div><div class="pm-right"><div class="pm-who">${people.length > 1 ? `<label class="pm-pick"><select aria-label="Whose chart">${people.map((p, i) => `<option value="${i}" ${p===c?'selected':''}>${esc(displayName(p))}</option>`).join('')}</select>${ic('<path d="m7 10 5 5 5-5"/>')}</label>` : `<p>${esc(displayName(c))}</p>`}<div class="pm-born">${bornHTML()}</div></div><button type="button" class="pm-x" data-pm="close" aria-label="${portal ? 'Log out' : 'Leave Presentation Mode'}">${ic(portal ? ICON.logout : '<path d="M6 6l12 12M18 6 6 18"/>')}<span>${portal ? 'Log out' : 'Leave'}</span></button></div></header>
    <div class="pm-side"><div class="pm-groups" role="group" aria-label="What to list"></div><nav class="pm-list" aria-label="Details to explore"></nav></div><div class="pm-free"></div><section class="pm-read" aria-live="polite"></section>
    <footer class="pm-bar"><p class="pm-hint"></p><div><button type="button" data-pm="prev" aria-label="Previous">${ic('<path d="M15 5l-7 7 7 7"/>')}</button><button type="button" data-pm="next" aria-label="Next">${ic('<path d="M9 5l7 7-7 7"/>')}</button><button type="button" data-pm="pause" aria-pressed="false">${ic('')}<span></span></button><button type="button" data-pm="flat" aria-pressed="false">${ic('<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="3"/>')}<span>Face on</span></button><button type="button" data-pm="mute" ${Sound.off ? 'hidden' : ''}>${ic('')}<span></span></button><button type="button" data-pm="full" aria-label="Full screen" ${document.fullscreenEnabled ? '' : 'hidden'}>${ic('<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>')}<span>Full screen</span></button><button type="button" data-pm="pdf" aria-label="Download a PDF report" ${tabs.length ? '' : 'hidden'}>${ic('<path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 19.5h14"/>')}<span>PDF report</span></button></div></footer>
-   <div class="pm-title"><h1>${esc(displayName(c))}</h1><p>${esc(born)}</p></div>`;
+   <div class="pm-title">${titleHTML()}</div>`;
   return [d, tabs];
 }
 // Makes the PDF and says how it went on the button itself
@@ -3287,12 +3293,25 @@ const opening = (() => {
       catch (e){ console.warn('Opening screen without 3D:', e.message); await wait(600); } release(); } };
 })();
 const leave = () => portal ? portal.logOut() : close();
-async function open(client, from, as = null){
-  opening.stop(); if (el) return; c = client; portal = as; back = document.activeElement; const [d, tabs] = shell(); el = d; if (tabs.length){ Sound.start(); setSound(Sound.on); }
+// Shows someone else's chart without leaving: same window, full screen, sound and tab, and the same planet or number if it was open.
+function swap(p){
+  if (!p || p===c) return;
+  if (!S || !S.on || !tabsOf(p).length){ const list = people, as = portal; close(true); open(p, null, as, list); return; } // nothing is drawn yet, or there is nothing to draw
+  const tabs = tabsOf(p), key = S.view.key, grp = S.grp, held = S.lock?.id; clearTimeout(dwell);
+  Object.values(S.views).forEach(v => { S.root.remove(v.G); v.G.traverse(o => { o.geometry?.dispose?.(); o.material?.dispose?.(); }); }); S.views = {}; S.view = S.old = null; readKey = ''; c = p;
+  el.setAttribute('aria-label', dialogName()); el.querySelector('.pm-tabs').innerHTML = tabsHTML(tabs); el.querySelector('.pm-born').innerHTML = bornHTML();
+  const t = document.createElement('div'); t.className = 'pm-title again'; t.innerHTML = titleHTML(); el.querySelector('.pm-title').replaceWith(t);
+  show(tabs.includes(key) ? key : tabs[0]); if (S.view.key===key){ if (S.view.list.some(i => i.grp===grp)) group(grp); const it = held && find(held); if (it) lock(it); } S.rect();
+}
+async function open(client, from, as = null, list = [client]){
+  opening.stop(); if (el) return; c = client; portal = as; people = list.filter((p, i) => p===client || (as && !i) || tabsOf(p).length); back = document.activeElement; const [d, tabs] = shell(); el = d; if (tabs.length){ Sound.start(); setSound(Sound.on); }
   const r = from ? from.getBoundingClientRect() : {left:innerWidth/2, top:innerHeight/2, width:0, height:0}; origin = `${r.left + r.width/2}px ${r.top + r.height/2}px`; const start = Math.min(r.width, r.height)/2;
   document.body.appendChild(d); document.documentElement.classList.add('pm-open'); document.querySelectorAll('.app').forEach(a => a.inert = true); addEventListener('keydown', onKey, true); d.querySelector('[data-pm=close]').addEventListener('click', () => { if (!S) leave(); });
   if (portal?.as){ d.classList.add('pm-as'); d.insertAdjacentHTML('afterbegin', `<div class="pm-asbar" role="status"><span>You\u2019re logged in as <b>${esc(portal.as)}</b></span><button type="button" data-pm="exit">Exit</button></div>`); d.querySelector('[data-pm=exit]').addEventListener('click', e => { e.stopPropagation(); close(); }); }
-  if (portal){ d.classList.add('pm-portal'); d.addEventListener('pointerdown', Sound.wake, {once:true}); d.addEventListener('change', e => { e.stopPropagation(); if (e.target.matches('.pm-pick select')) portal.pick(e.target.value); }); }
+  if (portal){ d.classList.add('pm-portal'); d.addEventListener('pointerdown', Sound.wake, {once:true}); }
+  if (people.length > 1){ d.classList.add('pm-many'); let mouse = false; d.addEventListener('pointerdown', () => { mouse = true; }); d.addEventListener('keydown', () => { mouse = false; });
+    // after a mouse or touch pick the list lets go of the keyboard, so the arrow keys move through the chart again
+    d.addEventListener('change', e => { e.stopPropagation(); if (!e.target.matches('.pm-pick select')) return; if (mouse) e.target.blur(); swap(people[e.target.value]); }); }
   if (!NOMOVE && d.animate){ d.animate([{clipPath:`circle(${start*.05}px at ${origin})`},{clipPath:`circle(${start}px at ${origin})`, offset:.35, easing:'cubic-bezier(.7,0,.2,1)'},{clipPath:`circle(${Math.hypot(innerWidth,innerHeight)}px at ${origin})`}], {duration:1500, easing:'cubic-bezier(.2,.8,.2,1)'}); }
   d.querySelector('[data-pm=close]').focus({preventScroll:true});
   if (!tabs.length){ d.classList.add('pm-fail'); d.querySelector('.pm-title p').textContent = portal ? 'Your chart isn\u2019t ready yet. Check back soon.' : 'Add a chart, Human Design or numbers first, and they will appear here.'; return; }
@@ -3776,6 +3795,10 @@ document.addEventListener('pointerdown', e => {
   addEventListener('pointermove', move); addEventListener('pointerup', end); addEventListener('pointercancel', end); raf = requestAnimationFrame(tick);
 });
 const CHANGELOG = [
+  {v:'v3.03', date:'2026-12-23', title:'Switch family members in Presentation Mode', items:[
+    'Presentation Mode has a name list at the top right for anyone with family charts. Pick a name to see their chart without leaving.',
+    'Switching keeps full screen, the sound, and the planet or number you were on.'
+  ]},
   {v:'v3.02', date:'2026-12-23', title:'PDF intro page, and Other people', items:[
     'Fam & Friends has a new type, Other, for charts you want to keep of people who are neither. They stay hidden until you tick Other under Showing.',
     'The PDF report opens with an intro page after the cover. Change the words, or leave the page out, under Settings > Practice.',
@@ -4626,7 +4649,7 @@ document.addEventListener('click', e => {
     return; }
   if (e.target.closest('[data-cmpgo]')){ const s = e.target.closest('.cmp-with').querySelector('[data-cmpwith]'); V.cmp = [s.dataset.cmpwith, s.value]; V.cmpFrom = location.hash; location.hash = 'compare'; return; }
   const cvb = e.target.closest('[data-cmpview]'); if (cvb){ V.cmpView = cvb.dataset.cmpview; render(); return; }
-  const pr = e.target.closest('[data-present]'); if (pr){ const x = personOf(pr.dataset.present); if (x){ hideTip(); Present.open(x, document.querySelector('.c-left .wheel') || pr); } return; }
+  const pr = e.target.closest('[data-present]'); if (pr){ const x = personOf(pr.dataset.present); if (x){ hideTip(); const o = ownerOf(x) || x; Present.open(x, document.querySelector('.c-left .wheel') || pr, null, [o, ...(o.family||[]).filter(f => f===x || (!f.isNew && f.name))]); } return; }
   const ct = e.target.closest('[data-copytext]'); if (ct){ copyTextDialog(ct.dataset.copytext); return; }
   if (e.target.closest('[data-cmpswap]')){ V.cmp = [V.cmp[1], V.cmp[0]]; render(); return; }
   const cp = e.target.closest('[data-compare]'); if (cp){ V.cmp = cp.dataset.compare.split('|'); if (location.hash !== '#compare') V.cmpFrom = location.hash; if (location.hash === '#compare') render(); else location.hash = 'compare'; return; }
