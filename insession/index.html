@@ -468,6 +468,8 @@ a.clink{color:var(--ink);text-decoration:underline;text-decoration-color:var(--l
 .login-box .st-check{min-height:32px}.login-box .st-check input{width:20px;height:20px;margin:2px 0 0;accent-color:var(--acc);flex:none}.login-box .st-check small{display:block;font-weight:500;font-size:14px;color:var(--mute)}
 .lg-link{display:grid;gap:12px;padding:16px;border-radius:12px;background:var(--panel)}.lg-link input{width:100%;height:42px;border:1px solid var(--line);border-radius:9px;background:var(--bg);color:var(--ink);padding:0 10px;font:inherit;font-size:14px;text-overflow:ellipsis}
 .lg-fam{border:0;padding:0;margin:6px 0 0;display:grid;gap:8px}.lg-fam legend{padding:0;margin-bottom:8px;font-weight:700}
+.log-scroll{overflow-x:auto}.loglist td{white-space:nowrap}.loglist td small{display:block;color:var(--mute);font-size:13px}
+.acard.st-danger{padding-top:20px}
 /* Presentation Mode */
 .pm-open{overflow:hidden}
 .pm{--pi:#fff3ee;--pm:#d9b9b1;--pa:#f0a9b6;position:fixed;inset:0;z-index:90;background:#0c0708;color:var(--pi);color-scheme:dark;display:grid;grid-template:auto minmax(0,1fr) auto/minmax(268px,19vw) minmax(0,1fr) minmax(290px,27vw);grid-template-areas:"top top top" "list free read" "bar bar bar";font:17px/1.55 Manrope,system-ui,sans-serif;overflow:hidden}
@@ -543,6 +545,8 @@ a.clink{color:var(--ink);text-decoration:underline;text-decoration-color:var(--l
 .pm-pick{position:relative;display:inline-flex;align-items:center;max-width:100%}.pm-pick select{appearance:none;font:400 19px/1.2 Marcellus,Georgia,serif;color:var(--pi);background:#1b0f12d9;border:1px solid #f3cfc466;border-radius:12px;min-height:44px;padding:0 38px 0 14px;max-width:100%;text-overflow:ellipsis;cursor:pointer}.pm-pick select:hover{border-color:var(--pa)}.pm-pick option{font:16px Manrope,system-ui,sans-serif;background:#1b0f12;color:#fff3ee}.pm-pick svg{position:absolute;right:11px;pointer-events:none;color:var(--pm)}
 .pm-portal.pm-fail .pm-who{visibility:visible}
 @media(max-width:940px){.pm-portal .pm-top{grid-template-columns:minmax(0,1fr) auto}.pm-pick select{font-size:17px;max-width:46vw}.pm-portal .pm-x{margin-top:0}}
+/* a practitioner viewing as a client: the bar at the top says whose view it is */
+.pm-as{padding-top:48px}.pm-asbar{position:absolute;inset:0 0 auto;z-index:4;height:48px;display:flex;align-items:center;justify-content:center;gap:16px;padding:0 16px;background:var(--pa);color:#2b1418;font-size:15px}.pm-asbar span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.pm .pm-asbar button{flex:none;height:32px;padding:0 16px;border-radius:99px;background:#2b1418;color:#fff3ee;font-weight:700}.pm .pm-asbar :focus-visible{outline-color:#2b1418}
 
 /* Home: at a glance */
 .stats{container:stats/inline-size}
@@ -1692,6 +1696,14 @@ function practiceHTML(o){
   const name = SETTINGS.subtitle || SETTINGS.owner;
   return `<a class="acct" href="${o ? '#client-'+o.id : '#settings'}" title="${esc(name)}">${avatarHTML(o || {name:SETTINGS.owner || name}, 'av')}<span class="acct-t"><b data-brand="subtitle">${esc(name)}</b><small>${APP_VERSION}</small></span></a>`;
 }
+// On the Admin page
+const wipeHTML = () => `<section class="acard wide st-danger"><h2>Delete all data</h2>
+     <p>Permanently deletes every client, chart, Human Design and numerology entry, and every session with its notes and transcript. Your settings stay. ${CLOUD?"This deletes them from your Supabase database, for everyone who signs in. ":""}This can\u2019t be undone.</p>
+     <div class="st-danger-b"><button type="button" class="btn ghost sm" data-backup-all>Download a full backup first</button>
+     <div id="wipe-out"></div>
+     <label class="st-check"><input type="checkbox" data-wipeok>I understand all ${CLIENTS.length} clients and ${SESSIONS.length} sessions will be permanently deleted.</label>
+     <label class="st-check"><input type="checkbox" data-wipeok>I have a backup of my data.</label>
+     <button type="button" class="btn dangerbtn" data-wipe disabled>Delete all data</button></div></section>`;
 const APP_VERSION = 'v2.68';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
@@ -1700,7 +1712,7 @@ const isInstalled = () => matchMedia('(display-mode: standalone)').matches || na
 // Offline worker, only on the real web address (not inside a preview frame)
 if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost') && window.top === window) navigator.serviceWorker.register('sw.js', {scope:'./'}).catch(() => {});
 let setTab = 'practice'; // the open tab, kept while the app is open
-const SET_TABS = [['practice','Practice'],['look','Look'],['size','Size and spacing'],['sessions','Sessions and billing'],['app','Install and data']];
+const SET_TABS = [['practice','Practice'],['look','Look'],['size','Size and spacing'],['sessions','Sessions and billing'],['app','Install']];
 function settingsPageHTML(){
   Object.keys(FONTS).forEach(loadFont);
   const cur = setTab;
@@ -1763,14 +1775,6 @@ function settingsPageHTML(){
    ${panel('app', `<div class="st-sec"><h2>Install as an app</h2>
      <div class="inst"><span class="inst-icon" data-icon>${iconSVG(60)}</span><div class="st-txt"><b>${esc(SETTINGS.appName)}</b><small>Opens in its own window from your Dock or taskbar, like a regular app.</small></div><button type="button" class="btn" data-install>Install in Chrome</button></div>
      <p class="st-note" data-install-note aria-live="polite" hidden></p>
-    </div>
-    <div class="st-sec st-danger"><h2>Delete all data</h2>
-     <p>Permanently deletes every client, chart, Human Design and numerology entry, and every session with its notes and transcript. Your settings stay. ${CLOUD?"This deletes them from your Supabase database, for everyone who signs in. ":""}This can\u2019t be undone.</p>
-     <div class="st-danger-b"><button type="button" class="btn ghost sm" data-backup-all>Download a full backup first</button>
-     <div id="wipe-out"></div>
-     <label class="st-check"><input type="checkbox" data-wipeok>I understand all ${CLIENTS.length} clients and ${SESSIONS.length} sessions will be permanently deleted.</label>
-     <label class="st-check"><input type="checkbox" data-wipeok>I have a backup of my data.</label>
-     <button type="button" class="btn dangerbtn" data-wipe disabled>Delete all data</button></div>
     </div>`)}
   </section>`;
 }
@@ -2315,7 +2319,7 @@ const DB = {
     // not a practitioner: a client login goes straight to Presentation Mode
     if (!role){ gate('', 'Opening your chart\u2026'); let d = null; try { d = await Portal.fetch(); } catch (e){ if (e.code !== 'PGRST202') return gate(`<p class="gate-err">Couldn\u2019t load your chart. Check your internet connection and try again.</p><div class="gate-row"><button class="btn" data-g-retry>Try again</button><button class="btn ghost" data-g-signout>Log out</button></div>`); } if (d) return Portal.open(d); }
     if (!role) return gate(`<p><b>${esc(user.email)}</b> doesn\u2019t have access right now. Ask your practitioner to turn it on.</p><div class="gate-row"><button class="btn ghost" data-g-signout>Log out</button></div>`);
-    this.role = role;
+    this.role = role; this.sb.rpc('clidash_seen').then(() => {}); // for the login history
     gate('', 'Loading your clients\u2026');
     try { await this.load(); }
     catch (e) { return gate(`<p class="gate-err">Couldn\u2019t load your data: ${esc(e.message||e)}</p><div class="gate-row"><button class="btn" data-g-retry>Try again</button><button class="btn ghost" data-g-signout>Log out</button></div>`); }
@@ -2381,7 +2385,7 @@ document.addEventListener('click', async e => {
 });
 
 // ---------- Admin page ----------
-const V_ADMIN = { connMsg:'', pwMsg:'', mfa:null, mfaMsg:'', members:null, memMsg:'', moveMsg:'' };
+const V_ADMIN = { connMsg:'', pwMsg:'', mfa:null, mfaMsg:'', members:null, log:null, logAll:false, logMsg:'', memMsg:'', moveMsg:'' };
 let adminRerender = () => {};
 function localData(){
   let saved = {}; try { saved = JSON.parse(localStorage.getItem('ins.clients') || '{}'); } catch {}
@@ -2396,7 +2400,7 @@ function adminPageHTML(){
   if (!CLOUD) return `${head}<div class="admin">
     <section class="acard"><h2>Connect to Supabase</h2><p>Right now everything is saved in this browser only. Connect to keep your clients in your Supabase database, behind a sign-in.</p>
      <ol class="steps"><li>In Supabase, open the SQL editor and run <b>clidash-schema.sql</b> (put your email in it first).</li><li>Under Authentication, Users, choose Add user and create your login with a strong password.</li><li>Paste your project URL and publishable key below.</li></ol>
-     ${connectForm(V_ADMIN.connMsg)}</section></div>`;
+     ${connectForm(V_ADMIN.connMsg)}</section>${wipeHTML()}</div>`;
   const L = localData(), isAdmin = DB.role === 'admin', f = V_ADMIN.mfa;
   return `${head}<div class="admin">
    <section class="acard"><h2>Your account</h2>
@@ -2416,17 +2420,32 @@ function adminPageHTML(){
     ${isAdmin?`<form class="addmem" data-a-add><label>Email<input type="email" name="email" required></label><label>Role<select name="role"><option value="member">Member</option><option value="admin">Admin</option></select></label><button class="btn" type="submit">Add</button></form>
      <p class="small mute">Adding an email lets that person see everything once they sign in. They also need a login: in Supabase go to Authentication, Users, then Add user or Invite. The app can\u2019t create logins itself, because that takes the secret key, which must never be in this file.</p>`:'<p class="small mute">Only an admin can change this list.</p>'}
     ${V_ADMIN.memMsg?`<p class="small" role="status">${esc(V_ADMIN.memMsg)}</p>`:''}</section>
+   ${historyHTML()}
    <section class="acard wide"><h2>Move this browser\u2019s data to Supabase</h2>
     ${L.clients.length ? `<p>This browser still has <b>${L.clients.length} client${L.clients.length>1?'s':''}</b> and <b>${L.sessions.length} session${L.sessions.length===1?'':'s'}</b> saved from before you connected. Copy them up so they\u2019re in your database. Anything with the same client is updated, not doubled.</p><button class="btn" data-a-move>Copy to Supabase</button>`
       : '<p class="mute">Nothing saved in this browser to move.</p>'}
     ${V_ADMIN.moveMsg?`<p class="small" role="status">${esc(V_ADMIN.moveMsg)}</p>`:''}</section>
    <section class="acard wide"><h2>Connection</h2><p class="small mute">Change the project, or stop using Supabase on this browser. Disconnecting doesn\u2019t delete anything in the database.</p>${connectForm(V_ADMIN.connMsg)}</section>
+   ${wipeHTML()}
   </div>`;
 }
+// Who logged in, and when. Newest first.
+const logWhen = d => { const x = new Date(d); return `${fmtDate(iso10(x), {month:'short', day:'numeric', year:'numeric'})}, ${x.toLocaleTimeString([], {hour:'numeric', minute:'2-digit'})}`; };
+function historyHTML(){
+  const L = V_ADMIN.log, few = 15, who = r => { const c = r.client_id && CLIENTS.find(c => clientRowId(c) === r.client_id); return c ? `<a href="#client-${esc(c.id)}">${esc(displayName(c))}</a><small>${esc(r.email)}</small>` : esc(r.email); };
+  return `<section class="acard wide"><h2>Login history</h2>${V_ADMIN.logMsg ? `<p class="mute">${esc(V_ADMIN.logMsg)}</p>` : L === null ? '<p class="mute">Loading\u2026</p>' : !L.length ? '<p class="mute">No logins yet.</p>'
+    : `<div class="log-scroll"><table class="table compact loglist"><thead><tr><th>Who</th><th>Role</th><th>Logged in</th><th>Last seen</th></tr></thead><tbody>${(V_ADMIN.logAll ? L : L.slice(0, few)).map(r => `<tr><td>${who(r)}</td><td>${esc(r.role[0].toUpperCase() + r.role.slice(1))}</td><td>${logWhen(r.logged_in_at)}</td><td>${logWhen(r.last_seen_at)}</td></tr>`).join('')}</tbody></table></div>${L.length > few ? `<button type="button" class="btn ghost sm" data-a-logall>${V_ADMIN.logAll ? 'Show fewer' : 'Show more'}</button>` : ''}`}</section>`;
+}
+async function loadHistory(){
+  const r = await DB.sb.from('clidash_login_log').select('*').order('logged_in_at', {ascending:false}).limit(200);
+  V_ADMIN.log = r.data || []; V_ADMIN.logMsg = !r.error ? '' : /PGRST205|42P01/.test(r.error.code||'') ? 'Login history isn\u2019t set up in your database yet.' : r.error.message;
+}
+document.addEventListener('click', e => { if (e.target.closest('[data-a-logall]')){ V_ADMIN.logAll = !V_ADMIN.logAll; adminRerender(); document.querySelector('[data-a-logall]')?.focus(); } });
 async function bindAdmin(root, rerender){
   adminRerender = rerender;
   if (!CLOUD || !DB.sb) return;
   if (V_ADMIN.mfa === null){ const r = await DB.sb.auth.mfa.listFactors(); V_ADMIN.mfa = {on: !!(r.data && r.data.totp && r.data.totp.length)}; rerender(); }
+  if (root){ await loadHistory(); rerender(); } // fresh each time the page opens
   if (V_ADMIN.members === null){ const r = await DB.sb.from(T.members).select('*').order('email'); V_ADMIN.members = r.data || []; if (r.error) V_ADMIN.memMsg = r.error.message; rerender(); }
 }
 document.addEventListener('submit', async e => {
@@ -2511,11 +2530,17 @@ const Portal = {
       ${msg ? `<p class="gate-err" role="alert">${esc(msg)}</p>` : ''}<button class="btn" type="submit">See my chart</button></form>`);
     document.querySelector('.op-gate [name=password]')?.focus({preventScroll:true});
   },
+  // The practitioner's look at what a client sees. The database builds it with the same function the client gets.
+  async viewAs(c, from){
+    await DB.flush(); const d = await DB.must(DB.sb.rpc('clidash_view_as', {p_client:clientRowId(c)})), people = this.people(d);
+    const show = (x, el) => Present.open(x, el, {people, as:displayName(c), pick:id => { Present.close(true); show(people.find(p => p.id === id)); }, logOut:() => Present.close()}); show(people[0], from);
+  },
+  people(d){ const chartOf = chartsFrom(d.people, d.placements, d.cusps, d.eso); return d.people.map(p => ({id:p.id, ...chartOf(p.id)})); },
   async fetch(){ const {data, error} = await DB.sb.rpc('clidash_my_charts'); if (error) throw error; return data; },
   // Opens Presentation Mode. Nothing is kept in the browser, and the rest of the app stays hidden.
   open(d){
     const set = d.settings || {}; Object.assign(SETTINGS, set, {modules:Object.assign({}, SETTINGS_DEFAULT.modules, set.modules)}); applyAccent(); document.title = SETTINGS.appName;
-    const chartOf = chartsFrom(d.people, d.placements, d.cusps, d.eso), people = d.people.map(p => ({id:p.id, ...chartOf(p.id)}));
+    const people = this.people(d);
     const show = x => Present.open(x, null, {people, pick:id => { Present.close(true); show(people.find(p => p.id === id)); }, logOut:() => DB.logOut()});
     show(people[0]);
     // if the login is switched off while the chart is open, close it
@@ -2564,7 +2589,7 @@ const Logins = {
      ${on && this.ready === false ? `<p class="notice">${icon('info')}<span>Links won\u2019t open on other people\u2019s devices yet. The app\u2019s connection file still has to be added.</span></p>` : ''}
      ${on && L ? `<div class="lg-link">${L.sent ? `<p><b>Email sent to ${esc(L.email)}.</b> You can also share the link yourself.</p>` : `<p><b>${L.emailFailed ? 'The email didn\u2019t go out.' : 'Send this link to ' + who + '.'}</b> ${L.emailFailed ? `Send this link to ${who} yourself. ` : ''}It\u2019s private and works once.</p>`}
        <input readonly value="${esc(L.link)}" aria-label="Private link" data-lg-sel><div class="fbtns"><button type="button" class="btn sm" data-lg-copy>Copy link</button><a class="btn ghost sm" href="${esc(this.mail(c, L))}">Write the email</a></div></div>` : ''}
-     ${on ? `<div class="fbtns"><button type="button" class="btn ghost sm" data-lg-new ${busy ? 'disabled' : ''}>${r.accepted_at && !moved ? 'Reset password' : 'New link'}</button></div>` : ''}
+     <div class="fbtns"><button type="button" class="btn ghost sm" data-lg-as>Log in as ${who}</button>${on ? `<button type="button" class="btn ghost sm" data-lg-new ${busy ? 'disabled' : ''}>${r.accepted_at && !moved ? 'Reset password' : 'New link'}</button>` : ''}</div>
      ${busy ? '<p class="mute" role="status">One moment\u2026</p>' : ''}${this.msg[c.id] ? `<p class="gate-err" role="alert">${esc(this.msg[c.id])}</p>` : ''}
      ${on && fam.length ? `<fieldset class="lg-fam"><legend>Family charts ${who} can see</legend>${fam.map(f => `<label class="st-check"><input type="checkbox" data-lg-share="${esc(personId(f))}" ${(this.shares[c.id]||[]).includes(personId(f)) ? 'checked' : ''}><span>${esc(f.name)}${f.relation ? `<small>${esc(f.relation)}</small>` : ''}</span></label>`).join('')}<p class="small mute">Ask adults before you share their chart.</p></fieldset>` : ''}`);
   },
@@ -2580,6 +2605,7 @@ const Logins = {
 document.addEventListener('change', e => { const b = e.target.closest('#login-box'); if (!b) return; const c = byId(b.dataset.login), t = e.target; if (t.matches('[data-lg-on]')) Logins.toggle(c, t.checked); else if (t.matches('[data-lg-share]')) Logins.share(c, t.dataset.lgShare, t.checked); });
 document.addEventListener('click', async e => {
   const b = e.target.closest('#login-box'); if (!b) return; const c = byId(b.dataset.login);
+  const as = e.target.closest('[data-lg-as]'); if (as){ as.disabled = true; Logins.msg[c.id] = ''; try { await Portal.viewAs(c, as); } catch (err){ Logins.msg[c.id] = err.message || String(err); Logins.paint(); } as.disabled = false; return; }
   if (e.target.closest('[data-lg-new]')) return Logins.invite(c);
   if (e.target.matches('[data-lg-sel]')) return e.target.select();
   const cp = e.target.closest('[data-lg-copy]'); if (cp){ const i = b.querySelector('[data-lg-sel]'); try { await navigator.clipboard.writeText(i.value); cp.textContent = 'Copied'; } catch { i.focus(); i.select(); cp.textContent = 'Press \u2318C or Ctrl+C'; } }
@@ -2771,7 +2797,7 @@ const EL_COL = {fire:'#ff8a6b', earth:'#b9b36a', air:'#8fc6ee', water:'#5f9fc9'}
 const ROSE = '#f0a9b6', GOLD = '#e9b98f', CREAM = '#fff1ea';
 const NOMOVE = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), ease = x => 1 - Math.pow(1 - clamp(x), 3), TAU = Math.PI*2;
-let T, S = null, el = null, c = null, loading = null, portal = null; // portal: set for a client login, with {people, pick, logOut}
+let T, S = null, el = null, c = null, loading = null, portal = null; // portal: set for a client login, with {people, pick, logOut}, plus as: the client's name when a practitioner is viewing as them
 
 const loadThree = () => loading ||= new Promise((ok, no) => {
   if (window.THREE) return ok();
@@ -3194,7 +3220,7 @@ function bind(){
   cv.addEventListener('pointerleave', () => { S.mx = S.my = 0; S.pend = null; clearTimeout(dwell); hover(null); });
   cv.addEventListener('wheel', e => { e.preventDefault(); S.zoom = clamp((S.zoom||1)*(1 + e.deltaY*.0012), .55, 1.35); }, {passive:false});
 }
-function onKey(e){ if (!el) return; const k = e.key; if (k==='Escape'){ e.stopPropagation(); return portal ? undefined : close(); } if (k==='Tab'){ const f = [...el.querySelectorAll('button,select')].filter(b => b.offsetParent), i = f.indexOf(document.activeElement); if (e.shiftKey ? i <= 0 : i===f.length-1){ e.preventDefault(); f[e.shiftKey ? f.length-1 : 0].focus(); } return; } if (!S || e.metaKey || e.ctrlKey || e.altKey || e.target.matches?.('select')) return; const btn = document.activeElement?.matches?.('.pm button');
+function onKey(e){ if (!el) return; const k = e.key; if (k==='Escape'){ e.stopPropagation(); return portal && !portal.as ? undefined : close(); } if (k==='Tab'){ const f = [...el.querySelectorAll('button,select')].filter(b => b.offsetParent), i = f.indexOf(document.activeElement); if (e.shiftKey ? i <= 0 : i===f.length-1){ e.preventDefault(); f[e.shiftKey ? f.length-1 : 0].focus(); } return; } if (!S || e.metaKey || e.ctrlKey || e.altKey || e.target.matches?.('select')) return; const btn = document.activeElement?.matches?.('.pm button');
   if (k==='ArrowRight' || k==='ArrowDown' || k==='PageDown') step(1); else if (k==='ArrowLeft' || k==='ArrowUp' || k==='PageUp') step(-1); else if (k===' ' && !btn) setPause(!S.paused); else if (k==='m') setSound(!Sound.on); else if (k==='f') full()?.catch?.(() => {}); else if ('123'.includes(k)) el.querySelectorAll('[data-pmview]')[k-1]?.click(); else return; e.preventDefault(); }
 
 let ro, back, origin;
@@ -3224,6 +3250,7 @@ async function open(client, from, as = null){
   opening.stop(); if (el) return; c = client; portal = as; back = document.activeElement; const [d, tabs] = shell(); el = d; if (tabs.length){ Sound.start(); setSound(Sound.on); }
   const r = from ? from.getBoundingClientRect() : {left:innerWidth/2, top:innerHeight/2, width:0, height:0}; origin = `${r.left + r.width/2}px ${r.top + r.height/2}px`; const start = Math.min(r.width, r.height)/2;
   document.body.appendChild(d); document.documentElement.classList.add('pm-open'); document.querySelectorAll('.app').forEach(a => a.inert = true); addEventListener('keydown', onKey, true); d.querySelector('[data-pm=close]').addEventListener('click', () => { if (!S) leave(); });
+  if (portal?.as){ d.classList.add('pm-as'); d.insertAdjacentHTML('afterbegin', `<div class="pm-asbar" role="status"><span>You\u2019re logged in as <b>${esc(portal.as)}</b></span><button type="button" data-pm="exit">Exit</button></div>`); d.querySelector('[data-pm=exit]').addEventListener('click', e => { e.stopPropagation(); close(); }); }
   if (portal){ d.classList.add('pm-portal'); d.addEventListener('pointerdown', Sound.wake, {once:true}); d.addEventListener('change', e => { e.stopPropagation(); if (e.target.matches('.pm-pick select')) portal.pick(e.target.value); }); }
   if (!NOMOVE && d.animate){ d.animate([{clipPath:`circle(${start*.05}px at ${origin})`},{clipPath:`circle(${start}px at ${origin})`, offset:.35, easing:'cubic-bezier(.7,0,.2,1)'},{clipPath:`circle(${Math.hypot(innerWidth,innerHeight)}px at ${origin})`}], {duration:1500, easing:'cubic-bezier(.2,.8,.2,1)'}); }
   d.querySelector('[data-pm=close]').focus({preventScroll:true});
@@ -3664,7 +3691,10 @@ const CHANGELOG = [
     'They get a private link to choose a password. Send it yourself, or connect an email service and the app sends it.',
     'They go straight to their chart in Presentation Mode, and see nothing else.',
     'Pick which family charts they can see too.',
-    'Turn a login off anytime.'
+    'Log in as them to see what they see. A bar at the top shows whose view it is.',
+    'Turn a login off anytime.',
+    'Admin has a login history: who logged in, and when.',
+    'Delete all data moved from Settings to Admin.'
   ]},
   {v:'v2.67', date:'2026-12-23', title:'PDF report', items:[
     'Presentation Mode has a PDF report button. It downloads a report to give to your client: a cover with their chart, then every placement, house, gift, center, channel and number, with what each one means.',
@@ -4501,7 +4531,7 @@ document.addEventListener('click', e => {
   const nw = e.target.closest('[data-newclient]'); if (nw){ const c = newClient(nw.dataset.newclient); V.tab = 'Profile'; location.hash = 'client-'+c.id; setTimeout(()=>{ V.edit='profile'; render(); document.querySelector('[name=name]')?.focus(); }); return; }
   if (e.target.closest('[data-railtog]')){ V.collapsed = !V.collapsed; LS.set('railCollapsed', V.collapsed); rail(route()); document.querySelector('[data-railtog]').focus(); return; }
   if (e.target.closest('[data-backup-all]')){ V.out = {where:'wipe', ...exportFile('json')}; $('wipe-out').innerHTML = outHTML(V.out); return; }
-  if (e.target.closest('[data-wipe]')){ if (CLOUD) DB.wipe(); const gone = LS.get('deleted', []); CLIENTS.forEach(c => gone.push(c.id)); LS.set('deleted', [...new Set(gone)]); try { localStorage.setItem('ins.clients', '{}'); } catch {} LS.set('added', []); LS.set('edits', {}); CLIENTS.splice(0); SESSIONS.splice(0); V.deletedName = 'Everyone'; location.hash = 'clients'; return; }
+  if (e.target.closest('[data-wipe]')){ if (!isAdmin()) return; if (CLOUD) DB.wipe(); const gone = LS.get('deleted', []); CLIENTS.forEach(c => gone.push(c.id)); LS.set('deleted', [...new Set(gone)]); try { localStorage.setItem('ins.clients', '{}'); } catch {} LS.set('added', []); LS.set('edits', {}); CLIENTS.splice(0); SESSIONS.splice(0); V.deletedName = 'Everyone'; location.hash = 'clients'; return; }
   if (e.target.closest('[data-dup]')){ const src = byId(route().id), c = JSON.parse(JSON.stringify(src)); c.id = 'c' + Date.now().toString(36); c.name = displayName(src) + ' (copy)'; c.nick = src.nick; CLIENTS.push(c); saveClient(c); V.tab = 'Profile'; location.hash = 'client-' + c.id; setTimeout(() => { V.edit = 'profile'; render(); const f = document.querySelector('[name=name]'); f?.focus(); f?.select(); }); return; }
   if (e.target.closest('[data-backup]')){ const c = byId(route().id); V.out = {where:'del', name:`${(c.name||'client').toLowerCase().replace(/[^a-z0-9]+/g,'-')}-backup.json`, type:'application/json', text: JSON.stringify({app:SETTINGS.appName, exported_at:new Date().toISOString(), client:c, sessions:SESSIONS.filter(s=>s.c===c.id)}, null, 2)}; $('del-out').innerHTML = outHTML(V.out); return; }
   if (e.target.closest('[data-delete]')){ removeClient(byId(route().id)); return; }
