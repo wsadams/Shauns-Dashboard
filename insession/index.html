@@ -688,6 +688,10 @@ a.gl-next:hover .gl-who{text-decoration:underline;text-underline-offset:3px}
  <main id="main"></main>
 </div>
 <script>
+// If the app fails before its opening screen shows, say so instead of leaving a blank page
+addEventListener('error', () => { const o = document.getElementById('opening'); if (!o || o.classList.contains('named')) return; o.classList.add('named'); o.querySelector('.op-note').textContent = 'The app couldn\u2019t open. Refresh the page, or try a private window.'; });
+</script>
+<script>
 // In Session data. Starts empty: clients and sessions you add are saved in this browser.
 const SIGNS = ['Aries','Taurus','Gemini','Cancer','Leo','Virgo','Libra','Scorpio','Sagittarius','Capricorn','Aquarius','Pisces'];
 const SIGN_GLYPH = {Aries:'\u2648',Taurus:'\u2649',Gemini:'\u264A',Cancer:'\u264B',Leo:'\u264C',Virgo:'\u264D',Libra:'\u264E',Scorpio:'\u264F',Sagittarius:'\u2650',Capricorn:'\u2651',Aquarius:'\u2652',Pisces:'\u2653'};
@@ -1674,7 +1678,7 @@ const SETTINGS = Object.assign({}, SETTINGS_DEFAULT, LS.get('settings', {}));
 // v2.65: the app is now called Akasha Charts. A title still on an old default is renamed; a custom one is kept.
 const TAGLINE = 'Your Healing Practice, All in One Space';
 const renameOldTitle = () => { if (!SETTINGS.appName || ['In Session','My Practice','My Healing Practice'].includes(SETTINGS.appName)){ SETTINGS.appName = 'Akasha Charts'; return true; } return false; };
-if (renameOldTitle()) LS.set('settings', SETTINGS);
+renameOldTitle(); // not saved from here: this runs before DB exists, and LS.set needs DB once the app is connected
 SETTINGS.modules = Object.assign({}, SETTINGS_DEFAULT.modules, SETTINGS.modules);
 TYPES.splice(0, TYPES.length, ...lines(SETTINGS.services));
 MEDIUMS.splice(0, MEDIUMS.length, ...lines(SETTINGS.mediums));
@@ -1712,7 +1716,7 @@ const wipeHTML = () => `<section class="acard wide st-danger"><h2>Delete all dat
      <label class="st-check"><input type="checkbox" data-wipeok>I understand all ${CLIENTS.length} clients and ${SESSIONS.length} sessions will be permanently deleted.</label>
      <label class="st-check"><input type="checkbox" data-wipeok>I have a backup of my data.</label>
      <button type="button" class="btn dangerbtn" data-wipe disabled>Delete all data</button></div></section>`;
-const APP_VERSION = 'v3.0';
+const APP_VERSION = 'v3.01';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; });
@@ -2509,7 +2513,10 @@ async function builtInConnection(){
 async function useBuiltIn(){
   if (!WELCOME && (LS.get('local', false) || Object.keys(LS.get('clients', {})).length)) return false;
   const c = await builtInConnection(); if (!c){ if (WELCOME) gate('<p>This link can\u2019t open here yet. Let your practitioner know.</p>'); return !!WELCOME; }
-  localSet('cloud', c); location.reload(); return true;
+  localSet('cloud', c);
+  // if the browser can't save it (storage full or blocked), reloading would go round forever
+  if (!LS.get('cloud', null)){ gate('<p>This browser can\u2019t save your login, because its storage is full or blocked. Clear this site\u2019s data, or use another browser.</p>'); return true; }
+  location.reload(); return true;
 }
 
 async function loginCall(body){
@@ -3732,6 +3739,9 @@ document.addEventListener('pointerdown', e => {
   addEventListener('pointermove', move); addEventListener('pointerup', end); addEventListener('pointercancel', end); raf = requestAnimationFrame(tick);
 });
 const CHANGELOG = [
+  {v:'v3.01', date:'2026-12-23', title:'Blank screen fixed', items:[
+    'The app opens again in browsers that used an earlier version.'
+  ]},
   {v:'v3.0', date:'2026-12-23', title:'Akasha Charts', items:[
     'The app is now called Akasha Charts. Your practice name and photo are at the bottom of the menu.',
     'Client logins: turn on Can log in on a client or friend\'s Profile tab and send them their private link. They go straight to their chart in Presentation Mode and see nothing else.',
