@@ -185,10 +185,10 @@ details.soon summary:hover::after{border-color:var(--ink)}
 .pager a:hover{background:var(--panel)}.pager a[aria-current=page]{background:var(--acc);color:var(--acc-ink)}
 .pg-step{min-width:84px}.pager a.pg-step{border:1px solid var(--line);padding:0 16px}.pg-nums{display:flex;flex-wrap:wrap;justify-content:center;gap:2px}.pg-of{display:none;color:var(--mute)}
 @media(max-width:700px){details.soon summary{padding:14px 18px}.soon-tip{padding:0 18px 6px}.soon-list{padding:0 18px 10px}.soon-list li{gap:4px}.soon-mv{flex-direction:column}.soon-mv button{height:36px}.pg-nums{display:none}.pg-of{display:block}}
-.nav{display:flex;flex-direction:column;gap:2px}
-.nav a{display:flex;align-items:center;gap:11px;padding:0 12px;height:42px;border-radius:10px;color:var(--ink);text-decoration:none;font-weight:650}
+.nav{--menu-row:calc(var(--menu-size,14px)*1.5 + var(--menu-gap,12px));font-size:var(--menu-size,14px);display:flex;flex-direction:column;gap:2px}
+.nav a{display:flex;align-items:center;gap:11px;padding:0 12px;height:var(--menu-row);border-radius:10px;color:var(--ink);text-decoration:none;font-weight:650}
 .nav a:hover,.nav-out:hover{background:var(--panel)}
-.nav-out{display:flex;align-items:center;gap:11px;padding:0 12px;height:42px;flex:none;border:0;border-radius:10px;background:none;color:var(--ink);font:inherit;font-weight:800;text-align:left;white-space:nowrap;cursor:pointer}.nav-out .i{stroke-width:2.2}
+.nav-out{display:flex;align-items:center;gap:11px;padding:0 12px;height:var(--menu-row);flex:none;border:0;border-radius:10px;background:none;color:var(--ink);font:inherit;font-weight:800;text-align:left;white-space:nowrap;cursor:pointer}.nav-out .i{stroke-width:2.2}
 .nav a[aria-current=page]{background:color-mix(in srgb,var(--acc) 16%,var(--rail));color:var(--ink)}
 .nav a[aria-current=page] .i{color:var(--acc)}
 .rail .themesw{margin-top:auto;display:flex}.rail .themesw button{flex:1}
@@ -480,6 +480,10 @@ a.clink{color:var(--ink);text-decoration:underline;text-decoration-color:var(--l
 .lg-fam{border:0;padding:0;margin:6px 0 0;display:grid;gap:8px}.lg-fam legend{padding:0;margin-bottom:8px;font-weight:700}
 .log-scroll{overflow-x:auto}.loglist td{white-space:nowrap}.loglist td small{display:block;color:var(--mute);font-size:13px}
 .acard.st-danger{padding-top:20px}
+/* the small note after a save, in the same corner as a failed save */
+#savednote{position:fixed;right:18px;bottom:18px;z-index:61;display:flex;align-items:center;gap:7px;margin:0;padding:8px 15px 8px 12px;border-radius:99px;background:var(--ink);color:var(--bg);font-size:13.5px;font-weight:650;line-height:1.4;pointer-events:none;visibility:hidden;opacity:0;transform:translateY(6px);transition:opacity .25s,transform .25s,visibility 0s .25s}
+#savednote.on{visibility:visible;opacity:1;transform:none;transition:opacity .2s,transform .2s}#savednote .i{width:15px;height:15px;stroke-width:2.6}
+@media(prefers-reduced-motion:reduce){#savednote{transform:none;transition:none}}
 /* Presentation Mode */
 .pm-open{overflow:hidden}
 .pm{--pi:#fff3ee;--pm:#d9b9b1;--pa:#f0a9b6;position:fixed;inset:0;z-index:90;background:#0c0708;color:var(--pi);color-scheme:dark;display:grid;grid-template:auto minmax(0,1fr) auto/minmax(268px,19vw) minmax(0,1fr) minmax(290px,27vw);grid-template-areas:"top top top" "list free read" "bar bar bar";font:17px/1.55 Manrope,system-ui,sans-serif;overflow:hidden}
@@ -509,7 +513,7 @@ a.clink{color:var(--ink);text-decoration:underline;text-decoration-color:var(--l
 .pm .sym{font-family:"Noto Sans Symbols",Manrope,sans-serif;font-style:normal}
 .pm-read{grid-area:read;align-self:center;max-height:100%;overflow-y:auto;padding:12px 32px 12px 8px;scrollbar-width:none;text-shadow:0 1px 14px #0c0708,0 0 3px #0c0708}
 .pm-read>div{animation:pmin .45s cubic-bezier(.2,.8,.2,1)}/* the words beside the chart, all scaled together; phones keep the full size */
-@media(min-width:941px){.pm-read>div{zoom:var(--read,.93)}}@keyframes pmin{from{opacity:0;transform:translateY(10px)}}
+@media(min-width:941px){.pm-read>div{zoom:var(--read,.84)}.pm-read>div h2{font-size:clamp(30px,2.6vw,42px)}.pm-read>div :is(.pm-link small,.pm-pair dt,.pm-let small){font-size:15px}}@keyframes pmin{from{opacity:0;transform:translateY(10px)}}
 .pm-read h2{margin:0;font:400 clamp(30px,2.9vw,46px)/1.08 Marcellus,Georgia,serif;letter-spacing:0;text-wrap:balance;color:var(--pi)}
 .pm-read p{margin:12px 0 0;color:#ecd7d0}.pm-read .where{margin-top:8px;color:var(--pa);font-weight:600;font-size:16px}.pm-read .lead{font-size:clamp(18px,1.45vw,22px);line-height:1.45;color:var(--pi)}
 .pm-read h3{margin:22px 0 6px;font:600 15px/1.3 Manrope,sans-serif;color:var(--pm);letter-spacing:0}
@@ -553,6 +557,8 @@ a.clink{color:var(--ink);text-decoration:underline;text-decoration-color:var(--l
 @media(prefers-reduced-motion:reduce){.pm .pm-name{animation:none}.pm *{animation-duration:.01s!important;animation-delay:0s!important;transition:none!important}}
 /* choose whose chart, and a client login's Log out */
 .pm-pick{position:relative;display:inline-flex;align-items:center;max-width:100%}.pm-pick select{appearance:none;font:400 19px/1.2 Marcellus,Georgia,serif;color:var(--pi);background:#1b0f12d9;border:1px solid #f3cfc466;border-radius:12px;min-height:44px;padding:0 38px 0 14px;max-width:100%;text-overflow:ellipsis;cursor:pointer}.pm-pick select:hover{border-color:var(--pa)}.pm-pick option{font:16px Manrope,system-ui,sans-serif;background:#1b0f12;color:#fff3ee}.pm-pick svg{position:absolute;right:11px;pointer-events:none;color:var(--pm)}
+.pm-who{text-align:left}.pm-pick+.pm-born{padding-left:13px}
+@media(min-width:941px){.pm .pm-tabs button{height:36px;padding:0 16px;font-size:14px}.pm-top{align-items:start}.pm-right{align-items:flex-start;gap:14px}.pm .pm-x{margin:-16px -20px 0 0}.pm-pick select{font-size:16px;min-height:34px;border-radius:10px;padding:0 32px 0 12px}.pm-who small{font-size:12.5px}.pm-who p{font-size:17px}}
 @media(min-width:941px){.pm-pick select{max-width:min(290px,calc(50vw - 325px))}}
 @media(min-width:941px) and (max-width:1180px){.pm-many .pm-tabs button{padding:0 12px}}
 .pm-ready .pm-title.again{animation-duration:2s}
@@ -871,7 +877,7 @@ function avatarPicker(x, open){
   let saved = {}; try { saved = JSON.parse(localStorage.getItem('ins.clients') || '{}'); } catch {}
   Object.values(saved).forEach(c => { const i = CLIENTS.findIndex(x => x.id === c.id); if (i >= 0) CLIENTS[i] = c; else CLIENTS.push(c); });
 })();
-function saveClient(c){ if (CLOUD) return DB.pushClient(c); let saved = {}; try { saved = JSON.parse(localStorage.getItem('ins.clients') || '{}'); } catch {} saved[c.id] = c; try { localStorage.setItem('ins.clients', JSON.stringify(saved)); } catch { alertSaveFull(); } }
+function saveClient(c){ if (CLOUD) return DB.pushClient(c); let saved = {}; try { saved = JSON.parse(localStorage.getItem('ins.clients') || '{}'); } catch {} saved[c.id] = c; try { localStorage.setItem('ins.clients', JSON.stringify(saved)); savedNote(); } catch { alertSaveFull(); } }
 function alertSaveFull(){ const s = document.querySelector('.sp-status,[data-status]'); if (s) s.textContent = 'Could not save: browser storage is full. Try a smaller photo.'; }
 function newClient(kind = 'Client'){
   const c = { id:'c' + Date.now().toString(36), name:'', nick:'', kind, status: kind==='Client' ? 'Prospect' : 'Active', services:[], contact:'', email:'', phone:'', start:'', referral:'', rate:'', billing:'', num:{},
@@ -1502,7 +1508,16 @@ function linkTip(c, a, b){
 
 // Shared by all prototypes: sample long notes, saving edits, the full session page, theme switch.
 const KEY = s => s.c + '-' + s.n;
-const LS = { get(k,d){ try{ const v = localStorage.getItem('ins.'+k); return v==null?d:JSON.parse(v); }catch{ return d; } }, set(k,v){ if (CLOUD && ['added','edits','deleted'].includes(k)) return; if (CLOUD && k==='settings' && DB.role) DB.pushSettings(); try{ localStorage.setItem('ins.'+k, JSON.stringify(v)); }catch{} } };
+const LS = { get(k,d){ try{ const v = localStorage.getItem('ins.'+k); return v==null?d:JSON.parse(v); }catch{ return d; } }, set(k,v){ if (CLOUD && ['added','edits','deleted'].includes(k)) return; if (CLOUD && k==='settings' && DB.role) DB.pushSettings(); try{ localStorage.setItem('ins.'+k, JSON.stringify(v)); if (k==='settings' && !CLOUD) savedNote(); }catch{} } };
+// The small note in the corner after something is saved. Quick changes in a row share one note. With a database, it shows once the database has the change.
+function savedNote(msg = 'Saved'){
+  clearTimeout(savedNote.wait);
+  savedNote.wait = setTimeout(() => {
+    let el = document.getElementById('savednote');
+    if (!el){ el = document.createElement('p'); el.id = 'savednote'; el.setAttribute('role', 'status'); document.body.appendChild(el); }
+    el.innerHTML = `${icon('check')}<span>${esc(msg)}</span>`; void el.offsetWidth; el.classList.add('on'); clearTimeout(savedNote.off); savedNote.off = setTimeout(() => el.classList.remove('on'), 1800);
+  }, CLOUD ? 0 : 400);
+}
 
 const SAMPLE_NOTES = {}, SAMPLE_TX = {};
 // Bring every session to the full shape, then lay saved edits over it
@@ -1542,6 +1557,7 @@ function saveSession(s){
   if (i >= 0) a[i] = s; else a.push(s); LS.set('added', a);
   const edits = LS.get('edits', {}); delete edits[KEY(s)]; LS.set('edits', edits);
   if (appt) deleteSession(appt);
+  savedNote();
 }
 // Removes a session everywhere. A new, never-saved session only leaves memory.
 function deleteSession(s, saved = true){
@@ -1651,7 +1667,7 @@ addEventListener('beforeunload', e => { if (SP_DIRTY && !SP_DIRTY.isNew) { e.pre
 // Light, dark, auto
 function themeSwitchHTML(){ return `<div class="themesw" role="group" aria-label="Appearance">${['Light','Dark','Auto'].map(x=>`<button type="button" data-theme-set="${x.toLowerCase()}">${x}</button>`).join('')}</div>`; }
 function applyTheme(v){ v = v || LS.get('theme','auto'); LS.set('theme', v); const r = document.documentElement; if (v==='auto') r.removeAttribute('data-theme'); else r.dataset.theme = v; document.querySelectorAll('[data-theme-set]').forEach(b => b.setAttribute('aria-pressed', b.dataset.themeSet===v)); }
-document.addEventListener('click', e => { const b = e.target.closest('[data-theme-set]'); if (b) applyTheme(b.dataset.themeSet); });
+document.addEventListener('click', e => { const b = e.target.closest('[data-theme-set]'); if (b){ applyTheme(b.dataset.themeSet); savedNote(); } });
 
 // Settings: name, subtitle, palette and practice details, editable so the app can be shared or sold later
 // Palettes: [light, dark] for bg, rail, panel, ink, mute, line, accent, text-on-accent
@@ -1693,7 +1709,7 @@ This report is a general guide, not a personal reading. It\u2019s here to spark 
 As you read, notice what stirs in you. Pause there. Something in you may already know.`, introClose:'You and the Stars are One.' };
 const SETTINGS_DEFAULT = { ...INTRO_DEFAULT, appName:'Akasha Charts', subtitle:'Shaun Adams Coaching', owner:'Shaun Adams', email:'', timezone:'America/New_York', currency:'USD', rate:'150',
   services:'Coaching\nAstrology reading\nClarity call\nIEP Consulting', mediums:'In person\nZoom\nCall\nFaceTime\nGoogle Meet\nText\nMarco Polo',
-  modules:{astrology:true, humanDesign:true, numerology:true, transcripts:true, payments:true}, palette:'rose', font:'modern', accent:'', titleSize:24, taglineSize:13, openSize:56, presentSound:'star', presentVolume:60, menuTop:36, pageTop:44, saverOn:true, saverMins:5, logoutOn:true, logoutMins:30,
+  modules:{astrology:true, humanDesign:true, numerology:true, transcripts:true, payments:true}, palette:'rose', font:'modern', accent:'', titleSize:24, taglineSize:13, openSize:56, menuSize:14, menuGap:12, presentSound:'star', presentVolume:60, menuTop:36, pageTop:44, saverOn:true, saverMins:5, logoutOn:true, logoutMins:30,
   greeting:'', greetingSize:28, paymentOptions:'Paid\nNot paid\nOn plan\nComped\nRefunded', billingOptions:'Per session\nBiweekly\nMonthly\nPackage\nOne-time', referralOptions:'Instagram\nTikTok\nPodcast listener\nFriend or client referral\nParent group\nWebsite\nOther' };
 const SETTINGS = Object.assign({}, SETTINGS_DEFAULT, LS.get('settings', {}));
 // v2.65: the app is now called Akasha Charts. A title still on an old default is renamed; a custom one is kept.
@@ -1709,7 +1725,7 @@ function applyAccent(){
   loadFont(SETTINGS.font); r.setProperty('--font-head', `"${F.head}", Georgia, serif`); r.setProperty('--font-body', `"${F.body}", system-ui, sans-serif`); r.setProperty('--head-w', F.w); r.setProperty('--head-ls', F.ls);
   PAL_VARS.forEach((v,i) => r.setProperty(v, `light-dark(${P.l[i]},${P.d[i]})`));
   if (SETTINGS.accent) { r.setProperty('--acc', SETTINGS.accent); r.setProperty('--acc-ink', '#ffffff'); }
-  r.setProperty('--title-size', (+SETTINGS.titleSize||24)+'px'); r.setProperty('--tag-size', (+SETTINGS.taglineSize||13)+'px'); r.setProperty('--open-size', (+SETTINGS.openSize||56)+'px'); r.setProperty('--greet-size', (+SETTINGS.greetingSize||28)+'px'); r.setProperty('--menu-top', (SETTINGS.menuTop ?? 36)+'px'); r.setProperty('--page-top', (SETTINGS.pageTop ?? 44)+'px');
+  r.setProperty('--title-size', (+SETTINGS.titleSize||24)+'px'); r.setProperty('--tag-size', (+SETTINGS.taglineSize||13)+'px'); r.setProperty('--open-size', (+SETTINGS.openSize||56)+'px'); r.setProperty('--greet-size', (+SETTINGS.greetingSize||28)+'px'); r.setProperty('--menu-size', (+SETTINGS.menuSize||14)+'px'); r.setProperty('--menu-gap', (SETTINGS.menuGap ?? 12)+'px'); r.setProperty('--menu-top', (SETTINGS.menuTop ?? 36)+'px'); r.setProperty('--page-top', (SETTINGS.pageTop ?? 44)+'px');
   setFavicon();
 }
 // The app icon: two overlapping circles, two people meeting, in the accent color
@@ -1721,7 +1737,7 @@ function setFavicon(){
   let l = document.querySelector('link[rel=icon]'); if (!l){ l = document.createElement('link'); l.rel='icon'; document.head.appendChild(l); }
   l.href = 'data:image/svg+xml,' + encodeURIComponent(iconSVG(64));
 }
-function brandHTML(cls='brand'){ return `<a class="${cls}" href="#settings" title="Change the name in Settings"><span class="brand-title" style="--at:-${Math.round(performance.now()%BRAND_LOOP)}ms"><b data-brand="appName">${esc(SETTINGS.appName)}</b></span><span class="brand-tag">${TAGLINE}</span></a>`; }
+function brandHTML(cls='brand'){ return `<a class="${cls}" href="#home" title="Home"><span class="brand-title" style="--at:-${Math.round(performance.now()%BRAND_LOOP)}ms"><b data-brand="appName">${esc(SETTINGS.appName)}</b></span><span class="brand-tag">${TAGLINE}</span></a>`; }
 // The light that crosses the name keeps its place in the loop when the menu is redrawn
 const BRAND_LOOP = 9000;
 // The practice at the bottom of the menu, with the owner's photo. It opens the owner's profile, or Settings when no one is marked as owner.
@@ -1737,7 +1753,7 @@ const wipeHTML = () => `<section class="acard wide st-danger"><h2>Delete all dat
      <label class="st-check"><input type="checkbox" data-wipeok>I understand all ${CLIENTS.length} clients and ${SESSIONS.length} sessions will be permanently deleted.</label>
      <label class="st-check"><input type="checkbox" data-wipeok>I have a backup of my data.</label>
      <button type="button" class="btn dangerbtn" data-wipe disabled>Delete all data</button></div></section>`;
-const APP_VERSION = 'v3.04';
+const APP_VERSION = 'v3.05';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; });
@@ -1798,6 +1814,8 @@ function settingsPageHTML(){
    ${panel('size', `<div class="st-sec">
      ${size('titleSize','App name','At the top of the menu.',16,40,1)}
      ${size('taglineSize','Tagline','Under the app name in the menu.',10,22,1)}
+     ${size('menuSize','Menu text','Home, Clients, Sessions and the rest of the menu.',12,20,1)}
+     ${size('menuGap','Space between menu items','',4,28,1)}
      ${size('greetingSize','Page titles','The Home greeting and the title of every page.',18,40,1)}
      ${size('openSize','Opening title','Your app name on the opening screen, and the client\u2019s name when Presentation Mode starts.',28,112,2)}
      ${size('menuTop','Space above the menu','',0,96,2)}
@@ -2241,7 +2259,7 @@ const DB = {
   // key: what is being written. A write that failed is kept under it until a newer one for the same thing goes through.
   unsaved:new Map(),
   run(label, fn, key=label){
-    this.queue = this.queue.then(fn).then(() => { this.unsaved.delete(key); this.saved(); }, e => { this.unsaved.set(key, [label, fn]); this.failed(label, e); });
+    this.queue = this.queue.then(fn).then(() => { this.unsaved.delete(key); this.saved(label); }, e => { this.unsaved.set(key, [label, fn]); this.failed(label, e); });
     return this.queue;
   },
   // Saves anything waiting, and with retry anything that failed. True once nothing is left.
@@ -2250,7 +2268,7 @@ const DB = {
     return await Promise.race([this.flush().then(() => true), new Promise(r => setTimeout(r, 8000, false))]) && !this.unsaved.size;
   },
   async must(p){ const r = await p; if (r.error) throw r.error; return r.data; },
-  saved(){ this.status = ''; this.warned = false; syncNote(''); },
+  saved(label){ this.status = ''; this.warned = false; syncNote(''); if (!this.unsaved.size) savedNote(label === 'the deletion' ? 'Deleted' : 'Saved'); },
   failed(label, e){ console.error(label, e); this.status = `Couldn\u2019t save ${label} to Supabase: ${e.message || e}`; syncNote(this.status, true); },
   later(key, ms, fn){ clearTimeout(this.timers[key]?.id); const go = () => { delete this.timers[key]; fn(); }; this.timers[key] = {go, id:setTimeout(go, ms)}; },
   // Saves anything still waiting, now
@@ -3874,13 +3892,14 @@ const COMING = [
   ['intake', 'Client intake forms', 'Send a link before the first session, and new clients add their own details and birth information.'],
   ['booking', 'Online booking', 'Clients pick an open time on their own, without the back and forth.'],
   ['actions', 'Action items', 'Keep a list of next steps from each session, for you and for your client.'],
+  ['sidereal', 'Sidereal charts', 'Add a sidereal chart for each client, and show it in Presentation Mode.'],
   ['files', 'Separate files', 'The app is split into smaller files behind the scenes, so updates are quicker and safer to make.']
 ];
 // Saved order first, then anything added since in its starting order
 const comingList = () => { const o = Array.isArray(SETTINGS.comingOrder) ? SETTINGS.comingOrder : [], at = k => { const i = o.indexOf(k); return i < 0 ? o.length : i; }; return [...COMING].sort((a, b) => at(a[0]) - at(b[0])); };
 function comingHTML(){
   const edit = isAdmin();
-  return `<details class="soon"><summary><span><b>Coming soon</b><small>${COMING.length} features planned, no dates yet</small></span></summary>
+  return `<details class="soon"><summary><span><b>Coming Features</b><small>${COMING.length} planned, no dates yet</small></span></summary>
    ${edit ? '<p class="soon-tip">Most important first. Drag a feature or use its arrows to move it.</p>' : ''}
    <ol class="soon-list">${comingList().map(([k,t,d]) => `<li data-soon="${k}">${edit ? `<span class="soon-grip" data-soon-grip aria-hidden="true">${icon('grip')}</span>` : ''}<div><b>${esc(t)}</b><p>${esc(d)}</p></div>${edit ? `<span class="soon-mv"><button type="button" data-soon-mv="-1" aria-label="Move ${esc(t)} up">${icon('up')}</button><button type="button" data-soon-mv="1" aria-label="Move ${esc(t)} down">${icon('down')}</button></span>` : ''}</li>`).join('')}</ol>
    <p class="soon-say" role="status"></p></details>`;
@@ -3910,6 +3929,13 @@ document.addEventListener('pointerdown', e => {
   addEventListener('pointermove', move); addEventListener('pointerup', end); addEventListener('pointercancel', end); raf = requestAnimationFrame(tick);
 });
 const CHANGELOG = [
+  {v:'v3.05', date:'2026-12-23', title:'A tighter menu and a Saved note', items:[
+    'The menu is a little smaller and closer together. Set the text size and spacing in Settings, under Size and spacing.',
+    'A small Saved note shows in the corner when your changes are saved.',
+    'Click Akasha Charts at the top of the menu to go Home.',
+    'Presentation Mode: smaller descriptions, tabs and name list, with the birth date lined up under the name. Leave sits closer to the corner.',
+    'Coming soon is now called Coming Features, and sidereal charts are on the list.'
+  ]},
   {v:'v3.04', date:'2026-12-23', title:'Screensaver and auto logout', items:[
     'A screensaver hides your screen after 5 minutes away. Click to come back.',
     'The app logs out after 30 minutes away, and saves your session notes and profile changes first.',
