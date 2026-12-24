@@ -574,6 +574,28 @@ a.clink{color:var(--ink);text-decoration:underline;text-decoration-color:var(--l
 .sv{z-index:100;cursor:none;outline:0;animation:pmfade .8s}.sv .pm-title{transition:none}.sv.leaving{transition:opacity .3s}
 .sv .op-gate{text-align:center}
 #idlenote{position:fixed;left:50%;top:18px;translate:-50% 0;z-index:99;width:max-content;max-width:calc(100vw - 32px);margin:0;padding:12px 20px;border-radius:12px;background:#2c171c;color:#fff3ee;border:1px solid #f3cfc466;font:600 16px/1.45 Manrope,system-ui,sans-serif;text-align:center}
+/* Play Mode, over Presentation Mode. Hidden, not removed, so the opening title doesn't play again on the way back */
+.pm-game>:is(.pm-top,.pm-side,.pm-read,.pm-bar,.pm-shade,.pm-title,.pm-tag),.pm-game>:is(.pm-top,.pm-side,.pm-read,.pm-bar) *{visibility:hidden!important}
+.pm-game .pm-free{grid-area:auto;position:absolute;inset:64px 12px 56px}
+.gm{position:absolute;inset:0;z-index:2;pointer-events:none;display:flex;flex-direction:column;justify-content:space-between;animation:pmfade .8s .4s backwards}
+.gm button{pointer-events:auto}
+.gm-top{display:grid;grid-template-columns:1fr auto 1fr;align-items:start;gap:12px 16px;padding:20px 24px 0}
+.gm-name{margin:0;font:400 28px/1.15 Marcellus,Georgia,serif;text-shadow:0 0 14px #ffd9c699,0 0 40px #f0a9b699}.gm-who{margin:3px 0 0;font-size:15px;line-height:1.35;color:var(--pm)}
+.pm-ready .gm .pm-tabs,.pm-ready .gm .gm-bar{animation:none}.gm-top .pm-x{justify-self:end;margin:0!important}
+.gm-bar{padding:0 16px 14px 24px;justify-content:flex-end}
+.gm-hint{position:absolute;left:clamp(36px,5vw,96px);top:50%;translate:0 -50%;width:clamp(170px,16vw,270px);margin:0}.gm-hint b{display:block;padding:14px 18px;border-radius:16px;background:#f0a9b670;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:var(--pi);font:700 clamp(16px,1.35vw,21px)/1.35 Manrope,system-ui,sans-serif;text-wrap:balance;box-shadow:0 0 36px #f0a9b633;animation:gmhint .7s cubic-bezier(.2,.8,.2,1)}.gm-hint small{display:block;padding:10px 18px 0;font-size:16px;font-weight:600;color:var(--pi);text-shadow:0 1px 10px #0c0708,0 0 3px #0c0708}@keyframes gmhint{from{opacity:0;transform:translateX(-24px)}}
+.gm-toast{position:absolute;left:0;right:0;bottom:8%;margin:0;padding:0 20px;text-align:center;font:400 clamp(26px,3.4vw,46px)/1.15 Marcellus,Georgia,serif;text-wrap:balance;color:var(--pi);text-shadow:0 0 22px #0c0708,0 0 6px #0c0708,0 0 50px #f0a9b680;opacity:0;transition:opacity .5s}.gm-toast.on{opacity:1;transition:none;animation:gmtoast .5s cubic-bezier(.2,.8,.2,1)}@keyframes gmtoast{from{opacity:0;transform:translateY(16px)}}
+.gm-done{position:absolute;right:3vw;top:50%;translate:0 -50%;width:min(300px,24vw);padding:22px 24px 24px;border-radius:20px;background:#1b0f12e6;text-align:center;pointer-events:auto;animation:pmin .7s 1.2s cubic-bezier(.2,.8,.2,1) backwards}.gm-done[hidden]{display:none}
+.gm-done h2{margin:0;font:400 34px/1.1 Marcellus,Georgia,serif;color:var(--pi)}.gm-done p{margin:10px 0 18px;color:#ecd7d0}.gm-done div{display:flex;justify-content:center;flex-wrap:wrap;gap:10px}.pm .gm-done button{min-height:46px;padding:0 22px;border-radius:99px;font-weight:700;border:1px solid #f3cfc466}.pm .gm-done button:first-child{background:var(--pa);color:#2b1418;border-color:var(--pa)}
+.gm .gm-tag{z-index:3}
+/* the way in, from Presentation Mode */
+.pm .pm-bar .pm-play{align-self:center;height:36px;gap:6px;margin-right:8px;padding:0 14px;font-size:14px;color:var(--pi);background:#f0a9b670}.pm .pm-bar .pm-play .i{width:16px;height:16px}.pm .pm-bar .pm-play:hover{color:var(--pi);background:#f0a9b699}
+@media(max-width:940px){.pm-game .pm-free{inset:240px 4px 72px}.gm-top{grid-template-columns:1fr auto;padding:14px 12px 0 20px}.gm-top .pm-tabs{grid-row:2;grid-column:1/-1;justify-self:center}.gm-name{font-size:24px}.gm-bar{flex-direction:column;padding:0 12px 10px}.gm-hint{left:50%;top:148px;translate:-50% 0;width:min(420px,calc(100vw - 32px));text-align:center}.gm-hint b{padding:10px 16px;font-size:17px}.gm-hint small{padding-top:8px;font-size:16px}.gm-toast{bottom:19%}.gm-done{inset:auto auto 84px 50%;translate:-50% 0;width:min(440px,calc(100vw - 24px));padding:16px 18px 18px}.gm-done h2{font-size:28px}.gm-done p{margin:6px 0 12px}}
+/* on phones the row of buttons is full, so this one floats over the corner of the sky */
+@media(max-width:940px){.pm-bar{position:static}.pm .pm-bar .pm-play{position:absolute;right:12px;top:170px;margin:0}.pm-as .pm-bar .pm-play{top:218px}}
+@media(pointer:coarse){.pm .pm-bar .pm-play{height:44px}}
+@media(min-width:941px) and (max-width:1180px){.pm-hint{display:none}.pm-bar{justify-content:flex-end}}
+@media(min-width:941px){.pm-bar>div{flex:none}}
 
 /* Home: at a glance */
 .stats{container:stats/inline-size}
@@ -706,6 +728,117 @@ a.gl-next:hover .gl-who{text-decoration:underline;text-underline-offset:3px}
  .inst{flex-wrap:wrap}.inst .st-txt{flex:1 1 60%}
  .st .ctabs{margin-right:-16px}
 }
+/* Privacy Policy and Terms of Use: the two pages, the first-login step on the opening screen, and the reading window it opens */
+.legal{max-width:68ch;font-size:16px;line-height:1.65}
+.legal h2{font-size:18px;line-height:1.3;margin:30px 0 6px}
+.legal p{margin:0 0 10px}.legal ul{margin:0 0 10px;padding-left:20px}.legal li{margin:4px 0}.legal li::marker{color:var(--acc)}
+.legal a{color:var(--acc);font-weight:600}
+.legal mark{background:color-mix(in srgb,var(--warn) 22%,transparent);color:inherit;border-radius:4px;padding:1px 5px}
+.legal .lg-date{color:var(--mute);font-size:14px;margin-bottom:16px}
+.lg-short{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 20px}.lg-short h2{margin:0 0 6px}.lg-short ul{margin:0}
+.lg-other{margin-top:30px!important}
+
+.op-gate .lg-ask h2{margin:0;font:400 26px/1.2 Marcellus,Georgia,serif;letter-spacing:0;color:var(--pi)}
+.lg-docs{display:grid;gap:10px}
+.pm .lg-docs button{display:flex;align-items:center;gap:12px;min-height:52px;padding:0 16px;border-radius:12px;border:1px solid #f3cfc466;background:#1b0f12e6;color:var(--pi);font:inherit;font-weight:600;text-align:left;cursor:pointer}
+.pm .lg-docs button:hover{border-color:var(--pa)}.lg-docs .i{color:var(--pa)}.lg-docs small{margin-left:auto;font-size:14px;color:var(--pa)}
+.op-gate .gate-form .lg-tick{display:flex;gap:12px;align-items:flex-start;font-size:16px;line-height:1.45;cursor:pointer;padding:4px 0}
+.op-gate .gate-form .lg-tick input{width:22px;height:22px;padding:0;margin:1px 0 0;flex:none;accent-color:var(--pa)}
+
+.lg-dlg{width:min(720px,calc(100vw - 24px));max-width:none;height:min(820px,calc(100dvh - 24px));max-height:none;padding:0;border:1px solid var(--line);border-radius:18px;background:var(--bg);color:var(--ink);overflow:hidden}
+.lg-dlg[open]{display:flex;flex-direction:column}.lg-dlg::backdrop{background:rgb(0 0 0/.55)}
+.lg-dlg header{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:16px 24px;border-bottom:1px solid var(--line)}.lg-dlg header h1{font-size:22px}
+.lg-dlg .legal{max-width:none;flex:1;overflow-y:auto;padding:18px 24px 32px;outline-offset:-3px}
+/* the smaller links above Light, Dark and Auto */
+.railend{margin-top:auto;display:grid;gap:12px}.railend .railfoot{margin:0}
+.nav-low{display:flex;flex-wrap:wrap;font-size:12.5px;line-height:1.4}
+.nav-low a{flex:1 0 100%;display:flex;align-items:center;gap:9px;min-height:27px;padding:0 12px;border-radius:8px;color:var(--mute);font-weight:500;text-decoration:none}
+.nav-low a:is([href="#privacy"],[href="#terms"]){flex:1 0 40%}
+.nav-low .i{width:15px;height:15px}
+.nav-low a:hover{color:var(--ink);background:var(--panel)}
+.nav-low a[aria-current=page]{color:var(--ink);background:color-mix(in srgb,var(--acc) 16%,var(--rail))}
+.app.collapsed .nav-low{justify-content:center}.app.collapsed .nav-low span{display:none}.app.collapsed .nav-low a{flex:0 0 44px;padding:0;justify-content:center}.app.collapsed .railend{justify-items:center}
+.brand-ver{white-space:nowrap;font-weight:500}
+.acct b{font-size:13.5px}
+@media(max-width:820px){.railend{margin:0;display:block}.nav-low,.app.collapsed .nav-low{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;scrollbar-width:none}.nav-low a,.app.collapsed .nav-low a,.nav-low a:is([href="#privacy"],[href="#terms"]){flex:none;min-height:32px;padding:0 10px}.nav-low .i{display:none}.app.collapsed .nav-low span{display:inline}}
+/* the App News page: the date on the left, the news on the right */
+.nw-list{max-width:820px}
+.nw{display:grid;grid-template-columns:150px minmax(0,1fr);gap:8px 28px;padding:26px 0;border-top:1px solid var(--line)}
+.nw time{color:var(--mute);font-size:14px;line-height:27px}
+.nw h2{margin:0 0 6px;font-size:20px;line-height:27px;text-wrap:balance}.nw p{margin:0 0 10px;max-width:62ch}.nw .btn{margin-top:6px}
+.nw a:not(.btn),.nw-body a{color:var(--acc);overflow-wrap:anywhere}
+@media(max-width:700px){.nw{grid-template-columns:minmax(0,1fr)}}
+/* the pop-up */
+.nw-pop{position:fixed;inset:0;z-index:60;display:grid;place-items:center;padding:20px;background:rgb(20 10 12/.46);animation:nw-in .2s ease-out}
+.nw-card{position:relative;width:min(500px,100%);max-height:calc(100dvh - 40px);overflow:auto;padding:32px 34px 28px;border-radius:18px;background:var(--bg);color:var(--ink);box-shadow:0 24px 70px rgb(0 0 0/.28)}
+.nw-card h2{margin:0 36px 10px 0;font-size:25px;line-height:1.2;text-wrap:balance;outline:0}
+.nw-body{font-size:16px;line-height:1.6}.nw-body p{margin:0 0 10px}
+.nw-foot{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:22px}.nw-foot span{margin-left:auto}
+.nw-x{position:absolute;top:18px;right:18px;display:grid;place-items:center;width:40px;height:40px;border:0;border-radius:10px;background:none;color:var(--mute);cursor:pointer}.nw-x:hover{color:var(--ink);background:var(--panel)}
+@keyframes nw-in{from{opacity:0}}@media(prefers-reduced-motion:reduce){.nw-pop{animation:none}}
+/* Admin > App News */
+.nw-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.nw-rows{list-style:none;margin:0;padding:0}.nw-rows li{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:14px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
+.nw-rows b,.nw-rows small{display:block}.nw-rows small{color:var(--mute);font-size:13px}.nw-tags,.nw-acts{display:flex;gap:8px}.nw-tags .tag{margin:0}
+@media(max-width:620px){.nw-rows li{grid-template-columns:minmax(0,1fr) auto}.nw-tags{grid-row:2}}
+.nw-form [hidden]{display:none!important}
+.nw-form label:not(.st-check){display:grid;gap:6px;font-weight:600;font-size:14px}
+.nw-form :is(input:not([type=checkbox]),textarea,select){width:100%;font:inherit;font-size:16px;font-weight:500;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+.nw-form textarea{line-height:1.6;resize:vertical}.nw-form select{height:46px}
+.nw-two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.nw-url{grid-column:1/-1}
+.nw-form .st-check{display:flex;align-items:flex-start;gap:10px;font-weight:600;cursor:pointer}.nw-form .st-check input{flex:none;width:18px;height:18px;margin:3px 0 0;accent-color:var(--acc)}.nw-form .st-check small{display:block;color:var(--mute);font-size:13.5px;font-weight:500}.nw-sub{margin-left:28px}
+/* Help: the page */
+.hp{max-width:860px}
+.hp-search{max-width:none;height:50px;margin-bottom:26px}
+.hp-topics{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:30px 48px}
+.hp-topics h2{margin:0 0 4px;font-size:17px}
+.hp-list{list-style:none;margin:0;padding:0}
+.hp-list a{display:block;padding:11px 0;border-bottom:1px solid var(--line);color:var(--ink);text-decoration:none}
+.hp-list li:last-child a{border-bottom:0}
+.hp-list b{display:block;font-size:15px;font-weight:650}.hp-list span{display:block;color:var(--mute);font-size:14px;line-height:1.5}
+.hp-list a:hover b{color:var(--acc)}
+.hp mark,#helpdock mark{background:color-mix(in srgb,var(--acc) 24%,var(--bg));color:var(--ink);border-radius:3px;padding:0 1px}
+.hp-count{margin:0 0 4px;color:var(--mute);font-size:14px}.hp-none{margin:0}
+.hp-steps{list-style:none;margin:0;padding:0;counter-reset:hp}
+.hp-steps>li{counter-increment:hp;position:relative;padding:0 0 34px 48px}
+.hp-steps>li::before{content:counter(hp);position:absolute;left:0;top:-2px;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:color-mix(in srgb,var(--acc) 16%,var(--bg));color:var(--ink);font-size:14px;font-weight:750}
+.hp-steps :is(h2,h3){margin:0 0 4px;font-size:18px;font-weight:750;line-height:1.4}.hp-steps p{margin:0;max-width:62ch}
+.hp-steps .hp-aside{margin-top:6px;color:var(--mute);font-size:14px}
+.hp-show{margin-top:12px}
+.hp-pic{display:block;width:100%;margin-top:14px;padding:0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--panel);cursor:zoom-in}.hp-pic:hover{border-color:var(--acc)}
+.hp-pic img{display:block;width:100%;height:auto}
+.hp-more{margin:0 0 28px}.hp-more a{color:var(--acc);font-weight:650}
+.hp-next{border-top:1px solid var(--line);padding-top:20px}.hp-next :is(h2,h3){margin:0 0 2px;font-size:16px}
+.hp-zoom{width:min(1280px,94vw);max-width:none;max-height:94vh;padding:14px;border:0;border-radius:16px;background:var(--bg);color:var(--ink);text-align:right;cursor:zoom-out}
+.hp-zoom::backdrop{background:rgb(0 0 0/.6)}
+.hp-zoom img{display:block;width:100%;max-height:calc(94vh - 90px);object-fit:contain;border-radius:8px;margin-bottom:12px}
+/* the panel that stays open while you work */
+#helpdock{position:fixed;z-index:30;color:var(--ink)}
+#helpdock.open{top:0;right:0;bottom:0;width:360px;display:flex;flex-direction:column;background:var(--bg);border-left:1px solid var(--line)}
+.hd-top{flex:none;display:flex;align-items:center;justify-content:space-between;gap:8px;height:56px;padding:0 10px 0 20px;border-bottom:1px solid var(--line)}
+.hd-btns{display:flex}.hd-btns button,.hd-x{display:grid;place-items:center;width:40px;height:40px;border:0;border-radius:10px;background:none;color:var(--mute);cursor:pointer}.hd-btns button:hover,.hd-x:hover{color:var(--ink);background:var(--panel)}
+.hd-back{display:inline-flex;align-items:center;gap:8px;height:40px;margin-left:-6px;padding:0 6px;border:0;background:none;color:var(--mute);font:inherit;font-size:14px;font-weight:650;cursor:pointer}.hd-back:hover{color:var(--ink)}
+.hd-body{flex:1;overflow-y:auto;padding:20px;outline:0;overscroll-behavior:contain}
+.hd-title{margin:0 0 18px;font-size:22px;font-weight:800;letter-spacing:-.01em}
+#helpdock .hp-search{height:44px;margin-bottom:18px}#helpdock .hp-topics{grid-template-columns:minmax(0,1fr);gap:22px}
+#helpdock .hp-steps>li{padding:0 0 26px 40px}#helpdock .hp-steps>li::before{width:28px;height:28px}#helpdock .hp-steps h3{font-size:16px}#helpdock .hp-steps p{font-size:14.5px}
+#helpdock.min{right:18px;bottom:18px;display:flex;align-items:center;border-radius:99px;background:var(--ink);color:var(--bg);box-shadow:0 6px 24px rgb(0 0 0/.2)}
+.hd-pill{display:flex;align-items:center;gap:9px;height:46px;padding:0 6px 0 16px;border:0;border-radius:99px;background:none;color:inherit;font:inherit;font-size:14px;font-weight:700;cursor:pointer}
+#helpdock.min .hd-x{width:46px;height:46px;border-radius:50%;color:inherit;opacity:.75}#helpdock.min .hd-x:hover{opacity:1;background:none}
+.help-min :is(#savednote,#syncnote){bottom:76px}
+@media(min-width:821px){.help-open .app{padding-right:360px}.help-open :is(#savednote,#syncnote){right:378px}}
+@media(min-width:821px) and (max-width:1560px){.help-open :is(.client,.client.noastro,.cols,.sp-body,.ie){grid-template-columns:minmax(0,1fr)!important}.help-open #wheel{max-width:440px}.help-open main{padding-inline:28px}}
+@media(max-width:820px){#helpdock.open{top:auto;left:0;width:auto;height:52vh;border-left:0;border-top:1px solid var(--line);border-radius:18px 18px 0 0;box-shadow:0 -8px 30px rgb(0 0 0/.16)}.help-open main{padding-bottom:56vh}.hp-steps>li{padding-left:42px}}
+/* the tour: everything dark but one part */
+.tour{position:fixed;inset:0;z-index:70;overflow:hidden}.tour-look{pointer-events:none}
+.tour-hole{position:absolute;border-radius:12px;box-shadow:0 0 0 2px #fff,0 0 0 200vmax rgb(18 8 11/.66);animation:tourin .22s ease-out}
+@keyframes tourin{from{box-shadow:0 0 0 10px #fff0,0 0 0 200vmax rgb(18 8 11/.5)}}
+.tour-card{position:absolute;width:min(330px,calc(100vw - 24px));padding:18px 20px;border-radius:14px;background:var(--bg);color:var(--ink);box-shadow:0 16px 44px rgb(0 0 0/.34)}
+.tour-look .tour-card{width:auto;max-width:280px;padding:12px 16px}.tour-look .tour-card p{margin:0}
+.tour-card b{display:block;font-size:18px;font-weight:750;line-height:1.35}.tour-card p{margin:4px 0 0;font-size:15px}
+.tour-card .tour-n{margin:0 0 4px;color:var(--mute);font-size:13px;font-weight:600}
+.tour-btns{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:16px}.tour-btns span{display:flex;gap:8px}.tour-btns .linkbtn{min-height:38px;font-size:14px}
+@media(prefers-reduced-motion:reduce){.tour-hole{animation:none}}
 
 </style>
 </head>
@@ -1753,13 +1886,13 @@ function setFavicon(){
   let l = document.querySelector('link[rel=icon]'); if (!l){ l = document.createElement('link'); l.rel='icon'; document.head.appendChild(l); }
   l.href = 'data:image/svg+xml,' + encodeURIComponent(iconSVG(64));
 }
-function brandHTML(cls='brand'){ return `<a class="${cls}" href="#home" title="Home"><span class="brand-title" style="--at:-${Math.round(performance.now()%BRAND_LOOP)}ms"><b data-brand="appName">${esc(SETTINGS.appName)}</b></span><span class="brand-tag">${TAGLINE}</span></a>`; }
+function brandHTML(cls='brand'){ return `<a class="${cls}" href="#home" title="Home"><span class="brand-title" style="--at:-${Math.round(performance.now()%BRAND_LOOP)}ms"><b data-brand="appName">${esc(SETTINGS.appName)}</b></span><span class="brand-tag">${TAGLINE} <span class="brand-ver">(${APP_VERSION})</span></span></a>`; }
 // The light that crosses the name keeps its place in the loop when the menu is redrawn
 const BRAND_LOOP = 9000;
 // The practice at the bottom of the menu, with the owner's photo. It opens the owner's profile, or Settings when no one is marked as owner.
 function practiceHTML(o){
   const name = SETTINGS.subtitle || SETTINGS.owner;
-  return `<a class="acct" href="${o ? '#client-'+o.id : '#settings'}" title="${esc(name)}">${avatarHTML(o || {name:SETTINGS.owner || name}, 'av')}<span class="acct-t"><b data-brand="subtitle">${esc(name)}</b><small>${APP_VERSION}</small></span></a>`;
+  return `<a class="acct" href="${o ? '#client-'+o.id : '#settings'}" title="${esc(name)}">${avatarHTML(o || {name:SETTINGS.owner || name}, 'av')}<span class="acct-t"><b data-brand="subtitle">${esc(name)}</b></span></a>`;
 }
 // On the Admin page
 const wipeHTML = () => `<section class="acard wide st-danger"><h2>Delete all data</h2>
@@ -1769,7 +1902,7 @@ const wipeHTML = () => `<section class="acard wide st-danger"><h2>Delete all dat
      <label class="st-check"><input type="checkbox" data-wipeok>I understand all ${CLIENTS.length} clients and ${SESSIONS.length} sessions will be permanently deleted.</label>
      <label class="st-check"><input type="checkbox" data-wipeok>I have a backup of my data.</label>
      <button type="button" class="btn dangerbtn" data-wipe disabled>Delete all data</button></div></section>`;
-const APP_VERSION = 'v3.09';
+const APP_VERSION = 'v3.10';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; });
@@ -2422,10 +2555,11 @@ const DB = {
     if (!role){ gate('', 'Opening your chart\u2026'); let d = null; try { d = await Portal.fetch(); } catch (e){ if (e.code !== 'PGRST202') return gate(`<p class="gate-err">Couldn\u2019t load your chart. Check your internet connection and try again.</p><div class="gate-row"><button class="btn" data-g-retry>Try again</button><button class="btn ghost" data-g-signout>Log out</button></div>`); } if (d) return Portal.open(d); }
     if (!role) return gate(`<p><b>${esc(user.email)}</b> doesn\u2019t have access right now. Ask your practitioner to turn it on.</p><div class="gate-row"><button class="btn ghost" data-g-signout>Log out</button></div>`);
     this.role = role; this.sb.rpc('clidash_seen').then(() => {}); // for the login history
+    this.first = await Legal.check(); // nobody's information loads until both documents are accepted
     gate('', 'Loading your clients\u2026');
     try { await this.load(); }
     catch (e) { return gate(`<p class="gate-err">Couldn\u2019t load your data: ${esc(e.message||e)}</p><div class="gate-row"><button class="btn" data-g-retry>Try again</button><button class="btn ghost" data-g-signout>Log out</button></div>`); }
-    ungate(); applyAccent(); document.title = SETTINGS.appName; this.render(); Idle.start('staff');
+    ungate(); applyAccent(); document.title = SETTINGS.appName; this.render(); Idle.start('staff'); News.afterLogin(this.first);
   },
   codeForm(msg=''){
     gate(`<form class="gate-form" data-g-code><label>6-digit code from your authenticator app<input name="code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" required></label>
@@ -2498,14 +2632,18 @@ function localData(){
   return {clients, sessions};
 }
 function adminPageHTML(){
-  const head = `<div class="pagehead"><div><h1>Admin</h1><p>Sign-in, the Supabase connection, and who can use ${esc(SETTINGS.appName)}.</p></div></div>`;
-  if (!CLOUD) return `${head}<div class="admin">
+  const head = `<div class="pagehead"><div><h1>Admin</h1><p>App News, sign-in, the Supabase connection, and who can use ${esc(SETTINGS.appName)}.</p></div></div>`;
+  const cur = !CLOUD && V_ADMIN.tab === 'history' ? 'general' : V_ADMIN.tab, panel = k => `<div class="admin" role="tabpanel" id="adp-${k}" aria-labelledby="adt-${k}" ${k===cur?'':'hidden'}>`;
+  const tabs = `<div class="ctabs ad-tabs" role="tablist" aria-label="Admin">${[['general','General'],['news','App News'],['history','Login history']].filter(([k]) => CLOUD || k !== 'history').map(([k,l]) => `<button type="button" role="tab" id="adt-${k}" data-adtab="${k}" aria-controls="adp-${k}" aria-selected="${k===cur}" tabindex="${k===cur?0:-1}">${l}</button>`).join('')}</div>`;
+  if (!CLOUD) return `${head}${tabs}
+  ${panel('news')}${News.adminHTML()}</div>
+  ${panel('general')}
     <section class="acard"><h2>Connect to Supabase</h2><p>Right now everything is saved in this browser only. Connect to keep your clients in your Supabase database, behind a sign-in.</p>
      <ol class="steps"><li>In Supabase, open the SQL editor and run <b>clidash-schema.sql</b> (put your email in it first).</li><li>Under Authentication, Users, choose Add user and create your login with a strong password.</li><li>Paste your project URL and publishable key below.</li></ol>
      ${connectForm(V_ADMIN.connMsg)}</section>${wipeHTML()}</div>`;
   const L = localData(), isAdmin = DB.role === 'admin', f = V_ADMIN.mfa;
-  const cur = V_ADMIN.tab, panel = k => `<div class="admin" role="tabpanel" id="adp-${k}" aria-labelledby="adt-${k}" ${k===cur?'':'hidden'}>`;
-  return `${head}<div class="ctabs ad-tabs" role="tablist" aria-label="Admin">${[['general','General'],['history','Login history']].map(([k,l]) => `<button type="button" role="tab" id="adt-${k}" data-adtab="${k}" aria-controls="adp-${k}" aria-selected="${k===cur}" tabindex="${k===cur?0:-1}">${l}</button>`).join('')}</div>
+  return `${head}${tabs}
+  ${panel('news')}${News.adminHTML()}</div>
   ${panel('history')}${historyHTML()}</div>
   ${panel('general')}
    <section class="acard"><h2>Your account</h2>
@@ -2547,9 +2685,10 @@ async function loadHistory(){
 document.addEventListener('click', e => { if (e.target.closest('[data-a-logall]')){ V_ADMIN.logAll = !V_ADMIN.logAll; adminRerender(); document.querySelector('[data-a-logall]')?.focus(); } });
 const adminTab = b => { V_ADMIN.tab = b.dataset.adtab; document.querySelectorAll('[data-adtab]').forEach(x => { const on = x===b; x.setAttribute('aria-selected', on); x.tabIndex = on ? 0 : -1; document.getElementById('adp-'+x.dataset.adtab).hidden = !on; }); };
 document.addEventListener('click', e => { const b = e.target.closest('[data-adtab]'); if (b) adminTab(b); });
-document.addEventListener('keydown', e => { const b = e.target.closest?.('[data-adtab]'); if (!b || !['ArrowLeft','ArrowRight'].includes(e.key)) return; e.preventDefault(); const o = [...document.querySelectorAll('[data-adtab]')].find(x => x !== b); adminTab(o); o.focus(); });
+document.addEventListener('keydown', e => { const b = e.target.closest?.('[data-adtab]'); if (!b || !['ArrowLeft','ArrowRight'].includes(e.key)) return; e.preventDefault(); const all = [...document.querySelectorAll('[data-adtab]')], o = all[(all.indexOf(b) + (e.key==='ArrowRight' ? 1 : all.length - 1)) % all.length]; adminTab(o); o.focus(); });
 async function bindAdmin(root, rerender){
   adminRerender = rerender;
+  if (!News.loaded) News.load().then(() => News.redraw());
   if (!CLOUD || !DB.sb) return;
   if (V_ADMIN.mfa === null){ const r = await DB.sb.auth.mfa.listFactors(); V_ADMIN.mfa = {on: !!(r.data && r.data.totp && r.data.totp.length)}; rerender(); }
   if (root){ await loadHistory(); rerender(); } // fresh each time the page opens
@@ -2781,6 +2920,132 @@ document.addEventListener('click', async e => {
   if (e.target.closest('[data-lg-new]')) return Logins.invite(w);
   if (e.target.matches('[data-lg-sel]')) return e.target.select();
   const cp = e.target.closest('[data-lg-copy]'); if (cp){ const i = b.querySelector('[data-lg-sel]'); try { await navigator.clipboard.writeText(i.value); cp.textContent = 'Copied'; } catch { i.focus(); i.select(); cp.textContent = 'Press \u2318C or Ctrl+C'; } }
+});
+
+// The Privacy Policy and Terms of Use, and the step where someone with the full app accepts both the first time they log in.
+// Clients and family members with their own login never see that step.
+// LEGAL.privacy.version and LEGAL.terms.version: change one only when its meaning changes. Everyone is then asked to accept again.
+// Before the app goes public: add the business email as LEGAL.contact, and confirm LEGAL.state and LEGAL.by once the business is registered.
+const LEGAL = { by:'11:11 Tribe Software, LLC', contact:'', state:'Maryland' };
+{
+const gap = (v, t) => v ? esc(v) : `<mark>[${t}]</mark>`;
+const ask = () => LEGAL.contact ? `<p>Questions? Write to <a href="mailto:${esc(LEGAL.contact)}">${esc(LEGAL.contact)}</a>.</p>` : '<p>A contact email is coming soon. Until then, ask the person who gave you your login.</p>';
+Object.assign(LEGAL, {
+  privacy:{ title:'Privacy Policy', version:'2026-12-24', short:[
+      'Your clients\u2019 information belongs to you.',
+      'We never sell it. There are no ads and no trackers.',
+      'We look at it only when you ask for help, to fix or protect the app, or if the law requires it.' ],
+    parts:() => [
+    ['Who we are', `<p>${LEGAL.by} runs Akasha Charts. \u201cWe\u201d means us. This policy is for everyone who uses the app, including clients and family members with their own login.</p>`],
+    ['What the app keeps', `<ul>
+      <li><b>Your account:</b> your email, when you log in, and the dates you accepted these documents. Your password is stored scrambled, so we can\u2019t read it.</li>
+      <li><b>People you add:</b> names, photos, contact details, birth date, time and place, and their astrology, Human Design and numerology.</li>
+      <li><b>Your practice:</b> appointments, session notes, transcripts, goals, rates and whether a session was paid. The app never asks for card numbers.</li>
+      <li><b>Your settings.</b></li></ul>`],
+    ['How we use it', `<p>To run the app: show charts, save your work, let people log in and keep everything secure. We don\u2019t use it for marketing or to train AI.</p>`],
+    ['Who can see it', `<ul>
+      <li><b>Your practice:</b> everyone with full access to the same practice sees the same people and notes.</li>
+      <li><b>Clients with a login:</b> their own chart, and family charts you choose to share with them.</li>
+      <li><b>Family members with a login:</b> only their own chart.</li>
+      <li><b>Us:</b> only for the reasons at the top of this page.</li></ul>
+      <p>Clients and family members never see session notes, contact details or billing.</p>`],
+    ['Companies that help run the app', `<ul>
+      <li><b>Supabase</b> stores the information and handles logins, in the United States. It\u2019s encrypted while stored and while it travels.</li>
+      <li><b>GitHub</b> delivers the app to your browser.</li>
+      <li><b>Google Fonts</b> and <b>jsDelivr</b> deliver lettering and code the app needs.</li>
+      <li><b>Photon</b>, by Komoot, suggests cities when you type a birthplace. It gets only what you type in that box.</li></ul>
+      <p>Like any website, these companies can see your device\u2019s internet address. Links to other sites, such as Astro-Seek, follow their own policies.</p>`],
+    ['On your device', `<p>Your browser keeps you logged in and remembers a few settings. We don\u2019t use advertising cookies or follow you to other websites, so nothing changes if your browser sends a Do Not Track signal.</p>`],
+    ['Keeping it safe', `<p>Everything is behind a login. Practitioners can add two-step sign-in, and we suggest you do. No app can promise perfect security. If your information is ever exposed, we\u2019ll tell you promptly.</p>`],
+    ['Changing or deleting information', `<p>You can edit or delete anyone you\u2019ve added, at any time. Deleting a person also deletes their chart and sessions. Copies can stay in backups for a while.</p>
+      <p>To close your account or ask for a copy of your information, write to us. If you\u2019re a client or family member, ask your practitioner first.</p>`],
+    ['Children', `<p>The full app is for adults. Add a child\u2019s chart only if you\u2019re their parent or guardian, or have that person\u2019s permission. Children under 13 shouldn\u2019t have their own login.</p>`],
+    ['Changes to this policy', `<p>We\u2019ll update the date at the top. If something important changes, practitioners will be asked to accept the new version when they log in.</p>`],
+    ['Contact us', ask()]] },
+  terms:{ title:'Terms of Use', version:'2026-12-24', short:[
+      'Use the app with care, and never to hurt anyone.',
+      'Keep people\u2019s information private.',
+      'Your work is yours. Our work is ours, so please don\u2019t copy it.' ],
+    parts:() => [
+    ['The agreement', `<p>These terms are between you and ${LEGAL.by}, which runs Akasha Charts. Accepting them lets you use the full app. You need to be at least 18.</p>`],
+    ['Use it with care', `<p>This app is for helping people. Please don\u2019t use it to:</p><ul>
+      <li>harm, threaten, harass, frighten or discriminate against anyone</li>
+      <li>use someone\u2019s chart to pressure or control them</li>
+      <li>collect or share information about someone without the right to</li>
+      <li>get into someone else\u2019s account, get around the app\u2019s security, or add anything harmful to it</li>
+      <li>break the law</li></ul>`],
+    ['Respect the work', `<p>A lot of care went into Akasha Charts. The app\u2019s design, writing and code belong to ${LEGAL.by}, and using the app doesn\u2019t transfer them to you. Please don\u2019t copy or resell them, or use them to build a similar app.</p>
+      <p>The charts and PDF reports you make are for sharing. Give them to your clients freely.</p>`],
+    ['Your work is yours', `<p>Your clients, notes and everything else you add stay yours. You let us store and display them only so the app can work for you.</p>`],
+    ['The people you add', `<p>Make sure you have permission to keep someone\u2019s information, and follow the rules of your profession. The app isn\u2019t set up for medical records covered by HIPAA, so please don\u2019t store those here.</p>`],
+    ['What charts are for', `<p>Astrology, Human Design and numerology are for reflection and self-discovery. They\u2019re not medical, mental health, legal or financial advice, so please don\u2019t present them that way.</p>`],
+    ['Your login', `<p>Keep your password to yourself. If you think someone else has used your login, change your password and tell us.</p>`],
+    ['The app itself', `<p>Akasha Charts is still growing, so features will change and it may sometimes be down. It\u2019s provided as is, without guarantees. Keep your own copy of anything you can\u2019t afford to lose.</p>
+      <p>As far as the law allows, we aren\u2019t responsible for lost data, lost income or other indirect losses from using the app.</p>`],
+    ['Leaving', `<p>You can stop using the app at any time. We may pause or close an account that breaks these terms. When we can, we\u2019ll tell you first so you can save your work.</p>`],
+    ['Changes to these terms', `<p>If something important changes, you\u2019ll be asked to accept the new version when you log in.</p>`],
+    ['The law that applies', `<p>These terms follow the laws of ${gap(LEGAL.state, 'your state')}.</p>`],
+    ['Contact us', ask()]] }
+});
+}
+const Legal = {
+  DOCS:['privacy','terms'],
+  body(k){ const d = LEGAL[k];
+    return `<p class="lg-date">Effective ${fmtDate(d.version, {month:'long', day:'numeric', year:'numeric'})}</p>
+     <div class="lg-short"><h2>The short version</h2><ul>${d.short.map(s => `<li>${s}</li>`).join('')}</ul></div>
+     ${d.parts().map(([h, t]) => `<section><h2>${h}</h2>${t}</section>`).join('')}`; },
+  page(k){ const o = k === 'privacy' ? 'terms' : 'privacy';
+    return `<div class="pagehead"><div><h1>${LEGAL[k].title}</h1></div></div><article class="legal">${this.body(k)}<p class="lg-other"><a href="#${o}">Read the ${LEGAL[o].title}</a></p></article>`; },
+
+  // Which documents this person has already accepted, as {privacy:[versions], terms:[versions]}
+  async accepted(){
+    if (!CLOUD) return LS.get('agreed', {});
+    const rows = await DB.must(DB.sb.from('clidash_agreements').select('doc,version').eq('user_id', DB.user.id)), a = {};
+    rows.forEach(r => (a[r.doc] ||= []).push(r.version)); return a;
+  },
+  async save(docs){
+    if (CLOUD) return DB.must(DB.sb.rpc('clidash_agree', {p_docs:Object.fromEntries(docs.map(k => [k, LEGAL[k].version]))}));
+    const a = LS.get('agreed', {}); docs.forEach(k => { a[k] = [...(a[k]||[]), LEGAL[k].version]; }); localSet('agreed', a);
+  },
+  // Waits until both documents are accepted. True only if this person has never accepted anything before, so it's their very first login.
+  async check(){
+    let a;
+    try { a = await this.accepted(); }
+    catch (e){
+      // the database add-on isn't there yet: don't lock anyone out of their own clients
+      if (/PGRST205|42P01/.test(e.code||'')){ console.warn('Agreements aren\u2019t set up in the database yet (clidash-v1.6.sql).'); return false; }
+      gate('<p class="gate-err" role="alert">Couldn\u2019t reach your database. Check your internet connection and try again.</p><div class="gate-row"><button class="btn" data-g-retry>Try again</button><button class="btn ghost" data-g-signout>Log out</button></div>');
+      return new Promise(() => {});
+    }
+    const need = this.DOCS.filter(k => !(a[k]||[]).includes(LEGAL[k].version)); if (!need.length) return false;
+    const isNew = !Object.values(a).some(v => v.length);
+    await new Promise(done => { this.done = done; this.need = need; this.isNew = isNew; this.ask(); });
+    return isNew;
+  },
+  ask(msg = '', ticked = false){
+    const t = k => LEGAL[k].title, both = this.need.length === 2, only = this.need[0];
+    const says = both ? 'I\u2019ve read the Privacy Policy and I agree to the Terms of Use.' : only === 'privacy' ? 'I\u2019ve read the new Privacy Policy.' : 'I agree to the new Terms of Use.';
+    gate(`<form class="gate-form lg-ask" data-lg-agree>
+      <h2>${this.isNew ? 'Before you start' : 'Something changed'}</h2>
+      <p>${both ? `${this.isNew ? 'Please read these two.' : 'We updated these two. Please read them again.'} They\u2019re short.` : `We updated the ${t(only)}. Please read it again.`}</p>
+      <div class="lg-docs">${this.need.map(k => `<button type="button" data-lg-read="${k}">${icon(k === 'privacy' ? 'shield' : 'note')}<span>${t(k)}</span><small>Read</small></button>`).join('')}</div>
+      <label class="lg-tick"><input type="checkbox" name="ok" required ${ticked ? 'checked' : ''}><span>${says}</span></label>
+      ${msg ? `<p class="gate-err" role="alert">${esc(msg)}</p>` : ''}
+      <button class="btn" type="submit">Agree and continue</button></form>${CLOUD ? '<button class="linkbtn" type="button" data-g-signout>Log out</button>' : ''}`);
+  },
+  read(k){
+    const d = document.createElement('dialog'); d.className = 'lg-dlg'; d.setAttribute('aria-labelledby', 'lg-dlg-t');
+    d.innerHTML = `<header><h1 id="lg-dlg-t">${LEGAL[k].title}</h1><button type="button" class="btn ghost sm" data-lg-close>Close</button></header><article class="legal" tabindex="0" aria-labelledby="lg-dlg-t">${this.body(k)}</article>`;
+    document.body.appendChild(d); d.addEventListener('close', () => d.remove());
+    d.addEventListener('click', e => { if (e.target === d || e.target.closest('[data-lg-close]')) d.close(); }); d.showModal(); d.querySelector('article').focus();
+  }
+};
+document.addEventListener('click', e => { const b = e.target.closest('[data-lg-read]'); if (b) Legal.read(b.dataset.lgRead); });
+document.addEventListener('submit', async e => {
+  const f = e.target; if (!f.matches('[data-lg-agree]')) return; e.preventDefault();
+  const b = f.querySelector('[type=submit]'); b.disabled = true; b.textContent = 'One moment\u2026';
+  try { await Legal.save(Legal.need); } catch (err){ console.error('agreement', err); return Legal.ask('That didn\u2019t save. Check your internet connection and try again.', true); }
+  Legal.done();
 });
 
 // Presentation Mode and PDF wording. The app's own notes are written for the practitioner ("they");
@@ -3020,10 +3285,228 @@ return { KINDS, get on(){ return on; }, get off(){ return !KINDS[SETTINGS.presen
   // a chart that opens by itself has no click to start the sound, so the first press does it
   wake(){ x?.resume(); },
   hover(){ if (!v || !on || x.currentTime-last < .09) return; last = x.currentTime; glint(m, kind, last+.005); },
+  // one note for Play Mode, from the same scale as the music
+  get scale(){ return KINDS[kind].scale; },
+  note(f, g, len, p = 0){ if (v && on) ring(x, m.touch, x.currentTime+.005, f, g, len, CHIME, p, .006); },
   click(){ if (!v || !on) return; last = x.currentTime+.15; tap(m, kind, x.currentTime+.005); },
   set on(b){ on = b; if (v) glide(.18); } };
 })();
 
+
+// ---------- Play Mode ----------
+// Opened from Presentation Mode. One person's planets, loose inside their zodiac wheel, to grab, throw and play with.
+// Two ways to play: 'play' has no goal, 'home' is a puzzle that puts every planet back in the sign it was in at birth.
+// build(kit, c) returns a view like the chart, Human Design and numbers. kit is the drawing code shared by present.js.
+const Game = (() => {
+const TAU = Math.PI*2, R0 = 5, R1 = 4.12, FAST = 15;
+const rnd = (a, b) => a + Math.random()*(b-a), clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), ease = x => 1 - Math.pow(1 - clamp(x), 3);
+// name: [distance from the Sun, note, what a tap does]
+const WHO = { Sun:[0,0,'A solar flare'], Mercury:[1.05,11,'Mercury races around the wheel'], Venus:[1.45,8,'Venus draws a rose'], Moon:[1.85,6,'The Moon pulls the tide'], Mars:[2.2,5,'Mars charges'], Jupiter:[2.6,1,'Jupiter grows'],
+  Saturn:[2.95,2,'Saturn collects the others'], Uranus:[3.25,9,'Uranus throws lightning'], Neptune:[3.5,4,'Neptune slows time'], Pluto:[3.72,3,'Pluto swallows everything'] };
+const ECOL = {fire:[1,.42,.2], earth:[.8,.72,.32], air:[.55,.8,1], water:[.25,.6,1]};
+// always in tune with the music that is playing: n counts up the notes of its scale
+const tone = (n, g = .06, len = 1.6, pan = 0) => { const s = Sound.scale; Sound.note(s[n%s.length]*2**Math.floor(n/s.length)/4, g, len, clamp(pan, -.8, .8)); };
+const chord = (l, g = .06, gap = .08) => l.forEach((n, i) => setTimeout(tone, i*gap*1000, n, g, 2.6, (i%2 ? .3 : -.3)));
+
+function build(kit, c, stage){
+  const {T, LOOK, EL_COL, AS_COL, GOLD, ROSE, NOMOVE, col, shader, planetMat, metalMat, flowMat, sprite, glow, ring, lines, v3, points, project, aspectsOf} = kit;
+  const G = new T.Group(), W = new T.Group(); G.add(W); const mats = [], anim = [];
+  const asc = hasTime(c) ? lon(place(c,'ASC')) : 0, ang = L => Math.PI + (L - asc)*Math.PI/180, at = (L, r, z = 0) => v3(r*Math.cos(ang(L)), r*Math.sin(ang(L)), z);
+  let grow = 0, spin = 0, spinV = 0, now = 0, mode = 'play', say = () => {}, ecl = 0, eclSaid = false, slow = 0, dark = 0, tickAt = 0, partyT = 0, meteorT = 0, began = 0, done = false;
+  anim.push(g => { grow = g; });
+
+  // ---- the wheel ----
+  const band = shader(`varying vec3 vP;uniform vec3 E[4];uniform float asc,t,g,over;uniform float L[12];uniform float F[12];void main(){float r=length(vP.xy),a=mod(degrees(atan(vP.y,vP.x))-180.+asc+720.,360.)/30.;float i=floor(a),f=fract(a);
+   int e=int(mod(i,4.)),n=int(i);vec3 c=e==0?E[0]:e==1?E[1]:e==2?E[2]:E[3];float edge=smoothstep(.012,.0,min(f,1.-f)),rr=(r-4.12)/.88,vis=step(a/12.,g);float on=1.-step(.5,abs(i-over));
+   gl_FragColor=vec4(c*(.09+.07*rr*rr+.04*sin(a*1.2-t*.35)+on*.22+L[n]*(.34+.08*sin(t*2.+i))+F[n]*.9)*vis+c*edge*.5*vis,1.);}`, {E:['fire','earth','air','water'].map(k => col(EL_COL[k])), asc, t:0, g:0, over:-1, L:Array(12).fill(0), F:Array(12).fill(0)}, {add:true, side:T.DoubleSide});
+  W.add(new T.Mesh(new T.RingGeometry(R1, R0, 180, 1), band)); mats.push(band); anim.push(g => { band.uniforms.g.value = g; });
+  const floor = shader('varying vec3 vP;uniform float t,g,w;void main(){float r=length(vP.xy)/4.12;float k=.5+.5*sin(r*38.-t*(.8+w*5.));gl_FragColor=vec4((mix(vec3(.32,.09,.12),vec3(.08,.2,.5),w)*(.03+.09*pow(r,3.)+(.012+.05*w)*k)+vec3(.7,.32,.22)*exp(-r*r*16.)*.16)*g,1.);}', {t:0, g:0, w:0}, {add:true, side:T.DoubleSide});
+  W.add(new T.Mesh(new T.CircleGeometry(R1, 90), floor)); mats.push(floor); anim.push(g => { floor.uniforms.g.value = clamp(g*1.5); });
+  const gold = metalMat(GOLD, 1.25); mats.push(gold);
+  [[R0,.036],[R1,.028]].forEach(([r, t], i) => { const m = ring(r, t, gold); W.add(m); anim.push(g => m.scale.setScalar(ease(g*2.2 - i*.18)||.001)); });
+  const tick = []; for (let d = 0; d < 360; d += 5) tick.push(at(d, R0+.05), at(d, R0 + (d%30===0 ? .34 : .15))); const tk = lines(tick, GOLD, .5); W.add(tk); anim.push(g => { tk.material.opacity = .5*ease(g*2-.5); });
+  const cs = [], signs = SIGNS.map((s, i) => { const L = i*30+15, h = EL_COL[ELEMENT[s]], sp = sprite(SIGN_GLYPH[s]+VS, .82, h, {k:1.6}); sp.position.copy(at(L, (R0+R1)/2, .06)); W.add(sp);
+    const o = at(L, 6.1, -.4), a = ang(L), tx = -Math.sin(a), ty = Math.cos(a), k = 1.02, P = p => v3(o.x + p[0]*k*tx + p[1]*k*Math.cos(a), o.y + p[0]*k*ty + p[1]*k*Math.sin(a), o.z), seg = [];
+    PM_CONST[i].forEach(l => l.forEach((p, j) => { const q = P(p); cs.push([q.x,q.y,q.z, 1.7 + ((i*7+j*5)%4)*.55, col(h).lerp(col('#ffffff'), .55)]); if (j) seg.push(P(l[j-1]), q); }));
+    const ln = lines(seg, h, 0); W.add(ln); return {s, i, sp, ln, lit:0, on:false, flash:0, last:-9}; });
+  const cstar = points(cs); W.add(cstar); mats.push(cstar.material);
+  const signAt = (x, y) => { const L = (Math.atan2(y, x) - spin - Math.PI)*180/Math.PI + asc; return Math.floor((((L % 360) + 360) % 360)/30); };
+
+  // ---- sparks, trails and dust: one pool of points ----
+  const N = NOMOVE ? 900 : 4200, dust = points(Array.from({length:N}, () => [0,0,0,0,{r:0,g:0,b:0}])), gp = dust.geometry.attributes, pt = Array.from({length:N}, () => ({l:0})); G.add(dust); mats.push(dust.material); let pi = 0;
+  const spark = (x, y, z, vx, vy, vz, life, size, k, drag = 1.6) => { const p = pt[pi = (pi+1)%N]; Object.assign(p, {x, y, z, vx, vy, vz, l:life, m:life, s:size, k, d:drag}); };
+  const burst = (x, y, z, n, v, k, o = {}) => { for (let i = 0; i < (NOMOVE ? n/4 : n); i++){ const a = rnd(0, TAU), q = v*rnd(.25, 1); spark(x, y, z, Math.cos(a)*q, Math.sin(a)*q, rnd(-.2, .7)*v*(o.up ?? .6), rnd(.4, 1)*(o.life ?? 1), rnd(1.5, 4)*(o.size ?? 1), k, o.drag); } };
+  function moveSparks(dt){ const P = gp.position.array, C = gp.tint.array, Z = gp.size.array; for (let i = 0; i < N; i++){ const p = pt[i]; if (p.l <= 0){ if (Z[i]){ Z[i] = 0; C[i*3] = C[i*3+1] = C[i*3+2] = 0; } continue; }
+      p.l -= dt; const q = Math.exp(-dt*p.d), f = clamp(p.l/p.m); p.vx *= q; p.vy *= q; p.vz *= q; p.x += p.vx*dt; p.y += p.vy*dt; p.z += p.vz*dt; P[i*3] = p.x; P[i*3+1] = p.y; P[i*3+2] = p.z; Z[i] = p.s*(.35 + .65*f); C[i*3] = p.k[0]*f; C[i*3+1] = p.k[1]*f; C[i*3+2] = p.k[2]*f; }
+    gp.position.needsUpdate = gp.tint.needsUpdate = gp.size.needsUpdate = true; }
+  // rings that spread out from a hit
+  const waves = Array.from({length:14}, () => { const m = shader('varying vec3 vP;uniform vec3 C;uniform float o;void main(){float r=length(vP.xy);float a=exp(-pow((r-.86)*17.,2.))+.16*smoothstep(.2,.86,r)*step(r,.86);gl_FragColor=vec4(C*a*o,1.);}', {C:col('#fff'), o:0}, {add:true, side:T.DoubleSide}), x = new T.Mesh(new T.PlaneGeometry(2,2), m); x.visible = false; G.add(x); return {x, m, l:0}; }); let wi = 0;
+  const wave = (x, y, z, r, k, dur = .9, o = 1) => { const w = waves[wi = (wi+1)%waves.length]; Object.assign(w, {l:dur, d:dur, r, o}); w.x.position.set(x, y, z); w.m.uniforms.C.value.setRGB(...k); w.x.visible = true; };
+  const moveWaves = dt => waves.forEach(w => { if (w.l <= 0) return; w.l -= dt; const q = 1 - w.l/w.d; w.x.scale.setScalar(Math.max(.01, w.r*ease(q))); w.m.uniforms.o.value = w.o*(1-q)**1.5; if (w.l <= 0) w.x.visible = false; });
+  // lightning
+  const BOLT = 700, bg = new T.BufferGeometry(); bg.setAttribute('position', new T.BufferAttribute(new Float32Array(BOLT*3), 3)); const boltM = new T.LineBasicMaterial({color:col('#b9fff8', 1.6), transparent:true, opacity:0, blending:T.AdditiveBlending, depthWrite:false}), bolts = new T.LineSegments(bg, boltM); bolts.frustumCulled = false; G.add(bolts); let bl = [];
+  function drawBolts(dt){ bl = bl.filter(b => (b.l -= dt) > 0); boltM.opacity = bl.length ? rnd(.6, 1) : 0; if (!bl.length) return bg.setDrawRange(0, 0); const p = bg.attributes.position; let n = 0;
+    for (const b of bl) for (let k = 0; k < 3; k++){ let o = null; for (let i = 0; i <= 12 && n < BOLT-1; i++){ const u = i/12, j = Math.sin(u*Math.PI)*.22, q = [b.a.x+(b.b.x-b.a.x)*u + rnd(-j,j), b.a.y+(b.b.y-b.a.y)*u + rnd(-j,j), b.a.z+(b.b.z-b.a.z)*u + rnd(-j,j)]; if (o){ p.setXYZ(n++, ...o); p.setXYZ(n++, ...q); } o = q; } }
+    bg.setDrawRange(0, n); p.needsUpdate = true; }
+
+  // ---- the planets ----
+  const sunPos = v3(0,0,3), by = {};
+  const bodies = Object.keys(WHO).map(n => c.placements.find(p => p[0]===n && SIGNS.includes(p[1]))).filter(Boolean).map((p, i) => { const n = p[0], [a, b, o, r0] = LOOK[n], r = r0*1.38, H = new T.Group(), mat = planetMat(a, b, {...o, seed:i*3.7}), mesh = new T.Mesh(new T.SphereGeometry(r, 44, 30), mat); mesh.rotation.set(.35, 0, .2); H.add(mesh); let rg = null;
+    if (n==='Saturn'){ rg = new T.Mesh(new T.RingGeometry(r*1.4, r*2.25, 90, 1), shader('varying vec3 vP;uniform float r;void main(){float d=length(vP.xy)/r;float a=(.55+.45*sin(d*42.))*smoothstep(1.4,1.5,d)*smoothstep(2.25,2.1,d)*(1.-.8*smoothstep(.05,.0,abs(d-1.92)));gl_FragColor=vec4(vec3(.86,.68,.42)*.85,a*.85);}', {r}, {alpha:true, side:T.DoubleSide})); rg.rotation.set(1.15,.25,0); H.add(rg); }
+    const gl = glow(n==='Sun' ? '#ff9d4a' : b, n==='Sun' ? 3.6 : r*4.6, n==='Sun' ? .85 : .22); H.add(gl); if (n==='Sun') H.add(glow('#ffdfa6', 1.8, .8));
+    const lab = sprite(n, .34, '#fff1ea', {font:'600 {}px Manrope,sans-serif', px:96, w:4, k:1.4, depth:false}); lab.renderOrder = 7; H.add(lab); G.add(H); mats.push(mat); const k = col(b).multiplyScalar(.75);
+    return by[n] = {n, i, p, sign:SIGNS.indexOf(p[1]), L:lon(p), H, mat, mesh, rg, gl, lab, r0:r, r, orb:WHO[n][0], note:WHO[n][1], hue:[k.r, k.g, k.b], A:mat.uniforms.A.value.clone(), B:mat.uniforms.B.value.clone(), x:0, y:0, z:0, vx:0, vy:0, calm:1, big:1, bigTo:1, hot:0, home:null, act:null, wrong:0}; });
+  // where each planet belongs, stepping inward when two are close together
+  const spots = []; [...bodies].sort((a, b) => a.L-b.L).forEach(b => { let r = 3.5; const p = () => at(b.L, r); while (r > 1.2 && spots.some(q => q.p.distanceTo(p()) < q.b.r0 + b.r0 + .08)) r -= .12; b.spot = r; spots.push({b, p:p()}); });
+  const mass = b => b.r*b.r*(b.held ? 1e4 : 1), loose = b => b.held || b.act || b.calm < .6, speed = b => Math.hypot(b.vx, b.vy);
+  const kick = (b, x, y) => { if (b.home || b.held) return; b.vx += x; b.vy += y; b.calm = 0; };
+  const pan = b => b.x/6;
+
+  // ---- things that happen ----
+  // a planet thrown by hand lights the signs it hits, and so does one it knocks into
+  function hitSign(i, x, y, str, lights){ const s = signs[i]; if (now - s.last < .22) return; s.last = now; s.flash = Math.min(1, .4 + str*.1); const e = ELEMENT[s.s], k = ECOL[e], n = Math.hypot(x, y)||1, ux = x/n, uy = y/n;
+    tone(6 + i, .05, 2, x/6); wave(x, y, .3, .8 + str*.12, k, .7, .8);
+    for (let q = 0; q < (NOMOVE ? 8 : 34); q++){ const a = rnd(-1.1, 1.1), v = rnd(.6, 1.6 + str*.35), cx = -ux*Math.cos(a) - uy*Math.sin(a), cy = -uy*Math.cos(a) + ux*Math.sin(a); // each element throws its own kind of spray
+      if (e==='fire') spark(x, y, .3, cx*v*.6, cy*v*.6, v*1.7, rnd(.5,1.2), rnd(2,5), k); else if (e==='water') spark(x, y, .2, cx*v*1.3, cy*v*1.3, 0, rnd(.7,1.4), rnd(2,4), k, 2.6); else if (e==='air') spark(x, y, .4, -uy*v*1.8*(q%2 ? 1 : -1), ux*v*1.8*(q%2 ? 1 : -1), rnd(0,.6), rnd(.6,1.3), rnd(1.5,3), k); else spark(x, y, .4, cx*v*.7, cy*v*.7, -v*.5, rnd(.8,1.8), rnd(3,6), k, 3); }
+    if (lights && mode==='play' && !s.on && !partyT){ s.on = true; const m = signs.filter(q => q.on).length; say('lit', m); if (m===12){ say('toast', 'You lit the whole zodiac'); party(); } } }
+  function party(){ partyT = 7; meteorT = 0; chord([0,2,4,6,8,10,12,14,16], .06, .11); wave(0, 0, .3, 6.5, [1,.8,.5], 1.8, 1.3); }
+  const meteors = [];
+  const meteor = () => { const a = rnd(0, TAU), x = Math.cos(a)*9, y = Math.sin(a)*7, tx = rnd(-4,4), ty = rnd(-3,3), d = Math.hypot(tx-x, ty-y); meteors.push({x, y, z:rnd(-1,1.8), vx:(tx-x)/d*13, vy:(ty-y)/d*13, l:1.3, k:Object.values(ECOL)[Math.floor(rnd(0,4))].map(q => q*.6+.4)}); };
+  const boom = (x, y, r, f, skip) => bodies.forEach(b => { if (b===skip) return; const dx = b.x-x, dy = b.y-y, d = Math.hypot(dx, dy)||.01; if (d < r) kick(b, dx/d*f/(1+d*.45), dy/d*f/(1+d*.45)); });
+  // a pull toward a point, with a little swirl so things circle before they arrive
+  const pull = (x, y, f, dt, skip) => bodies.forEach(b => { if (b===skip || b.home || b.held) return; const dx = x-b.x, dy = y-b.y, d = Math.hypot(dx, dy)||.01, a = f/(1+d*.5)*dt; b.vx += (dx - dy*.7)/d*a; b.vy += (dy + dx*.7)/d*a; const q = Math.exp(-dt*1.5); b.vx *= q; b.vy *= q; b.calm = Math.min(b.calm, .25); });
+  const near = b => bodies.filter(o => o!==b && !o.home && !o.held && !o.sat).sort((p, q) => Math.hypot(p.x-b.x, p.y-b.y) - Math.hypot(q.x-b.x, q.y-b.y));
+  // what a tap does: at once, then step() while it lasts, then end()
+  const POWER = {
+    Sun(b){ wave(b.x, b.y, .4, 5.6, [1,.62,.25], 1.3, 1.6); wave(b.x, b.y, .5, 3.4, [1,.85,.5], .8, 1.2); burst(b.x, b.y, b.z, 260, 7, [1,.55,.18], {life:1.5, size:1.4}); boom(b.x, b.y, 9, 11, b); Sound.note(110, .16, 3); chord([0,3,5], .06); return {t:.8, step(){}}; },
+    Moon(b){ let r = 0; return {t:3, still:true, step(dt){ pull(b.x, b.y, 26, dt, b); if ((r -= dt) < 0){ r = .45; wave(b.x, b.y, .2, 4.4, [.55,.62,.85], 1.5, .55); tone(5 + Math.floor(rnd(0,5)), .035, 2.5, pan(b)); } }}; },
+    Mercury(b){ const d = b.x*b.vy - b.y*b.vx < 0 ? -1 : 1; return {t:1.7, ghost:true, step(dt){ const a = Math.atan2(b.y, b.x), r = Math.hypot(b.x, b.y), R = R1 - b.r - .02; b.vx = -Math.sin(a)*13*d + Math.cos(a)*(R-r)*9; b.vy = Math.cos(a)*13*d + Math.sin(a)*(R-r)*9; if (r > R-.3) hitSign(signAt(b.x, b.y), b.x*R1/r, b.y*R1/r, 1.5); }}; },
+    Venus(b){ const a0 = Math.atan2(b.y, b.x); let u = 0, q = 0; return {t:3.3, ghost:true, step(dt){ u += dt/3.1; const f = u*Math.PI, r = 3.1*Math.cos(5*f), x = r*Math.cos(f + a0), y = r*Math.sin(f + a0); b.vx = (x-b.x)*16; b.vy = (y-b.y)*16; if ((q -= dt) < 0){ q = .34; tone(6 + Math.floor(u*10)%6, .045, 2.2, pan(b)); } if (!NOMOVE) for (let i = 0; i < 4; i++) spark(b.x + rnd(-.05,.05), b.y + rnd(-.05,.05), b.z, rnd(-.08,.08), rnd(-.08,.08), 0, 5.6-u*2.6, rnd(3,5.5), [1,.38,.55], .4); }, end(){ burst(b.x, b.y, b.z, 80, 3, [1,.5,.62], {life:1.6}); }}; },
+    Mars(b){ let o = near(b)[0], n = 3; return {t:2.6, step(){ if (!o) return; const dx = o.x-b.x, dy = o.y-b.y, d = Math.hypot(dx, dy)||.01; b.vx += (dx/d*13 - b.vx)*.35; b.vy += (dy/d*13 - b.vy)*.35; spark(b.x, b.y, b.z, rnd(-.6,.6), rnd(-.6,.6), rnd(0,1.4), .6, rnd(4,7), [1,.3,.1]); }, hit(x){ if (x!==o) return; kick(o, b.vx*.5, b.vy*.5); Sound.note(147, .12, 1.4); o = --n > 0 ? near(b).filter(q => q!==x)[0] : null; if (!o) this.t = Math.min(this.t, .1); }}; },
+    Jupiter(b){ b.bigTo = 2.5; Sound.note(82.4, .16, 4); chord([1,3,5,7], .05, .12); wave(b.x, b.y, .2, 3, b.hue, 1, .9); return {t:6, step(){ if (this.t < .7) b.bigTo = 1; }, end(){ b.bigTo = 1; }}; },
+    Saturn(b){ const l = near(b).filter(o => o.n!=='Sun').slice(0, 4); l.forEach((o, i) => { o.sat = {b, a:Math.atan2(o.y-b.y, o.x-b.x), r:1.15 + i*.32, w:3.1 - i*.35}; }); chord([2,4,6,9], .05, .14); wave(b.x, b.y, .3, 2.4, b.hue, 1.2, .9); return {t:5, still:true, step(dt){ b.vx -= b.x*dt*2; b.vy -= b.y*dt*2; b.ring = 1; }, end(){ b.ring = 0; l.forEach(o => { if (!o.sat) return; const a = o.sat.a; o.sat = null; kick(o, -Math.sin(a)*6, Math.cos(a)*6); }); chord([9,6,4,2], .05, .07); }}; },
+    Uranus(b){ const l = near(b); let i = 0, q = 0; return {t:.16*l.length + .3, still:true, step(dt){ if ((q -= dt) > 0 || !l[i]) return; q = .15; const o = l[i++]; bl.push({a:b, b:o, l:.42}); for (let q = 0; q < 26; q++){ const u = Math.random(); spark(b.x+(o.x-b.x)*u, b.y+(o.y-b.y)*u, b.z+(o.z-b.z)*u, rnd(-.5,.5), rnd(-.5,.5), rnd(-.3,.3), rnd(.4,1), rnd(2,5), [.5,1,.95]); } burst(o.x, o.y, o.z, 40, 5, [.6,1,.95]); const a = rnd(0, TAU); kick(o, Math.cos(a)*8, Math.sin(a)*8); o.hot = 1; tone(8 + i, .06, .7, pan(o)); }}; },
+    Neptune(b){ slow = 3.4; let r = 0; [7,5,4,2,0].forEach((n, i) => setTimeout(tone, i*230, n, .05, 4)); return {t:1, step(dt){ if ((r -= dt) < 0){ r = .16; wave(b.x, b.y, .1, 5.2, [.2,.45,1], 1.1, .8); } boom(b.x, b.y, 9, 9*dt, b); }}; },
+    Pluto(b){ b.bigTo = 1.7; Sound.note(61.7, .2, 4); let q = 0; return {t:2.7, ghost:true, still:true, black:true, step(dt){ const q0 = 1 - Math.exp(-dt*5); bodies.forEach(o => { if (o===b || o.home || o.held) return; const dx = b.x-o.x, dy = b.y-o.y; o.vx += (dx*2.6 - dy*1.7 - o.vx)*q0; o.vy += (dy*2.6 + dx*1.7 - o.vy)*q0; o.calm = 0; o.gone = Math.hypot(dx, dy) < .9 ? 1 : 0; }); for (let i = 0; i < 5; i++){ const a = rnd(0, TAU), r = rnd(1.5, 3.4), x = Math.cos(a)*r, y = Math.sin(a)*r; spark(b.x+x, b.y+y, b.z, -x*1.7 + y*1.2, -y*1.7 - x*1.2, 0, .75, rnd(2,4), [.75,.35,.9], .2); } if ((q -= dt) < 0){ q = .5; wave(b.x, b.y, .2, 1.6, [.6,.25,.7], .7, .7); } },
+      end(){ b.bigTo = 1; bodies.forEach(o => { o.gone = 0; if (o!==b){ const a = rnd(0, TAU); kick(o, Math.cos(a)*11, Math.sin(a)*11); } }); wave(b.x, b.y, .4, 6, [1,.7,.95], 1.3, 1.7); burst(b.x, b.y, b.z, 300, 9, [.95,.6,.85], {life:1.6, size:1.3}); chord([0,2,4,7,9,11], .07, .05); }}; }
+  };
+  function tap(b){ if (b.home) return; b.hot = 1;
+    if (mode==='home'){ const s = signs[b.sign]; s.flash = 1.4; say('toast', `${b.n} lives in ${s.s}`); tone(6 + b.sign, .05, 2); bl.push({a:b, b:{...signSpot(b.sign), z:.3}, l:.5}); return; }
+    if (b.act) return; say('power', b); tone(b.note, .08, 1.8, pan(b)); b.calm = .3; b.act = POWER[b.n](b); }
+  const signSpot = i => { const a = ang(i*30+15) + spin; return {x:Math.cos(a)*4.4, y:Math.sin(a)*4.4}; };
+  function settle(b){ b.home = {k:0}; b.held = null; b.act = b.sat = null; b.bigTo = 1; b.vx = b.vy = 0; const s = signs[b.sign], o = signSpot(b.sign), n = bodies.filter(q => q.home).length; s.on = true; s.flash = 1.3; wave(o.x, o.y, .3, 2.2, ECOL[ELEMENT[s.s]], 1.1, 1.2); burst(o.x, o.y, .4, 120, 4, ECOL[ELEMENT[s.s]], {life:1.4}); chord([b.note%6, b.note%6+2, b.note%6+4, b.note%6+6], .06, .07);
+    say('home', n, b); if (n===bodies.length){ done = true; setTimeout(() => { if (done){ drawThreads(); party(); spinV = .25; say('done', (now - began)); } }, 700); } }
+  // the lines of the finished chart
+  let threads = null, thG = 0; const drawThreads = () => { thG = 0; if (!threads){ threads = new T.Group(); aspectsOf(c).filter(a => by[a.a] && by[a.b]).forEach(a => { const A = at(by[a.a].L, by[a.a].spot, .3), B = at(by[a.b].L, by[a.b].spot, .3), m = A.clone().add(B).multiplyScalar(.36); m.z = .2; const mat = flowMat(AS_COL[a.n], {k:.55, sp:.12}); mat.uniforms.g.value = 0; threads.add(new T.Mesh(new T.TubeGeometry(new T.QuadraticBezierCurve3(A, m, B), 50, .018, 5), mat)); mats.push(mat); }); W.add(threads); } threads.visible = true; };
+
+  // ---- fingers and the mouse. Several can play at once on a tablet ----
+  const hands = new Map(), tm = new T.Matrix4();
+  function plane(x, y, z){ const S = stage(), m = tm.copy(G.matrixWorld).invert(), p = q => v3(x/S.w*2-1, 1-y/S.h*2, q).unproject(S.cam).applyMatrix4(m), a = p(0), b = p(.9), u = (a.z-z)/(a.z-b.z); return {x:a.x+(b.x-a.x)*u, y:a.y+(b.y-a.y)*u}; }
+  const pxOf = () => { const S = stage(), a = project(v3(0,0,.5), G), b = project(v3(1,0,.5), G); return Math.hypot(a[0]-b[0], a[1]-b[1]) || 60; }; // screen pixels in one unit
+  function bodyAt(x, y, touch){ const k = pxOf(); let best = null, bd = 1; bodies.forEach(b => { if (b.home || b.held || b.gone) return; const [px, py] = project(b.H, G), d = Math.hypot(px-x, py-y)/Math.max(b.r*k + 6, touch ? 32 : 22); if (d < bd){ bd = d; best = b; } }); return best; }
+  const onRim = p => { const r = Math.hypot(p.x, p.y); return r > R1 && r < R0 + 1.9; };
+  function down(id, x, y, touch){ const b = bodyAt(x, y, touch), h = {x, y, x0:x, y0:y, t:now, far:false, touch}; if (b){ const p = plane(x, y, b.z); Object.assign(h, {b, ox:b.x-p.x, oy:b.y-p.y}); b.held = h; b.sat = null; b.hot = 1; tone(b.note, .05, 1, pan(b)); }
+    else { const p = plane(x, y, 0); if (onRim(p)){ h.rim = Math.atan2(p.y, p.x); spinV = 0; } else { h.well = p; h.age = 0; } } hands.set(id, h); return h; }
+  function move(id, x, y){ const h = hands.get(id); if (h){ h.x = x; h.y = y; if (Math.hypot(x-h.x0, y-h.y0) > 8) h.far = true; } }
+  function up(id, cancel){ const h = hands.get(id); if (!h) return; hands.delete(id); const quick = !h.far && now - h.t < .35 && !cancel;
+    if (h.b){ const b = h.b; b.held = null; if (b.home) return; if (quick){ b.vx = b.vy = 0; return tap(b); } b.calm = 0; b.thrown = now + 6; const v = speed(b), r = Math.hypot(b.x, b.y); if (v > FAST){ b.vx *= FAST/v; b.vy *= FAST/v; } if (v > 3) say('threw');
+      if (r > R1 - .55){ const i = signAt(b.x, b.y); if (mode==='play') hitSign(i, b.x/r*R1, b.y/r*R1, 2, true); else if (v < 5 || i===b.sign) drop(b, i, v > 5); } }
+    else if (h.well){ const p = h.well, f = clamp(h.age, 0, 2.2); if (quick){ burst(p.x, p.y, .3, 26, 1.6, [1,.85,.7], {life:1.4}); wave(p.x, p.y, .2, .6, [1,.8,.65], .7, .7); tone(8 + Math.floor(rnd(0,6)), .04, 2, p.x/6); return; }
+      boom(p.x, p.y, 2.4 + f, 4 + f*6); wave(p.x, p.y, .3, 1.4 + f*1.8, [1,.72,.6], .9, 1.2); burst(p.x, p.y, .4, 60 + f*90, 3 + f*3, [1,.72,.55], {life:1.3}); chord([2,5,8], .05, .04); say('well'); }
+    else if (Math.abs(spinV) > .8) say('spun'); }
+  function drop(b, i, thrown){ if (i===b.sign) return settle(b); if (thrown) return; b.wrong++; signs[i].flash = .5; Sound.note(196, .05, .8); const r = Math.hypot(b.x, b.y)||1; b.vx = -b.x/r*5; b.vy = -b.y/r*5; say('toast', `That\u2019s ${SIGNS[i]}. ${b.n} lives in ${SIGNS[b.sign]}.`); if (b.wrong > 1) signs[b.sign].flash = 1.6; }
+
+  // ---- one moment of physics ----
+  function step(dt){
+    const sun = by.Sun, cx = sun && mode==='play' ? sun.x : 0, cy = sun && mode==='play' ? sun.y : 0, small = mode==='home' ? .74 : 1;
+    bodies.forEach(b => { if (b.home) return; b.r = b.r0*b.big;
+      if (b.held){ const p = plane(b.held.x, b.held.y, b.z), q = Math.hypot(p.x + b.held.ox, p.y + b.held.oy), k = q > 4.75 ? 4.75/q : 1; b.vx = ((p.x + b.held.ox)*k - b.x)*20; b.vy = ((p.y + b.held.oy)*k - b.y)*20; const v = speed(b); if (v > 40){ b.vx *= 40/v; b.vy *= 40/v; } b.calm = 0; }
+      else if (b.sat){ const s = b.sat; s.a += s.w*dt; b.vx = (s.b.x + Math.cos(s.a)*s.r - b.x)*9; b.vy = (s.b.y + Math.sin(s.a)*s.r*.8 - b.y)*9; b.calm = 0; }
+      else { b.calm = Math.min(1, b.calm + dt/3.4); if (b.act){ b.act.step(dt); if (b.act?.still){ const q = Math.exp(-dt*4); b.vx *= q; b.vy *= q; } }
+        if (!b.act){ const R = b.orb*small, dx = b.x - (R ? cx : 0), dy = b.y - (R ? cy : 0), r = Math.hypot(dx, dy)||.01, w = R ? .85/Math.sqrt(R) : 0, wx = R ? -dy/r*w + dx/r*(R-r)*1.3 : -dx*1.4, wy = R ? dx/r*w + dy/r*(R-r)*1.3 : -dy*1.4, k = 1 - Math.exp(-dt*2.6*b.calm*b.calm); b.vx += (wx-b.vx)*k; b.vy += (wy-b.vy)*k; }
+        if (Math.abs(spinV) > .7){ const r = Math.hypot(b.x, b.y)/R1, k = spinV*r*dt*2.2; b.vx += -b.y*k*.6; b.vy += b.x*k*.6; if (Math.abs(spinV) > 2) b.calm = Math.min(b.calm, .5); }
+        const q = Math.exp(-dt*(.18 + (1-b.calm)*.25)); b.vx *= q; b.vy *= q; const v = speed(b); if (v > FAST*1.3){ b.vx *= FAST*1.3/v; b.vy *= FAST*1.3/v; } }
+      b.x += b.vx*dt; b.y += b.vy*dt;
+      if (!b.held){ const r = Math.hypot(b.x, b.y), lim = R1 - Math.min(b.r, .8); if (r > lim){ const nx = b.x/r, ny = b.y/r, vn = b.vx*nx + b.vy*ny; if (vn > 0){ const i = signAt(b.x, b.y); if (mode==='home' && vn > .8 && i===b.sign && b.thrown > now) return settle(b); b.vx -= 1.86*vn*nx; b.vy -= 1.86*vn*ny; if (vn > 1.1) hitSign(i, nx*R1, ny*R1, vn, b.thrown > now); } const k = Math.min(1, dt*14); b.x += nx*(lim-r)*k; b.y += ny*(lim-r)*k; } } });
+    for (let i = 0; i < bodies.length; i++) for (let j = i+1; j < bodies.length; j++){ const a = bodies[i], b = bodies[j]; if (a.home || b.home || a.act?.ghost || b.act?.ghost || a.gone || b.gone || (a.sat && b.sat) || a.sat?.b===b || b.sat?.b===a || !(loose(a) || loose(b))) continue; if ((a.n==='Sun' && b.n==='Moon') && (a.held || b.held || ecl > .1)) continue;
+      const dx = b.x-a.x, dy = b.y-a.y, d = Math.hypot(dx, dy)||.01, m = a.r + b.r; if (d > m) continue; const nx = dx/d, ny = dy/d, ma = mass(a), mb = mass(b), q = (m-d)/(ma+mb)*.5; if (!a.held){ a.x -= nx*q*mb; a.y -= ny*q*mb; } if (!b.held){ b.x += nx*q*ma; b.y += ny*q*ma; }
+      const vn = (a.vx-b.vx)*nx + (a.vy-b.vy)*ny; if (vn <= 0) continue; const J = 1.92*vn/(ma+mb); if (!a.held){ a.vx -= J*mb*nx; a.vy -= J*mb*ny; } if (!b.held){ b.vx += J*ma*nx; b.vy += J*ma*ny; } if (vn < .9) continue;
+      a.calm = b.calm = 0; a.hot = b.hot = 1; if (mode==='play') a.thrown = b.thrown = Math.max(a.thrown||0, b.thrown||0); const x = a.x + nx*a.r, y = a.y + ny*a.r, z = (a.z+b.z)/2; burst(x, y, z, Math.min(90, 14 + vn*7), 1.4 + vn*.42, a.hue, {}); burst(x, y, z, Math.min(60, 8 + vn*5), 1.4 + vn*.42, b.hue, {}); wave(x, y, z, .5 + vn*.12, [1,.85,.75], .45, .8); if (now - (a.rang||-9) > .09){ a.rang = now; const g = clamp(vn*.012, .025, .085); tone(a.note, g, 1.3, x/6); tone(b.note, g, 1.3, x/6); } a.act?.hit?.(b); b.act?.hit?.(a); }
+  }
+
+  function update(t, dt){
+    const real = dt; now += real; slow = Math.max(0, slow - real); const w = floor.uniforms.w; w.value += ((slow > 0 ? 1 : 0) - w.value)*(1 - Math.exp(-real*4)); dt = real*(1 - .84*w.value); // Neptune
+    // turning the wheel: it clicks through the signs like a music box
+    let turning = false; hands.forEach(h => { if (h.rim == null) return; turning = true; const p = plane(h.x, h.y, 0), a = Math.atan2(p.y, p.x), d = Math.atan2(Math.sin(a-h.rim), Math.cos(a-h.rim)); h.rim = a; spin += d; spinV += (d/Math.max(real, .004) - spinV)*.3; });
+    if (!turning){ const idle = mode==='play' ? .03 : done ? .12 : 0; spin += spinV*dt; spinV = idle + (spinV-idle)*Math.exp(-dt*.55); } spinV = clamp(spinV, -9, 9); W.rotation.z = spin;
+    const k = Math.floor(spin/(TAU/12)); if (k !== tickAt){ if (Math.abs(spinV) > .25){ const i = signAt(0, 1); tone(6 + i, .035, .9); signs[i].flash = Math.max(signs[i].flash, .45); } tickAt = k; }
+    G.updateMatrixWorld(true);
+    // holding the empty sky
+    hands.forEach(h => { if (!h.well) return; h.age += real; const p = plane(h.x, h.y, .3); h.well = p; if (h.age < .18 && !h.far) return; const f = clamp(h.age/2.2, .25, 1); pull(p.x, p.y, 34*f + 8, dt); for (let i = 0; i < (NOMOVE ? 1 : 4); i++){ const a = rnd(0, TAU), r = rnd(.4, 1.1 + f), x = Math.cos(a)*r, y = Math.sin(a)*r; spark(p.x+x, p.y+y, .3, -x*1.6 - y*2.2, -y*1.6 + x*2.2, 0, .6, rnd(2,4), [1,.68,.5], .2); } if (h.far) spark(p.x + rnd(-.08,.08), p.y + rnd(-.08,.08), .3, 0, 0, rnd(0,.1), 2.6, rnd(2.5,5), [1,.86,.62], .4); if ((h.r = (h.r||0) - real) < 0){ h.r = .4; wave(p.x, p.y, .2, .8 + f, [1,.6,.5], .6, .5); } });
+    const n = Math.ceil(dt/.012); for (let i = 0; i < n; i++) step(dt/n);
+    bodies.forEach(b => { if (!b.act) return; b.act.t -= dt; if (b.act.t <= 0){ const a = b.act; b.act = null; b.calm = 0; a.end?.(); } });
+    // the Moon in front of the Sun
+    let e = 0; const M = by.Moon, S = by.Sun; if (mode==='play' && M && S && (M.held || S.held || ecl > .05)){ const a = project(M.H, G), q = project(S.H, G); e = Math.hypot(a[0]-q[0], a[1]-q[1]) < pxOf()*(ecl > .3 ? .42 : .3) ? 1 : 0; } ecl += (e-ecl)*(1 - Math.exp(-real*3.5)); if (ecl > .6 && !eclSaid){ eclSaid = true; say('toast', 'An eclipse'); chord([0,1,3,5], .07, .25); Sound.note(110, .1, 5); wave(S.x, S.y, .3, 5, [1,.6,.4], 2, .8); } if (ecl < .1) eclSaid = false;
+    const bk = bodies.some(b => b.act?.black) ? 1 : 0; dark += (bk-dark)*(1 - Math.exp(-real*3)); const dim = 1 - .8*Math.max(ecl, dark); view.tint = [1.15*dim, .95*dim, (.95 + w.value*.9)*dim];
+    // celebrate
+    if (partyT > 0){ partyT -= real; if ((meteorT -= real) < 0){ meteorT = NOMOVE ? 1.2 : .13; meteor(); } signs[Math.floor(rnd(0,12))].flash = .5; if (partyT <= 0){ partyT = 0; if (mode==='play'){ signs.forEach(s => { s.on = false; }); say('lit', 0); } } }
+    for (let i = meteors.length-1; i >= 0; i--){ const m = meteors[i]; m.l -= real; if (m.l <= 0){ meteors.splice(i, 1); continue; } for (let q = 0; q < 6; q++) spark(m.x - m.vx*real*q/6, m.y - m.vy*real*q/6, m.z, rnd(-.12,.12), rnd(-.12,.12), 0, .7, 6 - q*.3, m.k, .5); m.x += m.vx*real; m.y += m.vy*real; }
+    // draw
+    let over = -1; hands.forEach(h => { if (h.b && Math.hypot(h.b.x, h.b.y) > 3.3) over = signAt(h.b.x, h.b.y); }); band.uniforms.over.value = over;
+    signs.forEach((s, i) => { s.lit += ((s.on ? 1 : 0) - s.lit)*(1 - Math.exp(-real*4)); s.flash *= Math.exp(-real*2.2); band.uniforms.L.value[i] = s.lit; band.uniforms.F.value[i] = Math.min(1, s.flash); s.ln.material.opacity = clamp(ease(grow*1.6-.5)*(.16 + s.lit*.7) + s.flash*.7); const z = .82*(1 + s.flash*.35 + s.lit*.08)*ease(grow*2.6 - .5 - i*.09); s.sp.scale.set(z||.001, z||.001, 1); });
+    const big = clamp(44/pxOf(), 1, 1.5); bodies.forEach(b => { const kk = ease(grow*1.9 - .5 - b.i*.05);
+      if (b.home){ b.home.k += (1-b.home.k)*(1 - Math.exp(-real*5)); const a = ang(b.L) + spin, u = b.home.k < .97 ? 1 - Math.exp(-real*9) : 1; b.x += (Math.cos(a)*b.spot - b.x)*u; b.y += (Math.sin(a)*b.spot - b.y)*u; }
+      b.big += (b.bigTo*(b.n==='Moon' && ecl > .05 ? 1 + .72*ecl : 1) - b.big)*(1 - Math.exp(-real*4)); b.hot = Math.max(b.held || b.act ? .55 : 0, b.hot*Math.exp(-real*2.5));
+      const z = b.home ? .35 : (b.held ? .95 : .35 + (b.i%3)*.22) + Math.sin(now*.8 + b.i*1.7)*.05; b.z += (z-b.z)*(1 - Math.exp(-real*9)); b.fade = (b.fade ?? 1) + ((b.gone ? .12 : 1) - (b.fade ?? 1))*(1 - Math.exp(-real*8));
+      const far = Math.hypot(b.x-(b.lx ?? b.x), b.y-(b.ly ?? b.y)); if (!b.home && speed(b) > 1.9 && far > 0 && far < 2 && !(b.act && b.n==="Venus")){ const m = Math.min(14, Math.ceil(far/.07)); for (let i = 0; i < m; i++){ const u = i/m; spark(b.lx + (b.x-b.lx)*u + rnd(-.03,.03), b.ly + (b.y-b.ly)*u + rnd(-.03,.03), b.z - .05, rnd(-.1,.1), rnd(-.1,.1), 0, rnd(.35,.8), b.r*rnd(9,15), b.hue, .6); } } b.lx = b.x; b.ly = b.y;
+      b.H.position.set(b.x, b.y, b.z); b.H.scale.setScalar(kk*b.big*b.fade*(b.held ? 1.1 : 1) || .001); b.mesh.rotation.y += dt*(.3 + speed(b)*.35); b.mat.uniforms.hot.value = b.hot; b.gl.material.opacity = b.gl.userData.op + b.hot*.55;
+      const s = .34*big/(b.big*b.fade)*(kk > .5 ? 1 : .001)*(b.held ? 1.15 : 1); b.lab.scale.set(s*4, s, 1); b.lab.center.set(.5, .5 + (b.r0*b.big + .24)/(.34*big)); b.lab.material.opacity = b.gone ? 0 : b.held || !hands.size ? .95 : .6;
+      if (b.rg){ b.rk = (b.rk ?? 1) + ((b.ring ? 2.3 : 1) - (b.rk ?? 1))*(1 - Math.exp(-real*4)); b.rg.scale.setScalar(b.rk); }
+      if (b.n==='Moon'){ const q = 1 - .97*ecl; b.mat.uniforms.A.value.copy(b.A).multiplyScalar(q); b.mat.uniforms.B.value.copy(b.B).multiplyScalar(q); } if (b.n==='Sun') b.gl.scale.setScalar(3.6*(1 + ecl*1.3 + b.hot*.25)); if (b.n==='Pluto'){ const q = 1 - .95*dark; b.mat.uniforms.A.value.copy(b.A).multiplyScalar(q); b.mat.uniforms.B.value.copy(b.B).multiplyScalar(q); } });
+    if (S){ S.H.getWorldPosition(sunPos); sunPos.z += .6; } bodies.forEach(b => b.mat.uniforms.L.value.copy(sunPos));
+    if (threads?.visible){ thG = Math.min(1, thG + real*.6); threads.children.forEach((m, i) => { m.material.uniforms.g.value = clamp(thG*1.6 - i*.03); }); }
+    moveSparks(dt); moveWaves(real); drawBolts(real); tagHand(); }
+  // the name beside whatever is being held
+  const tagHand = () => { const h = [...hands.values()].find(q => q.b && q.far); if (!h || mode !== 'home') return say('tag', null); const [x, y] = project(h.b.H, G), r = Math.hypot(h.b.x, h.b.y); say('tag', {x, y:y - (h.b.r*pxOf() + (h.touch ? 74 : 54)), a:h.b.n, b:r > 3.3 ? `This is ${SIGNS[signAt(h.b.x, h.b.y)]}` : `Looking for ${SIGNS[h.b.sign]}`}); };
+
+  function start(m){ mode = m; hands.clear(); done = false; partyT = 0; slow = 0; ecl = 0; began = now; spinV = 0; if (m==='home') spin = 0; if (threads) threads.visible = false; meteors.length = 0; bl = [];
+    signs.forEach(s => { s.on = false; s.flash = 0; }); bodies.forEach(b => { const R = b.orb*(m==='home' ? .74 : 1), a = b.i*2.4 + .6; Object.assign(b, {home:null, held:null, act:null, sat:null, gone:0, ring:0, bigTo:1, wrong:0, thrown:0, calm:1, vx:0, vy:0, lx:undefined, ly:undefined}); if (grow < .1){ b.x = Math.cos(a)*R; b.y = Math.sin(a)*R; } }); }
+  const view = { key:'game', G, W, items:[], list:[], anim, mats, fit:6.35, tilt:-.46, tint:[1.15,.95,.95], update,
+    game:{ asc, start, down, move, up, bodyAt, tap, settle, bodies, signs, party, rim:(x, y) => onRim(plane(x, y, 0)), get mode(){ return mode; }, get holding(){ return hands.size; }, clear(){ hands.forEach(h => { if (h.b) h.b.held = null; }); hands.clear(); done = false; }, on(f){ say = f; } } };
+  return view;
+}
+
+// ---------- the words and buttons over the sky ----------
+const HINTS = [['threw','Grab a planet and throw it.'],['power','Tap a planet to see what it can do.'],['well','Press and hold the empty sky, then let go.'],['spun','Spin the outer wheel.']];
+function hud(el, v, {who, ic, mute, full, leave}){
+  const g = v.game, d = document.createElement('div'), did = new Set(); d.className = 'gm'; let lit = 0, home = 0, th = 0, tk = '', best = '';
+  d.innerHTML = `<header class="gm-top"><div><p class="gm-name">Play Mode</p><p class="gm-who">${esc(who)}\u2019s sky</p></div><div class="pm-tabs" role="group" aria-label="How to play"><button type="button" data-gm="play">Free play</button><button type="button" data-gm="home">Find their homes</button></div><button type="button" class="pm-x" data-gm="leave" aria-label="Leave Play Mode">${ic('<path d="M6 6l12 12M18 6 6 18"/>')}<span>Leave</span></button></header>
+   <p class="gm-toast" role="status"></p><div class="pm-tag gm-tag" hidden></div>
+   <section class="gm-done" hidden><h2>${esc(who)}\u2019s sky</h2><p></p><div><button type="button" data-gm="again">Play again</button><button type="button" data-gm="play">Free play</button></div></section>
+   <p class="gm-hint" aria-live="polite"></p>
+   <footer class="pm-bar gm-bar"><div><button type="button" data-gm="again">${ic('<path d="M5 12a7 7 0 1 0 2.2-5.1M5 4.5V8h3.5"/>')}<span>Start over</span></button><button type="button" data-gm="mute">${ic('')}<span></span></button><button type="button" data-gm="full" ${document.fullscreenEnabled ? '' : 'hidden'}>${ic('<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>')}<span>Full screen</span></button></div></footer>`;
+  el.appendChild(d); const q = s => d.querySelector(s);
+  let shown = '';
+  const hint = () => { const n = g.bodies.length, next = HINTS.find(h => !did.has(h[0])), [t, sub] = g.mode==='home' ? [home===n ? 'Every planet is home.' : home ? 'Tap a planet for a hint.' : 'Drag each planet to its sign on the wheel. Tap one for a hint.', home ? `${home} of ${n} home` : ''] : [next ? next[1] : lit ? 'Try sliding the Moon over the Sun.' : 'Throw planets at the wheel to light all 12 signs.', lit ? `${lit} of 12 signs lit` : ''], p = q('.gm-hint');
+    if (shown !== t){ shown = t; p.innerHTML = `<b>${t}</b><small></small>`; } p.querySelector('small').textContent = sub; };
+  const toast = t => { const p = q('.gm-toast'); p.textContent = t; p.classList.remove('on'); void p.offsetWidth; p.classList.add('on'); clearTimeout(th); th = setTimeout(() => p.classList.remove('on'), 2600); };
+  const sound = () => { const b = q('[data-gm=mute]'); b.querySelector('span').textContent = Sound.on ? 'Mute' : 'Unmute'; b.querySelector('svg').innerHTML = el.querySelector('[data-pm=mute] svg').innerHTML; b.hidden = Sound.off; };
+  const start = m => { lit = home = 0; g.start(m); q('.gm-done').hidden = true; d.querySelectorAll('.gm-top [data-gm]').forEach(b => b.dataset.gm!=='leave' && b.setAttribute('aria-selected', b.dataset.gm===m)); hint(); if (m==='home') toast('Can you put them back?'); };
+  g.on((k, a, b) => { if (k==='tag'){ const t = q('.gm-tag'); t.hidden = !a; if (!a) return; const s = a.a + a.b; if (s !== tk){ tk = s; t.innerHTML = esc(a.b); } t.style.transform = `translate(${a.x.toFixed(1)}px,${a.y.toFixed(1)}px) translateX(-50%)`; return; }
+    if (k==='toast') return toast(a); if (k==='power'){ did.add('power'); toast(WHO[a.n][2]); } else if (k==='lit') lit = a; else if (k==='home'){ home = a; toast(`${b.n} is home in ${SIGNS[b.sign]}`); }
+    else if (k==='done'){ const s = Math.round(a), x = q('.gm-done'); x.querySelector('p').textContent = `Every planet is where it was on ${best || 'the day of birth'}. That took you ${s < 60 ? `${s} seconds` : `${Math.floor(s/60)} min ${s%60} s`}.`; x.hidden = false; q('.gm-toast').classList.remove('on'); } else did.add(k); hint(); });
+  d.addEventListener('click', e => { const k = e.target.closest('[data-gm]')?.dataset.gm; if (!k) return; if (k==='leave') leave(); else if (k==='mute'){ mute(); sound(); } else if (k==='full') full(); else start(k==='again' ? g.mode : k); });
+  // the sky gets every press that is not on a button. Caught here first, so the chart's own handlers stay out of it
+  const cv = el.querySelector('.pm-cv'), xy = e => { const r = cv.getBoundingClientRect(); return [e.clientX-r.left, e.clientY-r.top]; };
+  const on = e => { if (e.target !== cv) return; e.stopPropagation(); const [x, y] = xy(e);
+    if (e.type==='pointerdown'){ if (e.button) return; cv.setPointerCapture?.(e.pointerId); g.down(e.pointerId, x, y, e.pointerType!=='mouse'); cv.style.cursor = 'grabbing'; }
+    else if (e.type==='pointermove'){ g.move(e.pointerId, x, y); if (e.pointerType==='mouse' && !g.holding) cv.style.cursor = g.bodyAt(x, y) || g.rim(x, y) ? 'grab' : ''; }
+    else if (e.type==='pointerup' || e.type==='pointercancel'){ g.up(e.pointerId, e.type==='pointercancel'); cv.style.cursor = ''; } };
+  const EV = ['pointerdown','pointermove','pointerup','pointercancel','pointerleave']; EV.forEach(k => el.addEventListener(k, on, true));
+  sound(); return { d, start, sound, born(t){ best = t; }, key(k){ if (k==='r') start(g.mode); else if (/^\d$/.test(k)){ const b = g.bodies[(+k + 9) % 10]; if (b) g.tap(b); } else return false; return true; }, stop(){ clearTimeout(th); g.clear(); g.on(() => {}); EV.forEach(k => el.removeEventListener(k, on, true)); cv.style.cursor = ''; d.remove(); } };
+}
+return {build, hud};
+})();
 
 // Presentation Mode: a full-window, moving view of one person's chart, Human Design and numbers.
 // Open with Present.open(client, fromElement). Uses the app's own data helpers (data.js, astro.js, meanings.js).
@@ -3347,8 +3830,8 @@ function words(who){
       num:on('num') ? NORDER.filter(k => N[k] != null).map(k => ({v:N[k], key:k, label:NUM_LABEL[k][0], html:readNum({v:N[k], key:k})})) : [] };
   } finally { c = keep; }
 }
-const READ = {chart:readChart, hd:readHD, num:readNum}, BUILD = {chart:buildChart, hd:buildHD, num:buildNum}, LABEL = {chart:'Chart', hd:'Human Design', num:'Numerology'};
-const HINT = {chart:'Move over a planet, house or sign. Click to bring it closer. Drag to turn the sky.', hd:'Move over a gift, a center or a glowing channel. Click to stay on it. Drag to turn.', num:'Move over a number to change the pattern. Drag to turn.'};
+const READ = {chart:readChart, hd:readHD, num:readNum, game:() => ''}, BUILD = {chart:buildChart, hd:buildHD, num:buildNum, game:c => Game.build({T, LOOK, EL_COL, AS_COL, GOLD, ROSE, NOMOVE, col, shader, planetMat, metalMat, flowMat, sprite, glow, ring, lines, v3, points, project, aspectsOf}, c, () => S)}, LABEL = {chart:'Chart', hd:'Human Design', num:'Numerology'};
+const HINT = {chart:'Move over a planet, house or sign. Click to bring it closer. Drag to turn the sky.', hd:'Move over a gift, a center or a glowing channel. Click to stay on it. Drag to turn.', num:'Move over a number to change the pattern. Drag to turn.', game:''};
 
 // ---------- stage ----------
 function makeStage(cv){
@@ -3407,7 +3890,7 @@ function show(key){
   read(null);
 }
 // the side list shows one group at a time: Placements, Houses, Signs and so on
-const GROUPS = {chart:['Placements','Houses','Signs'], hd:['Design','Gifts','Centers','Channels'], num:[]};
+const GROUPS = {chart:['Placements','Houses','Signs'], hd:['Design','Gifts','Centers','Channels'], num:[], game:[]};
 function group(g){
   const v = S.view, key = v.key, box = el.querySelector('.pm-groups'), has = GROUPS[key].filter(x => v.list.some(i => i.grp===x)); if (S.grp===g && g) return; S.grp = g;
   box.innerHTML = has.length > 1 ? has.map(x => `<button type="button" data-grp="${x}" aria-pressed="${x===g}">${x}</button>`).join('') : ''; box.hidden = has.length < 2;
@@ -3421,6 +3904,16 @@ const find = id => S.view.items.find(i => i.id===id);
 function hover(it){ if (S.hover===it) return; S.hover = it; el.querySelector('.pm-cv').style.cursor = it ? 'pointer' : ''; if (it) read(it); else if (S.lock) read(S.lock); }
 let dwell; function hoverAt(x, y){ const it = pick(x, y); if (it===S.pend) return; S.pend = it; clearTimeout(dwell); dwell = setTimeout(() => { if (!S) return; if (it && it !== S.hover) Sound.hover(); hover(it); }, it ? 60 : 160); }
 function lock(it){ S.lock = it; S.hover = null; S.pend = null; S.ghost = null; if (!it){ S.idx = -1; read(null); return; } S.idx = S.view.items.indexOf(it); if (it.grp) group(it.grp); read(it); if (S.view.key==='chart' && it.pts && it.id!=='p:phase' && !S.flatOn){ const o = it.pts()[0]; S.spinTo = -Math.PI/2 - Math.atan2(o.position.y, o.position.x); } }
+// ---------- Play Mode: the same window with everything but the sky put away ----------
+let play = null;
+function startGame(){
+  if (!S || play) return; const from = S.view.key, wide = !!document.fullscreenElement; Sound.wake(); el.classList.add('pm-game'); S.mx = S.my = 0; S.zoom = 1; show('game');
+  play = Game.hud(el, S.view, {who:c.nick || displayName(c).split(' ')[0], ic, mute:() => setSound(!Sound.on), leave:endGame, full:() => full()?.catch?.(() => {})}); play.born(c.birth?.date ? fmtDate(c.birth.date, {month:'long', day:'numeric', year:'numeric'}) : '');
+  Object.assign(play, {from, wide}); play.start('play'); S.size(); if (!wide) full()?.catch?.(() => {}); play.d.querySelector('[data-gm=leave]').focus({preventScroll:true});
+}
+function endGame(){
+  if (!play) return; const {from, wide} = play; play.stop(); play = null; el.classList.remove('pm-game'); if (!wide && document.fullscreenElement) document.exitFullscreen().catch(() => {}); if (!S) return; S.zoom = 1; show(from); S.size(); el.querySelector('[data-pm=game]').focus({preventScroll:true});
+}
 function step(d){ const l = S.view.list; if (!l.length) return; let i = l.indexOf(S.lock); i = i < 0 ? (d > 0 ? 0 : l.length-1) : (i+d+l.length)%l.length; lock(l[i]); }
 function setPause(v){ S.paused = v; const b = el.querySelector('[data-pm=pause]'); b.setAttribute('aria-pressed', v); b.querySelector('span').textContent = v ? 'Play' : 'Pause'; b.querySelector('svg').innerHTML = v ? '<path d="M8 5.5v13l10-6.5z"/>' : '<path d="M9 6v12M15 6v12"/>'; }
 function setFlat(v){ S.flatOn = v; if (v){ S.spinTo = 0; S.pit = S.yaw = 0; } el.querySelector('[data-pm=flat]').setAttribute('aria-pressed', v); }
@@ -3440,7 +3933,7 @@ function shell(){
   d.innerHTML = `<canvas class="pm-cv" aria-hidden="true"></canvas><div class="pm-shade"></div><div class="pm-tag" hidden></div>
    <header class="pm-top"><div class="pm-brand"><p class="pm-name">${esc(SETTINGS.appName)}</p>${SETTINGS.subtitle ? `<p class="pm-by">Presented by ${esc(SETTINGS.subtitle)}</p>` : ''}</div><div class="pm-tabs" role="tablist">${tabsHTML(tabs)}</div><div class="pm-right"><div class="pm-who">${people.length > 1 ? `<label class="pm-pick"><select aria-label="Whose chart">${people.map((p, i) => `<option value="${i}" ${p===c?'selected':''}>${esc(displayName(p))}</option>`).join('')}</select>${ic('<path d="m7 10 5 5 5-5"/>')}</label>` : `<p>${esc(displayName(c))}</p>`}<div class="pm-born">${bornHTML()}</div></div><button type="button" class="pm-x" data-pm="close" aria-label="${portal ? 'Log out' : 'Leave Presentation Mode'}">${ic(portal ? ICON.logout : '<path d="M6 6l12 12M18 6 6 18"/>')}<span>${portal ? 'Log out' : 'Leave'}</span></button></div></header>
    <div class="pm-side"><div class="pm-groups" role="group" aria-label="What to list"></div><nav class="pm-list" aria-label="Details to explore"></nav></div><div class="pm-free"></div><section class="pm-read" aria-live="polite"></section>
-   <footer class="pm-bar"><p class="pm-hint"></p><div><button type="button" data-pm="prev" aria-label="Previous">${ic('<path d="M15 5l-7 7 7 7"/>')}</button><button type="button" data-pm="next" aria-label="Next">${ic('<path d="M9 5l7 7-7 7"/>')}</button><button type="button" data-pm="pause" aria-pressed="false">${ic('')}<span></span></button><button type="button" data-pm="flat" aria-pressed="false">${ic('<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="3"/>')}<span>Face on</span></button><button type="button" data-pm="mute" ${Sound.off ? 'hidden' : ''}>${ic('')}<span></span></button><button type="button" data-pm="full" aria-label="Full screen" ${document.fullscreenEnabled ? '' : 'hidden'}>${ic('<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>')}<span>Full screen</span></button><button type="button" data-pm="pdf" aria-label="Download a PDF report" ${tabs.length ? '' : 'hidden'}>${ic('<path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 19.5h14"/>')}<span>PDF report</span></button></div></footer>
+   <footer class="pm-bar"><p class="pm-hint"></p><div><button type="button" class="pm-play" data-pm="game" ${tabs.includes('chart') ? '' : 'hidden'}>${ic('<circle cx="12" cy="12" r="4.5"/><path d="M4.6 15.6c-1.7 1.7-2.4 3.1-1.8 3.7 1.2 1.2 6.3-1.9 11.3-6.9s8.1-10.1 6.9-11.3c-.6-.6-2 .1-3.7 1.8"/>')}<span>Play Mode</span></button><button type="button" data-pm="prev" aria-label="Previous">${ic('<path d="M15 5l-7 7 7 7"/>')}</button><button type="button" data-pm="next" aria-label="Next">${ic('<path d="M9 5l7 7-7 7"/>')}</button><button type="button" data-pm="pause" aria-pressed="false">${ic('')}<span></span></button><button type="button" data-pm="flat" aria-pressed="false">${ic('<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="3"/>')}<span>Face on</span></button><button type="button" data-pm="mute" ${Sound.off ? 'hidden' : ''}>${ic('')}<span></span></button><button type="button" data-pm="full" aria-label="Full screen" ${document.fullscreenEnabled ? '' : 'hidden'}>${ic('<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>')}<span>Full screen</span></button><button type="button" data-pm="pdf" aria-label="Download a PDF report" ${tabs.length ? '' : 'hidden'}>${ic('<path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 19.5h14"/>')}<span>PDF report</span></button></div></footer>
    <div class="pm-title">${titleHTML()}</div>`;
   return [d, tabs];
 }
@@ -3452,7 +3945,7 @@ async function pdf(){
 function bind(){
   const cv = el.querySelector('.pm-cv'); let down = null;
   el.addEventListener('click', e => { e.stopPropagation(); const b = e.target.closest('button'); if (!b) return; Sound.click(); if (b.dataset.pmview) return show(b.dataset.pmview); if (b.dataset.grp){ group(b.dataset.grp); el.querySelector(`[data-grp="${b.dataset.grp}"]`)?.focus(); return; } if (b.dataset.go){ const it = find(b.dataset.go); return lock(it===S.lock && b.closest('.pm-list') ? null : it); }
-    ({close:leave, prev:() => step(-1), next:() => step(1), pause:() => setPause(!S.paused), flat:() => setFlat(!S.flatOn), mute:() => setSound(!Sound.on), pdf, full:() => full()?.catch?.(() => { el.querySelector('.pm-hint').textContent = 'Your browser blocked full screen here. The window view still works.'; })})[b.dataset.pm]?.(); });
+    ({close:leave, game:startGame, prev:() => step(-1), next:() => step(1), pause:() => setPause(!S.paused), flat:() => setFlat(!S.flatOn), mute:() => setSound(!Sound.on), pdf, full:() => full()?.catch?.(() => { el.querySelector('.pm-hint').textContent = 'Your browser blocked full screen here. The window view still works.'; })})[b.dataset.pm]?.(); });
   let over = null; el.addEventListener('pointerover', e => { const b = e.target.closest('button'); if (b && b !== over && e.pointerType==='mouse') Sound.hover(); over = b; });
   el.querySelector('.pm-list').addEventListener('pointerover', e => { const b = e.target.closest('[data-go]'); if (b && e.pointerType==='mouse') hover(find(b.dataset.go)); });
   el.querySelector('.pm-list').addEventListener('pointerleave', () => hover(null));
@@ -3463,7 +3956,8 @@ function bind(){
   cv.addEventListener('pointerleave', () => { S.mx = S.my = 0; S.pend = null; clearTimeout(dwell); hover(null); });
   cv.addEventListener('wheel', e => { e.preventDefault(); S.zoom = clamp((S.zoom||1)*(1 + e.deltaY*.0012), .55, 1.35); }, {passive:false});
 }
-function onKey(e){ if (!el) return; const k = e.key; if (k==='Escape'){ e.stopPropagation(); return portal && !portal.as ? undefined : close(); } if (k==='Tab'){ const f = [...el.querySelectorAll('button,select')].filter(b => b.offsetParent), i = f.indexOf(document.activeElement); if (e.shiftKey ? i <= 0 : i===f.length-1){ e.preventDefault(); f[e.shiftKey ? f.length-1 : 0].focus(); } return; } if (!S || e.metaKey || e.ctrlKey || e.altKey || e.target.matches?.('select')) return; const btn = document.activeElement?.matches?.('.pm button');
+function onKey(e){ if (!el) return; const k = e.key; if (k==='Escape'){ e.stopPropagation(); if (play) return endGame(); return portal && !portal.as ? undefined : close(); } if (k==='Tab'){ const f = [...(play ? play.d : el).querySelectorAll('button,select')].filter(b => b.offsetParent), i = f.indexOf(document.activeElement); if (e.shiftKey ? i <= 0 : i===f.length-1){ e.preventDefault(); f[e.shiftKey ? f.length-1 : 0].focus(); } return; } if (!S || e.metaKey || e.ctrlKey || e.altKey || e.target.matches?.('select')) return; const btn = document.activeElement?.matches?.('.pm button');
+  if (play){ if (k==='m'){ setSound(!Sound.on); play.sound(); } else if (k==='f') full()?.catch?.(() => {}); else if (!play.key(k)) return; return e.preventDefault(); }
   if (k==='ArrowRight' || k==='ArrowDown' || k==='PageDown') step(1); else if (k==='ArrowLeft' || k==='ArrowUp' || k==='PageUp') step(-1); else if (k===' ' && !btn) setPause(!S.paused); else if (k==='m') setSound(!Sound.on); else if (k==='f') full()?.catch?.(() => {}); else if ('123'.includes(k)) el.querySelectorAll('[data-pmview]')[k-1]?.click(); else return; e.preventDefault(); }
 
 let ro, back, origin;
@@ -3483,12 +3977,12 @@ const opening = (() => {
   const leave = () => { if (over) return; over = true; removeEventListener('keydown', skip, true); if (st) st.leaving = true; d.classList.add('leaving'); setTimeout(gone, NOMOVE ? 60 : 950); };
   const check = () => { if (ready && !held) leave(); };
   // A click or key skips the wait. While the app is still connecting the screen stays, because the login may be next.
-  const skip = () => { if (gated || over) return; if (!CLOUD) return leave(); held = false; q('.op-note').textContent = note; check(); };
+  const skip = () => { if (gated || over) return; held = false; q('.op-note').textContent = note; check(); };
   return { ready(){ ready = true; check(); }, note(t){ note = t; if (over) return; if (gated){ gated = false; held = false; d.classList.remove('gated'); q('.op-gate').hidden = true; q('.op-gate').innerHTML = ''; } if (!held) q('.op-note').textContent = t; },
     // the login and anything else to answer before the app opens, under the name with the wheel still turning
     gate(html){ if (over) return; gated = true; d.classList.add('gated'); const g = q('.op-gate'); g.innerHTML = html; g.hidden = false; if (matchMedia('(pointer:fine)').matches) g.querySelector('input')?.focus({preventScroll:true}); }, stop(){ if (d && d.isConnected){ over = true; gone(); } },
     async start(name){ if (over) return; q('.op-name').textContent = name; d.classList.add('named'); d.addEventListener('click', skip); addEventListener('keydown', skip, true);
-      const release = () => { held = false; if (!over) q('.op-note').textContent = note; check(); }; setTimeout(() => { if (!CLOUD) leave(); }, 15000); const slow = setTimeout(release, 3500);
+      const release = () => { held = false; if (!over) q('.op-note').textContent = note; check(); }; setTimeout(() => { if (!CLOUD && ready) leave(); }, 15000); const slow = setTimeout(release, 3500);
       try { st = await skyStage(d, () => !over); if (!st) return; clearTimeout(slow); await wait(NOMOVE ? 1200 : 3200); }
       catch (e){ console.warn('Opening screen without 3D:', e.message); await wait(600); } release(); } };
 })();
@@ -3541,12 +4035,12 @@ async function open(client, from, as = null, list = [client]){
   readKey = ''; bind(); setPause(NOMOVE); S.size(); show(tabs[0]); S.size(); S.on = true; ro = new ResizeObserver(() => S && S.size()); ro.observe(d); d.classList.add('pm-ready'); if (!Present.manual) S.raf = requestAnimationFrame(loop);
 }
 function close(now){ // now: skip the closing animation, to show someone else's chart
-  if (!el) return; const d = el; Sound.stop(); removeEventListener('keydown', onKey, true); ro?.disconnect(); clearTimeout(dwell); if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+  if (!el) return; play?.stop(); play = null; const d = el; Sound.stop(); removeEventListener('keydown', onKey, true); ro?.disconnect(); clearTimeout(dwell); if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
   document.documentElement.classList.remove('pm-open'); document.querySelectorAll('.app').forEach(a => a.inert = false);
   const s = S, done = () => { if (s) drop(s); d.remove(); if (el===d) el = null; back?.focus?.({preventScroll:true}); };
   if (now || NOMOVE || !d.animate) done(); else { d.style.pointerEvents = 'none'; d.animate([{clipPath:`circle(${Math.hypot(innerWidth,innerHeight)}px at ${origin})`},{clipPath:`circle(0px at ${origin})`}], {duration:650, easing:'cubic-bezier(.6,0,.3,1)', fill:'forwards'}).onfinish = done; }
 }
-return {open, close, opening, saver, words, aspectsOf, body:{gates:GP, centers:CSHAPE}, get stage(){ return S; }, frame:dt => frame(dt), lock:id => lock(find(id)), hover:id => hover(id ? find(id) : null), show:k => show(k), manual:false};
+return {open, close, opening, saver, words, aspectsOf, body:{gates:GP, centers:CSHAPE}, get stage(){ return S; }, frame:dt => frame(dt), lock:id => lock(find(id)), hover:id => hover(id ? find(id) : null), show:k => show(k), game:startGame, manual:false};
 })();
 
 // The chart report: one person's chart, Human Design and numbers as a PDF, made in the browser.
@@ -3922,6 +4416,421 @@ setInterval(() => { const el = document.querySelector('[data-count]'), s = el &&
 return {stats, hello, writeUps, play, hoursOf, oddTimes, moonOn};
 })();
 
+// App News: the page everyone sees, the pop-up on Home after login, and the Admin tab where news is written.
+// Items: {id, title, body, published_at (null is a draft), popup, welcome, button_label, button_link}
+const NEWS_TABLE = 'clidash_news';
+// The first item. The same one is added to the database by clidash-v1.7.sql.
+const NEWS_WELCOME = { id:'a11ce000-0000-4000-8000-000000000001', title:'Welcome to Akasha Charts', body:'Your healing practice, all in one space.\n\nStart with yourself. Add your profile and birth info, and see your own chart in a few minutes.', published_at:'2026-12-24T08:00:00Z', popup:true, welcome:true, button_label:'Get started', button_link:'#help-start' };
+const NEWS_LINKS = [['', 'No button'], ['#help-start', 'Get Started guide'], ['#help', 'Help'], ['#changelog', 'Changelog'], ['web', 'A web page']];
+const News = (() => {
+  let items = null, problem = '', edit = null, msg = '', waiting = null;
+  const time = i => Date.parse(i.published_at) || 0, byNewest = (a, b) => (!b.published_at - !a.published_at) || time(b) - time(a);
+  const safeLink = l => /^(#[a-z][\w-]*|https:\/\/\S+)$/i.test(l || '') ? l : '';
+  const live = () => (items || []).filter(i => i.published_at).sort(byNewest);
+  // ----- loading and saving -----
+  async function load(){
+    if (!CLOUD){ items = LS.get('news', null) || [{...NEWS_WELCOME}]; return; }
+    const r = await DB.sb.from(NEWS_TABLE).select('*');
+    problem = !r.error ? '' : /PGRST205|42P01/.test(r.error.code || '') ? 'missing' : r.error.message || 'offline'; items = r.data || items || [];
+  }
+  async function save(i){
+    if (CLOUD) await DB.must(DB.sb.from(NEWS_TABLE).upsert(i));
+    const at = items.findIndex(x => x.id === i.id); if (at < 0) items.push(i); else items[at] = i;
+    if (!CLOUD) LS.set('news', items); savedNote();
+  }
+  async function remove(i){
+    if (CLOUD) await DB.must(DB.sb.from(NEWS_TABLE).delete().eq('id', i.id));
+    items = items.filter(x => x !== i); if (!CLOUD) LS.set('news', items); savedNote('Deleted');
+  }
+  // Which pop-ups this person has closed. Kept with their login, so a second computer knows too.
+  const seen = () => (CLOUD ? DB.user?.user_metadata?.news_seen : LS.get('newsSeen', [])) || [];
+  async function markSeen(i){
+    const ids = [...new Set([...seen(), i.id])].filter(id => items.some(x => x.id === id));
+    if (!CLOUD) return LS.set('newsSeen', ids);
+    DB.user.user_metadata = {...DB.user.user_metadata, news_seen:ids};
+    const r = await DB.sb.auth.updateUser({data:{news_seen:ids}}); if (r.error) console.error('news seen', r.error);
+  }
+  // Someone new gets the welcome, but not every old announcement from before they joined
+  const unseen = () => { const joined = CLOUD ? Date.parse(DB.user?.created_at) || 0 : 0, s = seen(); return live().filter(i => i.popup && !s.includes(i.id) && (i.welcome || time(i) >= joined)).sort((a, b) => b.welcome - a.welcome || time(b) - time(a)); };
+
+  // ----- showing an item -----
+  const words = t => esc(t).replace(/https:\/\/[^\s<]+[^\s<.,;:!?)]/g, u => `<a href="${u}" target="_blank" rel="noopener">${u}</a>`);
+  const body = i => (i.body || '').trim().split(/\n\s*\n/).filter(Boolean).map(p => `<p>${words(p).replace(/\n/g, '<br>')}</p>`).join('');
+  const button = i => { const l = safeLink(i.button_link); return l && i.button_label ? `<a class="btn" data-nw-go href="${esc(l)}" ${l[0] === '#' ? '' : 'target="_blank" rel="noopener"'}>${esc(i.button_label)}</a>` : ''; };
+  const day = i => fmtDate(iso10(new Date(i.published_at)), {month:'long', day:'numeric', year:'numeric'});
+  function page(){
+    const L = live();
+    return `<div class="pagehead"><div><h1>App News</h1><p>New features and announcements.</p></div></div>
+     ${items === null ? '<p class="mute">Loading\u2026</p>' : !L.length ? `<p class="mute">${problem && problem !== 'missing' ? 'Couldn\u2019t load the news. Check your internet connection and refresh the page.' : 'No news yet.'}</p>`
+      : `<div class="nw-list">${L.map(i => `<article class="nw"><time datetime="${esc(i.published_at)}">${day(i)}</time><div><h2>${esc(i.title)}</h2>${body(i)}${button(i)}</div></article>`).join('')}</div>`}`;
+  }
+  const refresh = () => { const m = document.getElementById('main'); if (location.hash === '#news') m.innerHTML = page(); };
+
+  // ----- the pop-up -----
+  // Shows items one after another and resolves when the last is closed. It sits under the screensaver and the logout cover.
+  function pop(list, preview){
+    if (!list.length) return Promise.resolve();
+    return new Promise(done => {
+      const app = document.querySelector('.app'), back = document.activeElement, d = document.createElement('div'); let n = 0;
+      d.className = 'nw-pop'; d.setAttribute('role', 'dialog'); d.setAttribute('aria-modal', 'true'); d.setAttribute('aria-labelledby', 'nw-t');
+      const draw = () => { const i = list[n], b = button(i), more = n < list.length - 1;
+        d.innerHTML = `<div class="nw-card"><button type="button" class="nw-x" data-nw-next aria-label="Close">${icon('close')}</button><h2 id="nw-t" tabindex="-1">${esc(i.title || 'Untitled')}</h2><div class="nw-body">${body(i)}</div><div class="nw-foot">${b}<button type="button" class="btn ${b ? 'ghost' : ''}" data-nw-next>${more ? 'Next' : b ? 'Close' : 'Got it'}</button>${list.length > 1 ? `<span class="mute small">${n+1} of ${list.length}</span>` : ''}</div></div>`;
+        d.querySelector('#nw-t').focus({preventScroll:true}); };
+      const end = () => { d.remove(); app.inert = false; removeEventListener('keydown', key); back?.isConnected && back.focus?.({preventScroll:true}); done(); };
+      const next = () => { if (!preview) markSeen(list[n]); if (++n < list.length) draw(); else end(); };
+      const key = e => { if (e.key === 'Escape' && !Present.saver.on) next(); };
+      d.addEventListener('click', e => { if (e.target.closest('[data-nw-next]')) return next();
+        if (e.target.closest('[data-nw-go]')){ if (!preview) markSeen(list[n]); end(); } }); // the link itself is followed below
+      app.inert = true; document.body.appendChild(d); addEventListener('keydown', key); draw();
+    });
+  }
+  const onHome = () => !!document.querySelector('#main .greet');
+  // After login, for practitioners and admins. first: they just logged in for the first time ever. On any page but Home the pop-up waits until Home is opened.
+  async function afterLogin(first){
+    await load(); refresh();
+    while (document.getElementById('opening') || Present.saver.on) await new Promise(r => setTimeout(r, 150)); // the opening screen fades out first
+    if (Idle.off) return;
+    if (first && !onHome()){ location.hash = '#home'; await new Promise(r => setTimeout(r, 60)); }
+    // the tour comes after the news, never under it
+    const show = async () => { await pop(unseen()); if (typeof Help !== 'undefined') Help.afterNews(first); };
+    if (onHome()) await show(); else waiting = show;
+  }
+  addEventListener('hashchange', () => setTimeout(() => { if (!waiting || !onHome()) return; const show = waiting; waiting = null; show(); }));
+
+  // ----- Admin tab -----
+  const blank = () => ({id:crypto.randomUUID(), title:'', body:'', published_at:null, popup:false, welcome:false, button_label:'', button_link:''});
+  function adminHTML(){
+    if (items === null) return '<section class="acard wide"><h2>App News</h2><p class="mute">Loading\u2026</p></section>';
+    if (problem) return `<section class="acard wide"><h2>App News</h2><p>${problem === 'missing' ? 'News isn\u2019t set up in your database yet. Run <b>clidash-v1.7.sql</b> in the Supabase SQL editor, then refresh this page.' : 'Couldn\u2019t load the news. Check your internet connection and refresh the page.'}</p></section>`;
+    if (edit) return formHTML();
+    const L = [...items].sort(byNewest), tag = t => `<span class="tag">${t}</span>`;
+    return `<section class="acard wide"><div class="nw-top"><h2>App News</h2><button type="button" class="btn sm" data-nw-new>${icon('plus')}New item</button></div>${msg ? `<p class="small" role="status">${esc(msg)}</p>` : ''}
+     ${L.length ? `<ul class="nw-rows">${L.map(i => `<li><div><b>${esc(i.title || 'Untitled')}</b><small>${i.published_at ? day(i) : 'Not published'}</small></div><span class="nw-tags">${i.published_at ? '' : tag('Draft')}${i.popup ? tag(i.welcome ? 'Welcome pop-up' : 'Pop-up') : ''}</span><span class="nw-acts"><button type="button" class="btn ghost sm" data-nw-edit="${esc(i.id)}" aria-label="Edit ${esc(i.title)}">Edit</button><button type="button" class="btn ghost sm" data-nw-del="${esc(i.id)}" aria-label="Delete ${esc(i.title)}">${icon('trash')}</button></span></li>`).join('')}</ul>` : '<p class="mute">No news yet.</p>'}</section>`;
+  }
+  function formHTML(){
+    const i = edit, web = !!i.button_link && i.button_link[0] !== '#', kind = web ? 'web' : i.button_link;
+    const known = NEWS_LINKS.filter(([k]) => ['', 'web'].includes(k) || k.slice(1).split('-')[0] === 'changelog' || typeof Help !== 'undefined');
+    if (kind && !known.some(([k]) => k === kind)) known.push(NEWS_LINKS.find(([k]) => k === kind) || [kind, kind]);
+    return `<form class="acard wide nw-form" data-nw-form novalidate><h2>${items.includes(i._of) ? 'Edit news item' : 'New news item'}</h2>
+     <label>Title<input name="title" maxlength="120" value="${esc(i.title)}"></label>
+     <label>Message<textarea name="body" rows="7">${esc(i.body)}</textarea></label>
+     <div class="nw-two"><label>Button<select name="kind">${known.map(([k, l]) => `<option value="${esc(k)}" ${k === kind ? 'selected' : ''}>${esc(l)}</option>`).join('')}</select></label>
+      <label ${kind ? '' : 'hidden'}>Button text<input name="button_label" maxlength="40" value="${esc(i.button_label)}" placeholder="Take a look"></label>
+      <label class="nw-url" ${web ? '' : 'hidden'}>Web address<input name="url" type="url" value="${web && i.button_link !== 'web' ? esc(i.button_link) : ''}" placeholder="https://"></label></div>
+     <label class="st-check"><input type="checkbox" name="popup" ${i.popup ? 'checked' : ''}><span>Pop up on Home after login<small>Everyone sees it once, until they close it.</small></span></label>
+     <label class="st-check nw-sub" ${i.popup ? '' : 'hidden'}><input type="checkbox" name="welcome" ${i.welcome ? 'checked' : ''}><span>Also show it to people who join later<small>Good for a welcome message.</small></span></label>
+     ${msg ? `<p class="gate-err" role="alert">${esc(msg)}</p>` : ''}
+     <div class="gate-row"><button type="submit" class="btn">${i.published_at ? 'Save' : 'Publish'}</button>${i.published_at ? '' : '<button type="button" class="btn ghost" data-nw-draft>Save as draft</button>'}<button type="button" class="btn ghost" data-nw-preview>Preview pop-up</button><button type="button" class="btn ghost" data-nw-cancel>Cancel</button></div></form>`;
+  }
+  const redraw = focus => { const p = document.getElementById('adp-news'); if (!p) return; p.innerHTML = adminHTML(); if (focus) p.querySelector(focus)?.focus(); };
+  // Keeps what's typed, so redrawing the page or opening another tab doesn't lose it
+  function readForm(){ const f = document.querySelector('[data-nw-form]'); if (!f || !edit) return; const k = f.kind.value;
+    Object.assign(edit, {title:f.title.value, body:f.body.value, popup:f.popup.checked, welcome:f.popup.checked && f.welcome.checked, button_label:f.button_label.value, button_link:k === 'web' ? f.url.value.trim() || 'web' : k}); }
+  async function submit(publish){
+    readForm(); const {_of, ...i} = edit; ['title','body','button_label'].forEach(k => i[k] = i[k].trim()); msg = '';
+    if (!i.button_link) i.button_label = ''; const bad = m => { msg = m; redraw(); };
+    if (!i.title) return bad('Add a title.');
+    if (i.button_link && !safeLink(i.button_link)) return bad('The web address should start with https://');
+    if (i.button_link && !i.button_label) return bad('Add the words for the button.');
+    if (publish && !i.published_at) i.published_at = new Date().toISOString();
+    try { await save(i); } catch (e) { return bad(`Couldn\u2019t save. ${e.message || e}`); }
+    edit = null; msg = ''; redraw('[data-nw-new]');
+  }
+  document.addEventListener('submit', e => { if (e.target.matches('[data-nw-form]')){ e.preventDefault(); submit(true); } });
+  document.addEventListener('input', e => { if (e.target.closest('[data-nw-form]')) readForm(); });
+  document.addEventListener('change', e => { const f = e.target.closest('[data-nw-form]'); if (!f || !['kind','popup'].includes(e.target.name)) return; readForm(); redraw(`[name=${e.target.name}]`); });
+  document.addEventListener('click', e => {
+    const q = s => e.target.closest(s); let b;
+    if ((b = q('[data-nw-go]')) && b.getAttribute('href') === '#help-start' && typeof Help !== 'undefined'){ e.preventDefault(); return Help.getStarted(); }
+    const open = i => { edit = {...i, _of:i}; msg = ''; redraw('[name=title]'); };
+    if (q('[data-nw-new]')) open(blank());
+    else if (b = q('[data-nw-edit]')) open(items.find(i => i.id === b.dataset.nwEdit));
+    else if (q('[data-nw-draft]')) submit(false);
+    else if (q('[data-nw-cancel]')){ edit = null; msg = ''; redraw('[data-nw-new]'); }
+    else if (q('[data-nw-preview]')){ readForm(); pop([edit], true); }
+    else if (b = q('[data-nw-del]')){ const i = items.find(x => x.id === b.dataset.nwDel);
+      dialog(`<p><b>Delete \u201c${esc(i.title)}\u201d?</b></p><p class="mute">It comes off the App News page for everyone. This can\u2019t be undone.</p>`, [['Delete','yes','dangerbtn'],['Cancel','no','ghost']], async v => { if (v !== 'yes') return; msg = ''; try { await remove(i); } catch (x) { msg = `Couldn\u2019t delete it. ${x.message || x}`; } redraw('[data-nw-new]'); }, 'Delete this news item?'); }
+  });
+  return {page, afterLogin, adminHTML, load, redraw, get loaded(){ return items !== null; }};
+})();
+
+// Help: the docs at #help, a small panel that keeps one open while you work, and the guided tour at the first login.
+// To add an article: add it to HELP under its section. A step is [title, text, extras]. Extras: pic (a file in web/help/, with alt text) and
+// show, the places a "Show me" button can point to. The first place already on screen wins, otherwise it goes to the first page listed.
+// Text may use <b>. Links between articles: <a href="#help-slug">. Keep it short and plain.
+const helpAdmin = () => !CLOUD || DB.role === 'admin';
+const myCard = () => SETTINGS.ownerId && CLIENTS.some(c => c.id === SETTINGS.ownerId) ? 'client-' + SETTINGS.ownerId : '';
+const HELP = [
+  ['Start here', [
+    {id:'start', title:'Get started', about:'Add yourself, then your first client. About five minutes.', words:'begin new setup first owner profile birth onboarding', steps:[
+      ['Add yourself', 'Open <b>Fam & Friends</b> and press <b>Add person</b>. Your own chart lives here, beside the people you love.', {pic:['friends', 'The Fam & Friends page with the Add person button marked'], show:[['friends', '[data-newclient]']]}],
+      ['Say it\u2019s you', 'Type your name. Under <b>This person is</b>, choose <b>Owner</b>. Your photo then shows at the bottom of the menu.', {admin:'Only an admin can choose Owner. If you don\u2019t see it, pick Friend for now.', pic:['owner', 'The profile form with This person is set to Owner'], show:[['', '[data-form=profile] label:has([name=kind])'], ['friends', '[data-newclient]']]}],
+      ['Enter your birth info', 'Scroll down to <b>Birth</b> and add your date, time and place. Tick <b>Unknown</b> if you don\u2019t have the time. Then press <b>Save</b>.', {pic:['birth', 'The Birth part of the form, with date, time and place filled in'], show:[['', '[data-form=profile] .fsec:has([name=bdate])'], [() => myCard() || 'friends', '[data-tab=Profile],[data-newclient]']]}],
+      ['Add your chart', 'Open the <b>Chart</b> tab and press <b>Edit placements</b>. Pick the sign for each planet, add the degrees if you have them, and save.', {pic:['placements', 'The placements form, with a sign and degree for each planet'], show:[['', '[data-edit=chart]'], ['', '[data-tab=Chart]'], [() => myCard() || 'friends', '[data-tab=Chart],[data-newclient]']]}],
+      ['See it in 3D', 'Press <b>Presentation Mode</b> on your page. Click a planet to read about it.', {pic:['present', 'A chart in Presentation Mode'], show:[['', '[data-present]'], [() => myCard() || 'friends', '[data-present],[data-newclient]']]}],
+      ['Add your first client', 'Open <b>Clients</b>, press <b>New client</b>, and fill in their page the same way.', {show:[['clients', '[data-newclient]']]}]
+    ], next:['clients', 'sessions', 'present']},
+    {id:'menu', title:'Find your way around', about:'What each part of the menu is for.', words:'menu navigation collapse light dark theme screensaver home', steps:[
+      ['The main pages', '<b>Home</b> shows what\u2019s coming up. <b>Clients</b> and <b>Fam & Friends</b> hold your people. <b>Sessions</b> holds your notes, and <b>Calendar</b> shows your month.', {show:[['home', '.nav a[href="#home"]']]}],
+      ['Make the menu smaller', 'Press the round button on the line beside the menu. Press it again to bring the menu back.', {show:[['', '.railtog']]}],
+      ['Light or dark', 'Choose <b>Light</b>, <b>Dark</b> or <b>Auto</b> at the bottom of the menu. Auto follows your computer.', {show:[['', '.railfoot .themesw']]}],
+      ['Hide your screen', 'The icon beside it starts the screensaver. Click anywhere to come back.', {show:[['', '.railsaver']]}]
+    ], again:true, next:['start', 'settings']}
+  ]],
+  ['People', [
+    {id:'clients', title:'Add and edit clients', about:'Contact details, birth info and goals.', words:'client new edit delete duplicate photo avatar prospect inactive status', steps:[
+      ['Add a client', 'Open <b>Clients</b> and press <b>New client</b>. Only a name is needed. The rest can wait.', {pic:['clients', 'The Clients page with the New client button marked'], show:[['clients', '[data-newclient]']]}],
+      ['Change their details', 'Open their page, then <b>Profile</b>, then <b>Edit profile</b>. Empty boxes don\u2019t show on their page.'],
+      ['Add a photo', 'In the same form, upload a photo or choose an avatar. Without one, you\u2019ll see their initials.'],
+      ['Find someone', 'Type in the search box above the cards. Switch between <b>Cards</b> and <b>List</b> beside it.', {show:[['clients', '.search']]}],
+      ['Delete someone', 'Use <b>Delete</b> on their Profile tab. It removes their sessions too, and can\u2019t be undone.']
+    ], next:['family', 'charts', 'logins']},
+    {id:'family', title:'Family and friends', about:'Your own people, and your clients\u2019 families.', words:'family friend other loved ones relative mother son partner relation', steps:[
+      ['Your own people', 'Add them on <b>Fam & Friends</b>. Choose Family, Friend or Other for each one.', {show:[['friends', '[data-newclient]']]}],
+      ['Not seeing someone?', 'Open <b>Showing</b> and tick their type. Other stays hidden until you tick it.', {show:[['friends', '.kfilter']]}],
+      ['A client\u2019s family', 'Open the client, then their <b>Family</b> tab, and press <b>Add family member</b>. They get their own chart, but no sessions or billing.', {pic:['family', 'The Family tab on a client\u2019s page']}]
+    ], next:['compare', 'present']}
+  ]],
+  ['Charts', [
+    {id:'charts', title:'Read a chart', about:'The wheel, the placements and what they mean.', words:'astrology wheel planet house sign degree ascendant rising placements natal birth elements retrograde', steps:[
+      ['Pick a planet', 'Click any planet on the wheel or in the table. Its sign and house are explained under the wheel.', {pic:['chart', 'A client\u2019s chart, with the wheel and the placements table']}],
+      ['See what a word means', 'Hover over a word, or tap it on a phone.'],
+      ['Change a placement', 'Press <b>Edit placements</b>, make your changes and save. The South Node is filled in for you.'],
+      ['No birth time?', 'Tick <b>Unknown</b>. The chart still shows the signs, without houses, degrees or a Rising sign.']
+    ], next:['hd', 'compare', 'present']},
+    {id:'hd', title:'Human Design and numerology', about:'Their type, centers, gifts and numbers.', words:'human design type strategy authority profile gates gifts centers life path numbers numerology expression soul urge', steps:[
+      ['Human Design', 'Open the <b>Human Design</b> tab and press <b>Add Human Design</b>. Choose their type, strategy and authority, and tick their defined centers.', {pic:['hd', 'The Human Design tab with the bodygraph']}],
+      ['Numerology', 'Open the <b>Numerology</b> tab and type in their numbers. Leave a box empty and it won\u2019t show.', {pic:['numbers', 'The Numerology tab']}],
+      ['Don\u2019t use one of these?', 'An admin can turn it off under <b>Settings</b>, in <b>Practice</b>.']
+    ], next:['charts', 'present']},
+    {id:'compare', title:'Compare two charts', about:'Any two people, side by side.', words:'compare synastry relationship couple side by side', steps:[
+      ['Open Compare Charts', 'On a client\u2019s <b>Family</b> tab, press <b>Compare charts</b>.', {pic:['compare', 'Two charts side by side'], show:[['compare', '[data-cmp="0"]']]}],
+      ['Choose who', 'Pick a person at the top of each side. <b>Swap sides</b> trades their places.'],
+      ['Look for matches', 'Rows where both people share a sign are shaded.']
+    ], next:['charts', 'family']},
+    {id:'present', title:'Presentation Mode', about:'Show a chart in 3D, full screen.', words:'play mode game presentation 3d present show screen share full screen mute sound pdf download report print', steps:[
+      ['Open it', 'Press <b>Presentation Mode</b> on anyone\u2019s page. It\u2019s made to share with a client.', {pic:['present', 'A chart in Presentation Mode']}],
+      ['Move around', 'Click a planet, house or number to read about it. Drag to turn the chart. The arrows go to the next one.'],
+      ['Switch to a family member', 'Use the name list at the top right. It shows when they have family charts.'],
+      ['Mute, or go full screen', 'Both buttons are along the bottom.'],
+      ['Try Play Mode', 'Press <b>Play Mode</b> at the bottom. Grab a planet and throw it, or help each one find its sign.'],
+      ['Download a PDF', 'Press <b>PDF report</b> at the bottom. Your client gets their whole chart, explained. An admin can change the intro page in <b>Settings</b>.']
+    ], next:['logins', 'charts']}
+  ]],
+  ['Sessions', [
+    {id:'calendar', title:'Book an appointment', about:'Put it on the calendar, then write it up after.', words:'appointment calendar book schedule upcoming date remove cancel', steps:[
+      ['Add it', 'Press <b>New appointment</b> on Home or Calendar. Pick the person, date and time.', {pic:['calendar', 'The Calendar page with the New appointment button marked'], show:[['calendar', '[data-apptnew]']]}],
+      ['Change or remove it', 'Click it on the calendar or on Home.'],
+      ['After it happens', 'It moves to <b>Ready to write up</b> on Home. Press <b>Write it up</b> to turn it into a session.']
+    ], next:['sessions']},
+    {id:'sessions', title:'Write up a session', about:'Notes, transcripts, follow-ups and payment.', words:'session notes summary transcript payment paid follow up email search', steps:[
+      ['Start one', 'Press <b>New session</b> on Home or Sessions, and choose who it was with.', {show:[['sessions', '[data-new]']]}],
+      ['Add your notes', 'Write or paste your summary. There\u2019s room for the transcript, extra notes and a follow-up email too.', {pic:['session', 'A session page with the date, summary and notes']}],
+      ['Set a follow-up', 'Pick a date under <b>Follow up on</b>. Home reminds you when it\u2019s close.'],
+      ['Find old notes', 'Search on the <b>Sessions</b> page. Tick <b>Include transcripts</b> to search those too.', {show:[['sessions', '.search']]}]
+    ], next:['calendar']}
+  ]],
+  ['Your clients\u2019 view', [
+    {id:'logins', admin:true, title:'Give a client a login', about:'They see their own chart, and nothing else.', words:'client login invite link password family access turn off log in as', steps:[
+      ['Add their email', 'Open their page, then <b>Profile</b>, then <b>Edit profile</b>.'],
+      ['Turn it on', 'On the same tab, tick <b>Can log in</b>. You\u2019ll get a private link that works once, for 7 days.'],
+      ['Send the link', 'Copy it, or press <b>Write the email</b>. They choose their own password.'],
+      ['Share family charts', 'Tick the family members they can see. A family member can have their own login too, on their <b>Details</b> tab.'],
+      ['Check what they see', 'Press <b>Log in as</b> to see their view.'],
+      ['Take it back', 'Untick <b>Can log in</b> anytime.']
+    ], next:['present']}
+  ]],
+  ['The app', [
+    {id:'settings', admin:true, title:'Make it yours', about:'Your practice name, colors, fonts and sizes.', words:'settings color palette font size practice name logo timezone turn off install app', steps:[
+      ['Your practice', 'In <b>Settings</b>, add your practice name and your own name. Turn off anything you don\u2019t use.', {pic:['settings', 'The Look tab in Settings, with color palettes'], show:[['settings', '[data-stab=practice]']]}],
+      ['Colors and fonts', 'Open the <b>Look</b> tab. Changes save as you make them.', {show:[['settings', '[data-stab=look]']]}],
+      ['Text too small or large?', 'Open <b>Size and spacing</b>.', {show:[['settings', '[data-stab=size]']]}],
+      ['Pick a sound', 'Open <b>Sound</b> and press play to hear each one. Your choice plays in Presentation Mode.', {show:[['settings', '[data-stab=sound]']]}],
+      ['Your own menus', 'Services, payment choices and more are under <b>Sessions and billing</b>. Put one on each line.', {show:[['settings', '[data-stab=sessions]']]}],
+      ['Put it on your computer', 'Open the <b>Install</b> tab. The app then opens in its own window.', {show:[['settings', '[data-stab=app]']]}]
+    ], next:['privacy', 'menu']},
+    {id:'privacy', title:'Keep client details private', about:'Screensaver, auto logout and two-step sign-in.', words:'security privacy password logout two-step mfa authenticator screensaver terms log out', steps:[
+      ['Step away safely', 'The screensaver hides your screen when you\u2019re gone for a few minutes. After longer, the app logs out and saves your work first. An admin can change the times under <b>Settings</b>, in <b>Security</b>.'],
+      ['Use two-step sign-in', 'Admins can turn it on from the <b>Admin</b> page. Logging in then takes a code from your phone too.'],
+      ['Log out', '<b>Log out</b> is in the menu. Use it on any computer you share.']
+    ], next:['settings']},
+    {id:'news', title:'App News and the Changelog', about:'Where to see what\u2019s new.', words:'news announcement update changelog version new features coming', steps:[
+      ['App News', 'Announcements and new features. Big news also pops up on Home.', {show:[['', 'a[href="#news"]']]}],
+      ['Changelog', 'Every change to the app, newest first, with its version number.', {show:[['', 'a[href="#changelog"]']]}],
+      ['Coming Features', 'At the top of the Changelog. Open it to see what\u2019s planned.', {show:[['changelog', 'details.soon']]}]
+    ], next:['menu']}
+  ]]
+];
+
+const Help = (() => {
+  const allowed = a => !a.admin || helpAdmin();
+  const sections = () => HELP.map(([n, as]) => [n, as.filter(allowed)]).filter(([, as]) => as.length);
+  const list = () => sections().flatMap(([, as]) => as), get = id => list().find(a => a.id === id);
+  const plain = h => h.replace(/<[^>]+>/g, '');
+  const D = {mode:'', id:'', q:''}; let pageQ = '';   // the panel: '' closed, 'open' or 'min'. id: its article, or '' for the list
+  try { Object.assign(D, JSON.parse(sessionStorage.getItem('ins.help') || '{}')); } catch {}
+  const keep = () => { try { sessionStorage.setItem('ins.help', JSON.stringify(D)); } catch {} };
+
+  // ---------- search ----------
+  const wordsIn = q => q.toLowerCase().split(/[^\p{L}\p{N}]+/u).filter(Boolean);
+  function find(q){
+    const ws = wordsIn(q);
+    return list().map(a => {
+      const title = a.title.toLowerCase(), about = (a.about + ' ' + a.words).toLowerCase(), steps = a.steps.map(([t, x]) => t + '. ' + plain(x)); let score = 0;
+      for (const w of ws){ const s = title.includes(w) ? 10 : about.includes(w) ? 4 : steps.some(x => x.toLowerCase().includes(w)) ? 1 : 0; if (!s) return null; score += s; }
+      return {a, score, line:steps.find(x => ws.every(w => x.toLowerCase().includes(w))) || steps.find(x => ws.some(w => x.toLowerCase().includes(w))) || a.about};
+    }).filter(Boolean).sort((x, y) => y.score - x.score);
+  }
+  const mark = (t, ws) => { const re = new RegExp('(' + ws.map(w => w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|') + ')', 'gi'); return t.split(re).map((p, i) => i % 2 ? `<mark>${esc(p)}</mark>` : esc(p)).join(''); };
+  function resultsHTML(q){
+    const ws = wordsIn(q); if (!ws.length) return topicsHTML();
+    const r = find(q); if (!r.length) return `<p class="hp-none" role="status">Nothing found for \u201c${esc(q.trim())}\u201d. Try one word, like <b>session</b> or <b>photo</b>.</p>`;
+    return `<p class="hp-count" role="status">${r.length} result${r.length === 1 ? '' : 's'}</p><ul class="hp-list">${r.map(({a, line}) => `<li><a href="#help-${a.id}"><b>${mark(a.title, ws)}</b><span>${mark(line, ws)}</span></a></li>`).join('')}</ul>`;
+  }
+  const row = a => `<li><a href="#help-${a.id}"><b>${esc(a.title)}</b><span>${esc(a.about)}</span></a></li>`;
+  const topicsHTML = () => `<div class="hp-topics">${sections().map(([n, as]) => `<section><h2>${esc(n)}</h2><ul class="hp-list">${as.map(row).join('')}</ul></section>`).join('')}</div>`;
+  const searchHTML = q => `<label class="search hp-search">${icon('search')}<input type="search" data-help-q placeholder="Search Help" aria-label="Search Help" autocomplete="off" value="${esc(q)}"></label>`;
+
+  // ---------- an article ----------
+  const picHTML = ([f, alt]) => `<button type="button" class="hp-pic" data-help-pic="${f}" aria-label="Make this picture bigger: ${esc(alt)}"><img src="help/${f}.jpg" alt="${esc(alt)}" loading="lazy"></button>`;
+  function articleHTML(a, small){
+    const h = small ? 'h3' : 'h2', here = !small || document.querySelector('.nav');
+    return `<ol class="hp-steps">${a.steps.map(([t, x, o = {}], i) => `<li><${h}>${esc(t)}</${h}><p>${x}</p>${o.admin && !helpAdmin() ? `<p class="hp-aside">${esc(o.admin)}</p>` : ''}${o.show && here && canShow(o.show) ? `<button type="button" class="btn ghost sm hp-show" data-help-show="${a.id}.${i}">Show me</button>` : ''}${o.pic ? picHTML(o.pic) : ''}</li>`).join('')}</ol>
+     ${a.id === 'privacy' && document.querySelector('a[href="#privacy"]') ? '<p class="hp-more">Read the <a href="#privacy">Privacy Policy</a> and the <a href="#terms">Terms of Use</a>.</p>' : ''}
+     ${a.again ? '<p class="hp-more"><button type="button" class="btn ghost sm" data-help-tour>Take the tour again</button></p>' : ''}
+     ${(a.next || []).some(get) ? `<nav class="hp-next" aria-label="Related help"><${h}>Next</${h}><ul class="hp-list">${a.next.map(get).filter(Boolean).map(row).join('')}</ul></nav>` : ''}`;
+  }
+  function pageHTML(id){
+    const a = id && get(id);
+    if (a) return `<article class="hp"><nav class="sp-crumbs"><a href="#help">${icon('arrow', 'i sp-back')}Help</a></nav>
+      <div class="pagehead"><div><h1>${esc(a.title)}</h1><p>${esc(a.about)}</p></div><button type="button" class="btn" data-help-dock="${a.id}">${icon('panel')}Keep open while I work</button></div>${articleHTML(a)}</article>`;
+    return `<section class="hp"><div class="pagehead"><div><h1>Help</h1><p>Short guides to every part of the app.</p></div><button type="button" class="btn ghost" data-help-tour>Take the tour</button></div>
+      ${searchHTML(pageQ)}<div data-help-out>${resultsHTML(pageQ)}</div></section>`;
+  }
+
+  // ---------- the panel that stays open while you work ----------
+  let box = null;
+  function dock(focus){
+    keep(); document.documentElement.classList.toggle('help-open', D.mode === 'open'); document.documentElement.classList.toggle('help-min', D.mode === 'min');
+    if (!D.mode){ box?.remove(); box = null; return; }
+    if (!box){ box = document.createElement('aside'); box.id = 'helpdock'; box.setAttribute('aria-label', 'Help'); document.querySelector('.app').after(box); }
+    const a = D.id && get(D.id), name = a ? a.title : 'Help'; box.className = D.mode;
+    if (D.mode === 'min') box.innerHTML = `<button type="button" class="hd-pill" data-hd="open" aria-label="Open Help: ${esc(name)}">${icon('help')}<span>${esc(name)}</span>${icon('up')}</button><button type="button" class="hd-x" data-hd="close" aria-label="Close Help" title="Close">${icon('x')}</button>`;
+    else box.innerHTML = `<header class="hd-top">${a ? `<button type="button" class="hd-back" data-hd="list">${icon('arrow', 'i sp-back')}All help</button>` : '<b>Help</b>'}<span class="hd-btns"><button type="button" data-hd="full" aria-label="Full page" title="Full page">${icon('grow')}</button><button type="button" data-hd="min" aria-label="Minimize" title="Minimize">${icon('down')}</button><button type="button" data-hd="close" aria-label="Close Help" title="Close">${icon('x')}</button></span></header>
+      <div class="hd-body" tabindex="-1">${a ? `<h2 class="hd-title">${esc(a.title)}</h2>${articleHTML(a, true)}` : `${searchHTML(D.q)}<div data-help-out>${resultsHTML(D.q)}</div>`}</div>`;
+    if (focus) (D.mode === 'min' ? box.querySelector('.hd-pill') : box.querySelector('.hd-body')).focus({preventScroll:true});
+  }
+  const openDock = (id, mode = 'open') => { D.id = id || ''; D.mode = mode; dock(true); };
+
+  // ---------- the dark screen with one part lit up ----------
+  let spot = null;
+  const shown = el => { if (!el) return false; const r = el.getBoundingClientRect(); return r.width > 0 && r.height > 0 && getComputedStyle(el).visibility !== 'hidden'; };
+  const pick = sel => [...document.querySelectorAll(sel)].filter(el => !el.closest('#helpdock')).find(shown);
+  const wait = ms => new Promise(r => setTimeout(r, ms));
+  const canShow = places => places.some(([p, sel]) => p || pick(sel));
+  function light(el, card, block){
+    const pad = 6; spot = document.createElement('div'); spot.className = 'tour' + (block ? '' : ' tour-look'); spot.innerHTML = '<div class="tour-hole"></div>'; spot.append(card); document.body.appendChild(spot);
+    const at = () => {
+      if (!spot) return; const hole = spot.firstChild, r = shown(el) ? el.getBoundingClientRect() : null, W = innerWidth, H = innerHeight, cw = card.offsetWidth, ch = card.offsetHeight, G = 14;
+      if (!r){ hole.style.cssText = `left:${W/2}px;top:${H/2}px;width:0;height:0`; card.style.cssText = `left:${(W-cw)/2}px;top:${(H-ch)/2}px`; return; }
+      const L = Math.max(4, r.left - pad), Tp = Math.max(4, r.top - pad), R = Math.min(W - 4, r.right + pad), B = Math.min(H - 4, r.bottom + pad);
+      hole.style.cssText = `left:${L}px;top:${Tp}px;width:${R-L}px;height:${B-Tp}px`;
+      // beside it if there's room, then under it, then above it
+      let x, y; if (R + G + cw < W - 8){ x = R + G; y = (Tp + B)/2 - ch/2; } else if (B + G + ch < H - 8){ x = (L + R)/2 - cw/2; y = B + G; } else if (Tp - G - ch > 8){ x = (L + R)/2 - cw/2; y = Tp - G - ch; } else { x = L - G - cw; y = (Tp + B)/2 - ch/2; }
+      card.style.left = Math.min(Math.max(12, x), W - cw - 12) + 'px'; card.style.top = Math.min(Math.max(12, y), H - ch - 12) + 'px';
+    };
+    spot.at = at; el?.scrollIntoView({block:'nearest', inline:'center'}); at(); addEventListener('resize', at); addEventListener('scroll', at, true);
+    // the page can still be settling (fonts, the menu opening), so keep the light on its target
+    let was = ''; const mine = spot, follow = () => { if (spot !== mine) return; const r = el?.getBoundingClientRect(), now = r ? [r.left, r.top, r.width, r.height].join() : ''; if (now !== was){ was = now; at(); } requestAnimationFrame(follow); }; follow();
+  }
+  function dark(){ if (!spot) return; removeEventListener('resize', spot.at); removeEventListener('scroll', spot.at, true); spot.remove(); spot = null; }
+  const cardEl = html => { const c = document.createElement('div'); c.className = 'tour-card'; c.innerHTML = html; return c; };
+
+  // "Show me" in an article: go to the page and light up the button. The next click anywhere, that button included, ends it.
+  async function showMe(id, i){
+    const [t, , o] = get(id).steps[i]; dark();
+    let el = o.show.filter(([p]) => !p).map(([, s]) => pick(s)).find(Boolean); const go = o.show.find(([p]) => p);
+    if (/^#help/.test(location.hash)){ if (!el || el.closest('#main')){ el = null; if (!go) return; } D.id = id; D.mode = 'open'; dock(); }
+    if (!el && go){ const to = '#' + (typeof go[0] === 'function' ? go[0]() : go[0]); if (location.hash !== to) location.hash = to; for (let n = 0; n < 20 && !el; n++){ await wait(50); if (location.hash === to) for (const s of go[1].split(',')) if ((el = pick(s))) break; } }
+    if (!el) return;
+    if (matchMedia('(max-width:820px)').matches && D.mode === 'open'){ D.mode = 'min'; dock(); }
+    el.scrollIntoView({block:'center', inline:'center'});
+    light(el, cardEl(`<b>${esc(t)}</b><p>It\u2019s right here.</p>`), false); el.focus?.({preventScroll:true});
+    const mine = spot, off = e => { if (e.type === 'keydown' && !['Escape','Enter',' '].includes(e.key)) return; removeEventListener('pointerdown', off, true); removeEventListener('keydown', off, true); removeEventListener('hashchange', off); if (spot === mine) dark(); };
+    addEventListener('pointerdown', off, true); addEventListener('keydown', off, true); addEventListener('hashchange', off);
+  }
+
+  // ---------- the tour ----------
+  const STOPS = [
+    ['.nav a[href="#home"]', 'Home', 'What\u2019s coming up, who to check in with, and your month so far.'],
+    ['.nav a[href="#clients"]', 'Clients', 'Everyone you work with. Each person\u2019s page holds their chart, sessions and details.'],
+    ['.nav a[href="#friends"]', 'Fam & Friends', 'Charts for you and the people you love.'],
+    ['.nav a[href="#sessions"]', 'Sessions', 'Your notes from every session. You can search them all.'],
+    ['.nav a[href="#calendar"]', 'Calendar', 'Your appointments, a month at a time.'],
+    ['.nav a[href="#settings"]', 'Settings', 'Your practice name, colors, and what the app shows.'],
+    ['a[href="#news"]', 'App News', 'New features and announcements.'],
+    ['a[href="#help"]', 'Help', 'Short guides to everything. You can take this tour again from there.'],
+    ['.railfoot .themesw', 'Light or dark', 'Pick a look. Auto follows your computer.']
+  ];
+  const LAST = ['.nav a[href="#friends"]', 'Now add yourself', 'We\u2019ll walk you through your own card first: your name, your birth info and your chart.'];
+  // For someone whose own card is already there
+  const LAST_READY = ['a[href="#help"]', 'Help', 'Short guides to everything. You can take this tour again from there.'];
+  const T = {on:false, stops:[], i:0, folded:false, done:null, back:null};
+  const seenKey = () => 'ins.tour.' + ((CLOUD && DB.user && DB.user.id) || 'here');
+  const seen = () => { try { if (localStorage.getItem(seenKey())) return true; } catch {} return !!(CLOUD && DB.user && DB.user.user_metadata && DB.user.user_metadata.tour_done); };
+  function setSeen(){
+    if (seen()) return; const now = new Date().toISOString(); try { localStorage.setItem(seenKey(), now); } catch {}
+    if (CLOUD && DB.sb && DB.user) DB.sb.auth.updateUser({data:{tour_done:now}}).then(r => { if (r.data && r.data.user) DB.user = r.data.user; }, () => {});
+  }
+  function tour(){
+    if (T.on) return T.done; T.back = document.activeElement; T.on = true; dark(); D.mode = D.mode === 'open' ? 'min' : D.mode; dock();
+    const app = document.querySelector('.app'); T.folded = app.classList.contains('collapsed'); app.classList.remove('collapsed');
+    T.ready = !!myCard(); T.stops = [...STOPS.filter(([s]) => pick(s) && !(T.ready && s === LAST_READY[0])), T.ready ? LAST_READY : LAST]; T.i = 0; app.inert = true; if (box) box.inert = true;
+    T.done = new Promise(r => { T.end = r; }); stop(); return T.done;
+  }
+  function stop(){
+    const [sel, t, x] = T.stops[T.i], n = T.stops.length, last = T.i === n - 1; dark();
+    const c = cardEl(`<p class="tour-n">${T.i + 1} of ${n}</p><b id="tour-t">${esc(t)}</b><p id="tour-x">${esc(x)}</p><div class="tour-btns">${last ? (T.ready ? '<i></i>' : '<button type="button" class="linkbtn" data-tour="skip">Not now</button>') : '<button type="button" class="linkbtn" data-tour="skip">Skip the tour</button>'}<span>${T.i ? '<button type="button" class="btn ghost sm" data-tour="back">Back</button>' : ''}<button type="button" class="btn sm" data-tour="${!last ? 'next' : T.ready ? 'done' : 'go'}">${!last ? 'Next' : T.ready ? 'Done' : 'Get started'}</button></span></div>`);
+    c.setAttribute('role', 'dialog'); c.setAttribute('aria-modal', 'true'); c.setAttribute('aria-labelledby', 'tour-t'); c.setAttribute('aria-describedby', 'tour-x');
+    light(pick(sel), c, true); c.querySelector('.tour-btns .btn:last-child').focus();
+  }
+  function endTour(go){
+    if (!T.on) return; T.on = false; dark(); setSeen(); const app = document.querySelector('.app'); app.inert = false; if (box) box.inert = false; app.classList.toggle('collapsed', T.folded);
+    if (go){ if (location.hash !== '#friends') location.hash = 'friends'; openDock('start'); } else T.back?.isConnected && T.back.focus?.();
+    T.end();
+  }
+
+  // ---------- clicks and keys ----------
+  document.addEventListener('click', e => {
+    const q = s => e.target.closest(s); let b;
+    if ((b = q('[data-tour]'))){ const k = b.dataset.tour; if (k === 'next'){ T.i++; stop(); } else if (k === 'back'){ T.i--; stop(); } else endTour(k === 'go'); return; }
+    if (q('[data-help-tour]')){ if (/^#help/.test(location.hash)) location.hash = 'home'; setTimeout(tour, 60); return; }
+    if ((b = q('[data-help-dock]'))){ const id = b.dataset.helpDock; location.hash = id === 'start' ? 'friends' : 'home'; openDock(id); return; }
+    if ((b = q('[data-help-show]'))){ const [id, i] = b.dataset.helpShow.split('.'); showMe(id, +i); return; }
+    if ((b = q('[data-help-pic]'))){ zoom(b); return; }
+    if (box && box.contains(e.target)){
+      if ((b = q('[data-hd]'))){ const k = b.dataset.hd; if (k === 'full'){ const to = D.id ? 'help-' + D.id : 'help'; if (!D.id) pageQ = D.q; D.mode = ''; dock(); location.hash = to; } else if (k === 'list'){ D.id = ''; dock(true); } else { D.mode = k === 'close' ? '' : k; dock(true); } return; }
+      if ((b = q('a[href^="#help"]'))){ e.preventDefault(); D.id = b.getAttribute('href').slice(6); dock(true); }
+    }
+  });
+  document.addEventListener('input', e => { if (!e.target.matches('[data-help-q]')) return; const v = e.target.value; if (box && box.contains(e.target)){ D.q = v; keep(); } else pageQ = v; e.target.closest('.hp-search').parentNode.querySelector('[data-help-out]').innerHTML = resultsHTML(v); });
+  addEventListener('keydown', e => { if (!T.on) return; if (e.key === 'Escape'){ e.stopPropagation(); endTour(false); } else if (e.key === 'ArrowRight' && T.i < T.stops.length - 1){ T.i++; stop(); } else if (e.key === 'ArrowLeft' && T.i){ T.i--; stop(); }
+    else if (e.key === 'Tab' && spot){ const f = [...spot.querySelectorAll('button')], i = f.indexOf(document.activeElement); e.preventDefault(); f[(i + (e.shiftKey ? -1 : 1) + f.length) % f.length].focus(); } }, true);
+  // the full page and the panel never show at the same time
+  addEventListener('hashchange', () => { if (/^#help/.test(location.hash)){ if (D.mode){ D.mode = ''; dock(); } } else pageQ = ''; });
+  function zoom(b){ const d = document.createElement('dialog'), i = b.querySelector('img'); d.className = 'hp-zoom'; d.innerHTML = `<img src="${i.getAttribute('src')}" alt="${esc(i.alt)}"><button type="button" class="btn" autofocus>Close</button>`; d.addEventListener('click', () => d.close()); d.addEventListener('close', () => { d.remove(); b.focus(); }); document.body.appendChild(d); d.showModal(); }
+
+  return {
+    page:pageHTML, has:id => !!get(id), tour, open:openDock,
+    // After each page is drawn, so a panel left open comes back after a refresh
+    mount(){ if (!box && D.mode && !/^#help/.test(location.hash)) dock(); },
+    // The welcome news's "Get started" button: the tour the first time, then the guide. After that, just the guide.
+    getStarted(){ return seen() ? (location.hash = 'friends', openDock('start')) : tour(); },
+    // Called once the welcome news is closed. Anyone who hasn't seen the tour gets it, once.
+    afterNews(){ return seen() || T.on ? T.done : tour(); }
+  };
+})();
+
 // In Session: the app shell, pages and editors
 Object.assign(ICON, {
   home:'<path d="M4 11 12 4l8 7"/><path d="M6 10v10h12V10"/><path d="M10 20v-5h4v5"/>',
@@ -3941,6 +4850,12 @@ Object.assign(ICON, {
   grip:'<path d="M9 6h.01M15 6h.01M9 12h.01M15 12h.01M9 18h.01M15 18h.01" stroke-width="2.6"/>',
   up:'<path d="m6 15 6-6 6 6"/>',
   down:'<path d="m6 9 6 6 6-6"/>',
+  news:'<path d="M4 10v4h3l8 4.5v-13L7 10z"/><path d="M18.5 9.5a3.5 3.5 0 0 1 0 5M8 14.5l1 5h2.5l-1-3.6"/>',
+  lock:'<rect x="5" y="10.5" width="14" height="9.5" rx="1.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/>',
+  doc:'<path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h7M9 17h7"/>',
+  help:'<circle cx="12" cy="12" r="8.5"/><path d="M9.6 9.6a2.5 2.5 0 1 1 3.6 2.3c-.8.4-1.2.9-1.2 1.8M12 16.4v.1"/>',
+  x:'<path d="m6.5 6.5 11 11M17.5 6.5l-11 11"/>',
+  grow:'<path d="M14 5h5v5M19 5l-6.5 6.5M10 19H5v-5M5 19l6.5-6.5"/>',
   clock:'<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>'
 });
 {
@@ -3956,8 +4871,9 @@ const route = () => {
   if (h.startsWith('family-')){ const [cid, fid] = h.slice(7).split('~'); if (fById(cid, fid)) return {v:'family', id:cid, fid}; }
   if (h === 'compare') return {v:'compare'};
   if (ADMIN_ONLY.includes(h) && !isAdmin()) return {v:'home'};
+  if (h === 'help' || (h.startsWith('help-') && Help.has(h.slice(5)))) return {v:'help', page:h.slice(5)};
   if (/^changelog-\d+$/.test(h)) return {v:'changelog', page:+h.slice(10)};
-  if (['clients','friends','sessions','calendar','import','settings','admin','changelog'].includes(h)) return {v:h};
+  if (['clients','friends','sessions','calendar','import','settings','admin','changelog','news','privacy','terms'].includes(h)) return {v:h};
   return {v:'home'};
 };
 const tip = (text, t, cls='tip') => `<span class="${cls}" tabindex="0" data-tip="${esc(t)}">${text}</span>`;
@@ -3988,11 +4904,15 @@ const timeFrom = (fd, nm='btime') => fd.get(nm+'-unknown') ? {time:'', timeUnkno
 const HD_FREE = ['digestion','sense','environment'];
 const ADMIN_ONLY = ['settings','admin'];
 const isAdmin = () => !CLOUD || DB.role === 'admin';
+const NAV_SUB = ['settings','import','admin'];
+// The smaller links at the bottom of the menu: [page, name, icon, whether it exists]
+const LOW_MENU = [['news','App News','news',() => true], ['changelog','Changelog','log',() => true], ['help','Help','help',() => typeof Help !== 'undefined'], ['privacy','Privacy','lock',() => typeof Legal !== 'undefined'], ['terms','Terms','doc',() => typeof Legal !== 'undefined']];
 function rail(r){
   const cur = (r.v==='client'||r.v==='family') ? pageOf(byId(r.id)) : r.v==='compare' ? cmpPage() : r.v==='session' ? (V.from.startsWith('#client-') ? pageOf(byId(findSession(r.k).c)) : V.from.slice(1)||'sessions') : r.v;
   $('rail').innerHTML = `${brandHTML()}
-   <nav class="nav" aria-label="Main">${[['home','Home','home'],['clients',PAGE_NAME.clients,'users'],['friends',PAGE_NAME.friends,'heart'],['sessions','Sessions','note'],['calendar','Calendar','calendar'],['settings','Settings','gear'],['admin','Admin','shield'],['import','Import & export','swap'],['changelog','Changelog','log']].filter(([h]) => !ADMIN_ONLY.includes(h) || isAdmin()).map(([h,l,ic],i,arr)=>`${['settings','import','admin','changelog'].includes(h) && !['settings','import','admin','changelog'].includes((arr[i-1]||[])[0]) ? '<hr class="nav-hr">' : ''}<a href="#${h}" class="${['settings','import','admin','changelog'].includes(h)?'nav-sub':''}" aria-current="${cur===h?'page':'false'}" title="${esc(l)}">${icon(ic)}<span>${esc(l)}</span></a>`).join('')}${CLOUD && DB.user ? `<button type="button" class="nav-out" data-g-signout title="Log out ${esc(DB.user.email)}">${icon('logout')}<span>Log out</span></button>` : ''}</nav>
-   <div class="railfoot">${themeSwitchHTML()}<button type="button" class="railsaver" data-saver-menu aria-label="Start the screensaver" title="Start the screensaver">${icon('saver')}</button></div>${practiceHTML(ownerPerson())}`;
+   <nav class="nav" aria-label="Main">${[['home','Home','home'],['clients',PAGE_NAME.clients,'users'],['friends',PAGE_NAME.friends,'heart'],['sessions','Sessions','note'],['calendar','Calendar','calendar'],['settings','Settings','gear'],['admin','Admin','shield'],['import','Import & export','swap']].filter(([h]) => !ADMIN_ONLY.includes(h) || isAdmin()).map(([h,l,ic],i,arr)=>`${NAV_SUB.includes(h) && !NAV_SUB.includes((arr[i-1]||[])[0]) ? '<hr class="nav-hr">' : ''}<a href="#${h}" class="${NAV_SUB.includes(h)?'nav-sub':''}" aria-current="${cur===h?'page':'false'}" title="${esc(l)}">${icon(ic)}<span>${esc(l)}</span></a>`).join('')}${CLOUD && DB.user ? `<button type="button" class="nav-out" data-g-signout title="Log out ${esc(DB.user.email)}">${icon('logout')}<span>Log out</span></button>` : ''}</nav>
+   <div class="railend"><nav class="nav-low" aria-label="More">${LOW_MENU.filter(m => m[3]()).map(([h,l,ic]) => `<a href="#${h}" aria-current="${cur===h?'page':'false'}" title="${esc(l)}">${icon(ic)}<span>${esc(l)}</span></a>`).join('')}</nav>
+   <div class="railfoot">${themeSwitchHTML()}<button type="button" class="railsaver" data-saver-menu aria-label="Start the screensaver" title="Start the screensaver">${icon('saver')}</button></div></div>${practiceHTML(ownerPerson())}`;
   applyTheme(); document.querySelector('.app').classList.toggle('collapsed', !!V.collapsed);
   const tog = document.querySelector('[data-railtog]'), say = V.collapsed ? 'Expand menu' : 'Collapse menu'; tog.innerHTML = icon('panel'); tog.title = say; tog.setAttribute('aria-label', say); tog.setAttribute('aria-expanded', !V.collapsed);
 }
@@ -4047,6 +4967,16 @@ document.addEventListener('pointerdown', e => {
   addEventListener('pointermove', move); addEventListener('pointerup', end); addEventListener('pointercancel', end); raf = requestAnimationFrame(tick);
 });
 const CHANGELOG = [
+  {v:'v3.10', date:'2026-12-24', title:'Play Mode, App News and Help', items:[
+    'Play Mode is new in Presentation Mode. Grab the planets, throw them and see what they do.',
+    'App News is where new features and announcements show up. Big news pops up on Home once.',
+    'Admins write the news on the Admin page, in the App News tab.',
+    'Help has short guides with pictures and a search. Keep a guide open in a small panel while you work.',
+    'A short tour shows where everything is. You can take it again from Help.',
+    'The Privacy Policy and Terms of Use are here. Everyone with the full app accepts them once.',
+    'App News, Changelog, Help, Privacy and Terms are now smaller links at the bottom of the menu.',
+    'The version number moved up beside the tagline.'
+  ]},
   {v:'v3.09', date:'2026-12-24', title:'Presentation Mode logs out on time', items:[
     'Presentation Mode now logs out after the time you set under Settings > Security, like the rest of the app.',
     'Client logins follow a shorter time too. They never stay open past 30 minutes without a touch.',
@@ -4801,8 +5731,9 @@ function render(){
   }
   else if (r.v==='admin'){ m.innerHTML = adminPageHTML(); bindAdmin(m, () => { if (route().v==='admin') { m.innerHTML = adminPageHTML(); } }); }
   else if (r.v==='settings'){ m.innerHTML = settingsPageHTML(); bindSettings(m.firstElementChild); applyTheme(); }
-  else m.innerHTML = r.v==='clients'||r.v==='friends'?clients(r.v):r.v==='client'?client(r.id):r.v==='sessions'?sessions():r.v==='calendar'?calendar():r.v==='import'?importPage():r.v==='changelog'?changelog(r.page):r.v==='family'?familyPage(r.id, r.fid):r.v==='compare'?comparePage():home();
-  Logins.mount();
+  else if (r.v==='help') m.innerHTML = Help.page(r.page);
+  else m.innerHTML = r.v==='clients'||r.v==='friends'?clients(r.v):r.v==='client'?client(r.id):r.v==='sessions'?sessions():r.v==='calendar'?calendar():r.v==='import'?importPage():r.v==='changelog'?changelog(r.page):r.v==='news'?News.page():r.v==='privacy'||r.v==='terms'?Legal.page(r.v):r.v==='family'?familyPage(r.id, r.fid):r.v==='compare'?comparePage():home();
+  Logins.mount(); Help.mount();
   if (r.v==='home' && V.on!=='home') Home.play(m); V.on = r.v;
   if (location.hash!==last){ scrollTo(0,0); last = location.hash; }
 }
@@ -4994,7 +5925,7 @@ addEventListener('scroll', hideTip, {passive:true});
 
 applyAccent(); document.title = SETTINGS.appName; Present.opening.start(SETTINGS.appName);
 const first = () => { render(); Present.opening.ready(); };
-if (CLOUD) DB.boot(first); else useBuiltIn().then(found => { if (!found){ first(); Idle.start('local'); } });
+if (CLOUD) DB.boot(first); else useBuiltIn().then(async found => { if (found) return; DB.first = await Legal.check(); ungate(); first(); Idle.start('local'); News.afterLogin(DB.first); });
 }
 
 
