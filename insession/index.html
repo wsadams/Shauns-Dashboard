@@ -856,118 +856,118 @@ const isVowel = ch => 'AEIOU'.includes(ch.toUpperCase());
 // Numerology is entered by hand. Nothing shows until a number is added.
 const NUM_BIRTH = ['lifePath','birthDay','personalYear','expression','soulUrge','personality'], NUM_MARRIED = ['expressionMarried','soulUrgeMarried','personalityMarried'];
 const NUM_KEYS = [...NUM_BIRTH, ...NUM_MARRIED];
-const PYTHAGOREAN_NOTE = "These are Pythagorean numbers. The main ones come from the full name at birth (including a maiden name) and the birth date. Married-name numbers add to the birth-name numbers. They don\u2019t replace them.";
+const PYTHAGOREAN_NOTE = "Pythagorean numbers. The main ones come from the full name at birth (including a maiden name) and the birth date. Married-name numbers add to the birth-name numbers. They don\u2019t replace them.";
 function numerology(c){ const n = c.num || {}; return Object.fromEntries(NUM_KEYS.map(k => [k, n[k]==null || n[k]==='' ? null : +n[k]])); }
 const NUM_LABEL = {
-  lifePath:['Life path',"This is the main theme of their life and what they are here to learn."],
-  expression:['Expression',"This shows their natural talents and how they use them in the world."],
-  soulUrge:['Soul urge',"This is what their heart wants, even if they don\u2019t say it out loud."],
-  personality:['Personality',"This is the first impression they give people."],
-  birthDay:['Birth day',"This is an extra gift that comes from the day of the month they were born."],
-  personalYear:['Personal year',"This is the theme of this calendar year for them. It changes every January."],
-  expressionMarried:['Expression (married name)',"This shows how their talents come across under their married or current name. It adds to their birth-name Expression number."],
-  soulUrgeMarried:['Soul urge (married name)',"This is what their heart wants under their married or current name. It adds to their birth-name Soul urge number."],
-  personalityMarried:['Personality (married name)',"This is the impression they give under their married or current name. It adds to their birth-name Personality number."]
+  lifePath:['Life path',"The main theme of their life and what they are here to learn."],
+  expression:['Expression',"Their natural talents and how they use them in the world."],
+  soulUrge:['Soul urge',"What their heart wants, even if they don\u2019t say it out loud."],
+  personality:['Personality',"The first impression they give people."],
+  birthDay:['Birth day',"An extra gift from the day of the month they were born."],
+  personalYear:['Personal year',"The theme of this calendar year for them. Changes every January."],
+  expressionMarried:['Expression (married name)',"How their talents come across under their married or current name. Adds to their birth-name Expression number."],
+  soulUrgeMarried:['Soul urge (married name)',"What their heart wants under their married or current name. Adds to their birth-name Soul urge number."],
+  personalityMarried:['Personality (married name)',"The impression they give under their married or current name. Adds to their birth-name Personality number."]
 };
 const NUM_SHORT = {1:'Independence, leadership, new beginnings', 2:'Partnership, sensitivity, diplomacy', 3:'Expression, creativity, joy', 4:'Structure, steadiness, hard work', 5:'Freedom, change, adventure', 6:'Care, home, responsibility', 7:'Reflection, depth, spiritual seeking', 8:'Power, money, mastery', 9:'Compassion, completion, service', 11:'Master number', 22:'Master number', 33:'Master number'};
 const NUM_MEANING = {
-  1:"One is about independence, leadership and new beginnings. The lesson is to trust themselves enough to go first.",
-  2:"Two is about partnership and bringing people together. The lesson is to see their sensitivity as a strength.",
-  3:"Three is about creativity, joy and self-expression. The lesson is to share their voice without spreading themselves too thin.",
-  4:"Four is about hard work and building something solid. The lesson is that slow progress is still progress.",
-  5:"Five is about freedom, change and adventure. The lesson is to stay with something long enough to grow from it.",
-  6:"Six is about love, home and responsibility. The lesson is to care for other people without forgetting themselves.",
-  7:"Seven is about thinking deeply and searching for spiritual answers. The lesson is to trust what they know inside.",
-  8:"Eight is about power, money and success. The lesson is to handle all three with honesty and heart.",
-  9:"Nine is about compassion, service and finishing things. The lesson is to let go, and to give without running empty.",
-  11:"Eleven is a master number. It brings strong intuition and the ability to inspire people. It also carries the lessons of the 2.",
-  22:"Twenty-two is a master number. It brings the ability to take a big dream and make it real. It also carries the lessons of the 4.",
-  33:"Thirty-three is a master number. It brings the ability to teach and heal through love. It also carries the lessons of the 6."
+  1:"Independence, leadership and new beginnings. The lesson is to trust themselves enough to go first.",
+  2:"Partnership and bringing people together. The lesson is to see their sensitivity as a strength.",
+  3:"Creativity, joy and self-expression. The lesson is to share their voice without spreading themselves too thin.",
+  4:"Hard work and building something solid. The lesson is that slow progress is still progress.",
+  5:"Freedom, change and adventure. The lesson is to stay with something long enough to grow from it.",
+  6:"Love, home and responsibility. The lesson is to care for other people without forgetting themselves.",
+  7:"Deep thinking and the search for spiritual answers. The lesson is to trust what they know inside.",
+  8:"Power, money and success. The lesson is to handle all three with honesty and heart.",
+  9:"Compassion, service and finishing things. The lesson is to let go, and to give without running empty.",
+  11:"Master number. Strong intuition and the ability to inspire people. Also carries the lessons of the 2.",
+  22:"Master number. The ability to take a big dream and make it real. Also carries the lessons of the 4.",
+  33:"Master number. The ability to teach and heal through love. Also carries the lessons of the 6."
 };
 const numTip = (k, v) => `${NUM_LABEL[k][0]}: ${NUM_LABEL[k][1]}${v!=null && NUM_MEANING[reduce(v)] ? '\n\n' + v + ': ' + NUM_MEANING[reduce(v)] : ''}`;
 
 // ---------- Human Design ----------
 const HD_LABEL = {
-  type:['Type',"This shows how their energy works and how they are built to move through life."],
-  strategy:['Strategy',"This is the way of making moves in life that goes most smoothly for their type."],
-  authority:['Authority',"This is how they make good decisions. The answer comes from the body, and not from thinking it over."],
-  profile:['Profile',"These two numbers describe the role they play in life. The first is the part they know about themselves. The second is the part other people often see first."],
-  definition:['Definition',"This shows how the defined centers in their chart connect. It affects how they process things, and whether other people help them feel whole."],
-  cross:['Life theme',"This is the big theme of their life\u2019s purpose. It is also called the incarnation cross. It is made of four gates, written as Personality Sun / Earth | Design Sun / Earth."],
-  signature:['Signature',"This is the feeling they get when they are living as themselves and are on the right track."],
-  digestion:['Digestion',"This is the way their body best takes in food. It also applies to taking in information. It is also called determination."],
-  sense:['Strongest sense',"This is the sense that guides them most naturally. It is also called cognition."],
-  environment:['Environment',"This is the kind of place where they feel most like themselves and think most clearly."],
-  notSelf:['Not-self theme',"This is the feeling that shows up when they are off track. It is a reminder to go back to their strategy and authority."],
-  defined:['Defined centers',"These are the centers where their energy is steady. In the open centers, they take in energy from other people and feel it more strongly."]
+  type:['Type',"How their energy works and how they are built to move through life."],
+  strategy:['Strategy',"The way of making moves in life that goes most smoothly for their type."],
+  authority:['Authority',"How they make good decisions, from the body and not the mind."],
+  profile:['Profile',"The role they play in life. The first number is the part they know about themselves. The second is the part other people often see first."],
+  definition:['Definition',"How their defined centers connect. It affects how they process things, and whether other people help them feel whole."],
+  cross:['Life theme',"The big theme of their life\u2019s purpose, also called the incarnation cross. Four gates, written as Personality Sun / Earth | Design Sun / Earth."],
+  signature:['Signature',"The feeling they get when they are living as themselves and are on the right track."],
+  digestion:['Digestion',"How their body best takes in food, and information too. Also called determination."],
+  sense:['Strongest sense',"The sense that guides them most naturally. Also called cognition."],
+  environment:['Environment',"The kind of place where they feel most like themselves and think most clearly."],
+  notSelf:['Not-self theme',"The feeling that shows up when they are off track. A reminder to go back to their strategy and authority."],
+  defined:['Defined centers',"Where their energy is steady. In the open centers, they take in energy from other people and feel it more strongly."]
 };
 const HD_MEANING = {
-  'Satisfaction':"This is the Generator\u2019s signature. They feel deeply satisfied when they have used their energy on something they love.",
-  'Success':"This is the Projector\u2019s signature. They feel successful when people see their gifts and invite their guidance.",
-  'Peace':"This is the Manifestor\u2019s signature. They feel at peace when they have told people their plans and are free to act.",
-  'Surprise':"This is the Reflector\u2019s signature. They feel delighted by what life brings when they give it time.",
-  'Satisfaction and peace':"These are the Manifesting Generator\u2019s signatures. They feel satisfied when they respond to what they love, and at peace when they let people know what they are doing.",
-  'Appetite':"They do best with simple eating. Consecutive means one food at a time. Alternating means going back and forth between foods.",
-  'Taste':"Taste guides what they eat. Open means they do well with a wide variety. Closed means they do best with a few favorites.",
-  'Thirst':"Temperature matters to their body. Hot means warm food and drinks suit them best. Cold means cool ones do.",
-  'Touch':"The mood around a meal matters. Calm means they digest best in a relaxed setting. Nervous means they do well with some movement and activity.",
-  'Sound':"The sound around a meal matters. High means they do well with noise and conversation. Low means they do best in quiet.",
-  'Light':"The light around a meal matters. Direct means they do best eating in daylight. Indirect means evening or dim light suits them better.",
-  'Smell':"They can sense what is right for them, almost as if they could smell it. They have good instincts about people and situations.",
-  'Outer Vision':"They understand things by seeing them. They have a strong eye for detail.",
-  'Inner Vision':"They see things in their mind before they exist. They are good at imagining what is possible.",
-  'Feeling':"They know things by how they feel. They can sense the mood of a room or a person.",
-  'Caves':"They do best in cozy, protected places. They like to have their back covered and see who is coming in.",
-  'Markets':"They do best in busy places where people meet and trade. That is where they find opportunities.",
-  'Kitchens':"They do best in places where things are being made, mixed or cooked. They like to be where something is being created.",
-  'Mountains':"They do best in high places with a view. Seeing the big picture helps them get clear.",
-  'Valleys':"They do best where people gather and talk. They like to stay connected to what is going on.",
-  'Shores':"They do best on the edge between two places, such as a beach or the border of a city. They like to see both sides and choose.",
-  'Frustration':"Generators feel this when they are off track. It usually means they started something without waiting to respond first. When they are on track, they feel satisfied.",
-  'Bitterness':"Projectors feel this when they are off track. It usually means they pushed ahead without being recognized or invited. When they are on track, they feel successful.",
-  'Anger':"Manifestors feel this when they are off track. It often means they acted without telling people, and then met resistance. When they are on track, they feel at peace.",
-  'Disappointment':"Reflectors feel this when they are off track. It often means they decided too fast or are in the wrong place. When they are on track, life pleasantly surprises them.",
-  'Frustration and anger':"Manifesting Generators feel these when they are off track. Frustration usually means they didn\u2019t wait to respond. Anger usually means they didn\u2019t let people know what they were doing.",
-  'Generator':"About 37% of people are Generators. They have steady energy that lasts, and they do best when they love their work. When they feel frustrated, they may have started something that wasn\u2019t right for them.",
-  'Manifesting Generator':"About 33% of people are Manifesting Generators. They move fast, love many things and often skip steps. They do best when they respond first, and then let people know what they are doing.",
-  'Projector':"About 20% of people are Projectors. They see other people clearly and are here to guide them. They do best when they are recognized and invited. When they feel bitter, they may be pushing too hard.",
-  'Manifestor':"About 9% of people are Manifestors. They are here to get things started. They do best when they tell people their plans before they act. When they feel angry, something may be getting in their way.",
-  'Reflector':"About 1% of people are Reflectors. All of their centers are open, so they mirror the people around them. They do best in a place that feels right. When they feel disappointed, it may be the wrong one.",
-  'To respond':"They do best when they let life bring them something, and then notice how their gut responds.",
-  'To respond, then inform':"They do best when they wait for something to respond to. Before they act, it helps to tell the people it will affect.",
-  'Wait for the invitation':"They do best when they are recognized and invited into the big things, such as work, love and where they live.",
-  'To inform':"They do best when they tell people what they are about to do before they do it. It keeps others from getting in the way.",
-  'Wait a lunar cycle':"They do best when they give a big decision about 28 days, which is one full cycle of the Moon.",
-  'Sacral':"Their gut answers right away, often as a sound such as \"uh-huh\" for yes or \"uhn-uhn\" for no.",
-  'Emotional':"Their feelings come in waves, so the first feeling isn\u2019t the whole answer. They do best when they wait until they feel calm and clear.",
-  'Splenic':"Their intuition speaks quietly, right in the moment, and usually only once. They do best when they trust that first feeling.",
-  'Ego':"Their answer comes from what they truly want. The question to ask is whether their heart is really in it.",
-  'Self-Projected':"They find their answer by talking it out with someone who listens well. They can hear the truth in their own voice.",
+  'Satisfaction':"The Generator\u2019s signature. They feel it when they have used their energy on something they love.",
+  'Success':"The Projector\u2019s signature. They feel it when people see their gifts and invite their guidance.",
+  'Peace':"The Manifestor\u2019s signature. They feel it when they have told people their plans and are free to act.",
+  'Surprise':"The Reflector\u2019s signature. They feel delighted by what life brings when they give it time.",
+  'Satisfaction and peace':"The Manifesting Generator\u2019s signatures. Satisfaction comes from responding to what they love, and peace from letting people know what they are doing.",
+  'Appetite':"Simple eating works best. Consecutive means one food at a time. Alternating means going back and forth between foods.",
+  'Taste':"Taste guides what they eat. Open means a wide variety suits them. Closed means a few favorites.",
+  'Thirst':"Temperature matters. Hot means warm food and drinks suit them best. Cold means cool ones do.",
+  'Touch':"The mood around a meal matters. Calm means a relaxed setting is best. Nervous means some movement and activity is fine.",
+  'Sound':"The sound around a meal matters. High means noise and conversation suit them. Low means quiet is best.",
+  'Light':"The light around a meal matters. Direct means eating in daylight. Indirect means evening or dim light.",
+  'Smell':"Good instincts about people and situations, almost as if they could smell what is right for them.",
+  'Outer Vision':"Understands things by seeing them, with a strong eye for detail.",
+  'Inner Vision':"Sees things in their mind before they exist. Good at imagining what is possible.",
+  'Feeling':"Knows things by how they feel. They can sense the mood of a room or a person.",
+  'Caves':"Cozy, protected places. They like to have their back covered and see who is coming in.",
+  'Markets':"Busy places where people meet and trade. That is where they find opportunities.",
+  'Kitchens':"Places where things are being made, mixed or cooked.",
+  'Mountains':"High places with a view. Seeing the big picture helps them get clear.",
+  'Valleys':"Places where people gather and talk. They like to stay connected to what is going on.",
+  'Shores':"The edge between two places, such as a beach or the border of a city. They like to see both sides and choose.",
+  'Frustration':"A Generator who is off track. It usually means they started something without waiting to respond first. On track, they feel satisfied.",
+  'Bitterness':"A Projector who is off track. It usually means they pushed ahead without being recognized or invited. On track, they feel successful.",
+  'Anger':"A Manifestor who is off track. It often means they acted without telling people, and then met resistance. On track, they feel at peace.",
+  'Disappointment':"A Reflector who is off track. It often means they decided too fast or are in the wrong place. On track, life pleasantly surprises them.",
+  'Frustration and anger':"A Manifesting Generator who is off track. Frustration usually means they didn\u2019t wait to respond. Anger usually means they didn\u2019t let people know what they were doing.",
+  'Generator':"About 37% of people. Steady energy that lasts, and they do best when they love their work. Frustration can mean they started something that wasn\u2019t right for them.",
+  'Manifesting Generator':"About 33% of people. They move fast, love many things and often skip steps. They do best when they respond first, and then let people know what they are doing.",
+  'Projector':"About 20% of people. They see other people clearly and are here to guide them. They do best when they are recognized and invited. Bitterness can mean they are pushing too hard.",
+  'Manifestor':"About 9% of people. Here to get things started. They do best when they tell people their plans before they act. Anger can mean something is getting in their way.",
+  'Reflector':"About 1% of people. All of their centers are open, so they mirror the people around them. They do best in a place that feels right. Disappointment can mean it is the wrong one.",
+  'To respond':"Let life bring them something, and then notice how their gut responds.",
+  'To respond, then inform':"Wait for something to respond to. Before they act, it helps to tell the people it will affect.",
+  'Wait for the invitation':"Wait to be recognized and invited into the big things, such as work, love and where they live.",
+  'To inform':"Tell people what they are about to do before they do it. It keeps others from getting in the way.",
+  'Wait a lunar cycle':"Give a big decision about 28 days, one full cycle of the Moon.",
+  'Sacral':"The gut answers right away, often as a sound such as \"uh-huh\" for yes or \"uhn-uhn\" for no.",
+  'Emotional':"Feelings come in waves, so the first feeling isn\u2019t the whole answer. They do best when they wait until they feel calm and clear.",
+  'Splenic':"Intuition that speaks quietly, right in the moment, and usually only once. They do best when they trust that first feeling.",
+  'Ego':"The answer comes from what they truly want. Is their heart really in it?",
+  'Self-Projected':"They hear the truth in their own voice, by talking it out with someone who listens well.",
   'Mental':"They get clear by talking things through with people they trust. It also helps to notice how different places make them feel.",
   'Lunar':"They get clear by waiting about 28 days, a full cycle of the Moon, before a big decision.",
   'Single':"All of their defined centers are connected. They can usually process things on their own.",
-  'Split':"Their defined centers form two separate groups. They may feel drawn to people who help connect the two.",
-  'Triple Split':"Their defined centers form three separate groups. Time and being around different people help them process things.",
-  'Quadruple Split':"Their defined centers form four separate groups, which is rare. They need plenty of time before they decide something.",
-  'None':"None of their centers are defined, which is how Reflectors are made. They take in everything around them."
+  'Split':"Two separate groups of defined centers. They may feel drawn to people who help connect the two.",
+  'Triple Split':"Three separate groups of defined centers. Time and being around different people help them process things.",
+  'Quadruple Split':"Four separate groups of defined centers, which is rare. They need plenty of time before they decide something.",
+  'None':"No defined centers, which is how Reflectors are made. They take in everything around them."
 };
 const HD_SENSE = {
-  'Taste':"They know what is right for them the way you know a flavor you like. They try a little of something first, and then they can tell.",
-  'Touch':"They understand things through touch and closeness. They can feel whether something is right for them."
+  'Taste':"Knows what is right the way you know a flavor you like. They try a little of something first, and then they can tell.",
+  'Touch':"Understands things through touch and closeness. They can feel whether something is right for them."
 };
 const HD_CENTER = {
-  Head:"This is where inspiration and big questions come from.", Ajna:"This is where they think and make sense of things.", Throat:"This is where they speak and make things happen.",
-  G:"This is about who they are, where they are going, and love.", Heart:"This is about willpower, self-worth and keeping promises.", Spleen:"This is about instinct, health and feeling safe.",
-  Sacral:"This is about life force, work and sexuality.", 'Solar Plexus':"This is about feelings and moods, which come in waves.", Root:"This is about stress and the pressure to get things done."
+  Head:"Inspiration and big questions.", Ajna:"Thinking and making sense of things.", Throat:"Speaking and making things happen.",
+  G:"Who they are, where they are going, and love.", Heart:"Willpower, self-worth and keeping promises.", Spleen:"Instinct, health and feeling safe.",
+  Sacral:"Life force, work and sexuality.", 'Solar Plexus':"Feelings and moods, which come in waves.", Root:"Stress and the pressure to get things done."
 };
 const HD_CENTER_TIP = n => `${n} center: ${HD_CENTER[n]||''}`;
 const LINE = {
-  1:"The Investigator. They like to study something well before they feel secure.",
-  2:"The Hermit. They have a natural talent and need time alone. Other people often notice the talent before they do.",
-  3:"The Martyr. They learn by trying things and finding out what doesn\u2019t work.",
+  1:"The Investigator. Likes to study something well before they feel secure.",
+  2:"The Hermit. A natural talent, and a need for time alone. Other people often notice the talent before they do.",
+  3:"The Martyr. Learns by trying things and finding out what doesn\u2019t work.",
   4:"The Opportunist. Their best opportunities come through people they already know.",
-  5:"The Heretic. People expect them to have the answer. They are good at solving problems in a practical way.",
-  6:"The Role Model. They experiment when they are young, step back to watch, and later become an example for others."
+  5:"The Heretic. People expect them to have the answer. Good at solving problems in a practical way.",
+  6:"The Role Model. Experiments when they are young, steps back to watch, and later becomes an example for others."
 };
 function hdTip(field, value){
   const lab = HD_LABEL[field]; let t = `${lab[0]}: ${lab[1]}`;
@@ -1000,39 +1000,39 @@ const HD_OPTIONS = {
 const PLANETS10 = ['Sun','Moon','Mercury','Venus','Mars','Jupiter','Saturn','Uranus','Neptune','Pluto'];
 const BODIES_ALL = ['Sun','Moon','ASC','Mercury','Venus','Mars','Jupiter','Saturn','Uranus','Neptune','Pluto','North Node','Chiron','Lilith','Lot of Fortune','Lot of Spirit','MC'];
 const RETRO = {
-  Mercury:"Their thinking turns inward. They may be deep, original thinkers who need time before they speak, and they may go back over what they said or decided.",
-  Venus:"They work out love privately. They may be slow to trust, and they have their own idea of what is beautiful and what matters.",
-  Mars:"Their drive turns inward. They may hold on to anger, or plan for a long time before they act. They are learning healthy ways to speak up for themselves.",
-  Jupiter:"They grow by looking inside themselves more than by following teachers. Their own beliefs matter more to them than what everyone else believes.",
-  Saturn:"They are hard on themselves. They may doubt themselves early in life, and then build real confidence and discipline from the inside.",
-  Uranus:"They change on the inside first. Their originality may be quiet, and it often shows more later in life.",
-  Neptune:"They have a rich inner world and are spiritually sensitive. They are learning to tell the difference between a dream and what is really there.",
-  Pluto:"They go through their deepest changes in private. They often work through questions of power and control on their own.",
-  Chiron:"They tend to keep their deepest hurt inside. As they reflect on it and heal, they become good at supporting other people.",
+  Mercury:"Thinking turns inward. Often a deep, original thinker who needs time before they speak, and may go back over what they said or decided.",
+  Venus:"Love is worked out privately. They may be slow to trust, and they have their own idea of what is beautiful and what matters.",
+  Mars:"Drive turns inward. They may hold on to anger, or plan for a long time before they act. They are learning healthy ways to speak up for themselves.",
+  Jupiter:"Growth comes from looking inside themselves more than from following teachers. Their own beliefs matter more to them than what everyone else believes.",
+  Saturn:"Hard on themselves. They may doubt themselves early in life, and then build real confidence and discipline from the inside.",
+  Uranus:"Change happens on the inside first. Their originality may be quiet, and it often shows more later in life.",
+  Neptune:"A rich inner world and a lot of spiritual sensitivity. They are learning to tell the difference between a dream and what is really there.",
+  Pluto:"The deepest changes happen in private. They often work through questions of power and control on their own.",
+  Chiron:"The deepest hurt tends to stay inside. As they reflect on it and heal, they become good at supporting other people.",
   'North Node':"The nodes are almost always retrograde, so this doesn\u2019t mean anything extra.",
   'South Node':"The nodes are almost always retrograde, so this doesn\u2019t mean anything extra."
 };
-RETRO.Lilith = 'Lilith is a point in the sky and not a planet, so being retrograde adds very little meaning here.';
+RETRO.Lilith = 'A point and not a planet, so being retrograde adds very little here.';
 const RETRO_COMMON = ['Jupiter','Saturn','Uranus','Neptune','Pluto','Chiron'];
 const BODY_MEANING = {
-  Sun:"This is who they are at heart. It shows what gives them life and what they are growing into.",
-  Moon:"This is their emotional side. It shows what they need to feel safe and cared for.",
-  ASC:"This is their rising sign, also called the Ascendant. It shows the first impression they make and how they meet the world.",
-  Mercury:"This is their mind. It shows how they think, learn and communicate.",
-  Venus:"This is how they love. It also shows what they value and what they find beautiful.",
-  Mars:"This is their drive. It shows how they go after what they want and how they handle anger.",
-  Jupiter:"This is where they grow. It shows where they tend to find luck and what gives them faith.",
-  Saturn:"This is where life asks them to be patient. It can bring fear or delay at first, and real skill with time.",
-  Uranus:"This is where they need freedom. It shows where they are different and where life can change quickly.",
-  Neptune:"This is their imagination and spiritual side. It shows where they are sensitive, and where things can be hard to see clearly.",
-  Pluto:"This is where they go through deep change. It shows where they let go of the old and find their power.",
-  'North Node':"This is the direction they are growing in this lifetime. It can feel unfamiliar at first.",
-  'South Node':"This is what already comes naturally to them. It is comfortable, and they are learning to grow beyond it.",
-  Chiron:"This is where they have been hurt. As they heal, it becomes something they can help others with.",
-  Lilith:"This is their wild side. It shows where they refuse to be controlled or made to feel small.",
-  MC:"This is the highest point of their chart, also called the Midheaven. It shows their career, their calling and what they become known for.",
-  'Lot of Fortune':"This is where things tend to come easily, including health, money and good luck.",
-  'Lot of Spirit':"This shows their sense of purpose. It is about what they choose to do on purpose."
+  Sun:"Who they are at heart. What gives them life and what they are growing into.",
+  Moon:"Their emotional side. What they need to feel safe and cared for.",
+  ASC:"Their rising sign. The first impression they make and how they meet the world.",
+  Mercury:"Their mind. How they think, learn and communicate.",
+  Venus:"How they love, what they value and what they find beautiful.",
+  Mars:"Their drive. How they go after what they want and how they handle anger.",
+  Jupiter:"Where they grow, where they tend to find luck, and what gives them faith.",
+  Saturn:"Where life asks them to be patient. It can bring fear or delay at first, and real skill with time.",
+  Uranus:"Where they need freedom, where they are different, and where life can change quickly.",
+  Neptune:"Their imagination and spiritual side. Where they are sensitive, and where things can be hard to see clearly.",
+  Pluto:"Where they go through deep change, let go of the old and find their power.",
+  'North Node':"The direction they are growing in this lifetime. It can feel unfamiliar at first.",
+  'South Node':"What already comes naturally. It is comfortable, and they are learning to grow beyond it.",
+  Chiron:"Where they have been hurt. As they heal, it becomes something they can help others with.",
+  Lilith:"Their wild side. Where they refuse to be controlled or made to feel small.",
+  MC:"The Midheaven. Their career, their calling and what they become known for.",
+  'Lot of Fortune':"Where things tend to come easily, including health, money and good luck.",
+  'Lot of Spirit':"Their sense of purpose, and what they choose to do on purpose."
 };
 const PHASES = ['New Moon','Waxing Crescent','First Quarter','Waxing Gibbous','Full Moon','Waning Gibbous','Last Quarter','Balsamic'];
 // Saved value stays 'Balsamic' so existing records keep working; this is the name people see
@@ -1040,14 +1040,14 @@ const phaseName = p => p === 'Balsamic' ? 'Waning Crescent' : p;
 const phaseOpts = (v, blank) => `<option value="">${blank}</option>` + PHASES.map(x => `<option value="${x}" ${x===v?'selected':''}>${phaseName(x)}</option>`).join('');
 const PHASE_GLYPH = {'New Moon':'\u25CF','Waxing Crescent':'\u263D','First Quarter':'\u25D0','Waxing Gibbous':'\u25D0','Full Moon':'\u25CB','Waning Gibbous':'\u25D1','Last Quarter':'\u25D1','Balsamic':'\u263E'};
 const PHASE_MEANING = {
-  'New Moon':"They were born at the New Moon. They act on instinct, and they are here to start new things.",
-  'Waxing Crescent':"They were born as the first light of the Moon returned. They push past old ways and build something new.",
-  'First Quarter':"They were born at the half Moon, while it was still growing. A challenge gets them moving, and they like to build things.",
-  'Waxing Gibbous':"They were born just before the Full Moon. They like to improve things, and they often ask how something could be better.",
-  'Full Moon':"They were born at the Full Moon. They can see both sides, and they learn about themselves through relationships.",
-  'Waning Gibbous':"They were born just after the Full Moon. They are natural teachers who like to share what they have learned.",
-  'Last Quarter':"They were born at the half Moon, as it was getting smaller. They let go of what no longer fits and look for something truer.",
-  'Balsamic':"They were born under the last sliver of the Moon, also called the dark or Balsamic Moon. They tend to be wise and intuitive. They are finishing one chapter and getting ready for the next."
+  'New Moon':"Acts on instinct, and is here to start new things.",
+  'Waxing Crescent':"Pushes past old ways and builds something new.",
+  'First Quarter':"A challenge gets them moving, and they like to build things.",
+  'Waxing Gibbous':"Likes to improve things, and often asks how something could be better.",
+  'Full Moon':"Sees both sides, and learns about themselves through relationships.",
+  'Waning Gibbous':"A natural teacher who likes to share what they have learned.",
+  'Last Quarter':"Lets go of what no longer fits and looks for something truer.",
+  'Balsamic':"The dark Moon. Wise and intuitive, finishing one chapter and getting ready for the next."
 };
 // Phase from the Sun to Moon angle when both degrees are known; otherwise use the one typed in
 // Moon phase is only what was picked or imported; it is never worked out from the degrees
@@ -1071,89 +1071,89 @@ function chartNotes(c){
   const n = [], name = c.nick || displayName(c).split(' ')[0];
   const mp = moonPhase(c);
   if (mp.phase) n.push({k:'Moon phase', v:phaseName(mp.phase), tip:PHASE_MEANING[mp.phase], g:PHASE_GLYPH[mp.phase]});
-  stelliums(c).forEach(s => n.push({k:'Stellium', v:`${s.bodies.length} planets in ${s.where}: ${s.bodies.join(', ')}`, tip:`A stellium is three or more planets in the same ${s.kind}. ${s.kind==='sign'?`With this many planets in ${s.where}, that sign is a big part of who they are.`:`A lot of their life happens in the ${s.where}, which is about ${HOUSE_ABOUT[parseInt(s.where)-1]}.`}`, strong:true}));
+  stelliums(c).forEach(s => n.push({k:'Stellium', v:`${s.bodies.length} planets in ${s.where}: ${s.bodies.join(', ')}`, tip:`Three or more planets in the same ${s.kind}. ${s.kind==='sign'?`${s.where} is a big part of who they are.`:`A lot of their life is about ${HOUSE_ABOUT[parseInt(s.where)-1]}.`}`, strong:true}));
   if (!stelliums(c).length && c.placements.length) n.push({k:'Stellium', v:'None', muted:true});
   const hz = horizon(c), present = PLANETS10.filter(b => place(c,b)).length;
   if (hz && hz.total && hz.total < present) n.push({k:'Horizon', v:'Add degrees for every planet to see this', muted:true});
   else if (hz && hz.total) {
     const pct = Math.max(hz.above, hz.below) / hz.total;
-    if (pct >= .9) n.push({k:'Horizon', v:`${Math.max(hz.above,hz.below)} of ${hz.total} planets are ${hz.above>hz.below?'above':'below'} the horizon`, tip: hz.above>hz.below ? 'Most of their planets are above the horizon, in houses 7 to 12. They tend to live an outward life, and they often learn who they are through relationships and public roles.' : 'Most of their planets are below the horizon, in houses 1 to 6. They tend to live a more private life, and they often get to know themselves first before they share it with the world.', strong:true});
-    else n.push({k:'Horizon', v:`${hz.above} above, ${hz.below} below`, tip:'Planets above the horizon, in houses 7 to 12, are about other people and the outside world. Planets below it, in houses 1 to 6, are about their private life. They have some of both.'});
+    if (pct >= .9) n.push({k:'Horizon', v:`${Math.max(hz.above,hz.below)} of ${hz.total} planets are ${hz.above>hz.below?'above':'below'} the horizon`, tip: hz.above>hz.below ? 'Mostly houses 7 to 12. They tend to live an outward life, and they often learn who they are through relationships and public roles.' : 'Mostly houses 1 to 6. They tend to live a more private life, and they often get to know themselves first before they share it with the world.', strong:true});
+    else n.push({k:'Horizon', v:`${hz.above} above, ${hz.below} below`, tip:'Above the horizon (houses 7 to 12): other people and the outside world. Below it (houses 1 to 6): their private life.'});
     const v = place(c,'Venus'), vh = v && houseOf(c,v);
-    if (vh) n.push({k:'Venus', v:`${vh>=7?'Above':'Below'} the horizon, ${ORD(vh)} house`, tip: vh>=7 ? 'Their Venus is above the horizon. They tend to show love openly, and people can usually see how they feel.' : 'Their Venus is below the horizon. They tend to keep love private, and they show affection more at home than in public.'});
+    if (vh) n.push({k:'Venus', v:`${vh>=7?'Above':'Below'} the horizon, ${ORD(vh)} house`, tip: vh>=7 ? 'They tend to show love openly, and people can usually see how they feel.' : 'They tend to keep love private, and they show affection more at home than in public.'});
   } else if (c.placements.length) n.push({k:'Horizon', v:`Needs a birth time`, muted:true});
   return n;
 }
 
-// Descriptions for hovers, written to the practitioner about the client ("they"). Use full, plain sentences. Say "tends to" or "may" where a chart suggests something, never a verdict.
+// Descriptions for hovers, written to the practitioner about the client ("they"). The readers are healers and astrologers: open with the meaning itself ("Curious and quick."), never "This is" or "It shows", and keep the words plain. Say "tends to" or "may" where a chart suggests something, never a verdict.
 // names follow the standard Human Design and astrology terms.
 
 // ---- Human Design gates: [name, meaning] ----
 const GATE = {
-  1:['Self-Expression',"They are here to create in a way that is all their own. Their work is strongest when they stop comparing it to anyone else\u2019s."],
-  2:['Direction of the Self',"They have a natural sense of which way life should go. They often know the direction long before they know the steps."],
-  3:['Ordering',"New things feel messy to them at first. If they stay with it, they find an order that works."],
-  4:['Formulization',"Their mind comes up with answers easily. Those answers are best received when someone has asked."],
-  5:['Fixed Rhythms',"They do well with steady routines. When their daily rhythm is off, everything else feels off too."],
-  6:['Friction',"They are careful about who gets close to them. A little friction helps them learn who they can trust."],
-  7:['The Role of the Self',"They lead by guiding, often from behind the scenes. It works best when the group asks for their help."],
-  8:['Contribution',"They want to add something original to the world. By being themselves, they show others what is possible."],
-  9:['Focus',"They can stay with the small details until the job is done."],
-  10:['Behavior of the Self',"They are learning to love and accept who they are. When they do, other people feel free to do the same."],
-  11:['Ideas',"They have a steady flow of ideas. Most of those ideas are meant to be shared, and they don\u2019t have to act on every one."],
-  12:['Caution',"They are careful about when they speak. When the mood is right, their words can really move people."],
+  1:['Self-Expression',"Creative in a way that is all their own. Their work is strongest when they stop comparing it to anyone else\u2019s."],
+  2:['Direction of the Self',"A natural sense of which way life should go. They often know the direction long before they know the steps."],
+  3:['Ordering',"New things feel messy at first. If they stay with it, they find an order that works."],
+  4:['Formulization',"A mind that comes up with answers easily. People take them in best when they have asked."],
+  5:['Fixed Rhythms',"Does well with steady routines. When their daily rhythm is off, everything else feels off too."],
+  6:['Friction',"Careful about who gets close. A little friction shows them who they can trust."],
+  7:['The Role of the Self',"Leads by guiding, often from behind the scenes. It works best when the group asks for their help."],
+  8:['Contribution',"Has something original to add. By being themselves, they show others what is possible."],
+  9:['Focus',"Can stay with the small details until the job is done."],
+  10:['Behavior of the Self',"Learning to love and accept who they are. When they do, other people feel free to do the same."],
+  11:['Ideas',"A steady flow of ideas. Most are meant to be shared, and they don\u2019t have to act on every one."],
+  12:['Caution',"Careful about when to speak. When the mood is right, their words can really move people."],
   13:['The Listener',"People tell them their stories and secrets. They listen well, and they learn from what others have lived."],
-  14:['Power Skills',"They have plenty of energy for work they love. That work also tends to bring in money and support."],
-  15:['Extremes',"Their own pace can change a lot from day to day. It helps them accept all kinds of people."],
-  16:['Skills',"They get excited about learning a skill, and they get good at it by practicing again and again."],
-  17:['Opinions',"They notice patterns and form opinions about where things are going. People hear those opinions best when they have asked."],
-  18:['Correction',"They quickly see what isn\u2019t working and want to fix it. This is a real gift when someone has invited the feedback."],
-  19:['Wanting',"They are sensitive to what people need, including themselves. They want everyone to belong and have enough."],
-  20:['The Now',"They live in the present. They speak and act from what feels true right now."],
-  21:['The Hunter / Huntress',"They like to be in charge of their own money, work and time. They do best when no one is managing them."],
-  22:['Openness',"They can be charming and gracious when they are in the mood. People feel heard when they listen."],
-  23:['Assimilation',"They can take a complicated idea and say it simply. Timing matters, because people need to be ready to hear it."],
-  24:['Rationalization',"Their mind goes back to the same thought over and over until it finally makes sense."],
-  25:['Spirit of the Self',"They have an innocent, open kind of love. It goes out to all of life, and not only to the people close to them."],
-  26:['The Egoist',"They know how to tell a story and sell an idea. They can help people see why something matters."],
-  27:['Caring',"They want to look after people and keep them safe. They need to remember to care for themselves too."],
-  28:['The Game Player',"They want a life that means something. They will take risks and work through hard times to find it."],
+  14:['Power Skills',"Plenty of energy for work they love. That work also tends to bring in money and support."],
+  15:['Extremes',"Their pace can change a lot from day to day. It helps them accept all kinds of people."],
+  16:['Skills',"Gets excited about a skill, and gets good at it by practicing again and again."],
+  17:['Opinions',"Notices patterns and forms opinions about where things are going. People hear those opinions best when they have asked."],
+  18:['Correction',"Quick to see what isn\u2019t working, and wants to fix it. A real gift when someone has invited the feedback."],
+  19:['Wanting',"Sensitive to what people need, themselves included. They want everyone to belong and have enough."],
+  20:['The Now',"Lives in the present. They speak and act from what feels true right now."],
+  21:['The Hunter / Huntress',"Likes to be in charge of their own money, work and time. They do best when no one is managing them."],
+  22:['Openness',"Charming and gracious when they are in the mood. People feel heard around them."],
+  23:['Assimilation',"Can take a complicated idea and say it simply. Timing matters, because people need to be ready to hear it."],
+  24:['Rationalization',"A mind that goes back to the same thought over and over until it finally makes sense."],
+  25:['Spirit of the Self',"An innocent, open kind of love. It goes out to all of life, and not only to the people close to them."],
+  26:['The Egoist',"Knows how to tell a story and sell an idea. They help people see why something matters."],
+  27:['Caring',"Wants to look after people and keep them safe. They need to remember to care for themselves too."],
+  28:['The Game Player',"Wants a life that means something. They will take risks and work through hard times to find it."],
   29:['Perseverance',"When they truly mean yes, they stay with it to the end. They need to be careful about what they agree to."],
-  30:['Recognition of Feelings',"They have strong desires, and they want to feel everything life has to offer."],
-  31:['Influence',"People want to follow their voice. Their leadership works best when others have chosen them."],
-  32:['Continuity',"They can sense what will last and what won\u2019t. It helps them decide what is worth keeping."],
-  33:['Privacy',"They need time alone to think about what they have lived through. Afterward, they have wisdom to share."],
-  34:['Power',"They have strong, steady energy when they are busy with something that matters to them."],
-  35:['Change',"They are hungry for new experiences. They learn by trying things, and then they share what they learned."],
-  36:['Crisis',"New experiences can bring up strong emotions for them. Each time they come through it, they are wiser."],
-  37:['Friendship',"They are warm and loyal. They hold family and community together by keeping their agreements."],
-  38:['The Fighter',"They will fight for what gives life meaning. They can be stubborn, which sometimes helps and sometimes doesn\u2019t."],
-  39:['The Provocateur',"They know how to get a reaction out of people. It often wakes up a feeling that needed to come out."],
-  40:['Aloneness',"They work hard for the people they love. Then they need time alone to rest."],
-  41:['Contraction',"They daydream about what could be. Those daydreams are often where a new experience begins."],
-  42:['Growth',"They are good at finishing things. Once one chapter is complete, they are ready for the next."],
-  43:['Insight',"They suddenly just know things. Their insights can be ahead of their time, so it helps to wait until people are ready."],
-  44:['Alertness',"They remember what worked before and notice when it is happening again. They are good at spotting talent in people."],
-  45:['The Gatherer',"They bring people and resources together and make sure they are shared. They are natural leaders and teachers."],
-  46:['Determination of the Self',"They enjoy being in their body. They often find themselves in the right place at the right time."],
-  47:['Realization',"They think about the past until it suddenly makes sense. The confusion comes first, and then the understanding."],
-  48:['Depth',"They know a subject deeply. They may worry that they don\u2019t know enough, even when they do."],
-  49:['Principles',"They know what they stand for. They can feel when a relationship or a rule needs to change."],
-  50:['Values',"They look after what is right and healthy for their family or group."],
-  51:['Shock',"They have the courage to face the unexpected. They can also surprise other people and wake them up."],
-  52:['Stillness',"They can sit still and concentrate. Their calm helps them focus on what matters."],
-  53:['Beginnings',"They feel a strong push to start new things. It goes best when they wait for the right one."],
-  54:['Ambition',"They want to move up in life, both in the world and in their spiritual growth."],
-  55:['Spirit',"Their moods can go from very full to very empty. Both are normal for them, and both will pass."],
-  56:['Stimulation',"They are storytellers. They get people excited with ideas, travel and things they have lived through."],
-  57:['Intuitive Clarity',"They have a quiet inner voice that tells them what is safe and true. It speaks softly, so they need to listen for it."],
-  58:['Vitality',"They have a real love of life, and they enjoy making things better."],
-  59:['Sexuality',"They know how to break down walls and help people feel close. This is true in friendships as well as romance."],
-  60:['Acceptance',"They learn to accept limits and be patient with them. That is often when something new starts to grow."],
-  61:['Inner Truth',"They are drawn to life\u2019s big mysteries. They want to know things that may not have an answer."],
-  62:['Detail',"They are good with facts and details. They can put things into words that make them easy to understand."],
-  63:['Doubt',"They question things until the facts add up. Their doubt helps them find out what is really true."],
-  64:['Confusion',"Their mind fills up with images and memories. It can feel confusing at first, and clarity comes with time."]
+  30:['Recognition of Feelings',"Strong desires, and a wish to feel everything life has to offer."],
+  31:['Influence',"A voice people want to follow. Their leadership works best when others have chosen them."],
+  32:['Continuity',"Can sense what will last and what won\u2019t. It helps them decide what is worth keeping."],
+  33:['Privacy',"Needs time alone to think about what they have lived through. Afterward, they have wisdom to share."],
+  34:['Power',"Strong, steady energy when they are busy with something that matters to them."],
+  35:['Change',"Hungry for new experiences. They learn by trying things, and then they share what they learned."],
+  36:['Crisis',"New experiences can bring up strong emotions. Each time they come through it, they are wiser."],
+  37:['Friendship',"Warm and loyal. They hold family and community together by keeping their agreements."],
+  38:['The Fighter',"Fights for what gives life meaning. They can be stubborn, which sometimes helps and sometimes doesn\u2019t."],
+  39:['The Provocateur',"Knows how to get a reaction out of people. It often wakes up a feeling that needed to come out."],
+  40:['Aloneness',"Works hard for the people they love. Then they need time alone to rest."],
+  41:['Contraction',"Daydreams about what could be. Those daydreams are often where a new experience begins."],
+  42:['Growth',"Good at finishing things. Once one chapter is complete, they are ready for the next."],
+  43:['Insight',"Suddenly just knows things. Their insights can be ahead of their time, so it helps to wait until people are ready."],
+  44:['Alertness',"Remembers what worked before and notices when it is happening again. They are good at spotting talent in people."],
+  45:['The Gatherer',"Brings people and resources together and makes sure they are shared. A natural leader and teacher."],
+  46:['Determination of the Self',"Enjoys being in their body. They are often in the right place at the right time."],
+  47:['Realization',"Thinks about the past until it suddenly makes sense. The confusion comes first, and then the understanding."],
+  48:['Depth',"Knows a subject deeply. They may worry that they don\u2019t know enough, even when they do."],
+  49:['Principles',"Knows what they stand for. They can feel when a relationship or a rule needs to change."],
+  50:['Values',"Looks after what is right and healthy for their family or group."],
+  51:['Shock',"Has the courage to face the unexpected. They can also surprise other people and wake them up."],
+  52:['Stillness',"Can sit still and concentrate. Their calm helps them focus on what matters."],
+  53:['Beginnings',"A strong push to start new things. It goes best when they wait for the right one."],
+  54:['Ambition',"Wants to move up in life, both in the world and in their spiritual growth."],
+  55:['Spirit',"Moods can go from very full to very empty. Both are normal for them, and both will pass."],
+  56:['Stimulation',"A storyteller. They get people excited with ideas, travel and things they have lived through."],
+  57:['Intuitive Clarity',"A quiet inner voice that knows what is safe and true. It speaks softly, so they need to listen for it."],
+  58:['Vitality',"A real love of life, and the joy of making things better."],
+  59:['Sexuality',"Knows how to break down walls and help people feel close, in friendship as well as romance."],
+  60:['Acceptance',"Learning to accept limits and be patient with them. That is often when something new starts to grow."],
+  61:['Inner Truth',"Drawn to life\u2019s big mysteries. They want to know things that may not have an answer."],
+  62:['Detail',"Good with facts and details. They put things into words that are easy to understand."],
+  63:['Doubt',"Questions things until the facts add up. Their doubt helps them find out what is really true."],
+  64:['Confusion',"A mind full of images and memories. It can feel confusing at first, and clarity comes with time."]
 };
 const GATE_WHEEL = [41,19,13,49,30,55,37,63,22,36,25,17,21,51,42,3,27,24,2,23,8,20,16,35,45,12,15,52,39,53,62,56,31,33,7,4,29,59,40,64,47,6,46,18,48,57,32,50,28,44,1,43,14,34,9,5,26,11,10,58,38,54,61,60];
 const earthGate = g => GATE_WHEEL[(GATE_WHEEL.indexOf(+g) + 32) % 64];
@@ -1161,169 +1161,169 @@ const gateTip = g => GATE[g] ? `Gate ${g}, ${GATE[g][0]}: ${GATE[g][1]}` : `Gate
 
 // ---- Channels: "a-b": [name, meaning] ----
 const CHANNEL = {
-  '1-8':['Inspiration',"They inspire other people by being creative and being themselves."],
-  '2-14':['The Beat',"They have a feel for where energy and money should go. They keep themselves and others moving in the right direction."],
-  '3-60':['Mutation',"Change comes to them in bursts, with quiet times in between. They need patience while they wait for the next one."],
-  '4-63':['Logic',"They question an idea, test it and look for the answer. Their mind works in patterns."],
-  '5-15':['Rhythm',"They have a natural rhythm to their days. People around them often fall into step with it."],
-  '6-59':['Mating',"They bond with people easily. They are strongly drawn to getting close and creating something together."],
-  '7-31':['The Alpha',"They are natural leaders. It works best when the group has chosen them."],
-  '9-52':['Concentration',"They can focus deeply and stay with one task for a long time."],
-  '10-20':['Awakening',"They live by what feels true to them in the moment. Their example helps other people wake up to themselves."],
-  '10-34':['Exploration',"They follow their own beliefs, and they have the strength to live by them."],
-  '10-57':['Perfected Form',"Their intuition helps them stay safe and well. They have an instinct for living beautifully."],
-  '11-56':['Curiosity',"They are always looking for new ideas. They love turning what they find into stories for other people."],
-  '12-22':['Openness',"They express their feelings well when the mood is right. When it is, their words can move people."],
-  '13-33':['The Prodigal',"They collect experiences and other people\u2019s stories. Later on, they share the wisdom in them."],
-  '16-48':['The Wavelength',"They have real talent with depth behind it. Practice is what turns it into mastery."],
-  '17-62':['Acceptance',"They organize details into a point of view that other people can understand."],
-  '18-58':['Judgment',"They see what isn\u2019t working, and they enjoy making it better."],
-  '19-49':['Synthesis',"They are sensitive to what people need from a relationship. Touch and care are how they bond."],
-  '20-34':['Charisma',"They have a lot of energy in the moment, and they like to stay busy. Things get done quickly around them."],
-  '20-57':['The Brainwave',"They sense what is true right now, and they can say it on the spot."],
-  '21-45':['Money',"They have a head for money and business. They do well when they are the one running things."],
-  '23-43':['Structuring',"They see things in a way no one else does. Their ideas can sound strange at first, and brilliant when the timing is right."],
-  '24-61':['Awareness',"They think about life\u2019s mysteries and keep turning them over until something makes sense."],
-  '25-51':['Initiation',"They are brave and a little competitive. They will jump into the unknown and show others it can be done."],
-  '26-44':['Surrender',"They remember what people have needed in the past. It makes them very good at selling and sharing ideas."],
-  '27-50':['Preservation',"They take care of the people they love, and they protect what the family or group believes in."],
-  '28-38':['Struggle',"They keep going until they find meaning, even when it is hard. They don\u2019t give up easily."],
-  '29-46':['Discovery',"They commit fully to an experience. They find out what it was for by living it."],
-  '30-41':['Recognition',"They have a rich imagination, and they long for new feelings and experiences."],
-  '32-54':['Transformation',"They are ambitious, and they have a good sense of what will last. They work steadily toward success."],
-  '34-57':['Power',"They act quickly on their instincts, and those instincts help keep them safe."],
-  '35-36':['Transitoriness',"They have done a little of everything. They grow wiser with each new experience."],
-  '37-40':['Community',"They hold a family or community together through give and take. They need the work and the support to feel balanced."],
-  '39-55':['Emoting',"They feel things deeply, and their moods can change. Those feelings often feed their creativity."],
-  '42-53':['Maturation',"They start things and see them through to the end. Each one helps them grow."],
-  '47-64':['Abstraction',"They make sense of the past by going back over pictures and memories in their mind."]
+  '1-8':['Inspiration',"Inspires other people by being creative and being themselves."],
+  '2-14':['The Beat',"A feel for where energy and money should go. They keep themselves and others moving in the right direction."],
+  '3-60':['Mutation',"Change comes in bursts, with quiet times in between. They need patience while they wait for the next one."],
+  '4-63':['Logic',"Questions an idea, tests it and looks for the answer. Their mind works in patterns."],
+  '5-15':['Rhythm',"A natural rhythm to their days. People around them often fall into step with it."],
+  '6-59':['Mating',"Bonds with people easily. They are strongly drawn to getting close and creating something together."],
+  '7-31':['The Alpha',"A natural leader. It works best when the group has chosen them."],
+  '9-52':['Concentration',"Can focus deeply and stay with one task for a long time."],
+  '10-20':['Awakening',"Lives by what feels true in the moment. Their example helps other people wake up to themselves."],
+  '10-34':['Exploration',"Follows their own beliefs, and has the strength to live by them."],
+  '10-57':['Perfected Form',"Intuition that helps them stay safe and well, and an instinct for living beautifully."],
+  '11-56':['Curiosity',"Always looking for new ideas. They love turning what they find into stories for other people."],
+  '12-22':['Openness',"Expresses feelings well when the mood is right. When it is, their words can move people."],
+  '13-33':['The Prodigal',"Collects experiences and other people\u2019s stories. Later on, they share the wisdom in them."],
+  '16-48':['The Wavelength',"Real talent with depth behind it. Practice is what turns it into mastery."],
+  '17-62':['Acceptance',"Organizes details into a point of view that other people can understand."],
+  '18-58':['Judgment',"Sees what isn\u2019t working, and enjoys making it better."],
+  '19-49':['Synthesis',"Sensitive to what people need from a relationship. Touch and care are how they bond."],
+  '20-34':['Charisma',"A lot of energy in the moment, and a love of staying busy. Things get done quickly around them."],
+  '20-57':['The Brainwave',"Senses what is true right now, and can say it on the spot."],
+  '21-45':['Money',"A head for money and business. They do well when they are the one running things."],
+  '23-43':['Structuring',"Sees things in a way no one else does. Their ideas can sound strange at first, and brilliant when the timing is right."],
+  '24-61':['Awareness',"Thinks about life\u2019s mysteries and keeps turning them over until something makes sense."],
+  '25-51':['Initiation',"Brave and a little competitive. They will jump into the unknown and show others it can be done."],
+  '26-44':['Surrender',"Remembers what people have needed in the past. It makes them very good at selling and sharing ideas."],
+  '27-50':['Preservation',"Takes care of the people they love, and protects what the family or group believes in."],
+  '28-38':['Struggle',"Keeps going until they find meaning, even when it is hard. They don\u2019t give up easily."],
+  '29-46':['Discovery',"Commits fully to an experience. They find out what it was for by living it."],
+  '30-41':['Recognition',"A rich imagination, and a longing for new feelings and experiences."],
+  '32-54':['Transformation',"Ambitious, with a good sense of what will last. They work steadily toward success."],
+  '34-57':['Power',"Acts quickly on instinct, and those instincts help keep them safe."],
+  '35-36':['Transitoriness',"Has done a little of everything. They grow wiser with each new experience."],
+  '37-40':['Community',"Holds a family or community together through give and take. They need the work and the support to feel balanced."],
+  '39-55':['Emoting',"Feels things deeply, with moods that can change. Those feelings often feed their creativity."],
+  '42-53':['Maturation',"Starts things and sees them through to the end. Each one helps them grow."],
+  '47-64':['Abstraction',"Makes sense of the past by going back over pictures and memories."]
 };
 const channelKey = ch => { const m = String(ch).match(/(\d{1,2})\D+(\d{1,2})/); if (!m) return null; const a = Math.min(+m[1], +m[2]), b = Math.max(+m[1], +m[2]); return `${a}-${b}`; };
 const channelTip = ch => { const k = channelKey(ch), d = k && CHANNEL[k]; return d ? `Channel ${k}, ${d[0]}: ${d[1]}\n\n${GATE[k.split('-')[0]][0]} meets ${GATE[k.split('-')[1]][0]}.` : String(ch); };
 
 // ---- Incarnation crosses (life themes) by name ----
 const CROSS_ANGLE = {
-  right:"Right Angle: They have a personal destiny. They find their purpose by living their own life and learning from it.",
-  left:"Left Angle: Their destiny involves other people. They find their purpose through the people they meet, and those people are changed too.",
-  jux:"Juxtaposition: They have a fixed destiny. They follow one steady, specific path that is hard to pull them away from."
+  right:"Right Angle: A personal destiny. They find their purpose by living their own life and learning from it.",
+  left:"Left Angle: A destiny that involves other people. They find their purpose through the people they meet, and those people are changed too.",
+  jux:"Juxtaposition: A fixed destiny. They follow one steady, specific path that is hard to pull them away from."
 };
 const CROSS_RIGHT = {
-  'the Sphinx':"Their life is about direction. By following their own path, they help other people find theirs.",
-  'the Vessel of Love':"Their life is about love in all its forms: loving themselves, other people, the body and life itself.",
-  'Explanation':"Their life is about making sense of things. They find answers and explain them so that others can move forward.",
-  'Contagion':"Their life is about sharing what they have found. Their excitement spreads to the people around them.",
-  'Eden':"Their life is about learning through experience. They lose some innocence along the way, and they teach what they learned.",
-  'Planning':"Their life is about planning ahead. They build the support that keeps a family or community safe and working.",
-  'Service':"Their life is about making things better for other people. They notice what needs fixing and they help.",
-  'the Four Ways':"Their life is about finding a way through change. They use what the past has taught them to meet the needs of the future.",
-  'the Sleeping Phoenix':"Their life is about transformation. They grow into a new way of being, often later in life.",
-  'Tension':"Their life is about growing through challenge. The hard parts lead them to depth, skill and meaning.",
-  'Rulership':"Their life is about leadership. They are here to guide people and take good care of those who depend on them.",
-  'Laws':"Their life is about rules and values. They keep what works and build on it.",
-  'Consciousness':"Their life is about awareness. They question what they have lived through until it makes sense.",
-  'the Unexpected':"Their life takes surprising turns. They are here to live fully and to keep caring for people through the changes.",
-  'Maya':"Their life is about seeing past appearances. They look at the details of the world to find what is really true.",
-  'Penetration':"Their life is about breaking through. They use surprise, intuition and ambition to get something new started."
+  'the Sphinx':"A life about direction. By following their own path, they help other people find theirs.",
+  'the Vessel of Love':"A life about love in all its forms: loving themselves, other people, the body and life itself.",
+  'Explanation':"A life about making sense of things. They find answers and explain them so that others can move forward.",
+  'Contagion':"A life about sharing what they have found. Their excitement spreads to the people around them.",
+  'Eden':"A life about learning through experience. They lose some innocence along the way, and they teach what they learned.",
+  'Planning':"A life about planning ahead. They build the support that keeps a family or community safe and working.",
+  'Service':"A life about making things better for other people. They notice what needs fixing and they help.",
+  'the Four Ways':"A life about finding a way through change. They use what the past has taught them to meet the needs of the future.",
+  'the Sleeping Phoenix':"A life about transformation. They grow into a new way of being, often later in life.",
+  'Tension':"A life about growing through challenge. The hard parts lead them to depth, skill and meaning.",
+  'Rulership':"A life about leadership: guiding people and taking good care of those who depend on them.",
+  'Laws':"A life about rules and values. They keep what works and build on it.",
+  'Consciousness':"A life about awareness. They question what they have lived through until it makes sense.",
+  'the Unexpected':"A life of surprising turns. They live fully and keep caring for people through the changes.",
+  'Maya':"A life about seeing past appearances. They look at the details of the world to find what is really true.",
+  'Penetration':"A life about breaking through. They use surprise, intuition and ambition to get something new started."
 };
 const CROSS_LEFT = {
-  'Defiance':"They question the direction everyone else is taking. Their own creative path helps wake people up.",
-  'Wishes':"They help people turn hopes and wishes into something real.",
-  'Revolution':"They question old answers so that people can find better ones.",
-  'Separation':"They break away from what is familiar and bring back something new.",
-  'the Plane':"They go through strong emotions and conflict, and they come out with a new understanding.",
-  'the Masks':"They play many roles in life and listen closely to people. It teaches them about the masks we all wear.",
-  'Uncertainty':"They offer their skills and support when life is hard to predict.",
-  'Identification':"They pay attention to details and skills. They are good at spotting what is valuable.",
-  'Prevention':"They help keep things from going too far. They do it by caring about how people treat themselves and each other.",
-  'Education':"They teach by sharing ideas. They know how to find the right words at the right moment.",
-  'Upheaval':"They challenge opinions and old ways of doing things. It can shake people up, and it can help.",
-  'Refinement':"They go back over needs and memories, and in time they turn them into wisdom.",
-  'Duality':"They are strong in the present moment. They learn who they are through their relationships.",
-  'Endeavor':"They take charge of their money and work, and they go deep to master it.",
-  'Informing':"They share what they know with grace, when the time and the mood are right.",
-  'Dedication':"They are dedicated to new insights and to helping other people understand them.",
-  'Incarnation':"They bring something from the past into the present and make it new.",
-  'Healing':"They love life and feel at home in the body. Just being with them can feel healing to people.",
-  'Confrontation':"They are willing to speak up about money, power and who owns what.",
-  'Alignment':"They bring people together around caring, courage and what makes life worth living.",
-  'Industry':"They work hard and want things deeply. Their commitment gets other people moving.",
-  'the Alpha':"They lead by influence. They start things that other people choose to join.",
-  'Limitation':"They work well within limits. They finish things and keep what has lasting value.",
-  'Individualism':"They stand up for their own truth. They encourage other people to stand up for theirs.",
-  'Migration':"They move between community and time alone. They bring people together, and then they move on.",
-  'the Clarion':"They are a wake-up call for people. They sense things early and speak up.",
-  'Demands':"They are calm and full of life at the same time. They ask for things to really get better.",
-  'Cycles':"Their life moves in clear chapters. They begin something, grow through it, finish it and begin again.",
-  'Spirit':"Their moods run deep, and so does their closeness with people. Both can bring other people to life.",
-  'Distraction':"They pull people out of their routine and show them something new.",
-  'Obscuration':"They choose what to reveal and what to keep hidden. They help people see the details that point to a deeper truth.",
-  'Dominion':"They work through doubt and confusion, and they help other people get clear."
+  'Defiance':"Questions the direction everyone else is taking. Their own creative path helps wake people up.",
+  'Wishes':"Helps people turn hopes and wishes into something real.",
+  'Revolution':"Questions old answers so that people can find better ones.",
+  'Separation':"Breaks away from what is familiar and brings back something new.",
+  'the Plane':"Goes through strong emotions and conflict, and comes out with a new understanding.",
+  'the Masks':"Plays many roles in life and listens closely to people. It teaches them about the masks we all wear.",
+  'Uncertainty':"Offers skill and support when life is hard to predict.",
+  'Identification':"Pays attention to details and skills. They are good at spotting what is valuable.",
+  'Prevention':"Helps keep things from going too far, by caring about how people treat themselves and each other.",
+  'Education':"Teaches by sharing ideas, with the right words at the right moment.",
+  'Upheaval':"Challenges opinions and old ways of doing things. It can shake people up, and it can help.",
+  'Refinement':"Goes back over needs and memories, and in time turns them into wisdom.",
+  'Duality':"Strong in the present moment. They learn who they are through their relationships.",
+  'Endeavor':"Takes charge of their money and work, and goes deep to master it.",
+  'Informing':"Shares what they know with grace, when the time and the mood are right.",
+  'Dedication':"Dedicated to new insights and to helping other people understand them.",
+  'Incarnation':"Brings something from the past into the present and makes it new.",
+  'Healing':"Loves life and feels at home in the body. Just being with them can feel healing to people.",
+  'Confrontation':"Willing to speak up about money, power and who owns what.",
+  'Alignment':"Brings people together around caring, courage and what makes life worth living.",
+  'Industry':"Works hard and wants things deeply. Their commitment gets other people moving.",
+  'the Alpha':"Leads by influence. They start things that other people choose to join.",
+  'Limitation':"Works well within limits. They finish things and keep what has lasting value.",
+  'Individualism':"Stands up for their own truth, and encourages other people to stand up for theirs.",
+  'Migration':"Moves between community and time alone. They bring people together, and then they move on.",
+  'the Clarion':"A wake-up call for people. They sense things early and speak up.",
+  'Demands':"Calm and full of life at the same time. They ask for things to really get better.",
+  'Cycles':"A life in clear chapters. They begin something, grow through it, finish it and begin again.",
+  'Spirit':"Deep moods, and deep closeness with people. Both can bring other people to life.",
+  'Distraction':"Pulls people out of their routine and shows them something new.",
+  'Obscuration':"Chooses what to reveal and what to keep hidden. They help people see the details that point to a deeper truth.",
+  'Dominion':"Works through doubt and confusion, and helps other people get clear."
 };
 const CROSS_JUX = {
-  'Self-Expression':"They express themselves in their own creative way, steadily and on their own terms.",
-  'the Driver':"They hold a steady direction, and other people tend to follow.",
-  'Mutation':"They bring change and new order. It comes in bursts, so patience helps.",
-  'Formulization':"They look for answers and formulas, and they keep coming back to the ones that work.",
-  'Habits':"They live by steady habits, and those habits give their life its order.",
-  'Conflict':"They face emotional conflict directly. Working through it is how they get close to people.",
-  'Interaction':"They guide people through everyday interaction. The role they play shapes the whole group.",
-  'Contribution':"They make a contribution no one else could, by being exactly who they are.",
-  'Focus':"They put their full attention on what matters and keep it there.",
-  'Behavior':"They live in their own way. Loving themselves is a lifelong path for them.",
-  'Ideas':"They are full of ideas and pictures, and they share them freely.",
-  'Articulation':"They choose their words with care. They speak when the time and mood are right.",
-  'Listening':"They are steady listeners. People trust them with their stories.",
-  'Empowering':"They build skills and resources that make other people stronger.",
-  'Extremes':"Their pace and habits can swing widely, and they are comfortable with that.",
-  'Experimentation':"They get good at things by trying them out and practicing.",
-  'Opinions':"They form clear opinions and share them. It helps other people organize their thinking.",
-  'Correction':"They keep noticing what needs fixing, and they fix it.",
-  'Need':"They are sensitive to what people need. Much of their life is shaped by it.",
-  'the Now':"They live fully in the present moment.",
-  'Control':"They need to be in charge of their own life, work and money.",
-  'Grace':"They are gracious and charming, and open to people when they are in the mood.",
-  'Assimilation':"They take in complicated ideas and make them simple.",
-  'Rationalization':"They think things over again and again until they make sense.",
-  'Innocence':"They move through life with an open heart and a love for all of it.",
-  'the Trickster':"They know how to persuade people, and they enjoy the game.",
-  'Caring':"They look after people and protect them. It is a steady part of who they are.",
-  'Risks':"They take risks to find what gives life meaning.",
+  'Self-Expression':"Expresses themselves in their own creative way, steadily and on their own terms.",
+  'the Driver':"Holds a steady direction, and other people tend to follow.",
+  'Mutation':"Brings change and new order. It comes in bursts, so patience helps.",
+  'Formulization':"Looks for answers and formulas, and keeps coming back to the ones that work.",
+  'Habits':"Lives by steady habits, and those habits give their life its order.",
+  'Conflict':"Faces emotional conflict directly. Working through it is how they get close to people.",
+  'Interaction':"Guides people through everyday interaction. The role they play shapes the whole group.",
+  'Contribution':"Makes a contribution no one else could, by being exactly who they are.",
+  'Focus':"Puts their full attention on what matters and keeps it there.",
+  'Behavior':"Lives in their own way. Loving themselves is a lifelong path.",
+  'Ideas':"Full of ideas and pictures, and shares them freely.",
+  'Articulation':"Chooses words with care, and speaks when the time and mood are right.",
+  'Listening':"A steady listener. People trust them with their stories.",
+  'Empowering':"Builds skills and resources that make other people stronger.",
+  'Extremes':"Pace and habits can swing widely, and they are comfortable with that.",
+  'Experimentation':"Gets good at things by trying them out and practicing.",
+  'Opinions':"Forms clear opinions and shares them. It helps other people organize their thinking.",
+  'Correction':"Keeps noticing what needs fixing, and fixes it.",
+  'Need':"Sensitive to what people need. Much of their life is shaped by it.",
+  'the Now':"Lives fully in the present moment.",
+  'Control':"Needs to be in charge of their own life, work and money.",
+  'Grace':"Gracious and charming, and open to people when they are in the mood.",
+  'Assimilation':"Takes in complicated ideas and makes them simple.",
+  'Rationalization':"Thinks things over again and again until they make sense.",
+  'Innocence':"Moves through life with an open heart and a love for all of it.",
+  'the Trickster':"Knows how to persuade people, and enjoys the game.",
+  'Caring':"Looks after people and protects them. A steady part of who they are.",
+  'Risks':"Takes risks to find what gives life meaning.",
   'Commitment':"Once they have said yes, they commit fully and keep going.",
-  'Fates':"They feel things intensely. Their desires lead them to the experiences they are meant to have.",
-  'Influence':"They have a voice that people trust, and they lead with it.",
-  'Conservation':"They protect what has lasting value.",
-  'Retreat':"They need privacy and time away. Afterward, they share what they learned.",
-  'Power':"They have steady, independent strength for whatever they are busy with.",
-  'Experience':"They move from one experience to the next, and they grow from each one.",
-  'Crisis':"They grow by going through emotional storms and coming out the other side.",
-  'Bargains':"They hold a community together through friendship and fair agreements.",
-  'Opposition':"They push back against anything that feels empty. They fight for what matters.",
-  'Provocation':"They stir people up, and it helps those people feel something real.",
-  'Denial':"They have firm boundaries. They can say no, and they can stand alone.",
-  'Fantasy':"They have a rich imagination. Their longing often leads to a new experience.",
-  'Completion':"They are here to finish things and bring them to a good end.",
-  'Insight':"They get sudden insights and just know things from the inside.",
-  'Alertness':"They are quick to notice patterns and to see what people are capable of.",
-  'Possession':"They gather people and resources and take care of them.",
-  'Serendipity':"They tend to be in the right place at the right time, especially when they feel at home in their body.",
-  'Oppression':"Their thoughts can feel heavy for a while. Then they clear, and understanding comes.",
-  'Depth':"They want to know a subject all the way down and get truly good at it.",
-  'Principles':"They live by their principles, and they know when something needs to change.",
-  'Values':"They protect the values and wellbeing of their family or group.",
-  'Shock':"They meet surprises with courage, and they help other people wake up.",
-  'Stillness':"They are calm and still, and that helps them focus.",
-  'Beginnings':"They are here to start new things, again and again.",
-  'Ambition':"They have a strong drive to rise and change their life.",
-  'Moods':"They live close to their moods. The highs and the lows both have something to teach them.",
-  'Stimulation':"They get people excited with their stories and experiences.",
-  'Intuition':"They live by a sharp intuition that speaks in the moment.",
-  'Vitality':"They have a joy for life and an urge to make things better.",
-  'Strategy':"They have a good read on people, and they know how to build closeness.",
-  'Limitation':"They accept limits and find ways to work within them.",
-  'Thinking':"Their mind is drawn to mystery and to what is true deep down.",
-  'Details':"They name the details and put them in order.",
-  'Doubts':"They question everything, because they want to be sure it is true.",
-  'Confusion':"They start out confused and work their way to clarity."
+  'Fates':"Feels things intensely. Their desires lead them to the experiences they are meant to have.",
+  'Influence':"A voice people trust, and they lead with it.",
+  'Conservation':"Protects what has lasting value.",
+  'Retreat':"Needs privacy and time away. Afterward, they share what they learned.",
+  'Power':"Steady, independent strength for whatever they are busy with.",
+  'Experience':"Moves from one experience to the next, and grows from each one.",
+  'Crisis':"Grows by going through emotional storms and coming out the other side.",
+  'Bargains':"Holds a community together through friendship and fair agreements.",
+  'Opposition':"Pushes back against anything that feels empty. They fight for what matters.",
+  'Provocation':"Stirs people up, and it helps those people feel something real.",
+  'Denial':"Firm boundaries. They can say no, and they can stand alone.",
+  'Fantasy':"A rich imagination. Their longing often leads to a new experience.",
+  'Completion':"Here to finish things and bring them to a good end.",
+  'Insight':"Gets sudden insights and just knows things from the inside.",
+  'Alertness':"Quick to notice patterns and to see what people are capable of.",
+  'Possession':"Gathers people and resources and takes care of them.",
+  'Serendipity':"Often in the right place at the right time, especially when they feel at home in their body.",
+  'Oppression':"Thoughts can feel heavy for a while. Then they clear, and understanding comes.",
+  'Depth':"Wants to know a subject all the way down and get truly good at it.",
+  'Principles':"Lives by their principles, and knows when something needs to change.",
+  'Values':"Protects the values and wellbeing of their family or group.",
+  'Shock':"Meets surprises with courage, and helps other people wake up.",
+  'Stillness':"Calm and still, which helps them focus.",
+  'Beginnings':"Here to start new things, again and again.",
+  'Ambition':"A strong drive to rise and change their life.",
+  'Moods':"Lives close to their moods. The highs and the lows both have something to teach them.",
+  'Stimulation':"Gets people excited with stories and experiences.",
+  'Intuition':"Lives by a sharp intuition that speaks in the moment.",
+  'Vitality':"A joy for life and an urge to make things better.",
+  'Strategy':"Has a good read on people, and knows how to build closeness.",
+  'Limitation':"Accepts limits and finds ways to work within them.",
+  'Thinking':"A mind drawn to mystery and to what is true deep down.",
+  'Details':"Names the details and puts them in order.",
+  'Doubts':"Questions everything, to be sure it is true.",
+  'Confusion':"Starts out confused and works their way to clarity."
 };
 function crossInfo(value){
   const v = String(value||''), angle = /right angle/i.test(v) ? 'right' : /left angle/i.test(v) ? 'left' : /juxtaposition/i.test(v) ? 'jux' : '';
@@ -1336,18 +1336,18 @@ function crossInfo(value){
 
 // ---- Astrology: signs, houses, elements ----
 const SIGN_MEANING = {
-  Aries:"This sign is bold and direct. It would rather start now and learn along the way than wait for the perfect moment. It is a cardinal fire sign, so it likes to begin things.",
-  Taurus:"This sign is patient and steady. It likes comfort, beauty and things that last, and it doesn\u2019t like to be rushed. It is a fixed earth sign, so it is practical and slow to change.",
-  Gemini:"This sign is curious and quick. It loves to talk, learn and connect one idea to another. It is a mutable air sign, so its mind is always moving.",
-  Cancer:"This sign is caring and protective. It feels things deeply, and it looks after the people it calls home. It is a cardinal water sign, so it acts on what it feels.",
-  Leo:"This sign is warm, generous and creative. It leads with the heart, and it likes to be seen and appreciated. It is a fixed fire sign, so its warmth is steady and loyal.",
-  Virgo:"This sign is thoughtful and helpful. It notices the small things and wants to make them better. It is a mutable earth sign, so it is practical and able to adjust.",
-  Libra:"This sign cares about fairness, beauty and getting along. It sees both sides, and it likes to do things with a partner. It is a cardinal air sign, so it reaches out to people first.",
-  Scorpio:"This sign is private and intense. It wants to know what is really going on, and it isn\u2019t afraid of hard truths. It is a fixed water sign, so its feelings run deep and stay a long time.",
-  Sagittarius:"This sign is hopeful and adventurous. It wants to explore, learn and understand what life is about. It is a mutable fire sign, so it is always ready for the next journey.",
-  Capricorn:"This sign is responsible and ambitious. It sets a goal and works toward it one step at a time. It is a cardinal earth sign, so it likes to build things in the real world.",
-  Aquarius:"This sign thinks for itself. It cares about people and the future, and it doesn\u2019t mind being different. It is a fixed air sign, so it holds firmly to its ideas.",
-  Pisces:"This sign is gentle, imaginative and very sensitive. It easily picks up on what other people are feeling, sometimes as if the feeling were its own. It is a mutable water sign, so it goes with the flow."
+  Aries:"Bold and direct. Would rather start now and learn along the way than wait for the perfect moment. Cardinal fire.",
+  Taurus:"Patient and steady. Likes comfort, beauty and things that last, and doesn\u2019t like to be rushed. Fixed earth.",
+  Gemini:"Curious and quick. Loves to talk, learn and connect one idea to another. Mutable air.",
+  Cancer:"Caring and protective. Feels things deeply and looks after the people it calls home. Cardinal water.",
+  Leo:"Warm, generous and creative. Leads with the heart, and likes to be seen and appreciated. Fixed fire.",
+  Virgo:"Thoughtful and helpful. Notices the small things and wants to make them better. Mutable earth.",
+  Libra:"Fair, graceful and good with people. Sees both sides, and likes to do things with a partner. Cardinal air.",
+  Scorpio:"Private and intense. Wants to know what is really going on, and isn\u2019t afraid of hard truths. Fixed water.",
+  Sagittarius:"Hopeful and adventurous. Wants to explore, learn and understand what life is about. Mutable fire.",
+  Capricorn:"Responsible and ambitious. Sets a goal and works toward it one step at a time. Cardinal earth.",
+  Aquarius:"Independent and original. Cares about people and the future, and doesn\u2019t mind being different. Fixed air.",
+  Pisces:"Gentle, imaginative and very sensitive. Easily picks up on what other people are feeling. Mutable water."
 };
 const HOUSE_ABOUT = [
   "who they are, how they look and how they come across to people",
@@ -1363,40 +1363,40 @@ const HOUSE_ABOUT = [
   "friends, community and their hopes for the future",
   "rest, dreams, time alone and their inner spiritual life"
 ];
-const HOUSE_MEANING = HOUSE_ABOUT.map((t, i) => `This part of life is about ${t}.${i === 0 ? ' It begins at the Ascendant, or rising sign.' : i === 9 ? ' It is connected to the MC, the highest point of the chart.' : ''}`);
+const HOUSE_MEANING = HOUSE_ABOUT.map((t, i) => `${t[0].toUpperCase()}${t.slice(1)}.`);
 const houseTip = h => h ? `${ORD(h)} house: ${HOUSE_MEANING[h-1]}` : '';
 // Presentation Mode's wording for a planet in a house and the sign on the cusp
 const HOUSE_BODY_TIP = {
-  Sun:"This is one of the main places they grow, build confidence and find purpose.",
-  Moon:"They have deep emotional needs here, and their moods often show up here first.",
-  Mercury:"They do a lot of their thinking, talking and learning here.",
+  Sun:"A main place to grow, build confidence and find purpose.",
+  Moon:"Deep emotional needs. Their moods often show up here first.",
+  Mercury:"A lot of their thinking, talking and learning happens here.",
   Venus:"Love and good things tend to come to them here.",
-  Mars:"They put a lot of energy into this area, and it can bring some conflict too.",
-  Jupiter:"This is where they tend to be lucky and where life helps them grow.",
-  Saturn:"Things may come slowly here. With time and patience, they can get very good at it.",
-  Uranus:"They need freedom here, and they may go through sudden changes.",
-  Neptune:"They are intuitive and imaginative here. It can also be hard for them to see things clearly.",
-  Pluto:"They go through deep changes here, and they find their power in the process.",
-  'North Node':"This is where they are meant to stretch. It may feel new or uncomfortable at first.",
-  'South Node':"This area feels familiar. They already have skills here that they can lean on.",
-  Chiron:"They may have been hurt here. As they heal, they can help other people with the same thing.",
-  Lilith:"They want to be fully themselves here, and they won\u2019t make themselves small.",
-  'Lot of Fortune':"Things tend to come more easily to them here.",
-  'Lot of Spirit':"They feel a strong sense of purpose here."
+  Mars:"A lot of energy goes here, and it can bring some conflict too.",
+  Jupiter:"Where they tend to be lucky and where life helps them grow.",
+  Saturn:"Things may come slowly. With time and patience, they can get very good at it.",
+  Uranus:"A need for freedom, and sometimes sudden changes.",
+  Neptune:"Intuitive and imaginative. It can also be hard to see things clearly here.",
+  Pluto:"Deep changes, and finding their power in the process.",
+  'North Node':"Where they are meant to stretch. It may feel new or uncomfortable at first.",
+  'South Node':"Familiar ground, with skills they can lean on.",
+  Chiron:"A place they may have been hurt. As they heal, they can help others with the same thing.",
+  Lilith:"Fully themselves here, and not willing to be made small.",
+  'Lot of Fortune':"Things tend to come more easily here.",
+  'Lot of Spirit':"A strong sense of purpose here."
 };
 const HOUSE_SIGN_TIP = {
-  Aries:"they tend to jump right in and figure it out as they go",
-  Taurus:"they tend to take their time here and choose what feels comfortable and secure",
-  Gemini:"they tend to stay curious here, ask questions and talk things through",
-  Cancer:"they tend to lead with their feelings here and protect the people they love",
-  Leo:"they tend to put their whole heart into it, and they like to be appreciated for it",
-  Virgo:"they tend to be careful here and pay attention to the details",
-  Libra:"they tend to look for balance here and think about what is fair to everyone",
-  Scorpio:"they tend to go all in here, and they keep much of it private",
-  Sagittarius:"they tend to be hopeful here and open to adventure",
-  Capricorn:"they tend to take it seriously, make a plan and stay patient",
-  Aquarius:"they tend to do things their own way here, even if it surprises people",
-  Pisces:"they tend to follow their intuition here and lead with compassion"
+  Aries:"They tend to jump right in and figure it out as they go.",
+  Taurus:"They tend to take their time and choose what feels comfortable and secure.",
+  Gemini:"They tend to stay curious, ask questions and talk things through.",
+  Cancer:"They tend to lead with their feelings and protect the people they love.",
+  Leo:"They tend to put their whole heart into it, and they like to be appreciated for it.",
+  Virgo:"They tend to be careful and pay attention to the details.",
+  Libra:"They tend to look for balance and think about what is fair to everyone.",
+  Scorpio:"They tend to go all in, and they keep much of it private.",
+  Sagittarius:"They tend to be hopeful and open to adventure.",
+  Capricorn:"They tend to take it seriously, make a plan and stay patient.",
+  Aquarius:"They tend to do things their own way, even if it surprises people.",
+  Pisces:"They tend to follow their intuition and lead with compassion."
 };
 const HOUSE_BODY = {
   Sun:'a main stage for growth, confidence and purpose', Moon:'deep emotional needs live here, and moods show up here first', Mercury:'a lot of thinking, talking and learning happens here', Venus:'love, ease and good things tend to come through here', Mars:'plenty of drive here, and some heat and conflict too', Jupiter:'luck, growth and generosity open up here', Saturn:'slow lessons here, and real mastery with time', Uranus:'sudden turns here, and a strong need for freedom', Neptune:'dreamy and intuitive here, and sometimes hard to see clearly', Pluto:'deep change and quiet power at work here',
@@ -1412,43 +1412,43 @@ function houseInfo(c, h){
   return { sign, bodies: chartBodies(c).filter(p => !['ASC','MC'].includes(p[0]) && houseOf(c,p) === h), ruler: rp && houseOf(c, rp) ? {body:RULER[sign], sign:rp[1], house:houseOf(c, rp)} : null };
 }
 const houseClientTip = (c, h) => { const x = h && houseInfo(c, h); if (!x) return houseTip(h);
-  return `${houseTip(h)}\n\nTheir ${ORD(h)} house begins in ${x.sign}, so ${HOUSE_SIGN_TIP[x.sign]}.\n\n${x.bodies.length ? x.bodies.map(p => `${p[0]} in ${p[1]}: ${HOUSE_BODY_TIP[p[0]]}`).join('\n\n') : `There are no planets in this house. That is common, and it usually means this part of life is quieter.${x.ruler ? ` To learn more, look at ${x.ruler.body}. It rules ${x.sign}, and it is in their ${ORD(x.ruler.house)} house.` : ''}`}`; };
+  return `${houseTip(h)}\n\n${x.sign} on the cusp: ${HOUSE_SIGN_TIP[x.sign]}\n\n${x.bodies.length ? x.bodies.map(p => `${p[0]} in ${p[1]}: ${HOUSE_BODY_TIP[p[0]]}`).join('\n\n') : `No planets here, so this part of life is usually quieter.${x.ruler ? ` Look to its ruler, ${x.ruler.body}, in their ${ORD(x.ruler.house)} house.` : ''}`}`; };
 // One saved gift line, such as "Gift 55: Spirit (most important)" or a bare "Gift 55"
 const giftInfo = g => { const s = String(g).trim(), m = s.match(/^(?:gift|gate)?\s*(\d{1,2})\b\s*[:.\-\u2013]?\s*(.*)$/i), n = m && GATE[+m[1]] ? +m[1] : null, imp = /\(most important\)/i.test(s); const name = (n ? m[2] : s).replace(/\s*\(most important\)/i,'').trim(); return { n, imp, name: name || (n ? GATE[n][0] : s) }; };
 const ELEMENT_MEANING = {
-  Fire:"Fire is about energy, passion and inspiration. People with a lot of fire like to take action. The fire signs are Aries, Leo and Sagittarius.",
-  Earth:"Earth is about the body and the real world. People with a lot of earth tend to be practical and dependable. The earth signs are Taurus, Virgo and Capricorn.",
-  Air:"Air is about thinking and talking. People with a lot of air love ideas and connecting with others. The air signs are Gemini, Libra and Aquarius.",
-  Water:"Water is about feelings and intuition. People with a lot of water sense what others are going through. The water signs are Cancer, Scorpio and Pisces."
+  Fire:"Fire is your will.\n\nAries, Leo and Sagittarius",
+  Earth:"Earth is your body.\n\nTaurus, Virgo and Capricorn",
+  Air:"Air is your mind.\n\nGemini, Libra and Aquarius",
+  Water:"Water is your emotions.\n\nCancer, Scorpio and Pisces"
 };
 
 // ---- Bodygraph hovers ----
 const CENTER_ROLE = {
-  Head:"It is a pressure center, so it pushes them to think.", Ajna:"It is an awareness center, so it helps them understand things.", Throat:"It is where energy turns into words and action.",
-  G:"It gives them their sense of self.", Heart:"It is a motor center, so it gives them energy.", Spleen:"It is an awareness center, so it picks up on things quickly.",
-  Sacral:"It is a motor center, and the strongest source of energy in the chart.", 'Solar Plexus':"It is both a motor and an awareness center, so feelings give them energy and also teach them.", Root:"It is both a pressure and a motor center, so it pushes them to act."
+  Head:"A pressure center: it pushes them to think.", Ajna:"An awareness center.", Throat:"Where energy turns into words and action.",
+  G:"The center of identity.", Heart:"A motor center: it gives them energy.", Spleen:"An awareness center.",
+  Sacral:"A motor center, and the strongest source of energy in the chart.", 'Solar Plexus':"A motor and an awareness center: feelings give them energy and also teach them.", Root:"A pressure and a motor center: it pushes them to act."
 };
 const CENTER_OPEN = {
-  Head:"Open Head: They take in other people\u2019s questions and ideas. They don\u2019t have to answer all of them. In time, they learn which ones are worth thinking about.",
-  Ajna:"Open Ajna: They can see many points of view, and their opinions can change. They don\u2019t need to be certain about everything.",
-  Throat:"Open Throat: They can speak in many different ways. People hear them best when they wait to be asked, instead of talking to get attention.",
+  Head:"Open Head: Takes in other people\u2019s questions and ideas. They don\u2019t have to answer all of them.",
+  Ajna:"Open Ajna: Sees many points of view, and opinions can change. They don\u2019t need to be certain about everything.",
+  Throat:"Open Throat: Can speak in many different ways. People hear them best when they wait to be asked, instead of talking to get attention.",
   G:"Open G: Their sense of who they are can shift with the people and places around them. Being in the right place matters a lot.",
-  Heart:"Open Heart: They have nothing to prove. It helps to avoid making promises just to show they are worthy.",
-  Spleen:"Open Spleen: They are very sensitive to how healthy and safe things feel. Fear can make them hold on to things that aren\u2019t good for them.",
-  Sacral:"Open Sacral: They aren\u2019t built to work at a steady pace all day. They are learning to notice when enough is enough.",
-  'Solar Plexus':"Open Solar Plexus: They pick up other people\u2019s emotions and feel them even more strongly. They may avoid conflict to keep the peace.",
-  Root:"Open Root: They feel stress from the outside strongly, and may rush to get rid of it. In time, they learn which pressure is real."
+  Heart:"Open Heart: Nothing to prove. It helps to avoid making promises just to show they are worthy.",
+  Spleen:"Open Spleen: Very sensitive to how healthy and safe things feel. Fear can make them hold on to things that aren\u2019t good for them.",
+  Sacral:"Open Sacral: Not built to work at a steady pace all day. They are learning to notice when enough is enough.",
+  'Solar Plexus':"Open Solar Plexus: Picks up other people\u2019s emotions and feels them even more strongly. They may avoid conflict to keep the peace.",
+  Root:"Open Root: Feels outside stress strongly, and may rush to get rid of it. In time, they learn which pressure is real."
 };
 const CENTER_DEF = {
-  Head:"Defined Head: They have a steady flow of their own questions and inspiration.",
-  Ajna:"Defined Ajna: They have a consistent way of thinking that they can rely on.",
-  Throat:"Defined Throat: They have a consistent voice and way of expressing themselves.",
-  G:"Defined G: They have a steady sense of who they are and where they are going.",
-  Heart:"Defined Heart: They have willpower they can count on. They can keep their promises, and they need rest afterward.",
-  Spleen:"Defined Spleen: They have reliable intuition in the moment, and a steady sense of what is healthy for them.",
-  Sacral:"Defined Sacral: They have steady energy for work they love. Their gut response shows them what to say yes to.",
-  'Solar Plexus':"Defined Solar Plexus: Their emotions come in waves. They get clear with time, so it helps not to decide in the heat of the moment.",
-  Root:"Defined Root: They have their own steady way of handling pressure and stress."
+  Head:"Defined Head: A steady flow of their own questions and inspiration.",
+  Ajna:"Defined Ajna: A consistent way of thinking they can rely on.",
+  Throat:"Defined Throat: A consistent voice and way of expressing themselves.",
+  G:"Defined G: A steady sense of who they are and where they are going.",
+  Heart:"Defined Heart: Willpower they can count on. They can keep their promises, and they need rest afterward.",
+  Spleen:"Defined Spleen: Reliable intuition in the moment, and a steady sense of what is healthy for them.",
+  Sacral:"Defined Sacral: Steady energy for work they love. Their gut response shows them what to say yes to.",
+  'Solar Plexus':"Defined Solar Plexus: Emotions come in waves. They get clear with time, so it helps not to decide in the heat of the moment.",
+  Root:"Defined Root: Their own steady way of handling pressure and stress."
 };
 const CENTER_GATES = {Head:[64,61,63], Ajna:[47,24,4,17,43,11], Throat:[62,23,56,35,12,45,33,8,31,20,16], G:[1,13,25,46,2,15,10,7], Heart:[21,40,26,51], Sacral:[5,14,29,59,9,3,42,27,34], 'Solar Plexus':[6,37,22,36,30,55,49], Spleen:[48,57,44,50,32,28,18], Root:[53,60,52,19,39,41,58,38,54]};
 const centerOfGate = g => Object.keys(CENTER_GATES).find(c => CENTER_GATES[c].includes(+g));
@@ -1461,7 +1461,7 @@ function linkTip(c, a, b){
   const chs = Object.keys(CHANNEL).filter(k => { const [x,y] = k.split('-'); const cs = [centerOfGate(x), centerOfGate(y)]; return cs.includes(a) && cs.includes(b) && a !== b; });
   if (!chs.length) return {text:'', on:false};
   const on = chs.some(k => mine.has(k));
-  return {on, text:`This connects the ${a} center and the ${b} center.\n\n` + chs.map(k => `${mine.has(k) ? '\u2713 ' : ''}Channel ${k}, ${CHANNEL[k][0]}: ${CHANNEL[k][1]}`).join('\n') + (on ? '\n\nThe \u2713 marks a channel that is in their chart.' : '')};
+  return {on, text:`Connects the ${a} and ${b} centers.\n\n` + chs.map(k => `${mine.has(k) ? '\u2713 ' : ''}Channel ${k}, ${CHANNEL[k][0]}: ${CHANNEL[k][1]}`).join('\n') + (on ? '\n\n\u2713 In their chart.' : '')};
 }
 
 // Shared by all prototypes: sample long notes, saving edits, the full session page, theme switch.
@@ -3522,7 +3522,7 @@ const CHANGELOG = [
     'The report uses the same words as Presentation Mode, and your practice name is on the cover. Anything you haven\'t filled in is left out.'
   ]},
   {v:'v2.66', date:'2026-12-23', title:'Clearer descriptions', items:[
-    'Every description you see on hover in Astrology, Human Design and Numerology is rewritten in full, plain sentences.',
+    'Every description you see on hover in Astrology, Human Design and Numerology is rewritten in plain words.',
     'A house now tells you what it is about, how they tend to handle it, and what each planet there means.',
     'Click a planet and you can read about its house too.',
     'Strategy now has its own explanation. Sacral authority, and Taste and Touch as a strongest sense, now show the right meaning, and so do the four elements.'
@@ -3910,8 +3910,8 @@ function hdView(c){
   const row = (k, v) => filled([v]).length ? `<dt>${tip(esc(HD_LABEL[k][0]), HD_LABEL[k][0]+': '+HD_LABEL[k][1])}</dt><dd>${tip(esc(v), hdTip(k, v))}</dd>` : '';
   return `<div class="panehead"><p class="mute">Hover or tap any word to see what it means.</p>${editBtn('hd','Edit Human Design')}</div>
   <div class="hd">${bodygraphSVG(c)}<dl>${row('type',h.type)}${row('strategy',h.strategy)}${row('authority',h.authority)}${row('profile',h.profile)}${row('definition',h.definition)}${row('cross',h.cross)}${row('notSelf',h.notSelf)}${row('signature',h.signature)}${row('digestion',h.digestion)}${row('sense',h.sense)}${row('environment',h.environment)}
-   ${(h.channels||[]).length?`<dt>${tip('Channels','Channels: A channel connects two gates and the two centers they belong to. It is a steady energy they always have.')}</dt><dd class="centers">${h.channels.map(ch=>tip(esc(String(ch)), channelTip(ch))).join('')}</dd>`:''}
-   ${(h.gates||[]).length?`<dt>${tip('Gates','Gates: There are 64 gates, and they come from the I Ching. Each gate in their chart is a trait they carry.')}</dt><dd class="centers">${h.gates.map(g=>{ const n=(String(g).match(/\d{1,2}/)||[])[0]; return tip(esc(String(g)), n?gateTip(+n):String(g)); }).join('')}</dd>`:''}
+   ${(h.channels||[]).length?`<dt>${tip('Channels','Channels: Two gates that join up and connect two centers. A steady energy they always have.')}</dt><dd class="centers">${h.channels.map(ch=>tip(esc(String(ch)), channelTip(ch))).join('')}</dd>`:''}
+   ${(h.gates||[]).length?`<dt>${tip('Gates','Gates: Traits they carry. The 64 gates come from the I Ching.')}</dt><dd class="centers">${h.gates.map(g=>{ const n=(String(g).match(/\d{1,2}/)||[])[0]; return tip(esc(String(g)), n?gateTip(+n):String(g)); }).join('')}</dd>`:''}
    <dt>${tip('Defined centers', HD_LABEL.defined[0]+': '+HD_LABEL.defined[1])}</dt><dd class="centers">${h.defined.length?h.defined.map(n=>tip(esc(n), HD_CENTER_TIP(n))).join(''):tip('None, fully open', HD_MEANING.None)}</dd></dl></div>${giftsHTML}`;
 }
 function hdForm(c){
