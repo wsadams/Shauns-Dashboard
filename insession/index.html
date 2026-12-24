@@ -560,6 +560,11 @@ a.clink{color:var(--ink);text-decoration:underline;text-decoration-color:var(--l
 @media(max-width:940px){:is(.pm-portal,.pm-many) .pm-top{grid-template-columns:minmax(0,1fr) auto}.pm-pick select{font-size:17px;max-width:46vw}:is(.pm-portal,.pm-many) .pm-x{margin-top:0}}
 /* a practitioner viewing as a client: the bar at the top says whose view it is */
 .pm-as{padding-top:48px}.pm-asbar{position:absolute;inset:0 0 auto;z-index:4;height:48px;display:flex;align-items:center;justify-content:center;gap:16px;padding:0 16px;background:var(--pa);color:#2b1418;font-size:15px}.pm-asbar span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.pm .pm-asbar button{flex:none;height:32px;padding:0 16px;border-radius:99px;background:#2b1418;color:#fff3ee;font-weight:700}.pm .pm-asbar :focus-visible{outline-color:#2b1418}
+/* the screensaver, and the note before an auto logout */
+.sv-on body>:not(.sv){visibility:hidden!important}
+.sv{z-index:100;cursor:none;outline:0;animation:pmfade .8s}.sv .pm-title{transition:none}.sv.leaving{transition:opacity .3s}
+.sv .op-gate{text-align:center}
+#idlenote{position:fixed;left:50%;top:18px;translate:-50% 0;z-index:99;width:max-content;max-width:calc(100vw - 32px);margin:0;padding:12px 20px;border-radius:12px;background:#2c171c;color:#fff3ee;border:1px solid #f3cfc466;font:600 16px/1.45 Manrope,system-ui,sans-serif;text-align:center}
 
 /* Home: at a glance */
 .stats{container:stats/inline-size}
@@ -1688,7 +1693,7 @@ This report is a general guide, not a personal reading. It\u2019s here to spark 
 As you read, notice what stirs in you. Pause there. Something in you may already know.`, introClose:'You and the Stars are One.' };
 const SETTINGS_DEFAULT = { ...INTRO_DEFAULT, appName:'Akasha Charts', subtitle:'Shaun Adams Coaching', owner:'Shaun Adams', email:'', timezone:'America/New_York', currency:'USD', rate:'150',
   services:'Coaching\nAstrology reading\nClarity call\nIEP Consulting', mediums:'In person\nZoom\nCall\nFaceTime\nGoogle Meet\nText\nMarco Polo',
-  modules:{astrology:true, humanDesign:true, numerology:true, transcripts:true, payments:true}, palette:'rose', font:'modern', accent:'', titleSize:24, taglineSize:13, openSize:56, presentSound:'star', presentVolume:60, menuTop:36, pageTop:44,
+  modules:{astrology:true, humanDesign:true, numerology:true, transcripts:true, payments:true}, palette:'rose', font:'modern', accent:'', titleSize:24, taglineSize:13, openSize:56, presentSound:'star', presentVolume:60, menuTop:36, pageTop:44, saverOn:true, saverMins:5, logoutOn:true, logoutMins:30,
   greeting:'', greetingSize:28, paymentOptions:'Paid\nNot paid\nOn plan\nComped\nRefunded', billingOptions:'Per session\nBiweekly\nMonthly\nPackage\nOne-time', referralOptions:'Instagram\nTikTok\nPodcast listener\nFriend or client referral\nParent group\nWebsite\nOther' };
 const SETTINGS = Object.assign({}, SETTINGS_DEFAULT, LS.get('settings', {}));
 // v2.65: the app is now called Akasha Charts. A title still on an old default is renamed; a custom one is kept.
@@ -1732,15 +1737,16 @@ const wipeHTML = () => `<section class="acard wide st-danger"><h2>Delete all dat
      <label class="st-check"><input type="checkbox" data-wipeok>I understand all ${CLIENTS.length} clients and ${SESSIONS.length} sessions will be permanently deleted.</label>
      <label class="st-check"><input type="checkbox" data-wipeok>I have a backup of my data.</label>
      <button type="button" class="btn dangerbtn" data-wipe disabled>Delete all data</button></div></section>`;
-const APP_VERSION = 'v3.03';
+const APP_VERSION = 'v3.04';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; });
 const isInstalled = () => matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
 // Offline worker, only on the real web address (not inside a preview frame)
 if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost') && window.top === window) navigator.serviceWorker.register('sw.js', {scope:'./'}).catch(() => {});
+const saverFirst = () => !SETTINGS.saverOn || !SETTINGS.logoutOn || +SETTINGS.saverMins < +SETTINGS.logoutMins;
 let setTab = 'practice'; // the open tab, kept while the app is open
-const SET_TABS = [['practice','Practice'],['look','Look'],['size','Size and spacing'],['sessions','Sessions and billing'],['app','Install']];
+const SET_TABS = [['practice','Practice'],['look','Look'],['size','Size and spacing'],['sessions','Sessions and billing'],['security','Security'],['app','Install']];
 function settingsPageHTML(){
   Object.keys(FONTS).forEach(loadFont);
   const cur = setTab;
@@ -1750,6 +1756,8 @@ function settingsPageHTML(){
   const list = (k, l, h) => row(k, l, h, `<textarea ${by(k,h)} rows="${Math.max(4, lines(SETTINGS[k]).length)}">${esc(SETTINGS[k])}</textarea>`, 'top');
   const size = (k, l, h, min, max, step) => { const v = SETTINGS[k] ?? SETTINGS_DEFAULT[k]; return row(k, l, h, `<input type="range" ${by(k,h)} min="${min}" max="${max}" step="${step}" value="${v}"><output for="set-${k}" data-out="${k}">${v}px</output>`); };
   const m = (k, l, h) => `<label class="st-item st-switch"><span class="st-txt"><b>${l}</b><small>${h}</small></span><input type="checkbox" role="switch" data-mod="${k}" ${SETTINGS.modules[k]?'checked':''}></label>`;
+  const sw = (k, l, h) => `<label class="st-item st-switch"><span class="st-txt"><b>${l}</b><small>${h}</small></span><input type="checkbox" role="switch" data-on="${k}" ${SETTINGS[k]?'checked':''}></label>`;
+  const mins = (k, l, h, list) => row(k, l, h, `<select ${by(k,h)}>${list.map(n => `<option value="${n}" ${+SETTINGS[k]===n?'selected':''}>${n < 60 ? `${n} minute${n>1?'s':''}` : `${n/60} hour${n>60?'s':''}`}</option>`).join('')}</select>`);
   const panel = (k, body) => `<div class="st-panel" role="tabpanel" id="stp-${k}" aria-labelledby="stt-${k}" ${k===cur?'':'hidden'}>${body}</div>`;
   return `<section class="st">
    <div class="pagehead"><div><h1>Settings</h1><p>Changes save as you make them.</p></div></div>
@@ -1806,6 +1814,16 @@ function settingsPageHTML(){
      ${list('billingOptions','Billing options','The Billing menu on each client.')}
      ${list('referralOptions','Referral sources','The Referred by menu on each client.')}
     </div>`)}
+   ${panel('security', `<div class="st-sec"><h2>Screensaver</h2><p>Hides your screen when you step away. A click brings you right back.</p>
+     ${sw('saverOn','Use the screensaver','It won\u2019t come on in Presentation Mode.')}
+     ${mins('saverMins','Start after','Time without a click, key or mouse movement in the app.',[1,2,3,5,10,15,20,30])}
+     <p class="st-note" data-saver-note role="status" ${saverFirst()?'hidden':''}>Auto logout comes first, so the screensaver won\u2019t show.</p>
+     <p class="st-reset"><button type="button" class="btn ghost" data-saver-now>See it now</button></p>
+    </div>
+    <div class="st-sec"><h2>Auto logout</h2><p>Locks the app when you\u2019re gone longer. You need your password to get back in.</p>
+     ${sw('logoutOn','Log out automatically',CLOUD ? 'Session notes and profile changes are saved first.' : 'Starts once your database is connected on the Admin page.')}
+     ${mins('logoutMins','Log out after','Presentation Mode stays open for at least 3 hours. Client logins always end after 30 minutes.',[5,10,15,20,30,45,60,90,120,240])}
+    </div>`)}
    ${panel('app', `<div class="st-sec"><h2>Install as an app</h2>
      <div class="inst"><span class="inst-icon" data-icon>${iconSVG(60)}</span><div class="st-txt"><b>${esc(SETTINGS.appName)}</b><small>Opens in its own window from your Dock or taskbar, like a regular app.</small></div><button type="button" class="btn" data-install>Install in Chrome</button></div>
      <p class="st-note" data-install-note aria-live="polite" hidden></p>
@@ -1822,13 +1840,14 @@ function bindSettings(root, onChange){
     document.title = SETTINGS.appName; applyAccent();
   };
   root.addEventListener('input', e => {
-    const k = e.target.dataset.set, md = e.target.dataset.mod;
+    const k = e.target.dataset.set, md = e.target.dataset.mod, on = e.target.dataset.on;
     if (k){ SETTINGS[k] = e.target.value; }
+    else if (on){ SETTINGS[on] = e.target.checked; }
     else if (md){ SETTINGS.modules[md] = e.target.checked; }
     else return;
     LS.set('settings', SETTINGS);
     TYPES.splice(0, TYPES.length, ...lines(SETTINGS.services)); MEDIUMS.splice(0, MEDIUMS.length, ...lines(SETTINGS.mediums));
-    refresh(); onChange && onChange(k||md);
+    refresh(); root.querySelector('[data-saver-note]').hidden = saverFirst(); onChange && onChange(k||on||md);
   });
   const tabs = [...root.querySelectorAll('[data-stab]')];
   const showTab = b => { setTab = b.dataset.stab; tabs.forEach(x => { const on = x===b; x.setAttribute('aria-selected', on); x.tabIndex = on ? 0 : -1; root.querySelector('#stp-'+x.dataset.stab).hidden = !on; }); b.scrollIntoView({block:'nearest', inline:'nearest'}); };
@@ -1840,6 +1859,7 @@ function bindSettings(root, onChange){
     const st = e.target.closest('[data-stab]'); if (st){ showTab(st); return; }
     // puts the original intro back; pressing again brings their own words back
     const ir = e.target.closest('[data-intro-reset]'); if (ir){ const ks = Object.keys(INTRO_DEFAULT), own = ir.own; ir.own = own ? null : Object.fromEntries(ks.map(k => [k, SETTINGS[k]])); ks.forEach(k => { SETTINGS[k] = (own || INTRO_DEFAULT)[k]; root.querySelector(`[data-set=${k}]`).value = SETTINGS[k]; }); LS.set('settings', SETTINGS); ir.textContent = own ? 'Use the original words' : 'Undo'; ir.nextElementSibling.textContent = own ? 'Your words are back.' : 'The original words are back.'; return; }
+    if (e.target.closest('[data-saver-now]')){ Idle.rest(); return; }
     const pal = e.target.closest('[data-pal]');
     const fo = e.target.closest('[data-font]'); if (fo){ SETTINGS.font = fo.dataset.font; LS.set('settings', SETTINGS); root.querySelectorAll('[data-font]').forEach(b => b.setAttribute('aria-checked', b.dataset.font===SETTINGS.font)); applyAccent(); return; }
     if (pal){ SETTINGS.palette = pal.dataset.pal; SETTINGS.accent = ''; LS.set('settings', SETTINGS); root.querySelector('[data-set=accent]').value = PALETTES[SETTINGS.palette].l[6]; refresh(); return; }
@@ -2218,9 +2238,16 @@ const DB = {
     return new Promise((ok, bad) => { const s = document.createElement('script'); s.src = SB_SRC; s.integrity = SB_SRI; s.crossOrigin = 'anonymous'; s.onload = ok; s.onerror = () => bad(new Error('lib')); document.head.appendChild(s); });
   },
   // ----- run writes one after another so they land in order -----
-  run(label, fn){
-    this.queue = this.queue.then(fn).then(() => this.saved(), e => this.failed(label, e));
+  // key: what is being written. A write that failed is kept under it until a newer one for the same thing goes through.
+  unsaved:new Map(),
+  run(label, fn, key=label){
+    this.queue = this.queue.then(fn).then(() => { this.unsaved.delete(key); this.saved(); }, e => { this.unsaved.set(key, [label, fn]); this.failed(label, e); });
     return this.queue;
+  },
+  // Saves anything waiting, and with retry anything that failed. True once nothing is left.
+  async settle(retry){
+    if (retry) [...this.unsaved].forEach(([key, [label, fn]]) => this.run(label, fn, key));
+    return await Promise.race([this.flush().then(() => true), new Promise(r => setTimeout(r, 8000, false))]) && !this.unsaved.size;
   },
   async must(p){ const r = await p; if (r.error) throw r.error; return r.data; },
   saved(){ this.status = ''; this.warned = false; syncNote(''); },
@@ -2236,7 +2263,8 @@ const DB = {
     try { await this.sb.auth.signOut({scope:'local'}); } catch (e) { console.error('log out', e); }
     this.toLogin();
   },
-  toLogin(){ try { localStorage.removeItem('ins.auth'); } catch {} history.replaceState(null, '', '#home'); location.reload(); },
+  // stay: come back to the same page after logging in again
+  toLogin(stay){ try { localStorage.removeItem('ins.auth'); localStorage.removeItem('ins.active'); } catch {} if (!stay) history.replaceState(null, '', '#home'); location.reload(); },
   // ----- rows from app objects -----
   rowsFor(c){
     const pid = personId(c), cid = clientRowId(c), b = c.birth||{}, h = c.hd||{}, N = numerology(c);
@@ -2280,12 +2308,12 @@ const DB = {
     if (fam.length) del = del.not('person_id', 'in', `(${fam.map(f => personId(f)).join(',')})`);
     await this.must(del);
   },
-  pushClient(c){ const snap = JSON.parse(JSON.stringify(c)); this.later('c:'+c.id, 300, () => this.run(displayName(c) || 'the client', () => this.writeClient(snap))); },
-  pushSession(s, appt){ const snap = {...s}, k = 's:'+KEY(s); if (appt) (this.fromAppt ||= {})[k] = appt; this.later(k, 300, () => this.run(isAppt(snap) ? 'the appointment' : 'the session', async () => { await this.must(this.sb.from(T.sessions).upsert(this.sessionRow(snap))); const a = (this.fromAppt||{})[k]; if (a){ await this.must(this.sb.from(T.sessions).delete().eq('id', sessionRowId(a))); delete this.fromAppt[k]; } })); },
+  pushClient(c){ const snap = JSON.parse(JSON.stringify(c)); this.later('c:'+c.id, 300, () => this.run(displayName(c) || 'the client', () => this.writeClient(snap), 'c:'+c.id)); },
+  pushSession(s, appt){ const snap = {...s}, k = 's:'+KEY(s); if (appt) (this.fromAppt ||= {})[k] = appt; this.later(k, 300, () => this.run(isAppt(snap) ? 'the appointment' : 'the session', async () => { await this.must(this.sb.from(T.sessions).upsert(this.sessionRow(snap))); const a = (this.fromAppt||{})[k]; if (a){ await this.must(this.sb.from(T.sessions).delete().eq('id', sessionRowId(a))); delete this.fromAppt[k]; } }, k)); },
   pushSettings(){ this.later('settings', 600, () => this.run('settings', () => this.must(this.sb.from(T.settings).upsert({id:'default', data:SETTINGS})))); },
-  deleteSession(s){ return this.run('the deletion', () => this.must(this.sb.from(T.sessions).delete().eq('id', sessionRowId(s)))); },
-  deleteClient(c){ return this.run('the deletion', () => this.must(this.sb.from(T.people).delete().eq('id', personId(c)))); },
-  wipe(){ return this.run('the deletion', () => this.must(this.sb.from(T.people).delete().not('id', 'is', null))); },
+  deleteSession(s){ return this.run('the deletion', () => this.must(this.sb.from(T.sessions).delete().eq('id', sessionRowId(s))), 's:'+KEY(s)); },
+  deleteClient(c){ return this.run('the deletion', () => this.must(this.sb.from(T.people).delete().eq('id', personId(c))), 'c:'+c.id); },
+  wipe(){ this.unsaved.clear(); return this.run('the deletion', () => this.must(this.sb.from(T.people).delete().not('id', 'is', null))); },
   // ----- reads -----
   async all(table){
     const out = []; for (let from = 0; ; from += 1000){ const rows = await this.must(this.sb.from(table).select('*').range(from, from + 999)); out.push(...rows); if (rows.length < 1000) return out; }
@@ -2332,13 +2360,14 @@ const DB = {
     this.sb.auth.onAuthStateChange(ev => { if (ev === 'SIGNED_OUT' && !this.leaving){ if (this.user) this.toLogin(); else this.signInForm(); } });
     const { data } = await this.sb.auth.getSession();
     if (WELCOME) return Portal.welcome(data && data.session);
+    if (data && data.session && Idle.ranOut()) return Idle.logOut();
     if (data && data.session) return this.afterSignIn(data.session.user);
     this.signInForm();
   },
   // badConnection: only when the database itself can't be reached, offer a way to correct the saved URL and key
   signInForm(msg='', badConnection=false){
-    this.user = null; this.role = null;
-    gate(`<form class="gate-form" data-g-signin>
+    this.user = null; this.role = null; const away = Idle.away();
+    gate(`<form class="gate-form" data-g-signin>${away ? `<p role="status">${away}</p>` : ''}
       <label>Email<input type="email" name="email" autocomplete="username" required></label>
       <label>Password<input type="password" name="password" autocomplete="current-password" required></label>
       ${msg?`<p class="gate-err" role="alert">${esc(msg)}</p>`:''}
@@ -2347,7 +2376,7 @@ const DB = {
      </form>${badConnection?'<button class="linkbtn" data-g-config>Fix the connection</button>':''}`);
   },
   async afterSignIn(user){
-    this.user = user;
+    this.user = user; localSet('active', {t:Date.now(), mins:0});
     const aal = await this.sb.auth.mfa.getAuthenticatorAssuranceLevel();
     if (aal.data && aal.data.nextLevel === 'aal2' && aal.data.currentLevel !== 'aal2') return this.codeForm();
     const { data:role, error } = await this.sb.rpc('clidash_my_role');
@@ -2359,7 +2388,7 @@ const DB = {
     gate('', 'Loading your clients\u2026');
     try { await this.load(); }
     catch (e) { return gate(`<p class="gate-err">Couldn\u2019t load your data: ${esc(e.message||e)}</p><div class="gate-row"><button class="btn" data-g-retry>Try again</button><button class="btn ghost" data-g-signout>Log out</button></div>`); }
-    ungate(); applyAccent(); document.title = SETTINGS.appName; this.render();
+    ungate(); applyAccent(); document.title = SETTINGS.appName; this.render(); Idle.start('staff');
   },
   codeForm(msg=''){
     gate(`<form class="gate-form" data-g-code><label>6-digit code from your authenticator app<input name="code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" required></label>
@@ -2526,6 +2555,67 @@ document.addEventListener('click', async e => {
     adminRerender(); }
 });
 
+// Screensaver and auto logout. Both watch for a mouse, key or touch. Times and off switches are in Settings > Security, which only admins see.
+// The last sign of life is kept in this browser as {t, mins}, so every open tab agrees, and a login left behind in a closed tab has run out by the time it's opened again.
+const Idle = {
+  who:'', off:false, at:null, warned:false,
+  CLIENT:30, PRESENT:180, // minutes. A client login has no settings of its own, and Presentation Mode waits much longer so it never ends in the middle of a session
+  read(){ try { return JSON.parse(localStorage.getItem('ins.active')); } catch { return null; } },
+  write(t){ this.at = {t, mins:this.mins()}; localSet('active', this.at); },
+  presenting:() => document.documentElement.classList.contains('pm-open'),
+  // minutes until auto logout; 0 is never
+  mins(){ if (!CLOUD || !this.who) return 0; if (this.who === 'client') return this.CLIENT; if (!SETTINGS.logoutOn) return 0; const m = +SETTINGS.logoutMins || SETTINGS_DEFAULT.logoutMins; return this.presenting() ? Math.max(m, this.PRESENT) : m; },
+  ranOut(){ const a = this.read(); return !!(a && a.mins && Date.now() - a.t >= a.mins*60000); },
+  // who: 'staff', 'client' (a client login) or 'local' (no login, everything in this browser)
+  start(who){
+    if (this.who) return; this.who = who; this.write(Date.now());
+    let x, y;
+    const seen = e => { if (e.type === 'pointermove'){ const same = e.screenX === x && e.screenY === y; x = e.screenX; y = e.screenY; if (same) return; } this.touch(); };
+    ['pointermove','pointerdown','keydown','wheel','touchstart'].forEach(k => addEventListener(k, seen, {capture:true, passive:true}));
+    document.addEventListener('input', e => { const f = e.target.closest?.('[data-form]'); if (f) f.typed = true; }, true);
+    setInterval(() => this.tick(), 1000); ['visibilitychange','focus','pageshow'].forEach(k => addEventListener(k, () => this.tick())); // no capture: focus moving inside the page isn't someone coming back
+  },
+  touch(){
+    if (this.off || Present.saver.on) return;
+    if (this.ranOut()) return this.logOut(); // back from sleep: the first touch must not count as being here all along
+    const now = Date.now(); if (!this.at || now - this.at.t > 2000 || this.warned) this.write(now); this.warn(false);
+  },
+  tick(){
+    if (this.off) return; let a = this.read(); if (!a){ this.write(Date.now()); a = this.at; }
+    if (!document.hidden && a.mins !== this.mins()){ this.write(a.t); a = this.at; }
+    const gone = Date.now() - a.t, left = a.mins ? a.mins*60000 - gone : Infinity;
+    if (left <= 0) return this.logOut();
+    // notes are saved a little early, so that a second open tab still has its login when it saves
+    if (left <= 60000 && SP_DIRTY) SP_DIRTY.save();
+    if (Present.saver.on) return; // only a click or key ends it
+    if (this.who !== 'client' && SETTINGS.saverOn && !this.presenting() && gone >= (+SETTINGS.saverMins || SETTINGS_DEFAULT.saverMins)*60000) return this.rest();
+    this.warn(left <= 60000);
+  },
+  rest(){ this.warn(false); Present.saver.show(() => { if (this.ranOut()) return this.logOut(); this.write(Date.now()); Present.saver.hide(); }); },
+  warn(on){
+    if (on === this.warned) return; this.warned = on; document.getElementById('idlenote')?.remove(); if (!on) return;
+    const p = document.createElement('p'); p.id = 'idlenote'; p.setAttribute('role', 'alert'); p.textContent = 'You\u2019ll be logged out in a minute. Move the mouse or tap to stay.'; document.body.appendChild(p);
+  },
+  // Covers the screen first, then saves what was typed, then logs out. If saving fails it stays covered and keeps trying.
+  async logOut(){
+    if (this.off) return; this.off = true; this.warn(false);
+    if (this.presenting()) Present.close(true);
+    Present.saver.show(null);
+    if (SP_DIRTY){ SP_DIRTY.save(); SP_DIRTY = null; }
+    document.querySelectorAll('[data-form]').forEach(f => { if (f.typed) f.dispatchEvent(new Event('submit', {bubbles:true, cancelable:true})); });
+    for (let first = true; !this.leave; first = false){
+      if (await DB.settle(!first)) break;
+      if (first) Present.saver.ask('<p><b>Your last changes aren\u2019t saved yet.</b></p><p>Check your internet connection. They\u2019ll save by themselves, and then you\u2019ll be logged out.</p><button type="button" class="btn ghost" data-idle-leave>Log out without saving</button>', () => { this.leave = true; this.go?.(); });
+      await new Promise(r => { this.go = r; setTimeout(r, 10000); });
+    }
+    DB.leaving = true; try { sessionStorage.setItem('ins.away', '1'); } catch {}
+    try { await Promise.race([DB.sb.auth.signOut({scope:'local'}), new Promise(r => setTimeout(r, 4000))]); } catch (e) { console.error('log out', e); }
+    DB.toLogin(true);
+  },
+  // Shown once on the login page after an auto logout
+  away(){ try { const a = sessionStorage.getItem('ins.away'); sessionStorage.removeItem('ins.away'); return a ? 'You were logged out because no one was here for a while.' : ''; } catch { return ''; } }
+};
+
 // Client logins. A client or friend with a login sees only their own chart, and any family charts shared with them,
 // in Presentation Mode. Everything they can see comes from one database call, clidash_my_charts (clidash-v1.3.sql).
 // Private links are made by the clidash-client-login function, because creating a login takes the secret key.
@@ -2585,7 +2675,7 @@ const Portal = {
   open(d){
     const set = d.settings || {}; Object.assign(SETTINGS, set, {modules:Object.assign({}, SETTINGS_DEFAULT.modules, set.modules)}); applyAccent(); document.title = SETTINGS.appName;
     const people = this.people(d);
-    Present.open(people[0], null, {logOut:() => DB.logOut()}, people);
+    Present.open(people[0], null, {logOut:() => DB.logOut()}, people); Idle.start('client');
     // if the login is switched off while the chart is open, close it
     const check = async () => { if (document.hidden) return; try { if (!await this.fetch()) DB.logOut(); } catch {} };
     document.addEventListener('visibilitychange', check); setInterval(check, 300000);
@@ -3276,10 +3366,14 @@ const drop = s => { s.on = false; cancelAnimationFrame(s.raf); s.scene.traverse(
 // ---------- the opening screen ----------
 // The same turning wheel, with the app's name, while the app connects and loads. The sky is decorative, not anyone's chart.
 const SKY = { id:'sky', name:'', birth:{}, hd:{}, num:{}, cusps:{}, placements:[['Sun','Leo',12,0],['Moon','Pisces',8,0],['Mercury','Virgo',4,0],['Venus','Cancer',10,0],['Mars','Aries',20,0],['Jupiter','Sagittarius',14,0],['Saturn','Aquarius',6,0],['Uranus','Taurus',22,0],['Neptune','Scorpio',9,0],['Pluto','Capricorn',12,0]] };
+async function skyStage(d, live){
+  await loadThree(); if (!live()) return null; T = window.THREE; tmp.c = new T.Color(); el = d; c = SKY; const st = S = makeStage(d.querySelector('.pm-cv')); st.views.chart = buildChart(c);
+  const v = st.view = st.views.chart; v.grow = 0; st.root.add(v.G); st.spin = -.5; st.paused = NOMOVE; st.size(); st.on = true; st.obs = new ResizeObserver(() => S===st && st.size()); st.obs.observe(d); d.classList.add('pm-ready'); if (!Present.manual) st.raf = requestAnimationFrame(loop); return st;
+}
 const opening = (() => {
-  const d = document.getElementById('opening'); let ready = false, held = true, over = !d, gated = false, st = null, obs, note = '';
+  const d = document.getElementById('opening'); let ready = false, held = true, over = !d, gated = false, st = null, note = '';
   const q = k => d.querySelector(k), wait = ms => new Promise(r => setTimeout(r, ms));
-  const gone = () => { obs?.disconnect(); if (st) drop(st); st = null; d.remove(); if (el===d) el = null; };
+  const gone = () => { st?.obs.disconnect(); if (st) drop(st); st = null; d.remove(); if (el===d) el = null; };
   const leave = () => { if (over) return; over = true; removeEventListener('keydown', skip, true); if (st) st.leaving = true; d.classList.add('leaving'); setTimeout(gone, NOMOVE ? 60 : 950); };
   const check = () => { if (ready && !held) leave(); };
   // A click or key skips the wait. While the app is still connecting the screen stays, because the login may be next.
@@ -3288,9 +3382,30 @@ const opening = (() => {
     // the login and anything else to answer before the app opens, under the name with the wheel still turning
     gate(html){ if (over) return; gated = true; d.classList.add('gated'); const g = q('.op-gate'); g.innerHTML = html; g.hidden = false; if (matchMedia('(pointer:fine)').matches) g.querySelector('input')?.focus({preventScroll:true}); }, stop(){ if (d && d.isConnected){ over = true; gone(); } },
     async start(name){ if (over) return; q('.op-name').textContent = name; d.classList.add('named'); d.addEventListener('click', skip); addEventListener('keydown', skip, true);
-      const release = () => { held = false; if (!over) q('.op-note').textContent = note; check(); }; setTimeout(() => { if (!CLOUD) leave(); }, 15000); const slow = setTimeout(release, 3500); el = d; c = SKY;
-      try { await loadThree(); if (over) return; T = window.THREE; tmp.c = new T.Color(); S = st = makeStage(q('.pm-cv')); st.views.chart = buildChart(c); const v = st.view = st.views.chart; v.grow = 0; st.root.add(v.G); st.spin = -.5; st.paused = NOMOVE; st.size(); st.on = true; obs = new ResizeObserver(() => S===st && st.size()); obs.observe(d); d.classList.add('pm-ready'); if (!Present.manual) st.raf = requestAnimationFrame(loop); clearTimeout(slow); await wait(NOMOVE ? 1200 : 3200); }
+      const release = () => { held = false; if (!over) q('.op-note').textContent = note; check(); }; setTimeout(() => { if (!CLOUD) leave(); }, 15000); const slow = setTimeout(release, 3500);
+      try { st = await skyStage(d, () => !over); if (!st) return; clearTimeout(slow); await wait(NOMOVE ? 1200 : 3200); }
       catch (e){ console.warn('Opening screen without 3D:', e.message); await wait(600); } release(); } };
+})();
+// ---------- the screensaver ----------
+// The opening screen's wheel with only the app's name. While it's up, everything under it is hidden and gets no clicks or keys.
+const saver = (() => {
+  let d = null, st = null, focus = null, wake = null;
+  const key = e => { if (!d) return; e.stopImmediatePropagation(); if (d.classList.contains('gated')){ if (e.key==='Tab'){ e.preventDefault(); d.querySelector('button')?.focus(); } return; } if (e.metaKey || e.ctrlKey || e.altKey || ['Shift','Meta','Control','Alt'].includes(e.key)) return; e.preventDefault(); wake?.(); };
+  return { get on(){ return !!d; },
+    // onWake: what a click or key does. null: nothing, the screen stays covered
+    show(onWake){
+      wake = onWake; if (d) return; opening.stop(); focus = document.activeElement;
+      d = document.createElement('div'); d.className = 'pm op named sv'; d.tabIndex = -1; d.setAttribute('role', 'dialog'); d.setAttribute('aria-label', 'Screensaver. Click or press a key to go back.');
+      d.innerHTML = `<canvas class="pm-cv" aria-hidden="true"></canvas><div class="pm-free"></div><div class="pm-tag" hidden></div><div class="pm-title"><div class="op-in"><p class="op-name">${esc(SETTINGS.appName)}</p><div class="op-gate" hidden></div></div></div>`;
+      document.body.appendChild(d); document.documentElement.classList.add('sv-on'); d.focus({preventScroll:true}); d.addEventListener('click', e => { e.stopPropagation(); wake?.(); }); addEventListener('keydown', key, true);
+      const me = d; skyStage(me, () => d===me).then(s => { st = s; }).catch(e => console.warn('Screensaver without 3D:', e.message));
+    },
+    // Something to answer under the name, such as a problem with saving
+    ask(html, pick){ if (!d) return; d.classList.add('gated'); d.setAttribute('aria-label', SETTINGS.appName); const g = d.querySelector('.op-gate'); g.innerHTML = html; g.hidden = false; g.setAttribute('role', 'alert'); g.querySelector('button').addEventListener('click', e => { e.stopPropagation(); e.target.disabled = true; pick(); }); },
+    hide(){
+      if (!d) return; const o = d, s = st; d = st = null; removeEventListener('keydown', key, true); document.documentElement.classList.remove('sv-on'); focus?.focus?.({preventScroll:true});
+      s?.obs.disconnect(); o.classList.add('leaving'); setTimeout(() => { if (s) drop(s); o.remove(); if (el===o) el = null; }, NOMOVE ? 60 : 350);
+    } };
 })();
 const leave = () => portal ? portal.logOut() : close();
 // Shows someone else's chart without leaving: same window, full screen, sound and tab, and the same planet or number if it was open.
@@ -3325,7 +3440,7 @@ function close(now){ // now: skip the closing animation, to show someone else's 
   const s = S, done = () => { if (s) drop(s); d.remove(); if (el===d) el = null; back?.focus?.({preventScroll:true}); };
   if (now || NOMOVE || !d.animate) done(); else { d.style.pointerEvents = 'none'; d.animate([{clipPath:`circle(${Math.hypot(innerWidth,innerHeight)}px at ${origin})`},{clipPath:`circle(0px at ${origin})`}], {duration:650, easing:'cubic-bezier(.6,0,.3,1)', fill:'forwards'}).onfinish = done; }
 }
-return {open, close, opening, words, aspectsOf, body:{gates:GP, centers:CSHAPE}, get stage(){ return S; }, frame:dt => frame(dt), lock:id => lock(find(id)), hover:id => hover(id ? find(id) : null), show:k => show(k), manual:false};
+return {open, close, opening, saver, words, aspectsOf, body:{gates:GP, centers:CSHAPE}, get stage(){ return S; }, frame:dt => frame(dt), lock:id => lock(find(id)), hover:id => hover(id ? find(id) : null), show:k => show(k), manual:false};
 })();
 
 // The chart report: one person's chart, Human Design and numbers as a PDF, made in the browser.
@@ -3795,6 +3910,13 @@ document.addEventListener('pointerdown', e => {
   addEventListener('pointermove', move); addEventListener('pointerup', end); addEventListener('pointercancel', end); raf = requestAnimationFrame(tick);
 });
 const CHANGELOG = [
+  {v:'v3.04', date:'2026-12-23', title:'Screensaver and auto logout', items:[
+    'A screensaver hides your screen after 5 minutes away. Click to come back.',
+    'The app logs out after 30 minutes away, and saves your session notes and profile changes first.',
+    'Change either time, or turn it off, under Settings > Security. Only admins can.',
+    'Neither one interrupts Presentation Mode. It stays open for at least 3 hours.',
+    'Client logins end after 30 minutes without a touch.'
+  ]},
   {v:'v3.03', date:'2026-12-23', title:'Switch family members in Presentation Mode', items:[
     'Presentation Mode has a name list at the top right for anyone with family charts. Pick a name to see their chart without leaving.',
     'Switching keeps full screen, the sound, and the planet or number you were on.'
@@ -4707,7 +4829,7 @@ addEventListener('scroll', hideTip, {passive:true});
 
 applyAccent(); document.title = SETTINGS.appName; Present.opening.start(SETTINGS.appName);
 const first = () => { render(); Present.opening.ready(); };
-if (CLOUD) DB.boot(first); else useBuiltIn().then(found => { if (!found) first(); });
+if (CLOUD) DB.boot(first); else useBuiltIn().then(found => { if (!found){ first(); Idle.start('local'); } });
 }
 
 
