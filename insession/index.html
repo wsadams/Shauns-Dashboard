@@ -130,7 +130,8 @@ dt{color:var(--mute)}dd{margin:0;font-weight:600}
 .gate-err{color:#a3362b;font-weight:600;margin:0}
 .linkbtn{background:none;border:0;padding:0;font:inherit;color:var(--acc);font-weight:600;cursor:pointer;text-decoration:underline;justify-self:start}
 .btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
-.admin{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:18px;max-width:1000px}
+.ad-tabs{max-width:1000px;margin-bottom:18px}
+.admin[hidden]{display:none}.admin{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:18px;max-width:1000px}
 .acard{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px 22px;display:grid;gap:12px;align-content:start}.acard.wide{grid-column:1/-1}.acard h2{margin:0;font-size:18px}.acard p{margin:0}
 .acard .steps{margin:0;padding-left:20px;display:grid;gap:6px}
 .kv{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;margin:0}.kv dt{color:var(--mute)}.kv dd{margin:0;font-weight:600;overflow-wrap:anywhere}
@@ -154,7 +155,8 @@ dt{color:var(--mute)}dd{margin:0;font-weight:600}
 .kind-family{background:color-mix(in oklab,#d9874f 24%,transparent);color:var(--ink)}
 .kind-owner{background:var(--acc);color:var(--acc-ink)}
 .kind-friend{background:color-mix(in oklab,#5f86c4 22%,transparent);color:var(--ink)}
-.ccard.k-owner{box-shadow:inset 4px 0 0 var(--acc)}.ccard.k-family{box-shadow:inset 4px 0 0 color-mix(in oklab,#d9874f 70%,transparent)}.ccard.k-friend{box-shadow:inset 4px 0 0 color-mix(in oklab,#5f86c4 70%,transparent)}
+.kind-other{background:color-mix(in oklab,var(--mute) 20%,transparent);color:var(--ink)}
+.ccard.k-owner{box-shadow:inset 4px 0 0 var(--acc)}.ccard.k-family{box-shadow:inset 4px 0 0 color-mix(in oklab,#d9874f 70%,transparent)}.ccard.k-friend{box-shadow:inset 4px 0 0 color-mix(in oklab,#5f86c4 70%,transparent)}.ccard.k-other{box-shadow:inset 4px 0 0 color-mix(in oklab,var(--mute) 60%,transparent)}
 .cc-tags{margin-left:auto;display:flex;flex-direction:column;align-items:flex-end;gap:4px}.cc-tags .tag{margin-left:0}
 .kfilter{position:relative}.kfilter summary{cursor:pointer;list-style:none;padding:8px 12px;border:1px solid var(--line);border-radius:10px;font-weight:600;font-size:14px;white-space:nowrap}.kfilter summary::-webkit-details-marker{display:none}.kfilter summary::after{content:' \25BE';color:var(--mute)}
 .kfilter .kf-opts{position:absolute;z-index:5;top:calc(100% + 6px);left:0;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 12px;display:grid;gap:8px;min-width:190px;box-shadow:0 8px 24px rgb(0 0 0 / .08)}
@@ -506,7 +508,8 @@ a.clink{color:var(--ink);text-decoration:underline;text-decoration-color:var(--l
 .pm .pm-list button:hover,.pm .pm-list .on{background:#ffffff14}.pm .pm-list .on b{color:var(--pa)}
 .pm .sym{font-family:"Noto Sans Symbols",Manrope,sans-serif;font-style:normal}
 .pm-read{grid-area:read;align-self:center;max-height:100%;overflow-y:auto;padding:12px 32px 12px 8px;scrollbar-width:none;text-shadow:0 1px 14px #0c0708,0 0 3px #0c0708}
-.pm-read>div{animation:pmin .45s cubic-bezier(.2,.8,.2,1)}@keyframes pmin{from{opacity:0;transform:translateY(10px)}}
+.pm-read>div{animation:pmin .45s cubic-bezier(.2,.8,.2,1)}/* the words beside the chart, all scaled together; phones keep the full size */
+@media(min-width:941px){.pm-read>div{zoom:var(--read,.93)}}@keyframes pmin{from{opacity:0;transform:translateY(10px)}}
 .pm-read h2{margin:0;font:400 clamp(30px,2.9vw,46px)/1.08 Marcellus,Georgia,serif;letter-spacing:0;text-wrap:balance;color:var(--pi)}
 .pm-read p{margin:12px 0 0;color:#ecd7d0}.pm-read .where{margin-top:8px;color:var(--pa);font-weight:600;font-size:16px}.pm-read .lead{font-size:clamp(18px,1.45vw,22px);line-height:1.45;color:var(--pi)}
 .pm-read h3{margin:22px 0 6px;font:600 15px/1.3 Manrope,sans-serif;color:var(--pm);letter-spacing:0}
@@ -527,12 +530,11 @@ a.clink{color:var(--ink);text-decoration:underline;text-decoration-color:var(--l
 /* the opening screen when the app loads */
 .op{z-index:95;display:block;background:radial-gradient(90% 80% at 38% 30%,#2c1118,#0c0708 72%);cursor:pointer}.op .pm-free{position:absolute;inset:4vh 4vw}
 .op .pm-title{opacity:0;background:radial-gradient(closest-side,#0c0708c4,#0c070880 55%,transparent)}.op.named .pm-title{opacity:1;transition:opacity .7s;animation:none}
-.op .op-name{margin:0 auto;max-width:12em;font:400 min(var(--open-size,56px),10vw)/1.04 Marcellus,Georgia,serif;color:var(--pi);text-wrap:balance}.op .op-ver{margin-top:18px;font-size:clamp(18px,1.7vw,24px)}.op .op-note{margin-top:10px;min-height:1.6em;font-size:16px}
+.op .op-name{margin:0 auto;max-width:12em;font:400 min(var(--open-size,56px),10vw)/1.04 Marcellus,Georgia,serif;color:var(--pi);text-wrap:balance}.op .op-note{margin-top:10px;min-height:1.6em;font-size:16px}
 .op.leaving{pointer-events:none;opacity:0;transition:opacity .8s .1s}.op.leaving .pm-title{opacity:0;transform:scale(1.14);transition:opacity .5s,transform .9s}
 .op.gated{cursor:default}.op.gated .op-note{display:none}
 .op.gated .pm-title{display:block;overflow-y:auto;pointer-events:auto;padding:24px;background:radial-gradient(closest-side,#0c0708e0,#0c0708a6 60%,transparent)}
 .op-in{min-height:100%;display:flex;flex-direction:column;justify-content:center;align-items:center}
-.op.gated .op-ver{margin-top:12px;font-size:16px}
 .op-gate{width:min(360px,100%);margin-top:28px;display:grid;gap:14px;text-align:left;font-size:16px;line-height:1.5;animation:pmin .7s cubic-bezier(.2,.8,.2,1)}
 .op-gate p{margin:0;font-size:16px;color:#ecd7d0}.op-gate p.small{font-size:14px;color:var(--pm)}.op-gate p.gate-err{color:#ffb3a6}
 .op-gate .gate-form{gap:14px}.op-gate .gate-form label{color:var(--pi)}
@@ -642,6 +644,7 @@ a.gl-next:hover .gl-who{text-decoration:underline;text-underline-offset:3px}
 .st input:not([type]),.st textarea{width:100%;height:44px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);padding:0 12px;font:inherit;font-size:16px;font-weight:500}
 .st textarea{height:auto;padding:10px 12px;line-height:1.6;resize:vertical}
 .st textarea[data-set]{field-sizing:content;min-height:120px}
+@media(min-width:701px){.st-intro .st-item{grid-template-columns:minmax(0,1fr) minmax(0,560px)}}.st .st-reset{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin:18px 0 0}.st-reset span{color:var(--mute);font-size:14px}
 .st input:not([type]):focus,.st textarea:focus{outline:2px solid var(--acc);outline-offset:-1px;border-color:var(--acc)}
 .st input[type=range]{flex:1;height:28px;margin:0;accent-color:var(--acc);cursor:pointer}
 .st output{flex:none;width:46px;text-align:right;font-weight:600;color:var(--mute)}
@@ -682,7 +685,7 @@ a.gl-next:hover .gl-who{text-decoration:underline;text-underline-offset:3px}
 </style>
 </head>
 <body>
-<div class="pm op" id="opening"><canvas class="pm-cv" aria-hidden="true"></canvas><div class="pm-free"></div><div class="pm-tag" hidden></div><div class="pm-title"><div class="op-in"><p class="op-name">Akasha Charts</p><p class="op-ver"></p><p class="op-note" role="status"></p><div class="op-gate" hidden></div></div></div></div>
+<div class="pm op" id="opening"><canvas class="pm-cv" aria-hidden="true"></canvas><div class="pm-free"></div><div class="pm-tag" hidden></div><div class="pm-title"><div class="op-in"><p class="op-name">Akasha Charts</p><p class="op-note" role="status"></p><div class="op-gate" hidden></div></div></div></div>
 <div class="app">
  <aside class="rail" id="rail"></aside>
  <main id="main"></main>
@@ -1670,7 +1673,17 @@ const FONTS = {
 const fontLoaded = new Set(['modern']);
 function loadFont(k){ if (fontLoaded.has(k) || !FONTS[k]) return; fontLoaded.add(k); const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = `https://fonts.googleapis.com/css2?${FONTS[k].q}&display=swap`; document.head.appendChild(l); }
 const PAL_VARS = ['--bg','--rail','--panel','--ink','--mute','--line','--acc','--acc-ink'];
-const SETTINGS_DEFAULT = { appName:'Akasha Charts', subtitle:'Shaun Adams Coaching', owner:'Shaun Adams', email:'', timezone:'America/New_York', currency:'USD', rate:'150',
+// The page after the cover of the PDF report. The words are Shaun's, approved Dec 23, 2026. Each practitioner can change them in Settings.
+const INTRO_DEFAULT = { introTitle:'Before You Begin', introText:`Astrology is the study of the Stars. That\u2019s it. Simple.
+
+Your birth chart is a measurement of Light at the exact moment you took your first breath. Every planet, every sign and every house means something. So do the Human Design and numbers you\u2019ll find here.
+
+Think of these pages as a mirror. The Stars don\u2019t dictate who you are or what you must become. They show you a reflection of yourself: your patterns, your gifts and your challenges.
+
+This report is a general guide, not a personal reading. It\u2019s here to spark your curiosity and help you understand yourself. Take what resonates and leave the rest.
+
+As you read, notice what stirs in you. Pause there. Something in you may already know.`, introClose:'You and the Stars are One.' };
+const SETTINGS_DEFAULT = { ...INTRO_DEFAULT, appName:'Akasha Charts', subtitle:'Shaun Adams Coaching', owner:'Shaun Adams', email:'', timezone:'America/New_York', currency:'USD', rate:'150',
   services:'Coaching\nAstrology reading\nClarity call\nIEP Consulting', mediums:'In person\nZoom\nCall\nFaceTime\nGoogle Meet\nText\nMarco Polo',
   modules:{astrology:true, humanDesign:true, numerology:true, transcripts:true, payments:true}, palette:'rose', font:'modern', accent:'', titleSize:24, taglineSize:13, openSize:56, presentSound:'star', presentVolume:60, menuTop:36, pageTop:44,
   greeting:'', greetingSize:28, paymentOptions:'Paid\nNot paid\nOn plan\nComped\nRefunded', billingOptions:'Per session\nBiweekly\nMonthly\nPackage\nOne-time', referralOptions:'Instagram\nTikTok\nPodcast listener\nFriend or client referral\nParent group\nWebsite\nOther' };
@@ -1716,7 +1729,7 @@ const wipeHTML = () => `<section class="acard wide st-danger"><h2>Delete all dat
      <label class="st-check"><input type="checkbox" data-wipeok>I understand all ${CLIENTS.length} clients and ${SESSIONS.length} sessions will be permanently deleted.</label>
      <label class="st-check"><input type="checkbox" data-wipeok>I have a backup of my data.</label>
      <button type="button" class="btn dangerbtn" data-wipe disabled>Delete all data</button></div></section>`;
-const APP_VERSION = 'v3.01';
+const APP_VERSION = 'v3.02';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; });
@@ -1752,6 +1765,12 @@ function settingsPageHTML(){
      ${m('numerology','Numerology','The Numerology tab on each client.')}
      ${m('transcripts','Call transcripts','A place for the transcript on each session.')}
      ${m('payments','Payments and rates','Payment on sessions, rate and billing on clients.')}
+    </div>
+    <div class="st-sec st-intro"><h2>PDF report intro</h2><p>The page after the cover of every PDF report. Use your own words, or empty all three boxes to leave the page out.</p>
+     ${t('introTitle','Title')}
+     ${row('introText','Text','Leave an empty line between paragraphs.', `<textarea ${by('introText',1)} rows="12">${esc(SETTINGS.introText)}</textarea>`, 'top')}
+     ${t('introClose','Closing line')}
+     <p class="st-reset"><button type="button" class="btn ghost" data-intro-reset>Use the original words</button><span aria-live="polite"></span></p>
     </div>`)}
    ${panel('look', `<div class="st-sec">
      <div class="st-item"><div class="st-txt"><b>Appearance</b><small>Auto follows your computer or phone.</small></div><div class="st-ctl">${themeSwitchHTML()}</div></div>
@@ -1816,6 +1835,8 @@ function bindSettings(root, onChange){
   });
   root.addEventListener('click', async e => {
     const st = e.target.closest('[data-stab]'); if (st){ showTab(st); return; }
+    // puts the original intro back; pressing again brings their own words back
+    const ir = e.target.closest('[data-intro-reset]'); if (ir){ const ks = Object.keys(INTRO_DEFAULT), own = ir.own; ir.own = own ? null : Object.fromEntries(ks.map(k => [k, SETTINGS[k]])); ks.forEach(k => { SETTINGS[k] = (own || INTRO_DEFAULT)[k]; root.querySelector(`[data-set=${k}]`).value = SETTINGS[k]; }); LS.set('settings', SETTINGS); ir.textContent = own ? 'Use the original words' : 'Undo'; ir.nextElementSibling.textContent = own ? 'Your words are back.' : 'The original words are back.'; return; }
     const pal = e.target.closest('[data-pal]');
     const fo = e.target.closest('[data-font]'); if (fo){ SETTINGS.font = fo.dataset.font; LS.set('settings', SETTINGS); root.querySelectorAll('[data-font]').forEach(b => b.setAttribute('aria-checked', b.dataset.font===SETTINGS.font)); applyAccent(); return; }
     if (pal){ SETTINGS.palette = pal.dataset.pal; SETTINGS.accent = ''; LS.set('settings', SETTINGS); root.querySelector('[data-set=accent]').value = PALETTES[SETTINGS.palette].l[6]; refresh(); return; }
@@ -2397,7 +2418,7 @@ document.addEventListener('click', async e => {
 });
 
 // ---------- Admin page ----------
-const V_ADMIN = { connMsg:'', pwMsg:'', mfa:null, mfaMsg:'', members:null, log:null, logAll:false, logMsg:'', memMsg:'', moveMsg:'' };
+const V_ADMIN = { tab:'general', connMsg:'', pwMsg:'', mfa:null, mfaMsg:'', members:null, log:null, logAll:false, logMsg:'', memMsg:'', moveMsg:'' };
 let adminRerender = () => {};
 function localData(){
   let saved = {}; try { saved = JSON.parse(localStorage.getItem('ins.clients') || '{}'); } catch {}
@@ -2414,7 +2435,10 @@ function adminPageHTML(){
      <ol class="steps"><li>In Supabase, open the SQL editor and run <b>clidash-schema.sql</b> (put your email in it first).</li><li>Under Authentication, Users, choose Add user and create your login with a strong password.</li><li>Paste your project URL and publishable key below.</li></ol>
      ${connectForm(V_ADMIN.connMsg)}</section>${wipeHTML()}</div>`;
   const L = localData(), isAdmin = DB.role === 'admin', f = V_ADMIN.mfa;
-  return `${head}<div class="admin">
+  const cur = V_ADMIN.tab, panel = k => `<div class="admin" role="tabpanel" id="adp-${k}" aria-labelledby="adt-${k}" ${k===cur?'':'hidden'}>`;
+  return `${head}<div class="ctabs ad-tabs" role="tablist" aria-label="Admin">${[['general','General'],['history','Login history']].map(([k,l]) => `<button type="button" role="tab" id="adt-${k}" data-adtab="${k}" aria-controls="adp-${k}" aria-selected="${k===cur}" tabindex="${k===cur?0:-1}">${l}</button>`).join('')}</div>
+  ${panel('history')}${historyHTML()}</div>
+  ${panel('general')}
    <section class="acard"><h2>Your account</h2>
     <dl class="kv"><dt>Signed in as</dt><dd>${esc(DB.user?.email||'')}</dd><dt>Role</dt><dd>${esc(DB.role||'')}</dd><dt>Database</dt><dd>${esc(CLOUD.url.replace(/^https:\/\//,''))}</dd></dl>
     <div class="gate-row"><button class="btn ghost" data-g-signout>Log out</button></div></section>
@@ -2432,7 +2456,6 @@ function adminPageHTML(){
     ${isAdmin?`<form class="addmem" data-a-add><label>Email<input type="email" name="email" required></label><label>Role<select name="role"><option value="member">Member</option><option value="admin">Admin</option></select></label><button class="btn" type="submit">Add</button></form>
      <p class="small mute">Adding an email lets that person see everything once they sign in. They also need a login: in Supabase go to Authentication, Users, then Add user or Invite. The app can\u2019t create logins itself, because that takes the secret key, which must never be in this file.</p>`:'<p class="small mute">Only an admin can change this list.</p>'}
     ${V_ADMIN.memMsg?`<p class="small" role="status">${esc(V_ADMIN.memMsg)}</p>`:''}</section>
-   ${historyHTML()}
    <section class="acard wide"><h2>Move this browser\u2019s data to Supabase</h2>
     ${L.clients.length ? `<p>This browser still has <b>${L.clients.length} client${L.clients.length>1?'s':''}</b> and <b>${L.sessions.length} session${L.sessions.length===1?'':'s'}</b> saved from before you connected. Copy them up so they\u2019re in your database. Anything with the same client is updated, not doubled.</p><button class="btn" data-a-move>Copy to Supabase</button>`
       : '<p class="mute">Nothing saved in this browser to move.</p>'}
@@ -2453,6 +2476,9 @@ async function loadHistory(){
   V_ADMIN.log = r.data || []; V_ADMIN.logMsg = !r.error ? '' : /PGRST205|42P01/.test(r.error.code||'') ? 'Login history isn\u2019t set up in your database yet.' : r.error.message;
 }
 document.addEventListener('click', e => { if (e.target.closest('[data-a-logall]')){ V_ADMIN.logAll = !V_ADMIN.logAll; adminRerender(); document.querySelector('[data-a-logall]')?.focus(); } });
+const adminTab = b => { V_ADMIN.tab = b.dataset.adtab; document.querySelectorAll('[data-adtab]').forEach(x => { const on = x===b; x.setAttribute('aria-selected', on); x.tabIndex = on ? 0 : -1; document.getElementById('adp-'+x.dataset.adtab).hidden = !on; }); };
+document.addEventListener('click', e => { const b = e.target.closest('[data-adtab]'); if (b) adminTab(b); });
+document.addEventListener('keydown', e => { const b = e.target.closest?.('[data-adtab]'); if (!b || !['ArrowLeft','ArrowRight'].includes(e.key)) return; e.preventDefault(); const o = [...document.querySelectorAll('[data-adtab]')].find(x => x !== b); adminTab(o); o.focus(); });
 async function bindAdmin(root, rerender){
   adminRerender = rerender;
   if (!CLOUD || !DB.sb) return;
@@ -3242,7 +3268,7 @@ let ro, back, origin;
 const drop = s => { s.on = false; cancelAnimationFrame(s.raf); s.scene.traverse(o => { o.geometry?.dispose?.(); o.material?.dispose?.(); }); Object.values(texCache).forEach(t => t.dispose()); Object.keys(texCache).forEach(k => delete texCache[k]); glowTex = null; s.renderer.dispose(); s.renderer.forceContextLoss(); if (S===s) S = null; };
 
 // ---------- the opening screen ----------
-// The same turning wheel, with the app's name and version, while the app connects and loads. The sky is decorative, not anyone's chart.
+// The same turning wheel, with the app's name, while the app connects and loads. The sky is decorative, not anyone's chart.
 const SKY = { id:'sky', name:'', birth:{}, hd:{}, num:{}, cusps:{}, placements:[['Sun','Leo',12,0],['Moon','Pisces',8,0],['Mercury','Virgo',4,0],['Venus','Cancer',10,0],['Mars','Aries',20,0],['Jupiter','Sagittarius',14,0],['Saturn','Aquarius',6,0],['Uranus','Taurus',22,0],['Neptune','Scorpio',9,0],['Pluto','Capricorn',12,0]] };
 const opening = (() => {
   const d = document.getElementById('opening'); let ready = false, held = true, over = !d, gated = false, st = null, obs, note = '';
@@ -3255,7 +3281,7 @@ const opening = (() => {
   return { ready(){ ready = true; check(); }, note(t){ note = t; if (over) return; if (gated){ gated = false; held = false; d.classList.remove('gated'); q('.op-gate').hidden = true; q('.op-gate').innerHTML = ''; } if (!held) q('.op-note').textContent = t; },
     // the login and anything else to answer before the app opens, under the name with the wheel still turning
     gate(html){ if (over) return; gated = true; d.classList.add('gated'); const g = q('.op-gate'); g.innerHTML = html; g.hidden = false; if (matchMedia('(pointer:fine)').matches) g.querySelector('input')?.focus({preventScroll:true}); }, stop(){ if (d && d.isConnected){ over = true; gone(); } },
-    async start(name, version){ if (over) return; q('.op-name').textContent = name; q('.op-ver').textContent = version; d.classList.add('named'); d.addEventListener('click', skip); addEventListener('keydown', skip, true);
+    async start(name){ if (over) return; q('.op-name').textContent = name; d.classList.add('named'); d.addEventListener('click', skip); addEventListener('keydown', skip, true);
       const release = () => { held = false; if (!over) q('.op-note').textContent = note; check(); }; setTimeout(() => { if (!CLOUD) leave(); }, 15000); const slow = setTimeout(release, 3500); el = d; c = SKY;
       try { await loadThree(); if (over) return; T = window.THREE; tmp.c = new T.Color(); S = st = makeStage(q('.pm-cv')); st.views.chart = buildChart(c); const v = st.view = st.views.chart; v.grow = 0; st.root.add(v.G); st.spin = -.5; st.paused = NOMOVE; st.size(); st.on = true; obs = new ResizeObserver(() => S===st && st.size()); obs.observe(d); d.classList.add('pm-ready'); if (!Present.manual) st.raf = requestAnimationFrame(loop); clearTimeout(slow); await wait(NOMOVE ? 1200 : 3200); }
       catch (e){ console.warn('Opening screen without 3D:', e.message); await wait(600); } release(); } };
@@ -3329,7 +3355,7 @@ function moon(phase, x, y, r, dark){
 }
 
 // ---------- the night sky behind the cover and the section openers ----------
-const skies = {};
+const skies = {}, night = new Set(); // night: pages that are dark to the bottom, so the footer turns light
 // quiet: boxes left without stars, so none sit behind the words
 function sky(h, cx, cy, r, quiet = []){
   const key = [h, cx, cy, r].join(); if (!skies[key]){ const k = 2, cv = document.createElement('canvas'); cv.width = W*k; cv.height = h*k; const g = cv.getContext('2d'); g.scale(k, k); g.fillStyle = NIGHT; g.fillRect(0, 0, W, h);
@@ -3418,6 +3444,17 @@ function cover(tabs){
   const when = [b.date && fmtDate(b.date, {month:'long', day:'numeric', year:'numeric'}), b.time && fmtTime(b.time)].filter(Boolean).join(', '); q = 694; [when, b.place].filter(Boolean).forEach(s => wrap(s, 'Sans5', 12.5, W - M*2).forEach(l => { line(l, W/2, q, 'Sans5', 12.5, DIM, 'center'); q += 18; }));
   line('Prepared ' + TODAY.toLocaleDateString('en-US', {month:'long', day:'numeric', year:'numeric'}), W/2, 758, 'Sans5', 9, mix(NIGHT, DIM, .8), 'center'); mark('Cover');
 }
+// The practitioner's own words, from Settings. Long text gets smaller, then runs onto another page.
+function intro(){
+  const title = clean(SETTINGS.introTitle||''), body = String(SETTINGS.introText||'').trim(), close = clean(SETTINGS.introClose||''); if (!title && !body && !close) return;
+  const w = 404, paras = body ? body.split(/\n\s*\n/).map(t => t.split('\n').filter(l => l.trim())) : [], room = H - 150; let z = 13, rows;
+  const set = () => { rows = []; const add = (t, font, size, color, lh, gap) => wrap(t, font, size, w).forEach((l, i) => rows.push({l, font, size, color, lh:lh + (i ? 0 : gap)})); if (title) add(title, 'Serif', 34, CREAM, 38, 0); paras.forEach((ls, i) => ls.forEach((l, j) => add(l, 'Sans5', z, '#ecd7d0', z*1.62, j ? 0 : i ? z*.95 : 16))); if (close) add(close, 'Serif', 21, GOLD, 26, 22); return rows.reduce((a, r) => a + r.lh, 0); };
+  let tall = set(); while (tall + 130 > room && z > 10.5){ z -= .5; tall = set(); }
+  const page = first => { d.addPage(); night.add(d.getNumberOfPages()); sky(H, W/2, first ? 250 : H/2, 210, [[80, 40, W-160, H-80], [40, H-44, W-80, 26]]); };
+  page(true); mark(title || 'Introduction'); let q = Math.max(56, (H - 20 - tall - 130)/2);
+  const cx = W/2, cy = q + 46; stroke(mix(NIGHT, GOLD, .75), .7); for (let i = 0; i < 48; i++){ const a = i/48*Math.PI*2, r = i%4 ? i%2 ? 27 : 33 : 45; d.line(cx + 18*Math.cos(a), cy + 18*Math.sin(a), cx + r*Math.cos(a), cy + r*Math.sin(a)); } fill('#ffe3a0'); d.circle(cx, cy, 9, 'F'); stroke(GOLD, .9); d.circle(cx, cy, 14, 'S'); q += 118;
+  rows.forEach(r => { if (q + r.lh > H - 60){ page(false); q = 70; } q += r.lh; line(r.l, cx, q, r.font, r.size, r.color, 'center'); });
+}
 function chartPages(w){
   const timed = hasTime(p), first = p.nick || displayName(p).split(' ')[0], big = w.placements.filter(x => ['Sun','Moon','ASC'].includes(x.id)), h = 246;
   opener(h, W/2, 130, 150, [60,30,492,185]); const top = mark('Birth chart'); line(first + '\u2019s sky', W/2, 66, 'Serif', 34, CREAM, 'center'); line('The planets, exactly where they were when you arrived.', W/2, 88, 'Sans5', 11, DIM, 'center');
@@ -3452,11 +3489,11 @@ function gather(){
   [w.facts, w.gifts, w.centers, w.channels, w.num].forEach(l => l.forEach(P)); w.gifts.forEach(x => { x.e.lists = []; }); w.centers.forEach(x => x.e.lists.forEach(l => l.rows.forEach(r => { r.g = ''; }))); return w;
 }
 function build(person){
-  p = person; d = new window.jspdf.jsPDF({unit:'pt', format:'letter', compress:true, putOnlyUsedFonts:true}); Object.entries(window.REPORT_FONTS).forEach(([k, v]) => { d.addFileToVFS(k + '.ttf', v); d.addFont(k + '.ttf', k, 'normal'); });
+  p = person; night.clear(); d = new window.jspdf.jsPDF({unit:'pt', format:'letter', compress:true, putOnlyUsedFonts:true}); Object.entries(window.REPORT_FONTS).forEach(([k, v]) => { d.addFileToVFS(k + '.ttf', v); d.addFont(k + '.ttf', k, 'normal'); });
   const w = gather(); d.setProperties({title:`${displayName(p)}, chart report`, author:SETTINGS.subtitle || SETTINGS.appName, creator:SETTINGS.appName}); d.setLanguage('en-US');
-  cover(w.tabs); if (w.tabs.includes('chart')) chartPages(w); if (w.tabs.includes('hd')) hdPages(w); if (w.tabs.includes('num')) numPages(w);
+  cover(w.tabs); intro(); if (w.tabs.includes('chart')) chartPages(w); if (w.tabs.includes('hd')) hdPages(w); if (w.tabs.includes('num')) numPages(w);
   let foot = displayName(p); while (foot.length > 4 && width(foot, 'Sans5', 8.4) > 190) foot = foot.replace(/\u2026$/,'').slice(0, -1).trimEnd() + '\u2026';
-  const n = d.getNumberOfPages(); for (let i = 2; i <= n; i++){ d.setPage(i); line(foot, M, H - 28, 'Sans5', 8.4, SOFT); line(SETTINGS.appName, W/2, H - 28, 'Serif', 10, ROSE, 'center'); line(String(i), W - M, H - 28, 'Sans5', 8.4, SOFT, 'right'); }
+  const n = d.getNumberOfPages(); for (let i = 2; i <= n; i++){ d.setPage(i); const c = night.has(i) ? DIM : SOFT; line(foot, M, H - 28, 'Sans5', 8.4, c); line(SETTINGS.appName, W/2, H - 28, 'Serif', 10, night.has(i) ? PINK : ROSE, 'center'); line(String(i), W - M, H - 28, 'Sans5', 8.4, c, 'right'); }
   return d;
 }
 const fileName = c => `${displayName(c)} - ${SETTINGS.appName}.pdf`.replace(/[\\/:*?"<>|]/g, '');
@@ -3664,7 +3701,7 @@ const fmtPhone = v => { const s = String(v||'').trim(), d = s.replace(/\D/g,'');
   if (d.length === 11 && d[0] === '1') return `+1 (${d.slice(1,4)}) ${d.slice(4,7)}-${d.slice(7)}`;
   if (d.length === 7) return `${d.slice(0,3)}-${d.slice(3)}`;
   return s; };
-const KINDS = ['Client','Family','Friend'];
+const KINDS = ['Client','Family','Friend','Other'], LOVED = KINDS.slice(1); // LOVED: the types on Fam & Friends
 const kindOf = c => KINDS.includes(c.kind) ? c.kind : 'Client';
 // Clients and Fam & Friends are two pages over the same list of people; the label decides which one someone is on
 // The owner is the practitioner's own card. Only its id is saved, in the settings, so there can only ever be one.
@@ -3739,6 +3776,14 @@ document.addEventListener('pointerdown', e => {
   addEventListener('pointermove', move); addEventListener('pointerup', end); addEventListener('pointercancel', end); raf = requestAnimationFrame(tick);
 });
 const CHANGELOG = [
+  {v:'v3.02', date:'2026-12-23', title:'PDF intro page, and Other people', items:[
+    'Fam & Friends has a new type, Other, for charts you want to keep of people who are neither. They stay hidden until you tick Other under Showing.',
+    'The PDF report opens with an intro page after the cover. Change the words, or leave the page out, under Settings > Practice.',
+    'Login history has its own tab on the Admin page.',
+    'Owner can\'t be picked while someone else is the owner.',
+    'The words beside the chart in Presentation Mode are a little smaller.',
+    'The login screen no longer shows the version number.'
+  ]},
   {v:'v3.01', date:'2026-12-23', title:'Blank screen fixed', items:[
     'The app opens again in browsers that used an earlier version.'
   ]},
@@ -3926,8 +3971,8 @@ const big3txt = c => { const b = big3(c).filter(Boolean); return b.length ? b.ma
 const nextOf = c => SESSIONS.filter(x=>x.c===c.id && x.upcoming).sort((a,b)=>a.date.localeCompare(b.date))[0];
 const lastOf = c => SESSIONS.filter(x=>x.c===c.id && !isAppt(x)).sort((a,b)=>b.date.localeCompare(a.date))[0];
 function clients(page = 'clients'){
-  const fr = page==='friends', kinds = fr ? ['Family','Friend'] : ['Client'], all = CLIENTS.filter(c => pageOf(c)===page).sort((a,b) => isOwner(b) - isOwner(a)), astro = SETTINGS.modules.astrology;
-  V.kinds ||= ['Family','Friend'];
+  const fr = page==='friends', all = CLIENTS.filter(c => pageOf(c)===page).sort((a,b) => isOwner(b) - isOwner(a)), astro = SETTINGS.modules.astrology;
+  V.kinds ||= ['Family','Friend']; // Other stays hidden until it's ticked
   const q = (V.cq[page]||'').trim().toLowerCase(), list = all.filter(c => !fr || isOwner(c) || V.kinds.includes(kindOf(c))).filter(c => !q || [c.name,c.status,(c.services||[]).join(' '),c.email].join(' ').toLowerCase().includes(q));
   const next = nx => fmtDate(nx.date,{weekday:'short',month:'short',day:'numeric'})+', '+fmtTime(nx.start), svc = c => filled(c.services).join(', ');
   const status = c => !fr && c.status ? `<span class="tag">${esc(c.status)}</span>` : '', tag = c => fr ? kindTag(c) : '';
@@ -3935,9 +3980,9 @@ function clients(page = 'clients'){
    ? `<table class="table"><thead><tr><th>Name</th><th>${fr?'Type':'Status'}</th>${astro?'<th>Big three</th>':''}<th>Next session</th><th>Last session</th></tr></thead><tbody>${list.map(c=>{const nx=nextOf(c), ls=lastOf(c);return `<tr><td><a class="rowlink" href="#client-${c.id}">${avatarHTML(c,'av sm')}<span><b>${esc(displayName(c))}</b><span class="sub">${esc(svc(c))}</span></span></a></td><td>${tag(c)}${status(c)}</td>${astro?`<td>${big3txt(c)}</td>`:''}<td>${nx?next(nx):dash}</td><td>${ls?fmtDate(ls.date,{month:'short',day:'numeric'}):dash}</td></tr>`;}).join('')}</tbody></table>`
    : `<div class="cards">${list.map(c=>{const nx=nextOf(c), sub=svc(c)||(fr?'':'No services yet');return `<a class="ccard k-${kindLabel(c).toLowerCase()}" href="#client-${c.id}"><span class="cc-top">${avatarHTML(c,'av lg')}<span><h3>${esc(displayName(c))}</h3>${sub?`<p>${esc(sub)}</p>`:''}</span><span class="cc-tags">${tag(c)}${status(c)}</span></span>${astro?`<p>${big3txt(c)}</p>`:''}${nx||!fr?`<p class="mute">${nx?'Next: '+next(nx):'Nothing booked'}</p>`:''}</a>`;}).join('')}</div>`;
   const find = fr ? 'Search family and friends' : 'Search clients';
-  return `${V.note?`<p class="toast" role="status">${esc(V.note)}</p>`:''}${V.deletedName?`<p class="toast" role="status">${esc(V.deletedName)} and their sessions were deleted.</p>`:''}<div class="pagehead"><div><h1>${esc(PAGE_TITLE[page])}</h1>${fr?'<p>Use this page to store the charts of your loved ones.</p>':''}<p>${all.length===1?'1 person':all.length+' people'}${fr&&V.kinds.length<2?`, showing ${list.length}`:''}</p></div><button class="btn" data-newclient="${fr?'Friend':'Client'}">${icon('plus')}${fr?'Add person':'New client'}</button></div>
+  return `${V.note?`<p class="toast" role="status">${esc(V.note)}</p>`:''}${V.deletedName?`<p class="toast" role="status">${esc(V.deletedName)} and their sessions were deleted.</p>`:''}<div class="pagehead"><div><h1>${esc(PAGE_TITLE[page])}</h1>${fr?'<p>Use this page to store the charts of your loved ones.</p>':''}<p>${all.length===1?'1 person':all.length+' people'}${fr&&all.some(c => !isOwner(c) && !V.kinds.includes(kindOf(c)))?`, showing ${list.length}`:''}</p></div><button class="btn" data-newclient="${fr?'Friend':'Client'}">${icon('plus')}${fr?'Add person':'New client'}</button></div>
    <div class="toolbar"><label class="search">${icon('search')}<input id="cq" type="search" placeholder="${find}" aria-label="${find}" value="${esc(V.cq[page]||'')}"></label>
-   ${fr?`<details class="kfilter" ${V.kOpen?'open':''}><summary>Showing: ${V.kinds.length===2?'All':V.kinds.join(', ')||'None'}</summary><div class="kf-opts">${kinds.map(k=>`<label class="st-check"><input type="checkbox" data-kind="${k}" ${V.kinds.includes(k)?'checked':''}><span class="kind kind-${k.toLowerCase()}">${k}</span> <small class="mute">${all.filter(c=>kindLabel(c)===k).length}</small></label>`).join('')}</div></details>`:''}
+   ${fr?`<details class="kfilter" ${V.kOpen?'open':''}><summary>Showing: ${V.kinds.length===LOVED.length?'All':V.kinds.join(', ')||'None'}</summary><div class="kf-opts">${LOVED.map(k=>`<label class="st-check"><input type="checkbox" data-kind="${k}" ${V.kinds.includes(k)?'checked':''}><span class="kind kind-${k.toLowerCase()}">${k}</span> <small class="mute">${all.filter(c=>kindLabel(c)===k).length}</small></label>`).join('')}</div></details>`:''}
    <div class="seg" role="group" aria-label="Show people as"><button type="button" data-view="cards" aria-pressed="${V.view==='cards'}">${icon('grid')}Cards</button><button type="button" data-view="list" aria-pressed="${V.view==='list'}">${icon('list')}List</button></div></div>
    <div id="clist">${body}</div>`;
 }
@@ -4081,7 +4126,7 @@ function client(id){
 }
 const editBtn = (k, l) => `<button type="button" class="btn ghost sm" data-edit="${k}">${icon('edit')}${l}</button>`;
 const formBtns = () => `<div class="fbtns"><button type="submit" class="btn">Save</button><button type="button" class="btn ghost" data-cancel>Cancel</button></div>`;
-const optList = (arr, v, blank) => (blank?`<option value="">${blank}</option>`:'') + arr.map(x=>`<option ${x===v?'selected':''}>${esc(x)}</option>`).join('');
+const optList = (arr, v, blank, off) => (blank?`<option value="">${blank}</option>`:'') + arr.map(x=>`<option ${x===v?'selected':''} ${x===off?'disabled':''}>${esc(x)}</option>`).join('');
 function pane(c, tab = V.tab){
   if (tab==='Family') return familyPane(c);
   if (tab==='Sessions'){ const ss = sessionsFor(c.id), ap = SESSIONS.filter(s => s.c===c.id && isAppt(s)).sort((a,b)=>(a.date+a.start).localeCompare(b.date+b.start)); return `${ap.length?`<h3 class="ap-h">Appointments</h3><div class="slist">${ap.map(s=>`<a class="scard up" ${apptLink(s)}><span class="scard-b"><b>${fmtDate(s.date,{weekday:'long',month:'long',day:'numeric',year:'numeric'})}</b><span>${fmtTime(s.start)} \u00b7 ${esc(s.medium)}${s.upcoming?'':' \u00b7 ready to write up'}</span></span></a>`).join('')}</div><h3 class="ap-h">Sessions</h3>`:''}<div class="slist">${ss.map(s=>sessionCard(s)).join('') || '<p class="mute">No sessions yet.</p>'}<button class="addsess" data-new="${c.id}">${icon('plus')}New session with ${esc(c.nick||displayName(c))}</button><button class="addsess" data-apptnew data-with="${c.id}">${icon('calendar')}New appointment with ${esc(c.nick||displayName(c))}</button></div>`; }
@@ -4192,7 +4237,7 @@ function profileForm(c){
    <section class="fsec"><h3>About</h3><div class="fgrid">
     ${f('name','Name',c.name,'required placeholder="First and last name"')}
     ${f('nick','Goes by',c.nick)}
-    <label>This person is<select name="kind">${optList(isAdmin()||isOwner(c) ? [...KINDS,'Owner'] : KINDS, kindLabel(c))}</select>${isAdmin()?'<small>Owner is you. Only one person can be the owner.</small>':''}</label>
+    <label>This person is<select name="kind">${optList(isAdmin()||isOwner(c) ? [...KINDS,'Owner'] : KINDS, kindLabel(c), '', ownerPerson() && !isOwner(c) ? 'Owner' : '')}</select>${!isAdmin() ? '' : ownerPerson() && !isOwner(c) ? `<small>${esc(displayName(ownerPerson()))} is the owner. To choose someone else, change their type first.</small>` : '<small>Owner is you. Only one person can be the owner.</small>'}</label>
     <label>Status<select name="status">${optList(['Active','Prospect','Inactive'],c.status)}</select></label>
    </div></section>
    <section class="fsec"><h3>Contact</h3><div class="fgrid">
@@ -4599,7 +4644,7 @@ document.addEventListener('click', e => {
 document.addEventListener('submit', e => { const f = e.target.closest('[data-form]'); if (!f) return; e.preventDefault(); const c = subj(); saveForm(f, c); V.edit = null; render(); });
 document.addEventListener('change', e => {
   if (e.target.matches('[data-wipeok]')){ document.querySelector('[data-wipe]').disabled = ![...document.querySelectorAll('[data-wipeok]')].every(x => x.checked); return; }
-  if (e.target.matches('[data-kind]')){ V.kinds = ['Family','Friend'].filter(k => document.querySelector(`[data-kind="${k}"]`).checked); V.kOpen = true; render(); return; }
+  if (e.target.matches('[data-kind]')){ V.kinds = LOVED.filter(k => document.querySelector(`[data-kind="${k}"]`).checked); V.kOpen = true; render(); return; }
   if (e.target.matches('[data-phone]')){ e.target.value = fmtPhone(e.target.value); return; }
   if (e.target.matches('[data-cmp]')){ V.cmp[+e.target.dataset.cmp] = e.target.value; render(); return; }
   if (e.target.matches('[data-imp-pdf]') && e.target.files[0]){ const f = e.target.files[0], note = document.querySelector('[data-imp-pdf-note]'); note.textContent = `Reading ${f.name}\u2026`;
@@ -4637,7 +4682,7 @@ document.addEventListener('focusin', e => { const el = e.target.closest('[data-t
 document.addEventListener('pointerdown', e => { if (e.pointerType==='touch'){ const el = e.target.closest('[data-tip]'); if (el) showTip(el); else hideTip(); } });
 addEventListener('scroll', hideTip, {passive:true});
 
-applyAccent(); document.title = SETTINGS.appName; Present.opening.start(SETTINGS.appName, APP_VERSION);
+applyAccent(); document.title = SETTINGS.appName; Present.opening.start(SETTINGS.appName);
 const first = () => { render(); Present.opening.ready(); };
 if (CLOUD) DB.boot(first); else useBuiltIn().then(found => { if (!found) first(); });
 }
