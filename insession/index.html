@@ -484,6 +484,7 @@ a.clink{color:var(--ink);text-decoration:underline;text-decoration-color:var(--l
 #savednote{position:fixed;right:18px;bottom:18px;z-index:61;display:flex;align-items:center;gap:7px;margin:0;padding:8px 15px 8px 12px;border-radius:99px;background:var(--ink);color:var(--bg);font-size:13.5px;font-weight:650;line-height:1.4;pointer-events:none;visibility:hidden;opacity:0;transform:translateY(6px);transition:opacity .25s,transform .25s,visibility 0s .25s}
 #savednote.on{visibility:visible;opacity:1;transform:none;transition:opacity .2s,transform .2s}#savednote .i{width:15px;height:15px;stroke-width:2.6}
 @media(prefers-reduced-motion:reduce){#savednote{transform:none;transition:none}}
+.cpane:has(>.login-box)+.cmp-with{margin-top:28px}
 /* Presentation Mode */
 .pm-open{overflow:hidden}
 .pm{--pi:#fff3ee;--pm:#d9b9b1;--pa:#f0a9b6;position:fixed;inset:0;z-index:90;background:#0c0708;color:var(--pi);color-scheme:dark;display:grid;grid-template:auto minmax(0,1fr) auto/minmax(268px,19vw) minmax(0,1fr) minmax(290px,27vw);grid-template-areas:"top top top" "list free read" "bar bar bar";font:17px/1.55 Manrope,system-ui,sans-serif;overflow:hidden}
@@ -737,6 +738,9 @@ const SESSIONS = [];
 
 const TODAY = (d => { d.setHours(0,0,0,0); return d; })(new Date());
 const byId = id => CLIENTS.find(c => c.id === id);
+// A family member by their client's id and their own, and the client a family member belongs to
+const fById = (cid, fid) => { const c = byId(cid); return c && (c.family||[]).find(f => f.id === fid); };
+const ownerOf = f => CLIENTS.find(c => (c.family||[]).includes(f));
 const esc = s => String(s ?? '').replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
 const parseDate = s => { const [y,m,d] = s.split('-').map(Number); return new Date(y, m-1, d); };
 const fmtDate = (s, o={month:'short', day:'numeric'}) => parseDate(s).toLocaleDateString('en-US', o);
@@ -1757,7 +1761,7 @@ const wipeHTML = () => `<section class="acard wide st-danger"><h2>Delete all dat
      <label class="st-check"><input type="checkbox" data-wipeok>I understand all ${CLIENTS.length} clients and ${SESSIONS.length} sessions will be permanently deleted.</label>
      <label class="st-check"><input type="checkbox" data-wipeok>I have a backup of my data.</label>
      <button type="button" class="btn dangerbtn" data-wipe disabled>Delete all data</button></div></section>`;
-const APP_VERSION = 'v3.05';
+const APP_VERSION = 'v3.06';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; });
@@ -2121,7 +2125,7 @@ function sqlForClient(c, o = {}){
   const mp = b.phase;
   const out = [`-- ${displayName(c)}`];
   out.push(`insert into clidash_people (id, full_name, nickname, dob, birth_time, birth_time_unknown, birth_place, moon_phase)\nvalues (${[pid, displayName(c), c.nick, b.date, b.time, !!b.timeUnknown, b.place, mp].map(q).join(', ')})\non conflict (id) do update set full_name = excluded.full_name, nickname = excluded.nickname, dob = excluded.dob, birth_time = excluded.birth_time, birth_time_unknown = excluded.birth_time_unknown, birth_place = excluded.birth_place, moon_phase = excluded.moon_phase;`);
-  if (o.familyOf) out.push(`insert into clidash_family (person_id, client_id, app_id, relationship, notes)\nvalues (${[pid, clientRowId(o.familyOf), c.id, c.relation, c.notes].map(q).join(', ')})\non conflict (person_id) do update set client_id = excluded.client_id, app_id = excluded.app_id, relationship = excluded.relationship, notes = excluded.notes;`);
+  if (o.familyOf) out.push(`insert into clidash_family (person_id, client_id, app_id, relationship, email, notes)\nvalues (${[pid, clientRowId(o.familyOf), c.id, c.relation, c.email, c.notes].map(q).join(', ')})\non conflict (person_id) do update set client_id = excluded.client_id, app_id = excluded.app_id, relationship = excluded.relationship, email = excluded.email, notes = excluded.notes;`);
   else if (!o.chartOnly) out.push(`insert into clidash_clients (id, person_id, app_id, kind, email, phone, preferred_contact, service_types, status, start_date, referral_source, rate, billing_frequency, goals, wins)\nvalues (${[cid, pid, c.id, (c.kind||'Client').toLowerCase(), c.email, c.phone, c.contact].map(q).join(', ')}, ${qArr(c.services)}, ${q((c.status||'Prospect').toLowerCase())}, ${[c.start, c.referral, c.rate, c.billing, c.goals].map(q).join(', ')}, ${qArr(c.wins)})\non conflict (id) do update set app_id = excluded.app_id, kind = excluded.kind, email = excluded.email, phone = excluded.phone, preferred_contact = excluded.preferred_contact, service_types = excluded.service_types, status = excluded.status, start_date = excluded.start_date, referral_source = excluded.referral_source, rate = excluded.rate, billing_frequency = excluded.billing_frequency, goals = excluded.goals, wins = excluded.wins;`);
   out.push(`delete from clidash_placements where person_id = ${q(pid)};`);
   const ps = chartBodies(c);
@@ -2319,7 +2323,7 @@ const DB = {
     for (const f of fam){
       const fr = this.rowsFor(f), fid = fr.person.id;
       await this.must(sb.from(T.people).upsert(fr.person));
-      await this.must(sb.from(T.family).upsert({person_id:fid, client_id:r.client.id, app_id:f.id, relationship:nn(f.relation), notes:nn(f.notes)}, {onConflict:'person_id'}));
+      await this.must(sb.from(T.family).upsert({person_id:fid, client_id:r.client.id, app_id:f.id, relationship:nn(f.relation), email:nn(f.email), notes:nn(f.notes)}, {onConflict:'person_id'}));
       await this.must(sb.from(T.placements).delete().eq('person_id', fid));
       if (fr.placements.length) await this.must(sb.from(T.placements).insert(fr.placements));
       await this.must(sb.from(T.cusps).delete().eq('person_id', fid));
@@ -2362,7 +2366,7 @@ const DB = {
     });
     const byClient = {}; family.forEach(r => (byClient[r.client_id] ||= []).push(r));
     const chartOf = chartsFrom(people, placements, cusps, eso);
-    clients.forEach((cl, i) => { list[i].family = (byClient[cl.id]||[]).map(r => { const pe = H[r.person_id] || {}; const f = {id:r.app_id || r.person_id, relation:r.relationship||'', notes:r.notes||'', ...chartOf(r.person_id)}; if (pe.photo) f.photo = pe.photo; return f; }); });
+    clients.forEach((cl, i) => { list[i].family = (byClient[cl.id]||[]).map(r => { const pe = H[r.person_id] || {}; const f = {id:r.app_id || r.person_id, relation:r.relationship||'', email:r.email||'', notes:r.notes||'', ...chartOf(r.person_id)}; if (pe.photo) f.photo = pe.photo; return f; }); });
     const today = iso10(TODAY);
     const ss = sessions.filter(r => appId[r.client_id]).map(r => ({c:appId[r.client_id], n:r.number, date:r.session_date||'', start:t5(r.start_time), end:t5(r.end_time), medium:r.medium||'', type:r.service_type||'',
       notes:r.summary||'', summary:(r.summary||'').split('\n')[0], headline:(r.summary||'').split(/\.\s|\n/)[0], transcript:r.transcript||'', extra:r.additional_notes||'', email:r.follow_up_email||'',
@@ -2521,7 +2525,7 @@ function adminPageHTML(){
 // Who logged in, and when. Newest first.
 const logWhen = d => { const x = new Date(d); return `${fmtDate(iso10(x), {month:'short', day:'numeric', year:'numeric'})}, ${x.toLocaleTimeString([], {hour:'numeric', minute:'2-digit'})}`; };
 function historyHTML(){
-  const L = V_ADMIN.log, few = 15, who = r => { const c = r.client_id && CLIENTS.find(c => clientRowId(c) === r.client_id); return c ? `<a href="#client-${esc(c.id)}">${esc(displayName(c))}</a><small>${esc(r.email)}</small>` : esc(r.email); };
+  const L = V_ADMIN.log, few = 15, who = r => { const f = r.person_id && CLIENTS.flatMap(c => c.family||[]).find(f => personId(f) === r.person_id), c = f || (r.client_id && CLIENTS.find(c => clientRowId(c) === r.client_id)); return c ? `<a href="#${f ? `family-${esc(ownerOf(f).id)}~` : 'client-'}${esc(c.id)}">${esc(displayName(c))}</a><small>${esc(r.email)}</small>` : esc(r.email); };
   return `<section class="acard wide"><h2>Login history</h2>${V_ADMIN.logMsg ? `<p class="mute">${esc(V_ADMIN.logMsg)}</p>` : L === null ? '<p class="mute">Loading\u2026</p>' : !L.length ? '<p class="mute">No logins yet.</p>'
     : `<div class="log-scroll"><table class="table compact loglist"><thead><tr><th>Who</th><th>Role</th><th>Logged in</th><th>Last seen</th></tr></thead><tbody>${(V_ADMIN.logAll ? L : L.slice(0, few)).map(r => `<tr><td>${who(r)}</td><td>${esc(r.role[0].toUpperCase() + r.role.slice(1))}</td><td>${logWhen(r.logged_in_at)}</td><td>${logWhen(r.last_seen_at)}</td></tr>`).join('')}</tbody></table></div>${L.length > few ? `<button type="button" class="btn ghost sm" data-a-logall>${V_ADMIN.logAll ? 'Show fewer' : 'Show more'}</button>` : ''}`}</section>`;
 }
@@ -2638,7 +2642,8 @@ const Idle = {
   away(){ try { const a = sessionStorage.getItem('ins.away'); sessionStorage.removeItem('ins.away'); return a ? 'You were logged out because no one was here for a while.' : ''; } catch { return ''; } }
 };
 
-// Client logins. A client or friend with a login sees only their own chart, and any family charts shared with them,
+// Client logins. A client or friend with a login sees only their own chart, and any family charts shared with them.
+// A family member with a login sees only their own chart. Both open
 // in Presentation Mode. Everything they can see comes from one database call, clidash_my_charts (clidash-v1.3.sql).
 // Private links are made by the clidash-client-login function, because creating a login takes the secret key.
 const WELCOME = (/^#welcome=([\w-]{20,})$/.exec(location.hash) || [])[1] || '';
@@ -2687,9 +2692,9 @@ const Portal = {
     document.querySelector('.op-gate [name=password]')?.focus({preventScroll:true});
   },
   // The practitioner's look at what a client sees. The database builds it with the same function the client gets.
-  async viewAs(c, from){
-    await DB.flush(); const d = await DB.must(DB.sb.rpc('clidash_view_as', {p_client:clientRowId(c)})), people = this.people(d);
-    Present.open(people[0], from, {as:displayName(c), logOut:() => Present.close()}, people);
+  async viewAs(w, from){
+    await DB.flush(); const d = await DB.must(w.fam ? DB.sb.rpc('clidash_view_as_family', {p_person:w.id}) : DB.sb.rpc('clidash_view_as', {p_client:w.id})); if (!d) throw new Error('Save this person first, then try again.'); const people = this.people(d);
+    Present.open(people[0], from, {as:displayName(w.x), logOut:() => Present.close()}, people);
   },
   people(d){ const chartOf = chartsFrom(d.people, d.placements, d.cusps, d.eso); return d.people.map(p => ({id:p.id, ...chartOf(p.id)})); },
   async fetch(){ const {data, error} = await DB.sb.rpc('clidash_my_charts'); if (error) throw error; return data; },
@@ -2717,51 +2722,52 @@ document.addEventListener('click', async e => {
   if (e.target.closest('[data-w-switch]')){ DB.leaving = true; try { await DB.sb.auth.signOut({scope:'local'}); } finally { DB.leaving = false; } Portal.form(); }
 });
 
-// ---------- The practitioner's side: Client login, on a person's Profile tab ----------
+// ---------- The practitioner's side: logins, on a client's Profile tab and a family member's Details tab ----------
+// Whose login a box is about: a client's id, or client~family member. col and id find their row in clidash_client_logins.
+const loginOf = key => { const [cid, fid] = key.split('~'), fam = fid !== undefined, x = fam ? fById(cid, fid) : byId(cid); return {key, x, fam, col:fam ? 'person_id' : 'client_id', id:fam ? personId(x) : clientRowId(x)}; };
 const Logins = {
   row:{}, shares:{}, link:{}, msg:{}, busy:'', ready:null, missing:false,
   box:() => document.getElementById('login-box'),
-  mount(){ const b = this.box(); if (!b) return; const c = byId(b.dataset.login); this.paint(); if (CLOUD && !(c.id in this.row)) this.load(c); },
-  async load(c){
-    const id = clientRowId(c);
+  mount(){ const b = this.box(); if (!b) return; const w = loginOf(b.dataset.login); this.paint(); if (CLOUD && !(w.key in this.row)) this.load(w); },
+  async load(w){
     try {
-      const [rows, shares, conn] = await Promise.all([DB.must(DB.sb.from('clidash_client_logins').select('client_id,email,enabled,token_expires,accepted_at,last_seen_at').eq('client_id', id)), DB.must(DB.sb.from('clidash_client_shares').select('person_id').eq('client_id', id)), this.ready === null ? builtInConnection() : null]);
-      this.row[c.id] = rows[0] || null; this.shares[c.id] = shares.map(s => s.person_id); if (this.ready === null) this.ready = !!conn && conn.url === CLOUD.url; this.missing = false;
-    } catch (e){ this.missing = /PGRST205|42P01/.test(e.code||''); if (!this.missing) this.msg[c.id] = e.message || String(e); }
+      const [rows, shares, conn] = await Promise.all([DB.must(DB.sb.from('clidash_client_logins').select('email,enabled,token_expires,accepted_at,last_seen_at').eq(w.col, w.id)), w.fam ? [] : DB.must(DB.sb.from('clidash_client_shares').select('person_id').eq('client_id', w.id)), this.ready === null ? builtInConnection() : null]);
+      this.row[w.key] = rows[0] || null; this.shares[w.key] = shares.map(s => s.person_id); if (this.ready === null) this.ready = !!conn && conn.url === CLOUD.url; this.missing = false;
+    } catch (e){ this.missing = /PGRST205|42P01|42703/.test(e.code||''); if (!this.missing) this.msg[w.key] = e.message || String(e); }
     this.paint();
   },
-  html(c){
-    const r = this.row[c.id], on = !!(r && r.enabled), who = esc(c.nick || displayName(c)), L = this.link[c.id], fam = (c.family||[]).filter(f => f.name), day = d => fmtDate(iso10(new Date(d)), {month:'long', day:'numeric'}), busy = this.busy === c.id;
-    const wrap = s => `<h3>Client login</h3>${s}`;
+  html(w){
+    const c = w.x, r = this.row[w.key], on = !!(r && r.enabled), who = esc(c.nick || displayName(c)), L = this.link[w.key], fam = w.fam ? [] : (c.family||[]).filter(f => f.name), day = d => fmtDate(iso10(new Date(d)), {month:'long', day:'numeric'}), busy = this.busy === w.key;
+    const wrap = s => `<h3>${w.fam ? 'Login' : 'Client login'}</h3>${s}`;
     if (!CLOUD) return wrap('<p class="mute">Connect your database on the Admin page to give people a login.</p>');
     if (this.missing) return wrap('<p class="mute">Client logins aren\u2019t set up in your database yet.</p>');
-    if (!(c.id in this.row)) return wrap(this.msg[c.id] ? `<p class="gate-err" role="alert">${esc(this.msg[c.id])}</p>` : '<p class="mute">Checking\u2026</p>');
+    if (!(w.key in this.row)) return wrap(this.msg[w.key] ? `<p class="gate-err" role="alert">${esc(this.msg[w.key])}</p>` : '<p class="mute">Checking\u2026</p>');
     const email = (c.email||'').trim().toLowerCase(), moved = on && email && r.email !== email;
     const state = !on ? '' : r.accepted_at ? `Logs in as ${esc(r.email)}. ${r.last_seen_at ? 'Last seen ' + day(r.last_seen_at) + '.' : ''}` : r.token_expires && new Date(r.token_expires) > new Date() ? `Invited as ${esc(r.email)}. The link works until ${day(r.token_expires)}.` : `Invited as ${esc(r.email)}. The link has expired.`;
-    return wrap(`<label class="st-check lg-on"><input type="checkbox" data-lg-on ${on ? 'checked' : ''} ${busy || (!on && !email) ? 'disabled' : ''}><span>Can log in<small>${!on && !email ? 'Add their email under Edit profile first.' : `${who} sees only Presentation Mode.`}</small></span></label>
+    return wrap(`<label class="st-check lg-on"><input type="checkbox" data-lg-on ${on ? 'checked' : ''} ${busy || (!on && !email) ? 'disabled' : ''}><span>Can log in<small>${!on && !email ? `Add their email under ${w.fam ? 'Edit details' : 'Edit profile'} first.` : w.fam ? `${who} sees only their own chart, in Presentation Mode.` : `${who} sees only Presentation Mode.`}</small></span></label>
      ${on ? `<p class="lg-state" role="status">${state}</p>` : ''}
      ${moved ? `<p class="notice">${icon('info')}<span>Their email is now ${esc(c.email)}. Send a new link to switch the login to it.</span></p>` : ''}
      ${on && this.ready === false ? `<p class="notice">${icon('info')}<span>Links won\u2019t open on other people\u2019s devices yet. The app\u2019s connection file still has to be added.</span></p>` : ''}
      ${on && L ? `<div class="lg-link">${L.sent ? `<p><b>Email sent to ${esc(L.email)}.</b> You can also share the link yourself.</p>` : `<p><b>${L.emailFailed ? 'The email didn\u2019t go out.' : 'Send this link to ' + who + '.'}</b> ${L.emailFailed ? `Send this link to ${who} yourself. ` : ''}It\u2019s private and works once.</p>`}
        <input readonly value="${esc(L.link)}" aria-label="Private link" data-lg-sel><div class="fbtns"><button type="button" class="btn sm" data-lg-copy>Copy link</button><a class="btn ghost sm" href="${esc(this.mail(c, L))}">Write the email</a></div></div>` : ''}
      <div class="fbtns"><button type="button" class="btn ghost sm" data-lg-as>Log in as ${who}</button>${on ? `<button type="button" class="btn ghost sm" data-lg-new ${busy ? 'disabled' : ''}>${r.accepted_at && !moved ? 'Reset password' : 'New link'}</button>` : ''}</div>
-     ${busy ? '<p class="mute" role="status">One moment\u2026</p>' : ''}${this.msg[c.id] ? `<p class="gate-err" role="alert">${esc(this.msg[c.id])}</p>` : ''}
-     ${on && fam.length ? `<fieldset class="lg-fam"><legend>Family charts ${who} can see</legend>${fam.map(f => `<label class="st-check"><input type="checkbox" data-lg-share="${esc(personId(f))}" ${(this.shares[c.id]||[]).includes(personId(f)) ? 'checked' : ''}><span>${esc(f.name)}${f.relation ? `<small>${esc(f.relation)}</small>` : ''}</span></label>`).join('')}<p class="small mute">Ask adults before you share their chart.</p></fieldset>` : ''}`);
+     ${busy ? '<p class="mute" role="status">One moment\u2026</p>' : ''}${this.msg[w.key] ? `<p class="gate-err" role="alert">${esc(this.msg[w.key])}</p>` : ''}
+     ${on && fam.length ? `<fieldset class="lg-fam"><legend>Family charts ${who} can see</legend>${fam.map(f => `<label class="st-check"><input type="checkbox" data-lg-share="${esc(personId(f))}" ${(this.shares[w.key]||[]).includes(personId(f)) ? 'checked' : ''}><span>${esc(f.name)}${f.relation ? `<small>${esc(f.relation)}</small>` : ''}</span></label>`).join('')}<p class="small mute">Ask adults before you share their chart.</p></fieldset>` : ''}`);
   },
   mail(c, L){ return `mailto:${encodeURIComponent(L.email)}?subject=${encodeURIComponent('Your chart is ready')}&body=${encodeURIComponent(`Hi ${c.nick || displayName(c)},\n\nYour chart is ready to see. Choose a password here:\n\n${L.link}\n\nThis link is private and works once, for 7 days.\n\n${SETTINGS.owner || SETTINGS.subtitle || ''}`)}`; },
-  paint(){ const b = this.box(); if (!b) return; const a = document.activeElement, key = b.contains(a) ? ['data-lg-on','data-lg-new','data-lg-copy','data-lg-share'].find(k => a.hasAttribute(k)) : '', val = key && a.getAttribute(key); b.innerHTML = this.html(byId(b.dataset.login)); if (key) b.querySelector(val ? `[${key}="${val}"]` : `[${key}]`)?.focus(); },
-  async act(c, fn){ if (this.busy) return; this.busy = c.id; this.msg[c.id] = ''; this.paint(); try { await fn(); } catch (e){ this.msg[c.id] = e.message || String(e); } this.busy = ''; await this.load(c); },
-  invite(c){ return this.act(c, async () => { delete this.link[c.id]; await DB.flush(); if (DB.status) throw new Error(DB.status); this.link[c.id] = await loginCall({action:'invite', client_id:clientRowId(c), app:location.origin + location.pathname}); }); },
-  toggle(c, on){ const r = this.row[c.id];
-    if (on && !(r && r.accepted_at && r.email === (c.email||'').trim().toLowerCase())) return this.invite(c);
-    return this.act(c, async () => { delete this.link[c.id]; await DB.must(DB.sb.from('clidash_client_logins').update({enabled:on}).eq('client_id', clientRowId(c))); }); },
-  share(c, pid, on){ return this.act(c, async () => { await DB.flush(); const t = DB.sb.from('clidash_client_shares'), row = {client_id:clientRowId(c), person_id:pid}; await DB.must(on ? t.insert(row) : t.delete().match(row)); }); }
+  paint(){ const b = this.box(); if (!b) return; const a = document.activeElement, key = b.contains(a) ? ['data-lg-on','data-lg-new','data-lg-copy','data-lg-share'].find(k => a.hasAttribute(k)) : '', val = key && a.getAttribute(key); b.innerHTML = this.html(loginOf(b.dataset.login)); if (key) b.querySelector(val ? `[${key}="${val}"]` : `[${key}]`)?.focus(); },
+  async act(w, fn){ if (this.busy) return; this.busy = w.key; this.msg[w.key] = ''; this.paint(); try { await fn(); } catch (e){ this.msg[w.key] = e.message || String(e); } this.busy = ''; await this.load(w); },
+  invite(w){ return this.act(w, async () => { delete this.link[w.key]; await DB.flush(); if (DB.status) throw new Error(DB.status); this.link[w.key] = await loginCall({action:'invite', [w.col]:w.id, app:location.origin + location.pathname}); }); },
+  toggle(w, on){ const r = this.row[w.key];
+    if (on && !(r && r.accepted_at && r.email === (w.x.email||'').trim().toLowerCase())) return this.invite(w);
+    return this.act(w, async () => { delete this.link[w.key]; await DB.must(DB.sb.from('clidash_client_logins').update({enabled:on}).eq(w.col, w.id)); }); },
+  share(w, pid, on){ return this.act(w, async () => { await DB.flush(); const t = DB.sb.from('clidash_client_shares'), row = {client_id:w.id, person_id:pid}; await DB.must(on ? t.insert(row) : t.delete().match(row)); }); }
 };
-document.addEventListener('change', e => { const b = e.target.closest('#login-box'); if (!b) return; const c = byId(b.dataset.login), t = e.target; if (t.matches('[data-lg-on]')) Logins.toggle(c, t.checked); else if (t.matches('[data-lg-share]')) Logins.share(c, t.dataset.lgShare, t.checked); });
+document.addEventListener('change', e => { const b = e.target.closest('#login-box'); if (!b) return; const w = loginOf(b.dataset.login), t = e.target; if (t.matches('[data-lg-on]')) Logins.toggle(w, t.checked); else if (t.matches('[data-lg-share]')) Logins.share(w, t.dataset.lgShare, t.checked); });
 document.addEventListener('click', async e => {
-  const b = e.target.closest('#login-box'); if (!b) return; const c = byId(b.dataset.login);
-  const as = e.target.closest('[data-lg-as]'); if (as){ as.disabled = true; Logins.msg[c.id] = ''; try { await Portal.viewAs(c, as); } catch (err){ Logins.msg[c.id] = err.message || String(err); Logins.paint(); } as.disabled = false; return; }
-  if (e.target.closest('[data-lg-new]')) return Logins.invite(c);
+  const b = e.target.closest('#login-box'); if (!b) return; const w = loginOf(b.dataset.login);
+  const as = e.target.closest('[data-lg-as]'); if (as){ as.disabled = true; Logins.msg[w.key] = ''; try { await Portal.viewAs(w, as); } catch (err){ Logins.msg[w.key] = err.message || String(err); Logins.paint(); } as.disabled = false; return; }
+  if (e.target.closest('[data-lg-new]')) return Logins.invite(w);
   if (e.target.matches('[data-lg-sel]')) return e.target.select();
   const cp = e.target.closest('[data-lg-copy]'); if (cp){ const i = b.querySelector('[data-lg-sel]'); try { await navigator.clipboard.writeText(i.value); cp.textContent = 'Copied'; } catch { i.focus(); i.select(); cp.textContent = 'Press \u2318C or Ctrl+C'; } }
 });
@@ -4017,6 +4023,11 @@ document.addEventListener('pointerdown', e => {
   addEventListener('pointermove', move); addEventListener('pointerup', end); addEventListener('pointercancel', end); raf = requestAnimationFrame(tick);
 });
 const CHANGELOG = [
+  {v:'v3.06', date:'2026-12-24', title:'Logins for family members', items:[
+    'Family members can have their own login. Open one from a client\'s Family tab, add their email under Details, and turn on Can log in.',
+    'They go straight to Presentation Mode and see only their own chart.',
+    'Log in as a family member to see what they see. Login history lists them by name.'
+  ]},
   {v:'v3.05', date:'2026-12-23', title:'Plainer words, a tighter menu and a Saved note', items:[
     'The menu is a little smaller and closer together. Set the text size and spacing in Settings, under Size and spacing.',
     'A small Saved note shows in the corner when your changes are saved.',
@@ -4251,8 +4262,6 @@ function clients(page = 'clients'){
 }
 
 // ---------- Family members (charts only, no sessions or billing) ----------
-const fById = (cid, fid) => { const c = byId(cid); return c && (c.family||[]).find(f => f.id === fid); };
-const ownerOf = f => CLIENTS.find(c => (c.family||[]).includes(f));
 const subj = () => { const r = route(); return r.v === 'family' ? fById(r.id, r.fid) : byId(r.id); };
 const saveSubj = x => saveClient(ownerOf(x) || x);
 const newFamily = id => ({ id, name:'', nick:'', relation:'', notes:'', birth:{date:'', time:'', place:'', phase:''}, placements:[], cusps:{}, hd:{type:'', strategy:'', authority:'', profile:'', definition:'', cross:'', defined:[], gifts:[]}, num:{}, isNew:true });
@@ -4276,13 +4285,14 @@ function famDetails(c, f){
      <label>Name<input name="name" value="${esc(f.name)}" required></label>
      <label>Goes by<input name="nick" value="${esc(f.nick)}"></label>
      <label>Relationship to ${esc(c.nick||displayName(c))}<input name="relation" list="rel-list" value="${esc(f.relation)}" placeholder="Mother, son, partner\u2026"><datalist id="rel-list">${RELATIONS.map(r=>`<option value="${r}">`).join('')}</datalist></label>
+     <label>Email<input type="email" name="email" value="${esc(f.email||'')}"></label>
      <label>Birth date<input type="date" name="bdate" value="${esc(b.date||'')}"></label>
      ${timeField(b)}
      <label>Birth place<input name="bplace" value="${esc(b.place||'')}"></label>
      <label class="wide">Notes<textarea name="notes" rows="4">${esc(f.notes||'')}</textarea></label></div></section>${formBtns()}</form>`; }
   return `<div class="panehead"><span></span>${editBtn('fam','Edit details')}</div>
-   <dl class="pdl">${ddRow('Name',f.name)}${ddRow('Goes by',f.nick)}${ddRow('Relationship',f.relation)}${bornLine(f)?`<dt>Born</dt><dd>${bornLine(f).replace(/^Born (in )?/,'')}</dd>`:''}${ddRow('Notes',f.notes,'pre')}</dl>
-`;
+   <dl class="pdl">${ddRow('Name',f.name)}${ddRow('Goes by',f.nick)}${ddRow('Relationship',f.relation)}${ddRow('Email',f.email)}${bornLine(f)?`<dt>Born</dt><dd>${bornLine(f).replace(/^Born (in )?/,'')}</dd>`:''}${ddRow('Notes',f.notes,'pre')}</dl>
+  ${isAdmin() ? `<section id="login-box" class="login-box" data-login="${esc(`${c.id}~${f.id}`)}"></section>` : ''}`;
 }
 function familyPage(cid, fid){
   const c = byId(cid), f = fById(cid, fid), tabs = familyTabs(); if (!tabs.includes(V.ftab)) V.ftab = tabs[0];
@@ -4531,7 +4541,7 @@ function saveForm(form, c){
     if (fd.has('rate')) Object.assign(c, {rate:g('rate'), billing:g('billing')});
     Object.assign(c.birth, {date:g('bdate'), ...timeFrom(fd), place:g('bplace')});
   } else if (kind==='fam'){
-    Object.assign(c, {name:g('name'), nick:g('nick')||g('name').split(' ')[0], relation:g('relation'), notes:g('notes')});
+    Object.assign(c, {name:g('name'), nick:g('nick')||g('name').split(' ')[0], relation:g('relation'), email:g('email'), notes:g('notes')});
     Object.assign(c.birth, {date:g('bdate'), ...timeFrom(fd), place:g('bplace')});
   } else if (kind==='num'){
     c.num = Object.fromEntries(NUM_KEYS.map(k => [k, g(k)==='' ? null : +g(k)])); c.marriedName = g('marriedName');
