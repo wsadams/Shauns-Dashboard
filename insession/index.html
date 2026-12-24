@@ -2620,7 +2620,7 @@ const Idle = {
   rest(){ this.warn(false); Present.saver.show(() => { if (this.ranOut()) return this.logOut(); this.write(Date.now()); Present.saver.hide(); }); },
   warn(on){
     if (on === this.warned) return; this.warned = on; document.getElementById('idlenote')?.remove(); if (!on) return;
-    const p = document.createElement('p'); p.id = 'idlenote'; p.setAttribute('role', 'alert'); p.textContent = 'You\u2019ll be logged out in a minute. Move the mouse or tap to stay.'; document.body.appendChild(p);
+    const p = document.createElement('p'); p.id = 'idlenote'; p.setAttribute('role', 'alert'); p.textContent = 'You\u2019ll be logged out in a minute. Move the mouse or tap to stay.'; (document.fullscreenElement || document.body).appendChild(p); // in full screen only what is inside it shows
   },
   // Covers the screen first, then saves what was typed, then logs out. If saving fails it stays covered and keeps trying.
   async logOut(){
