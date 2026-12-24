@@ -168,13 +168,21 @@ details.soon summary{display:flex;align-items:center;justify-content:space-betwe
 details.soon summary span{display:grid;gap:1px}details.soon summary b{font-size:18px;color:var(--ink)}details.soon summary small{font-size:14px;font-weight:500;color:var(--mute)}
 details.soon summary::after{content:'';flex:none;width:9px;height:9px;margin:-5px 4px 0 0;border:solid var(--mute);border-width:0 2px 2px 0;rotate:45deg;transition:rotate .15s ease-out}details.soon[open] summary::after{rotate:225deg;margin-top:5px}
 details.soon summary:hover::after{border-color:var(--ink)}
-details.soon dl{margin:0;padding:8px 24px 26px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 36px}
-details.soon dl dt{font-size:16px;font-weight:700;color:var(--ink)}details.soon dl dd{margin:2px 0 0;font-weight:400;font-size:14px;line-height:1.5;color:color-mix(in srgb,var(--ink) 78%,var(--panel))}
+.soon-tip{margin:0;padding:0 24px 6px;font-size:14px;color:var(--mute)}
+.soon-list{margin:0;padding:0 24px 14px;list-style:none;counter-reset:soon}
+.soon-list li{counter-increment:soon;display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--line);background:var(--panel)}
+.soon-list li>div{flex:1;position:relative;padding-left:28px}.soon-list li>div::before{content:counter(soon);position:absolute;left:0;font-size:16px;font-weight:700;color:var(--acc)}
+.soon-list b{font-size:16px}.soon-list p{margin:1px 0 0;font-size:14px;line-height:1.5;color:color-mix(in srgb,var(--ink) 78%,var(--panel))}
+.soon-grip{flex:none;display:grid;place-items:center;width:32px;height:44px;margin-left:-8px;color:var(--mute);cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}
+.soon-list li.drag{position:relative;z-index:2;border-radius:10px;border-top-color:transparent;box-shadow:0 6px 20px rgb(0 0 0/.16);cursor:grabbing}.soon-list li.drag .soon-grip{cursor:grabbing;color:var(--ink)}
+.soon-mv{flex:none;display:flex}.soon-mv button{display:grid;place-items:center;width:40px;height:44px;border:0;border-radius:10px;background:none;color:var(--mute);cursor:pointer}.soon-mv button:hover{color:var(--ink);background:color-mix(in srgb,var(--acc) 14%,transparent)}
+.soon-list li:first-child [data-soon-mv="-1"],.soon-list li:last-child [data-soon-mv="1"]{opacity:.3;cursor:default}
+.soon-say{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip-path:inset(50%)}
 .pager{max-width:760px;margin-top:24px;display:flex;align-items:center;justify-content:space-between;gap:12px}
 .pager a{display:inline-flex;align-items:center;justify-content:center;min-width:44px;height:44px;border-radius:10px;color:var(--ink);font-weight:650;text-decoration:none}
 .pager a:hover{background:var(--panel)}.pager a[aria-current=page]{background:var(--acc);color:var(--acc-ink)}
 .pg-step{min-width:84px}.pager a.pg-step{border:1px solid var(--line);padding:0 16px}.pg-nums{display:flex;flex-wrap:wrap;justify-content:center;gap:2px}.pg-of{display:none;color:var(--mute)}
-@media(max-width:700px){details.soon summary{padding:14px 18px}details.soon dl{padding:6px 18px 22px;grid-template-columns:minmax(0,1fr);gap:16px}.pg-nums{display:none}.pg-of{display:block}}
+@media(max-width:700px){details.soon summary{padding:14px 18px}.soon-tip{padding:0 18px 6px}.soon-list{padding:0 18px 10px}.soon-list li{gap:4px}.soon-mv{flex-direction:column}.soon-mv button{height:36px}.pg-nums{display:none}.pg-of{display:block}}
 .nav{display:flex;flex-direction:column;gap:2px}
 .nav a{display:flex;align-items:center;gap:11px;padding:0 12px;height:42px;border-radius:10px;color:var(--ink);text-decoration:none;font-weight:650}
 .nav a:hover,.nav-out:hover{background:var(--panel)}
@@ -1704,7 +1712,7 @@ const wipeHTML = () => `<section class="acard wide st-danger"><h2>Delete all dat
      <label class="st-check"><input type="checkbox" data-wipeok>I understand all ${CLIENTS.length} clients and ${SESSIONS.length} sessions will be permanently deleted.</label>
      <label class="st-check"><input type="checkbox" data-wipeok>I have a backup of my data.</label>
      <button type="button" class="btn dangerbtn" data-wipe disabled>Delete all data</button></div></section>`;
-const APP_VERSION = 'v2.68';
+const APP_VERSION = 'v3.0';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; });
@@ -3618,6 +3626,9 @@ Object.assign(ICON, {
   logout:'<path d="M14 4.5H7a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h7"/><path d="M10.5 12H20M16.5 8.5 20 12l-3.5 3.5"/>',
   panel:'<rect x="3.5" y="4.5" width="17" height="15" rx="2"/><path d="M9 4.5v15"/>',
   spark:'<path d="M12 3.5c.6 4.7 3.3 7.6 8.5 8.5-5.2.9-7.9 3.8-8.5 8.5-.6-4.7-3.3-7.6-8.5-8.5 5.2-.9 7.9-3.8 8.5-8.5z"/>',
+  grip:'<path d="M9 6h.01M15 6h.01M9 12h.01M15 12h.01M9 18h.01M15 18h.01" stroke-width="2.6"/>',
+  up:'<path d="m6 15 6-6 6 6"/>',
+  down:'<path d="m6 9 6 6 6-6"/>',
   clock:'<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>'
 });
 {
@@ -3674,50 +3685,65 @@ function rail(r){
 }
 
 // ---------- Changelog ----------
-// Planned features, shown above the newest changes. When one ships, take it out here and add it to CHANGELOG.
+// Planned features, shown above the newest changes: [key, name, description]. When one ships, take it out here and add it to CHANGELOG.
+// The order here is only the starting order. An admin's own order is saved as a list of keys in SETTINGS.comingOrder, so never change or reuse a key.
 const COMING = [
-  ['Mobile version', 'Every page laid out for your phone, so you can check a chart or write up a session anywhere.'],
-  ['Google login', 'Sign in with your Google account, with no extra password to remember.'],
-  ['Multiple logins and customers', 'More practitioners can use the app, each with their own login and their own private client list.'],
-  ['Google Calendar', 'Sessions you book in Google Calendar show up here, matched to the right client.'],
-  ['Automatic charts', 'Enter a birth date, time and place, and the chart fills itself in.'],
-  ['Client intake forms', 'Send a link before the first session, and new clients add their own details and birth information.'],
-  ['Online booking', 'Clients pick an open time on their own, without the back and forth.'],
-  ['Action items', 'Keep a list of next steps from each session, for you and for your client.']
+  ['mobile', 'Mobile version', 'Every page laid out for your phone, so you can check a chart or write up a session anywhere.'],
+  ['google-login', 'Google login', 'Sign in with your Google account, with no extra password to remember.'],
+  ['accounts', 'Multiple logins and customers', 'More practitioners can use the app, each with their own login and their own private client list.'],
+  ['google-calendar', 'Google Calendar', 'Sessions you book in Google Calendar show up here, matched to the right client.'],
+  ['auto-charts', 'Automatic charts', 'Enter a birth date, time and place, and the chart fills itself in.'],
+  ['intake', 'Client intake forms', 'Send a link before the first session, and new clients add their own details and birth information.'],
+  ['booking', 'Online booking', 'Clients pick an open time on their own, without the back and forth.'],
+  ['actions', 'Action items', 'Keep a list of next steps from each session, for you and for your client.'],
+  ['files', 'Separate files', 'The app is split into smaller files behind the scenes, so updates are quicker and safer to make.']
 ];
+// Saved order first, then anything added since in its starting order
+const comingList = () => { const o = Array.isArray(SETTINGS.comingOrder) ? SETTINGS.comingOrder : [], at = k => { const i = o.indexOf(k); return i < 0 ? o.length : i; }; return [...COMING].sort((a, b) => at(a[0]) - at(b[0])); };
+function comingHTML(){
+  const edit = isAdmin();
+  return `<details class="soon"><summary><span><b>Coming soon</b><small>${COMING.length} features planned, no dates yet</small></span></summary>
+   ${edit ? '<p class="soon-tip">Most important first. Drag a feature or use its arrows to move it.</p>' : ''}
+   <ol class="soon-list">${comingList().map(([k,t,d]) => `<li data-soon="${k}">${edit ? `<span class="soon-grip" data-soon-grip aria-hidden="true">${icon('grip')}</span>` : ''}<div><b>${esc(t)}</b><p>${esc(d)}</p></div>${edit ? `<span class="soon-mv"><button type="button" data-soon-mv="-1" aria-label="Move ${esc(t)} up">${icon('up')}</button><button type="button" data-soon-mv="1" aria-label="Move ${esc(t)} down">${icon('down')}</button></span>` : ''}</li>`).join('')}</ol>
+   <p class="soon-say" role="status"></p></details>`;
+}
+// Moving a feature. The neighbor changes places in the page, never the row being moved, so the row keeps its focus and its drag.
+const soonStep = (li, by) => { const n = by < 0 ? li.previousElementSibling : li.nextElementSibling; if (!n) return false; by < 0 ? li.after(n) : li.before(n); return true; };
+const soonSave = li => {
+  const rows = [...li.parentNode.children]; SETTINGS.comingOrder = rows.map(x => x.dataset.soon); LS.set('settings', SETTINGS);
+  li.closest('.soon').querySelector('.soon-say').textContent = `${li.querySelector('b').textContent} is now number ${rows.indexOf(li) + 1} of ${rows.length}.`;
+};
+document.addEventListener('click', e => { const b = e.target.closest('[data-soon-mv]'); if (!b) return; const li = b.closest('li'); if (soonStep(li, +b.dataset.soonMv)) soonSave(li); });
+document.addEventListener('pointerdown', e => {
+  const g = e.target.closest('[data-soon-grip]'); if (!g || e.button || !e.isPrimary) return; e.preventDefault();
+  const li = g.closest('li'), before = [...li.parentNode.children].indexOf(li), hold = e.clientY - li.getBoundingClientRect().top; let y = e.clientY, raf = 0;
+  li.classList.add('drag');
+  const place = () => {
+    li.style.translate = 'none'; let top = li.getBoundingClientRect().top; const h = li.offsetHeight, want = y - hold;
+    for (let n; (n = li.nextElementSibling) && want + h > n.getBoundingClientRect().top + n.offsetHeight/2; ) { soonStep(li, 1); top = li.getBoundingClientRect().top; }
+    for (let n; (n = li.previousElementSibling) && want < n.getBoundingClientRect().top + n.offsetHeight/2; ) { soonStep(li, -1); top = li.getBoundingClientRect().top; }
+    li.style.translate = `0 ${want - top}px`;
+  };
+  // Near the top or bottom of the window the page scrolls along
+  const tick = () => { const by = y < 70 ? -8 : y > innerHeight - 70 ? 8 : 0; if (by) { scrollBy(0, by); place(); } raf = requestAnimationFrame(tick); };
+  const move = ev => { if (ev.pointerId !== e.pointerId) return; y = ev.clientY; place(); };
+  const end = ev => { if (ev.pointerId !== e.pointerId) return; cancelAnimationFrame(raf); removeEventListener('pointermove', move); removeEventListener('pointerup', end); removeEventListener('pointercancel', end);
+    li.classList.remove('drag'); li.style.translate = ''; if (li.isConnected && [...li.parentNode.children].indexOf(li) !== before) soonSave(li); };
+  addEventListener('pointermove', move); addEventListener('pointerup', end); addEventListener('pointercancel', end); raf = requestAnimationFrame(tick);
+});
 const CHANGELOG = [
-  {v:'v2.68', date:'2026-12-23', title:'Client logins', items:[
-    'Give a client or friend their own login. Turn on Can log in on their Profile tab.',
-    'They get a private link to choose a password. Send it yourself, or connect an email service and the app sends it.',
-    'They go straight to their chart in Presentation Mode, and see nothing else.',
-    'Pick which family charts they can see too.',
-    'Log in as them to see what they see. A bar at the top shows whose view it is.',
-    'Turn a login off anytime.',
-    'Admin has a login history: who logged in, and when.',
-    'Delete all data moved from Settings to Admin.'
-  ]},
-  {v:'v2.67', date:'2026-12-23', title:'PDF report', items:[
-    'Presentation Mode has a PDF report button. It downloads a report to give to your client: a cover with their chart, then every placement, house, gift, center, channel and number, with what each one means.',
-    'The report uses the same words as Presentation Mode, and your practice name is on the cover. Anything you haven\'t filled in is left out.'
-  ]},
-  {v:'v2.66', date:'2026-12-23', title:'Clearer descriptions', items:[
-    'Every description you see on hover in Astrology, Human Design and Numerology is rewritten in plain words.',
-    'A house now tells you what it is about, how they tend to handle it, and what each planet there means.',
-    'Click a planet and you can read about its house too.',
-    'Strategy now has its own explanation. Sacral authority, and Taste and Touch as a strongest sense, now show the right meaning, and so do the four elements.'
-  ]},
-  {v:'v2.65', date:'2026-12-23', title:'Akasha Charts', items:[
-    'The app is now called Akasha Charts, with its tagline under the name in the menu. A name you set yourself in Settings is kept.',
-    'Your practice name is at the bottom of the menu, beside the owner\'s photo.',
-    'Presentation Mode shows the app name and your practice at the top left, and the person\'s name at the top right.',
-    'No photo? Choose a drawn avatar under Edit profile, with your pick of complexion and hair color. You can still upload a photo or keep the initials.',
-    'Settings has a size for the tagline, under Size and spacing.'
-  ]},
-  {v:'v2.64', date:'2026-12-23', title:'Fam & Friends', items:[
-    'Fam & Friends is new in the menu. Anyone labeled Family or Friend is there now, and Clients holds only your clients. Change someone\'s label and they move, with their chart and sessions.',
-    'Mark your own card as Owner under Edit profile. It stays first on Fam & Friends.',
-    'Friends and family are still in the list when you add a session or an appointment.',
-    'Profiles show only what you\'ve filled in. Empty fields are hidden, and Edit profile still lists every field when you want to add more.'
+  {v:'v3.0', date:'2026-12-23', title:'Akasha Charts', items:[
+    'The app is now called Akasha Charts. Your practice name and photo are at the bottom of the menu.',
+    'Client logins: turn on Can log in on a client or friend\'s Profile tab and send them their private link. They go straight to their chart in Presentation Mode and see nothing else.',
+    'Pick which family charts they can see too, and turn a login off anytime.',
+    'Log in as a client to see what they see. A bar at the top shows whose view it is.',
+    'PDF report in Presentation Mode: their chart, placements, houses, Human Design and numbers, with what each one means.',
+    'Fam & Friends is a new page. Clients now holds only your clients. Mark your own card as Owner under Edit profile.',
+    'Clearer descriptions for Astrology, Human Design and Numerology.',
+    'Drawn avatars, for anyone without a photo.',
+    'Profiles show only what you\'ve filled in.',
+    'Admin has a login history, and Delete all data moved there from Settings.',
+    'Put the Coming soon list in your own order: drag a feature, or use its arrows.'
   ]},
   {v:'v2.63', date:'2026-12-23', title:'A simpler login page', items:[
     'Connection settings is gone from the login page, along with its Use this browser only button, which disconnected the app. Both are on the Admin page.',
@@ -3868,7 +3894,7 @@ function changelog(page = 1){
   const ps = logPages(), p = Math.min(Math.max(page, 1), ps.length), href = n => n === 1 ? '#changelog' : '#changelog-'+n;
   const step = (n, l, rel) => n < 1 || n > ps.length ? `<span class="pg-step" aria-hidden="true"></span>` : `<a class="pg-step" rel="${rel}" href="${href(n)}">${l}</a>`;
   return `<div class="pagehead"><div><h1>Changelog</h1><p>What changed in ${esc(SETTINGS.appName)}, newest first.</p></div></div>
-  ${p === 1 && COMING.length ? `<details class="soon"><summary><span><b>Coming soon</b><small>${COMING.length} features planned, no dates yet</small></span></summary><dl>${COMING.map(([t,d]) => `<div><dt>${esc(t)}</dt><dd>${esc(d)}</dd></div>`).join('')}</dl></details>` : ''}
+  ${p === 1 && COMING.length ? comingHTML() : ''}
   <div class="clog">${ps[p-1].map(e => `<section class="clog-e"><header><span class="ver">${esc(e.v)}</span><h2>${esc(e.title)}</h2><time datetime="${e.date}">${fmtDate(e.date,{month:'long',day:'numeric',year:'numeric'})}</time></header><ul>${e.items.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></section>`).join('')}</div>
   ${ps.length > 1 ? `<nav class="pager" aria-label="Changelog pages">${step(p-1,'Newer','prev')}<span class="pg-nums">${ps.map((_,i) => `<a href="${href(i+1)}" aria-label="Page ${i+1}"${i+1===p?' aria-current="page"':''}>${i+1}</a>`).join('')}</span><span class="pg-of">Page ${p} of ${ps.length}</span>${step(p+1,'Older','next')}</nav>` : ''}`;
 }
