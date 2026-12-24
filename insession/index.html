@@ -484,7 +484,7 @@ a.clink{color:var(--ink);text-decoration:underline;text-decoration-color:var(--l
 #savednote{position:fixed;right:18px;bottom:18px;z-index:61;display:flex;align-items:center;gap:7px;margin:0;padding:8px 15px 8px 12px;border-radius:99px;background:var(--ink);color:var(--bg);font-size:13.5px;font-weight:650;line-height:1.4;pointer-events:none;visibility:hidden;opacity:0;transform:translateY(6px);transition:opacity .25s,transform .25s,visibility 0s .25s}
 #savednote.on{visibility:visible;opacity:1;transform:none;transition:opacity .2s,transform .2s}#savednote .i{width:15px;height:15px;stroke-width:2.6}
 @media(prefers-reduced-motion:reduce){#savednote{transform:none;transition:none}}
-.cpane:has(>.login-box)+.cmp-with{margin-top:28px}
+.pdl+.cmp-with{margin-top:22px}
 /* Presentation Mode */
 .pm-open{overflow:hidden}
 .pm{--pi:#fff3ee;--pm:#d9b9b1;--pa:#f0a9b6;position:fixed;inset:0;z-index:90;background:#0c0708;color:var(--pi);color-scheme:dark;display:grid;grid-template:auto minmax(0,1fr) auto/minmax(268px,19vw) minmax(0,1fr) minmax(290px,27vw);grid-template-areas:"top top top" "list free read" "bar bar bar";font:17px/1.55 Manrope,system-ui,sans-serif;overflow:hidden}
@@ -588,9 +588,18 @@ a.clink{color:var(--ink);text-decoration:underline;text-decoration-color:var(--l
 .gm-done{position:absolute;right:3vw;top:50%;translate:0 -50%;width:min(300px,24vw);padding:22px 24px 24px;border-radius:20px;background:#1b0f12e6;text-align:center;pointer-events:auto;animation:pmin .7s 1.2s cubic-bezier(.2,.8,.2,1) backwards}.gm-done[hidden]{display:none}
 .gm-done h2{margin:0;font:400 34px/1.1 Marcellus,Georgia,serif;color:var(--pi)}.gm-done p{margin:10px 0 18px;color:#ecd7d0}.gm-done div{display:flex;justify-content:center;flex-wrap:wrap;gap:10px}.pm .gm-done button{min-height:46px;padding:0 22px;border-radius:99px;font-weight:700;border:1px solid #f3cfc466}.pm .gm-done button:first-child{background:var(--pa);color:#2b1418;border-color:var(--pa)}
 .gm .gm-tag{z-index:3}
+/* Learn: the lesson sits beside the wheel, or above it on a phone */
+.gm-learn{display:none;position:absolute;left:clamp(20px,3vw,56px);top:50%;translate:0 -50%;width:clamp(270px,25vw,360px)}.pm-learn .gm-learn{display:block}.pm-learn .gm-hint{display:none}
+.pm-learn.pm-game .pm-free{left:calc(clamp(20px,3vw,56px) + clamp(270px,25vw,360px) + 8px)}
+.gm-learn nav{display:flex;gap:8px;margin-bottom:18px}.pm .gm-learn nav button{width:44px;height:44px;padding:0;border-radius:50%;display:grid;place-items:center;font-size:16px;font-weight:700;color:var(--pi);background:#1b0f12b3;border:1px solid #ffffff33}.pm .gm-learn nav .did{color:var(--pa);border-color:#f0a9b699}.pm .gm-learn nav [aria-current=true]{background:var(--pa);color:#2b1418;border-color:var(--pa)}
+.gm-learn h2{margin:0;font:400 clamp(28px,2.4vw,38px)/1.12 Marcellus,Georgia,serif;color:var(--pi);text-wrap:balance;text-shadow:0 0 22px #0c0708,0 0 6px #0c0708}.ln-text p{margin:10px 0 0;font-size:17px;line-height:1.5;color:#f3e2dc;text-wrap:pretty;text-shadow:0 1px 10px #0c0708,0 0 3px #0c0708}.ln-text .ln-big{font-size:20px;font-weight:600;line-height:1.4;color:var(--pi)}
+.ln-ask{margin:16px 0 0;padding:13px 17px;border-radius:16px;background:#f0a9b670;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:var(--pi);font:700 17px/1.4 Manrope,system-ui,sans-serif;text-wrap:pretty;animation:gmhint .5s cubic-bezier(.2,.8,.2,1)}.ln-ask[hidden]{display:none}
+.ln-foot{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:46px;margin-top:16px}.ln-pips{display:flex;gap:8px}.ln-pips i{width:11px;height:11px;border-radius:50%;border:1.5px solid #f3cfc4b3}.ln-pips .on{background:var(--pa);border-color:var(--pa);box-shadow:0 0 12px #f0a9b6}.ln-pips .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.pm .ln-go{min-height:46px;padding:0 22px;border-radius:99px;font-weight:700;font-size:16px;background:var(--pa);color:#2b1418}.pm .ln-go[hidden]{display:none}
 /* the way in, from Presentation Mode */
 .pm .pm-bar .pm-play{align-self:center;height:36px;gap:6px;margin-right:8px;padding:0 14px;font-size:14px;color:var(--pi);background:#f0a9b670}.pm .pm-bar .pm-play .i{width:16px;height:16px}.pm .pm-bar .pm-play:hover{color:var(--pi);background:#f0a9b699}
 @media(max-width:940px){.pm-game .pm-free{inset:240px 4px 72px}.gm-top{grid-template-columns:1fr auto;padding:14px 12px 0 20px}.gm-top .pm-tabs{grid-row:2;grid-column:1/-1;justify-self:center}.gm-name{font-size:24px}.gm-bar{flex-direction:column;padding:0 12px 10px}.gm-hint{left:50%;top:148px;translate:-50% 0;width:min(420px,calc(100vw - 32px));text-align:center}.gm-hint b{padding:10px 16px;font-size:17px}.gm-hint small{padding-top:8px;font-size:16px}.gm-toast{bottom:19%}.gm-done{inset:auto auto 84px 50%;translate:-50% 0;width:min(440px,calc(100vw - 24px));padding:16px 18px 18px}.gm-done h2{font-size:28px}.gm-done p{margin:6px 0 12px}}
+@media(max-width:940px){.gm-learn{left:16px;right:16px;top:142px;translate:none;width:auto;max-width:520px;margin:0 auto}.pm-learn.pm-game .pm-free{inset:378px 4px 62px}.gm-learn nav{justify-content:center;margin-bottom:8px}.gm-learn h2{font-size:25px}.ln-text p{margin-top:4px;font-size:16px;line-height:1.4}.ln-text .ln-big{font-size:18px}.ln-ask{margin-top:8px;padding:9px 14px;font-size:16px;line-height:1.35}.ln-foot{margin-top:6px}}
 /* on phones the row of buttons is full, so this one floats over the corner of the sky */
 @media(max-width:940px){.pm-bar{position:static}.pm .pm-bar .pm-play{position:absolute;right:12px;top:170px;margin:0}.pm-as .pm-bar .pm-play{top:218px}}
 @media(pointer:coarse){.pm .pm-bar .pm-play{height:44px}}
@@ -753,14 +762,13 @@ a.gl-next:hover .gl-who{text-decoration:underline;text-underline-offset:3px}
 .railend{margin-top:auto;display:grid;gap:12px}.railend .railfoot{margin:0}
 .nav-low{display:flex;flex-wrap:wrap;font-size:12.5px;line-height:1.4}
 .nav-low a{flex:1 0 100%;display:flex;align-items:center;gap:9px;min-height:27px;padding:0 12px;border-radius:8px;color:var(--mute);font-weight:500;text-decoration:none}
-.nav-low a:is([href="#privacy"],[href="#terms"]){flex:1 0 40%}
 .nav-low .i{width:15px;height:15px}
 .nav-low a:hover{color:var(--ink);background:var(--panel)}
 .nav-low a[aria-current=page]{color:var(--ink);background:color-mix(in srgb,var(--acc) 16%,var(--rail))}
 .app.collapsed .nav-low{justify-content:center}.app.collapsed .nav-low span{display:none}.app.collapsed .nav-low a{flex:0 0 44px;padding:0;justify-content:center}.app.collapsed .railend{justify-items:center}
 .brand-ver{white-space:nowrap;font-weight:500}
 .acct b{font-size:13.5px}
-@media(max-width:820px){.railend{margin:0;display:block}.nav-low,.app.collapsed .nav-low{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;scrollbar-width:none}.nav-low a,.app.collapsed .nav-low a,.nav-low a:is([href="#privacy"],[href="#terms"]){flex:none;min-height:32px;padding:0 10px}.nav-low .i{display:none}.app.collapsed .nav-low span{display:inline}}
+@media(max-width:820px){.railend{margin:0;display:block}.nav-low,.app.collapsed .nav-low{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;scrollbar-width:none}.nav-low a,.app.collapsed .nav-low a{flex:none;min-height:32px;padding:0 10px}.nav-low .i{display:none}.app.collapsed .nav-low span{display:inline}}
 /* the App News page: the date on the left, the news on the right */
 .nw-list{max-width:820px}
 .nw{display:grid;grid-template-columns:150px minmax(0,1fr);gap:8px 28px;padding:26px 0;border-top:1px solid var(--line)}
@@ -1902,7 +1910,7 @@ const wipeHTML = () => `<section class="acard wide st-danger"><h2>Delete all dat
      <label class="st-check"><input type="checkbox" data-wipeok>I understand all ${CLIENTS.length} clients and ${SESSIONS.length} sessions will be permanently deleted.</label>
      <label class="st-check"><input type="checkbox" data-wipeok>I have a backup of my data.</label>
      <button type="button" class="btn dangerbtn" data-wipe disabled>Delete all data</button></div></section>`;
-const APP_VERSION = 'v3.10';
+const APP_VERSION = 'v3.11';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; });
@@ -2995,7 +3003,7 @@ const Legal = {
      <div class="lg-short"><h2>The short version</h2><ul>${d.short.map(s => `<li>${s}</li>`).join('')}</ul></div>
      ${d.parts().map(([h, t]) => `<section><h2>${h}</h2>${t}</section>`).join('')}`; },
   page(k){ const o = k === 'privacy' ? 'terms' : 'privacy';
-    return `<div class="pagehead"><div><h1>${LEGAL[k].title}</h1></div></div><article class="legal">${this.body(k)}<p class="lg-other"><a href="#${o}">Read the ${LEGAL[o].title}</a></p></article>`; },
+    return `<nav class="sp-crumbs"><a href="#help">${icon('arrow', 'i sp-back')}Help</a></nav><div class="pagehead"><div><h1>${LEGAL[k].title}</h1></div></div><article class="legal">${this.body(k)}<p class="lg-other"><a href="#${o}">Read the ${LEGAL[o].title}</a></p></article>`; },
 
   // Which documents this person has already accepted, as {privacy:[versions], terms:[versions]}
   async accepted(){
@@ -3293,9 +3301,87 @@ return { KINDS, get on(){ return on; }, get off(){ return !KINDS[SETTINGS.presen
 })();
 
 
+// ---------- Play Mode: Learn ----------
+// Five short lessons for someone new to astrology, played with the same wheel. The elements, planets and Rising are in the words of Shaun's Astrology Quick Start Guide; the rest are the app's own (words.js).
+// Each step says what to do and listens for one thing: a throw, a tap or a drop. Nothing is timed and nothing counts against you.
+const SIGN_ABOUT = { // [symbol, dates]. The Sun changes sign on slightly different days each year
+  Aries:['the Ram','March 21 to April 19'], Taurus:['the Bull','April 20 to May 20'], Gemini:['the Twins','May 21 to June 20'], Cancer:['the Crab','June 21 to July 22'], Leo:['the Lion','July 23 to August 22'], Virgo:['the Maiden','August 23 to September 22'],
+  Libra:['the Scales','September 23 to October 22'], Scorpio:['the Scorpion','October 23 to November 21'], Sagittarius:['the Archer','November 22 to December 21'], Capricorn:['the Sea-Goat','December 22 to January 19'], Aquarius:['the Water Bearer','January 20 to February 18'], Pisces:['the Fish','February 19 to March 20'] };
+const ELEMENT_ABOUT = { // [name, what it is, what it's like]
+  fire:['Fire','Fire is your will.','Warm, bold, and full of energy. Fire signs lead, inspire, and go after life with enthusiasm.'], earth:['Earth','Earth is your body.','Practical and patient. Earth signs are the builders who make things last in the physical world.'],
+  air:['Air','Air is your mind.','Curious thinkers and talkers. Air signs live in ideas, conversation, and connection.'], water:['Water','Water is your emotions.','Sensitive and deeply intuitive. Water signs feel everything and understand what goes unsaid.'] };
+const PLANET_ABOUT = { // [title, the short version, the longer one]
+  Sun:['Your core self','Identity, purpose, and the dominant personality.','Your core identity, your sense of self, your life force, and the way you shine when you\u2019re most fully yourself.'],
+  Moon:['Your emotions','Feelings, moods, instincts, and what you need to feel safe.','Your emotions, your moods, your instincts, and what you need to feel safe and cared for.'],
+  Mercury:['Your thoughts','How you think, learn, speak, and process information.','How you think, learn, speak, write, and make sense of information.'],
+  Venus:['How you love','Love, beauty, pleasure, and what you value.','How you love and how you want to be loved, what you find beautiful, and what brings you pleasure.'],
+  Mars:['Your passion','Drive, desire, action, and how you handle conflict.','How you go after what you want, how you take action, and how you deal with anger and conflict. Where Venus attracts, Mars pursues.'] };
+function lessons(d, g, {c, who}){
+  const L = g.learn, q = s => d.querySelector(s), its = who + '\u2019s', the = n => (n==='Sun' || n==='Moon' ? 'the ' : '') + n, up = s => s[0].toUpperCase() + s.slice(1), a = s => (/^[aeiou]/i.test(s) ? 'an ' : 'a ') + s, done = new Set();
+  const mix = l => l.map(x => [Math.random(), x]).sort((p, r) => p[0]-r[0]).map(x => x[1]), three = (yes, from) => mix([yes, ...mix(from.filter(x => x !== yes)).slice(0, 2)]), body = n => g.all.find(b => b.n===n);
+  const about = n => PLANET_ABOUT[n] ? `<p class="ln-big">${PLANET_ABOUT[n][0]}</p><p>${PLANET_ABOUT[n][2]}</p>` : `<p>${PM.body[n]}</p>`, brief = n => PLANET_ABOUT[n][1];
+  const NAMES = ['The four elements','The planets','The 12 signs','The 12 houses',`${its} chart`];
+  let at = 0, on = {}, go = null, wait = 0, met = false;
+  // title, text and what to do; pips is [how many are done, of how many]; next is [label, what it does]
+  const show = ({title, text = '', ask = '', pips, next}) => { q('.ln-title').textContent = title; q('.ln-text').innerHTML = text; const k = q('.ln-ask'); if (k.innerHTML !== ask){ k.innerHTML = ask; k.style.animation = 'none'; void k.offsetWidth; k.style.animation = ''; } k.hidden = !ask;
+    q('.ln-pips').innerHTML = pips ? Array.from({length:pips[1]}, (_, i) => `<i class="${i < pips[0] ? 'on' : ''}"></i>`).join('') + `<span class="sr">${pips[0]} of ${pips[1]}</span>` : ''; const b = q('.ln-go'); b.hidden = !next; go = next?.[1]; if (next) b.textContent = next[0]; };
+  const nav = () => d.querySelectorAll('[data-ln]').forEach((b, i) => { b.setAttribute('aria-current', i===at); b.classList.toggle('did', done.has(i)); b.innerHTML = done.has(i) && i !== at ? '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>' : i+1; b.setAttribute('aria-label', `Lesson ${i+1}: ${NAMES[i]}${done.has(i) ? ', finished' : ''}`); });
+  const later = (f, t) => { clearTimeout(wait); wait = setTimeout(f, t); };
+  const finish = (title, text, more = {}) => { done.add(at); nav(); g.party(); L.answer = null; on = more; const n = at + 1; show({title, text, next:n < NAMES.length ? [`Next: ${n===4 ? NAMES[4] : NAMES[n][0].toLowerCase() + NAMES[n].slice(1)}`, () => open(n)] : ['Play again', () => open(0)]}); };
+  // a run of questions. one(x) gives {text, ask, choices, answer, listen, wrong(x), right(x)}
+  function quiz(title, list, one, end){ let i = 0; const round = () => { if (i===list.length) return end(); const o = one(list[i]); let left = o.choices; L.answer = o.answer; o.focus(left); show({title, text:o.text, ask:o.ask, pips:[i, list.length]});
+      const pick = x => { if (x===o.answer){ on = {}; i++; o.right(x); o.focus([]); L.answer = null; show({title, text:o.text, ask:o.yes, pips:[i, list.length], next:[i===list.length ? 'Finish' : 'Next', round]}); } else if (x != null){ if (left.length > 2) left = left.filter(y => y !== x); o.focus(left); show({title, text:o.text, ask:o.no(x), pips:[i, list.length]}); } };
+      on = Object.fromEntries(o.listen.map(k => [k, pick])); }; round(); }
+
+  // ---- 1: throw each element at its three signs ----
+  function elements(){ if (!met){ met = true; L.scene({bodies:g.all}); return show({title:'Welcome, Stargazer', text:'<p>Understanding astrology does not have to take years.</p><p>If you consider yourself a student of the Stars, you are an astrologer.</p>', next:['Start', () => open(0)]}); }
+    const E = Object.keys(ELEMENT_ABOUT); let i = 0;
+    const next = () => { if (i===4) return finish('That\u2019s all 12 signs', '<p>Go around the zodiac, starting with Aries, and the elements repeat in the same rhythm: Fire, Earth, Air, Water, three full times.</p><p>You are all four. Neglect one and everything wobbles.</p>');
+      const e = E[i], [name, is, like] = ELEMENT_ABOUT[e], mine = SIGNS.map((s, k) => k).filter(k => ELEMENT[SIGNS[k]]===e), hit = new Set(); let miss = 0, said = 0; L.scene({orb:e, names:true}); L.focus([]); L.answer = mine;
+      const ask = `Throw the ${e} ball at the three ${e} signs. They\u2019re the same color.`, tell = t => show({title:name, text:`<p class="ln-big">${is}</p><p>${like}</p>`, ask:t, pips:[hit.size, 3]}); tell(ask);
+      const land = (k, b) => { if (hit.size===3) return; const s = SIGNS[k]; if (mine.includes(k)){ if (hit.has(k)) return; hit.add(k); g.signs[k].on = true; g.good(k); if (b) said = b.thrown; miss = 0; L.focus([]); if (hit.size < 3) return tell(`Yes, ${s} is ${a(e)} sign. ${3-hit.size===1 ? 'One more.' : 'Two more.'}`); i++; on = {}; tell(`${mine.map(x => SIGNS[x]).join(', ').replace(/, (\w+)$/, ' and $1')} are the ${e} signs.`); return later(next, 2600); }
+        if (b && said===b.thrown) return; if (b) said = b.thrown; miss++; if (miss > 1) L.focus(mine.filter(x => !hit.has(x))); tell(`That\u2019s ${s}. It\u2019s ${a(ELEMENT[s])} sign. ${miss > 1 ? `Try a sign that\u2019s glowing.` : 'Try another one.'}`); };
+      on = {hit:land, sign:k => land(k)}; }; i = 0; next(); }
+
+  // ---- 2: meet five planets, then find them from what they mean ----
+  function planets(){ const five = ['Sun','Moon','Mercury','Venus','Mars'].map(body).filter(Boolean), title = 'The planets'; L.scene({bodies:five}); let i = 0;
+    const card = (b, ask, next) => show({title:up(the(b.n)), text:about(b.n), ask, next, pips:[i, five.length]});
+    const meet = () => { if (i===five.length) return quiz('Which one is it?', mix(five), b => ({ text:`<p class="ln-big">${brief(b.n)}</p>`, ask:'Tap the planet that matches.', choices:five, answer:b, listen:['planet'], focus:() => {}, right:() => g.power(b), yes:`Yes, that\u2019s ${the(b.n)}.`, no:x => `That\u2019s ${the(x.n)}: ${brief(x.n)[0].toLowerCase()}${brief(x.n).slice(1)} Try again.` }), () => { L.scene({bodies:g.all}); finish('You know five of them', '<p>The other five move more slowly. Tap any planet to read about it.</p>', {planet:b => { g.power(b); show({title:up(the(b.n)), text:about(b.n), next:['Next: the 12 signs', () => open(2)]}); }}); });
+      const b = five[i], ask = `Tap ${the(b.n)}.`; L.point(b); L.answer = b; show({title, text:i ? '' : '<p>At the exact moment you were born, every planet was sitting in a zodiac sign, and each one describes a different part of you.</p>', ask, pips:[i, five.length]});
+      on = {planet:x => { if (x !== b) return card(x, `Now tap ${the(b.n)}.`); L.point(null); i++; g.power(b); on = {planet:y => card(y, '', ['Next', meet])}; card(b, '', [i===five.length ? 'Start the game' : 'Next', meet]); }}; }; meet(); }
+
+  // ---- 3: meet the signs, starting with the one the Sun was in, then find them ----
+  function zodiac(){ const sun = place(c, 'Sun'), k0 = sun ? SIGNS.indexOf(sun[1]) : 0, s0 = SIGNS[k0], seen = new Set(), title = 'The 12 signs'; L.scene({names:true}); L.focus([k0]); L.answer = k0;
+    const card = k => { const s = SIGNS[k]; L.figure(k); g.good(k); show({title:s, text:`<p>${up(SIGN_ABOUT[s][0])}, ${a(ELEMENT[s])} sign. The Sun is here from about ${SIGN_ABOUT[s][1]}.</p><p>${PM.signOf[s]}</p>`, ask:seen.size < 3 ? (seen.size===1 ? 'Now tap any other sign.' : 'Tap one more.') : 'Keep looking around, or start the game.', pips:[Math.min(3, seen.size), 3], next:seen.size > 2 ? ['Start the game', game] : null}); };
+    const game = () => { let n = 0; quiz('Which sign is it?', mix(SIGNS.map((s, i) => i)).slice(0, 5), k => { const s = SIGNS[k], sym = n++%2; return { text:`<p class="ln-big">${sym ? up(SIGN_ABOUT[s][0]) : PM.signOf[s]}</p>`, ask:'Tap one of the three glowing signs.', choices:three(k, SIGNS.map((x, i) => i)), answer:k, listen:['sign'], focus:l => { L.focus(l); if (l.length===3) L.figure(null); }, right:() => { g.good(k); L.figure(k); }, yes:`Yes, ${s}. ${sym ? PM.signOf[s] : `Its symbol is ${SIGN_ABOUT[s][0]}.`}`, no:x => `That\u2019s ${SIGNS[x]}, ${SIGN_ABOUT[SIGNS[x]][0]}. ${PM.signOf[SIGNS[x]]} Try again.` }; }, () => { L.figure(k0); finish('You know your way around', '<p>Your Sun sign is a wonderful starting point, but it\u2019s only one part of the story.</p><p>Tap any sign to read it again.</p>', {sign:k => { const s = SIGNS[k]; L.figure(k); g.good(k); show({title:s, text:`<p>${up(SIGN_ABOUT[s][0])}, ${a(ELEMENT[s])} sign.</p><p>${PM.signOf[s]}</p>`, next:['Next: the 12 houses', () => open(3)]}); }}); }); };
+    show({title, text:sun ? `<p>When ${esc(who)} was born, the Sun was in ${s0}. That makes ${s0} ${esc(its)} Sun sign.</p>` : '<p>Every planet sits in one of these signs.</p>', ask:`Tap ${s0} on the wheel.`, pips:[0, 3]});
+    on = {sign:k => { if (!seen.size && k !== k0) return show({title, text:'', ask:`That\u2019s ${SIGNS[k]}. ${s0} is the one that\u2019s glowing.`, pips:[0, 3]}); L.focus([]); L.answer = null; seen.add(k); card(k); }}; }
+
+  // ---- 4: carry the Moon through the houses, then put it where it's asked for ----
+  function houses(){ const m = body('Moon') || g.all[0], seen = new Set(), title = 'The 12 houses', all = PM.house.map((x, i) => i+1), it = the(m.n); L.scene({bodies:[m], houses:true}); let cur = 0;
+    const tell = h => { if (!h || h===cur) return; cur = h; seen.add(h); L.seen(h); show({title:`${ORD(h)} house`, text:`<p>${up(PM.house[h-1])}.</p>`, ask:seen.size < 4 ? `Keep going. Take ${it} to another house.` : 'Keep looking around, or start the game.', pips:[Math.min(4, seen.size), 4], next:seen.size > 3 ? ['Start the game', game] : null}); };
+    const game = () => { L.seen(0); quiz('Which house is it?', mix(all).slice(0, 5), h => ({ text:`<p class="ln-big">${up(PM.house[h-1])}</p>`, ask:`Put ${it} in one of the three glowing houses.`, choices:three(h, all), answer:h, listen:['drop','house'], focus:l => L.focusHouses(l), right:() => g.goodHouse(h), yes:`Yes, that\u2019s the ${ORD(h)} house.`, no:x => `The ${ORD(x)} house is ${PM.house[x-1]}. Try again.` }), () => finish('You found your way home', '<p>A house shows where in life something happens. The houses start at the left side of the wheel and go around from there.</p>')); };
+    show({title, text:'<p>Each house is a part of life, like home, school or friends.</p>', ask:`Drag ${it} around the wheel to see them.`, pips:[0, 4]}); on = {over:tell, house:tell, drop:tell}; }
+
+  // ---- 5: put it together with this person's own Sun, Moon and Rising ----
+  function chart(){ const two = ['Sun','Moon'].map(body).filter(Boolean), asc = hasTime(c) && place(c, 'ASC'), n = two.length + (asc ? 1 : 0); let i = 0; L.scene({bodies:two, names:true});
+    const step = () => { if (i < two.length){ const b = two[i], s = SIGNS[b.sign], h = houseOf(c, b.p), ask = `${esc(its)} ${b.n} is in ${s}. Put it there.`; L.point(b); L.answer = b.sign; const first = i ? '' : '<p>The planet is the part of you. The sign is how it acts. The house is where it shows up in your life.</p>'; show({title:`${its} ${b.n}`, text:first, ask, pips:[i, n]});
+        const put = (k, x) => { if (x && x !== b) return show({title:`${its} ${b.n}`, text:'', ask:`That\u2019s ${the(x.n)}. Take ${the(b.n)} first.`, pips:[i, n]}); if (k !== b.sign){ L.focus([b.sign]); return show({title:`${its} ${b.n}`, text:first, ask:`That\u2019s ${SIGNS[k]}. ${s} is glowing.`, pips:[i, n]}); }
+          on = {}; L.focus([]); L.point(null); L.answer = null; i++; g.settle(b); show({title:`${b.n} in ${s}`, text:`<p>${PM.big[b.n][s][0]}</p>${h ? `<p>It\u2019s in the ${ORD(h)} house: ${PM.house[h-1]}.</p>` : ''}`, pips:[i, n], next:[i===n ? 'Finish' : 'Next', step]}); }; on = {hit:put, sign:k => put(k)}; return; }
+      if (asc && i < n){ const k = SIGNS.indexOf(asc[1]), s = asc[1]; L.focus([k]); L.answer = k; show({title:`${its} Rising sign`, text:`<p>The sign that was coming up over the eastern horizon at the exact moment ${esc(who)} was born.</p><p>Think of it as your front door. It\u2019s the first impression you make.</p>`, ask:`It\u2019s on the left side of the wheel. Tap ${s}.`, pips:[i, n]});
+        on = {sign:x => { if (x !== k) return show({title:`${its} Rising sign`, text:'', ask:`That\u2019s ${SIGNS[x]}. ${s} is glowing.`, pips:[i, n]}); on = {}; L.focus([]); L.answer = null; i++; g.signs[k].on = true; g.good(k); show({title:`${s} rising`, text:`<p>${PM.big.ASC[s][0]}</p>`, pips:[i, n], next:['Finish', step]}); }}; return; }
+      g.finale(); finish('Congratulations, Astrologer', `<p>You just read ${esc(its)} chart. Which planet describes ${esc(who)} best? All of them. They can all be true at the same time.</p><p>Tap any planet to read it.</p>`, {planet:b => { const s = SIGNS[b.sign], t = PM.big[b.n]?.[s][0] || PM.near[b.n]?.[s]; g.pop(b); show({title:`${b.n} in ${s}`, text:`<p>${PLANET_ABOUT[b.n] ? brief(b.n) : PM.body[b.n]}</p><p>${t || PM.sign[s]}</p>`, next:['Play again', () => open(0)]}); }}); };
+    step(); }
+
+  const ALL = [elements, planets, zodiac, houses, chart];
+  function open(i){ clearTimeout(wait); at = i; on = {}; g.start('learn'); nav(); ALL[i](); }
+  d.querySelector('.gm-learn').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.ln) open(+b.dataset.ln); else go?.(); });
+  return {start:() => open(at), hear(k, x, y){ on[k]?.(x, y); }, stop(){ clearTimeout(wait); on = {}; }};
+}
+
 // ---------- Play Mode ----------
 // Opened from Presentation Mode. One person's planets, loose inside their zodiac wheel, to grab, throw and play with.
-// Two ways to play: 'play' has no goal, 'home' is a puzzle that puts every planet back in the sign it was in at birth.
+// Three ways to play: 'play' has no goal, 'home' is a puzzle that puts every planet back in the sign it was in at birth, 'learn' is a few short lessons (learn.js).
 // build(kit, c) returns a view like the chart, Human Design and numbers. kit is the drawing code shared by present.js.
 const Game = (() => {
 const TAU = Math.PI*2, R0 = 5, R1 = 4.12, FAST = 15;
@@ -3368,6 +3454,7 @@ function build(kit, c, stage){
     tone(6 + i, .05, 2, x/6); wave(x, y, .3, .8 + str*.12, k, .7, .8);
     for (let q = 0; q < (NOMOVE ? 8 : 34); q++){ const a = rnd(-1.1, 1.1), v = rnd(.6, 1.6 + str*.35), cx = -ux*Math.cos(a) - uy*Math.sin(a), cy = -uy*Math.cos(a) + ux*Math.sin(a); // each element throws its own kind of spray
       if (e==='fire') spark(x, y, .3, cx*v*.6, cy*v*.6, v*1.7, rnd(.5,1.2), rnd(2,5), k); else if (e==='water') spark(x, y, .2, cx*v*1.3, cy*v*1.3, 0, rnd(.7,1.4), rnd(2,4), k, 2.6); else if (e==='air') spark(x, y, .4, -uy*v*1.8*(q%2 ? 1 : -1), ux*v*1.8*(q%2 ? 1 : -1), rnd(0,.6), rnd(.6,1.3), rnd(1.5,3), k); else spark(x, y, .4, cx*v*.7, cy*v*.7, -v*.5, rnd(.8,1.8), rnd(3,6), k, 3); }
+    if (lights && mode==='learn') return say('hit', i, lights);
     if (lights && mode==='play' && !s.on && !partyT){ s.on = true; const m = signs.filter(q => q.on).length; say('lit', m); if (m===12){ say('toast', 'You lit the whole zodiac'); party(); } } }
   function party(){ partyT = 7; meteorT = 0; chord([0,2,4,6,8,10,12,14,16], .06, .11); wave(0, 0, .3, 6.5, [1,.8,.5], 1.8, 1.3); }
   const meteors = [];
@@ -3390,12 +3477,13 @@ function build(kit, c, stage){
     Pluto(b){ b.bigTo = 1.7; Sound.note(61.7, .2, 4); let q = 0; return {t:2.7, ghost:true, still:true, black:true, step(dt){ const q0 = 1 - Math.exp(-dt*5); bodies.forEach(o => { if (o===b || o.home || o.held) return; const dx = b.x-o.x, dy = b.y-o.y; o.vx += (dx*2.6 - dy*1.7 - o.vx)*q0; o.vy += (dy*2.6 + dx*1.7 - o.vy)*q0; o.calm = 0; o.gone = Math.hypot(dx, dy) < .9 ? 1 : 0; }); for (let i = 0; i < 5; i++){ const a = rnd(0, TAU), r = rnd(1.5, 3.4), x = Math.cos(a)*r, y = Math.sin(a)*r; spark(b.x+x, b.y+y, b.z, -x*1.7 + y*1.2, -y*1.7 - x*1.2, 0, .75, rnd(2,4), [.75,.35,.9], .2); } if ((q -= dt) < 0){ q = .5; wave(b.x, b.y, .2, 1.6, [.6,.25,.7], .7, .7); } },
       end(){ b.bigTo = 1; bodies.forEach(o => { o.gone = 0; if (o!==b){ const a = rnd(0, TAU); kick(o, Math.cos(a)*11, Math.sin(a)*11); } }); wave(b.x, b.y, .4, 6, [1,.7,.95], 1.3, 1.7); burst(b.x, b.y, b.z, 300, 9, [.95,.6,.85], {life:1.6, size:1.3}); chord([0,2,4,7,9,11], .07, .05); }}; }
   };
-  function tap(b){ if (b.home) return; b.hot = 1;
+  function tap(b){ if (mode==='learn'){ b.hot = 1; tone(b.note, .08, 1.8, pan(b)); return say('planet', b); }
+    if (b.home) return; b.hot = 1;
     if (mode==='home'){ const s = signs[b.sign]; s.flash = 1.4; say('toast', `${b.n} lives in ${s.s}`); tone(6 + b.sign, .05, 2); bl.push({a:b, b:{...signSpot(b.sign), z:.3}, l:.5}); return; }
     if (b.act) return; say('power', b); tone(b.note, .08, 1.8, pan(b)); b.calm = .3; b.act = POWER[b.n](b); }
   const signSpot = i => { const a = ang(i*30+15) + spin; return {x:Math.cos(a)*4.4, y:Math.sin(a)*4.4}; };
   function settle(b){ b.home = {k:0}; b.held = null; b.act = b.sat = null; b.bigTo = 1; b.vx = b.vy = 0; const s = signs[b.sign], o = signSpot(b.sign), n = bodies.filter(q => q.home).length; s.on = true; s.flash = 1.3; wave(o.x, o.y, .3, 2.2, ECOL[ELEMENT[s.s]], 1.1, 1.2); burst(o.x, o.y, .4, 120, 4, ECOL[ELEMENT[s.s]], {life:1.4}); chord([b.note%6, b.note%6+2, b.note%6+4, b.note%6+6], .06, .07);
-    say('home', n, b); if (n===bodies.length){ done = true; setTimeout(() => { if (done){ drawThreads(); party(); spinV = .25; say('done', (now - began)); } }, 700); } }
+    say('home', n, b); if (mode==='home' && n===bodies.length){ done = true; setTimeout(() => { if (done){ drawThreads(); party(); spinV = .25; say('done', (now - began)); } }, 700); } }
   // the lines of the finished chart
   let threads = null, thG = 0; const drawThreads = () => { thG = 0; if (!threads){ threads = new T.Group(); aspectsOf(c).filter(a => by[a.a] && by[a.b]).forEach(a => { const A = at(by[a.a].L, by[a.a].spot, .3), B = at(by[a.b].L, by[a.b].spot, .3), m = A.clone().add(B).multiplyScalar(.36); m.z = .2; const mat = flowMat(AS_COL[a.n], {k:.55, sp:.12}); mat.uniforms.g.value = 0; threads.add(new T.Mesh(new T.TubeGeometry(new T.QuadraticBezierCurve3(A, m, B), 50, .018, 5), mat)); mats.push(mat); }); W.add(threads); } threads.visible = true; };
 
@@ -3403,18 +3491,46 @@ function build(kit, c, stage){
   const hands = new Map(), tm = new T.Matrix4();
   function plane(x, y, z){ const S = stage(), m = tm.copy(G.matrixWorld).invert(), p = q => v3(x/S.w*2-1, 1-y/S.h*2, q).unproject(S.cam).applyMatrix4(m), a = p(0), b = p(.9), u = (a.z-z)/(a.z-b.z); return {x:a.x+(b.x-a.x)*u, y:a.y+(b.y-a.y)*u}; }
   const pxOf = () => { const S = stage(), a = project(v3(0,0,.5), G), b = project(v3(1,0,.5), G); return Math.hypot(a[0]-b[0], a[1]-b[1]) || 60; }; // screen pixels in one unit
-  function bodyAt(x, y, touch){ const k = pxOf(); let best = null, bd = 1; bodies.forEach(b => { if (b.home || b.held || b.gone) return; const [px, py] = project(b.H, G), d = Math.hypot(px-x, py-y)/Math.max(b.r*k + 6, touch ? 32 : 22); if (d < bd){ bd = d; best = b; } }); return best; }
+  function bodyAt(x, y, touch){ const k = pxOf(); let best = null, bd = 1; bodies.forEach(b => { if ((b.home && mode!=='learn') || b.held || b.gone) return; const [px, py] = project(b.H, G), d = Math.hypot(px-x, py-y)/Math.max(b.r*k + 6, touch ? 32 : 22); if (d < bd){ bd = d; best = b; } }); return best; }
   const onRim = p => { const r = Math.hypot(p.x, p.y); return r > R1 && r < R0 + 1.9; };
-  function down(id, x, y, touch){ const b = bodyAt(x, y, touch), h = {x, y, x0:x, y0:y, t:now, far:false, touch}; if (b){ const p = plane(x, y, b.z); Object.assign(h, {b, ox:b.x-p.x, oy:b.y-p.y}); b.held = h; b.sat = null; b.hot = 1; tone(b.note, .05, 1, pan(b)); }
+  function down(id, x, y, touch){ const b = bodyAt(x, y, touch), h = {x, y, x0:x, y0:y, t:now, far:false, touch}; if (b){ const p = plane(x, y, b.z); Object.assign(h, {b, ox:b.x-p.x, oy:b.y-p.y}); if (!b.home) b.held = h; b.sat = null; b.hot = 1; tone(b.note, .05, 1, pan(b)); }
     else { const p = plane(x, y, 0); if (onRim(p)){ h.rim = Math.atan2(p.y, p.x); spinV = 0; } else { h.well = p; h.age = 0; } } hands.set(id, h); return h; }
   function move(id, x, y){ const h = hands.get(id); if (h){ h.x = x; h.y = y; if (Math.hypot(x-h.x0, y-h.y0) > 8) h.far = true; } }
   function up(id, cancel){ const h = hands.get(id); if (!h) return; hands.delete(id); const quick = !h.far && now - h.t < .35 && !cancel;
-    if (h.b){ const b = h.b; b.held = null; if (b.home) return; if (quick){ b.vx = b.vy = 0; return tap(b); } b.calm = 0; b.thrown = now + 6; const v = speed(b), r = Math.hypot(b.x, b.y); if (v > FAST){ b.vx *= FAST/v; b.vy *= FAST/v; } if (v > 3) say('threw');
-      if (r > R1 - .55){ const i = signAt(b.x, b.y); if (mode==='play') hitSign(i, b.x/r*R1, b.y/r*R1, 2, true); else if (v < 5 || i===b.sign) drop(b, i, v > 5); } }
+    if (h.b){ const b = h.b; b.held = null; if (b.home && mode!=='learn') return; if (quick){ b.vx = b.vy = 0; return tap(b); } if (b.home) return; b.calm = 0; b.thrown = now + 6; const v = speed(b), r = Math.hypot(b.x, b.y); if (LK?.houses.visible){ b.thrown = 0; if (v < 6 && r > .7 && !cancel) say('drop', houseAt(b.x, b.y), b); } if (v > FAST){ b.vx *= FAST/v; b.vy *= FAST/v; } if (v > 3) say('threw');
+      if (r > R1 - .55){ const i = signAt(b.x, b.y); if (mode!=='home') hitSign(i, b.x/r*R1, b.y/r*R1, 2, b.thrown > now && b); else if (v < 5 || i===b.sign) drop(b, i, v > 5); } }
+    else if (quick && mode==='learn' && tapWheel(h.x, h.y)) return;
     else if (h.well){ const p = h.well, f = clamp(h.age, 0, 2.2); if (quick){ burst(p.x, p.y, .3, 26, 1.6, [1,.85,.7], {life:1.4}); wave(p.x, p.y, .2, .6, [1,.8,.65], .7, .7); tone(8 + Math.floor(rnd(0,6)), .04, 2, p.x/6); return; }
       boom(p.x, p.y, 2.4 + f, 4 + f*6); wave(p.x, p.y, .3, 1.4 + f*1.8, [1,.72,.6], .9, 1.2); burst(p.x, p.y, .4, 60 + f*90, 3 + f*3, [1,.72,.55], {life:1.3}); chord([2,5,8], .05, .04); say('well'); }
     else if (Math.abs(spinV) > .8) say('spun'); }
   function drop(b, i, thrown){ if (i===b.sign) return settle(b); if (thrown) return; b.wrong++; signs[i].flash = .5; Sound.note(196, .05, .8); const r = Math.hypot(b.x, b.y)||1; b.vx = -b.x/r*5; b.vy = -b.y/r*5; say('toast', `That\u2019s ${SIGNS[i]}. ${b.n} lives in ${SIGNS[b.sign]}.`); if (b.wrong > 1) signs[b.sign].flash = 1.6; }
+
+  // ---- what the lessons use: which planets are out, sign names, houses, the four element balls and a big constellation ----
+  const all = bodies.slice(); let LK = null, focus = [], hfocus = [], point = null, overH = 0, orb = null, figs = null;
+  const houseAt = (x, y) => { const L = (Math.atan2(y, x) - spin - Math.PI)*180/Math.PI; return Math.floor((((L % 360) + 360) % 360)/30) + 1; };
+  const tapWheel = (x, y) => { const p = plane(x, y, 0), r = Math.hypot(p.x, p.y); if (r > R0 + 1.6) return false; if (LK.houses.visible){ if (r > R1) return false; say('house', houseAt(p.x, p.y)); return true; } if (r < (LK.names.visible ? 2.9 : R1)) return false; say('sign', signAt(p.x, p.y)); return true; };
+  const ORB = {fire:['#c2341a','#ffd08a',{emit:.9, freq:3.2, rim:'#ff8a4a'}], earth:['#5b4a22','#c9c07a',{freq:3, rim:'#e6dc9a'}], air:['#6fa8d8','#f4fbff',{band:4, freq:1.4, rim:'#d6efff'}], water:['#123f80','#5fb8f0',{band:3, freq:2, rim:'#8fd4ff'}]};
+  function learnKit(){ if (LK) return LK; const names = new T.Group(), houses = new T.Group(), k3 = ['fire','earth','air','water']; W.add(names, houses);
+    signs.forEach(s => { const sp = sprite(s.s, .4, '#fff1ea', {font:'700 {}px Manrope,sans-serif', px:96, w:5, k:1.4, depth:false}); sp.position.copy(at(s.i*30+15, 3.35, .1)); names.add(sp); });
+    const m = shader(`varying vec3 vP;uniform vec3 C;uniform float H[12];void main(){float r=length(vP.xy)/4.12,a=mod(degrees(atan(vP.y,vP.x))+180.,360.)/30.;int n=int(floor(a));gl_FragColor=vec4(C*H[n]*(.25+.75*r),1.);}`, {C:col('#f0a9b6'), H:Array(12).fill(0)}, {add:true, side:T.DoubleSide}), disc = new T.Mesh(new T.CircleGeometry(R1, 120), m); disc.position.z = .02; houses.add(disc);
+    const seg = [], nums = []; for (let i = 0; i < 12; i++){ const a = Math.PI + i*TAU/12, b = a + TAU/24; seg.push(v3(Math.cos(a)*.8, Math.sin(a)*.8, .04), v3(Math.cos(a)*R1, Math.sin(a)*R1, .04)); const n = sprite(String(i+1), .62, '#fff1ea', {font:'600 {}px Manrope,sans-serif', px:96, w:1.6, k:1.3, depth:false}); n.position.set(Math.cos(b)*3.2, Math.sin(b)*3.2, .1); houses.add(n); nums.push(n); } houses.add(lines(seg, GOLD, .55));
+    const orbs = Object.fromEntries(k3.map((e, i) => { const [a, b, o] = ORB[e], r = .42, H = new T.Group(), mat = planetMat(a, b, {...o, seed:i*5.1}), mesh = new T.Mesh(new T.SphereGeometry(r, 44, 30), mat), gl = glow(EL_COL[e], 2.4, .5), lab = sprite(e[0].toUpperCase()+e.slice(1), .34, '#fff1ea', {font:'600 {}px Manrope,sans-serif', px:96, w:4, k:1.4, depth:false}); lab.renderOrder = 7; H.add(mesh, gl, lab); H.visible = false; G.add(H); mats.push(mat);
+      return [e, {n:e, e, i:0, H, mat, mesh, gl, lab, r0:r, r, orb:0, note:[7,2,9,4][i], hue:ECOL[e], A:mat.uniforms.A.value.clone(), B:mat.uniforms.B.value.clone(), x:0, y:0, z:0, vx:0, vy:0, calm:1, big:.01, bigTo:1, hot:0, home:null, act:null, wrong:0, thrown:0}]; }));
+    return LK = {names, houses, orbs, H:m.uniforms.H.value, seen:new Set()}; }
+  const cast = l => { bodies.splice(0, bodies.length, ...l); [...all, ...(LK ? Object.values(LK.orbs) : [])].forEach(b => { b.H.visible = l.includes(b); if (!b.H.visible) b.held = b.act = b.sat = null; }); hands.forEach(h => { if (h.b && !l.includes(h.b)) hands.clear(); }); };
+  const figure = k => { if (!figs) figs = PM_CONST.map((l, i) => { const g = new T.Group(), h = EL_COL[ELEMENT[SIGNS[i]]], P = p => v3(p[0]*1.9, p[1]*1.9, .3), seg = [], st = []; l.forEach(x => x.forEach((p, j) => { const v = P(p); st.push([v.x, v.y, v.z, 5 + (j*5%3)*1.6, col(h).lerp(col('#ffffff'), .6)]); if (j) seg.push(P(x[j-1]), v); })); const s = points(st), n = lines(seg, h, .8); g.add(n, s); g.userData = {o:0, n, s}; mats.push(s.material); g.visible = false; G.add(g); return g; }); figs.forEach((g, i) => { g.userData.to = i===k ? 1 : 0; }); };
+  const learn = { answer:null, focus(l){ focus = l; }, focusHouses(l){ hfocus = l; }, point(b){ point = b; }, figure, seen(h){ if (h) LK.seen.add(h); else LK.seen.clear(); },
+    scene({bodies:l, orb:e, names = false, houses = false}){ learnKit(); orb = e ? LK.orbs[e] : null; cast(l || (orb ? [orb] : [])); if (orb) Object.assign(orb, {x:0, y:0, vx:0, vy:0, big:.01, lx:undefined, ly:undefined, thrown:0}); LK.names.visible = names; LK.houses.visible = houses; LK.seen.clear(); focus = []; hfocus = []; point = null; figure(null); } };
+  const good = k => { const s = signs[k], o = signSpot(k); s.flash = 1.3; wave(o.x, o.y, .3, 2, ECOL[ELEMENT[s.s]], 1, 1.1); burst(o.x, o.y, .4, 90, 3.6, ECOL[ELEMENT[s.s]], {life:1.3}); chord([k%5+2, k%5+4, k%5+6], .055, .07); };
+  const goodHouse = h => { const a = Math.PI + (h-.5)*TAU/12 + spin, x = Math.cos(a)*2.8, y = Math.sin(a)*2.8; LK.H[h-1] = 1.6; wave(x, y, .3, 1.8, [1,.6,.68], 1, 1.1); burst(x, y, .4, 90, 3.2, [1,.7,.76], {life:1.3}); chord([h%5+2, h%5+4, h%5+6], .055, .07); };
+  const pop = b => { b.hot = 1; wave(b.x, b.y, b.z, 1.3, b.hue, .8, 1); burst(b.x, b.y, b.z, 40, 2.2, b.hue, {}); };
+  const finale = () => { cast(all); all.forEach(b => { if (!b.home){ b.home = {k:0}; b.vx = b.vy = 0; } signs[b.sign].on = true; }); LK.names.visible = false; drawThreads(); };
+  function learnTick(real){ const p = .5 + .5*Math.sin(now*4.2), f = 1 - Math.exp(-real*7); focus.forEach(i => { signs[i].flash = Math.max(signs[i].flash, .3 + .4*p); }); if (point) point.hot = Math.max(point.hot, .35 + .65*p);
+    const quizzing = focus.length > 1; LK.names.children.forEach((s, i) => { const k0 = clamp(17.5/pxOf(), .4, .66), k = k0*(1 + (focus.includes(i) ? .12 : 0)); s.scale.set(k*5, k, 1); s.position.copy(at(i*30+15, 3.75 - k0, .1)); s.material.opacity += ((bodies.some(b => b.home && b.sign===i) ? 0 : quizzing && !focus.includes(i) ? .3 : 1)*ease(grow*2-1) - s.material.opacity)*f; });
+    if (LK.houses.visible){ const b = bodies.find(q => q.held); const h = b && Math.hypot(b.x, b.y) > .7 ? houseAt(b.x, b.y) : 0; if (h !== overH){ overH = h; if (h){ tone(5 + h, .04, 1.2); say('over', h); } } for (let i = 0; i < 12; i++){ const to = overH===i+1 ? .85 : hfocus.includes(i+1) ? .22 + .26*p : LK.seen.has(i+1) ? .12 : 0; LK.H[i] += (to - LK.H[i])*f; } }
+    figs?.forEach(g => { const u = g.userData; u.o += ((u.to||0) - u.o)*(1 - Math.exp(-real*4)); g.visible = u.o > .02; if (!g.visible) return; g.scale.setScalar(.85 + .15*u.o); u.n.material.opacity = .8*u.o; u.s.material.uniforms.g.value = u.o; });
+    if (orb && !NOMOVE){ const b = orb, e = b.e; for (let i = 0; i < 3; i++){ const a = rnd(0, TAU), r = b.r*rnd(.5, 1), x = b.x + Math.cos(a)*r, y = b.y + Math.sin(a)*r; // each element moves in its own way
+      if (e==='fire') spark(x, y, b.z, rnd(-.3,.3), rnd(.7,1.9), rnd(0,.5), rnd(.3,.8), rnd(3,6), b.hue, .5); else if (e==='water') spark(x, y - b.r*.4, b.z, rnd(-.15,.15), rnd(-1.6,-.5), 0, rnd(.4,.9), rnd(2,4), b.hue, .3); else if (e==='air') spark(b.x + Math.cos(a)*b.r*1.5, b.y + Math.sin(a)*b.r*1.5, b.z, -Math.sin(a)*1.7, Math.cos(a)*1.7, 0, rnd(.5,1), rnd(1.5,3.2), b.hue, .4); else if (i===0) spark(x, y, b.z, Math.cos(a)*.5, Math.sin(a)*.5, 0, rnd(.7,1.5), rnd(3,6), b.hue, 2); } } }
 
   // ---- one moment of physics ----
   function step(dt){
@@ -3427,7 +3543,7 @@ function build(kit, c, stage){
         if (Math.abs(spinV) > .7){ const r = Math.hypot(b.x, b.y)/R1, k = spinV*r*dt*2.2; b.vx += -b.y*k*.6; b.vy += b.x*k*.6; if (Math.abs(spinV) > 2) b.calm = Math.min(b.calm, .5); }
         const q = Math.exp(-dt*(.18 + (1-b.calm)*.25)); b.vx *= q; b.vy *= q; const v = speed(b); if (v > FAST*1.3){ b.vx *= FAST*1.3/v; b.vy *= FAST*1.3/v; } }
       b.x += b.vx*dt; b.y += b.vy*dt;
-      if (!b.held){ const r = Math.hypot(b.x, b.y), lim = R1 - Math.min(b.r, .8); if (r > lim){ const nx = b.x/r, ny = b.y/r, vn = b.vx*nx + b.vy*ny; if (vn > 0){ const i = signAt(b.x, b.y); if (mode==='home' && vn > .8 && i===b.sign && b.thrown > now) return settle(b); b.vx -= 1.86*vn*nx; b.vy -= 1.86*vn*ny; if (vn > 1.1) hitSign(i, nx*R1, ny*R1, vn, b.thrown > now); } const k = Math.min(1, dt*14); b.x += nx*(lim-r)*k; b.y += ny*(lim-r)*k; } } });
+      if (!b.held){ const r = Math.hypot(b.x, b.y), lim = R1 - Math.min(b.r, .8); if (r > lim){ const nx = b.x/r, ny = b.y/r, vn = b.vx*nx + b.vy*ny; if (vn > 0){ const i = signAt(b.x, b.y); if (mode==='home' && vn > .8 && i===b.sign && b.thrown > now) return settle(b); b.vx -= 1.86*vn*nx; b.vy -= 1.86*vn*ny; if (vn > 1.1) hitSign(i, nx*R1, ny*R1, vn, b.thrown > now && b); } const k = Math.min(1, dt*14); b.x += nx*(lim-r)*k; b.y += ny*(lim-r)*k; } } });
     for (let i = 0; i < bodies.length; i++) for (let j = i+1; j < bodies.length; j++){ const a = bodies[i], b = bodies[j]; if (a.home || b.home || a.act?.ghost || b.act?.ghost || a.gone || b.gone || (a.sat && b.sat) || a.sat?.b===b || b.sat?.b===a || !(loose(a) || loose(b))) continue; if ((a.n==='Sun' && b.n==='Moon') && (a.held || b.held || ecl > .1)) continue;
       const dx = b.x-a.x, dy = b.y-a.y, d = Math.hypot(dx, dy)||.01, m = a.r + b.r; if (d > m) continue; const nx = dx/d, ny = dy/d, ma = mass(a), mb = mass(b), q = (m-d)/(ma+mb)*.5; if (!a.held){ a.x -= nx*q*mb; a.y -= ny*q*mb; } if (!b.held){ b.x += nx*q*ma; b.y += ny*q*ma; }
       const vn = (a.vx-b.vx)*nx + (a.vy-b.vy)*ny; if (vn <= 0) continue; const J = 1.92*vn/(ma+mb); if (!a.held){ a.vx -= J*mb*nx; a.vy -= J*mb*ny; } if (!b.held){ b.vx += J*ma*nx; b.vy += J*ma*ny; } if (vn < .9) continue;
@@ -3447,6 +3563,7 @@ function build(kit, c, stage){
     bodies.forEach(b => { if (!b.act) return; b.act.t -= dt; if (b.act.t <= 0){ const a = b.act; b.act = null; b.calm = 0; a.end?.(); } });
     // the Moon in front of the Sun
     let e = 0; const M = by.Moon, S = by.Sun; if (mode==='play' && M && S && (M.held || S.held || ecl > .05)){ const a = project(M.H, G), q = project(S.H, G); e = Math.hypot(a[0]-q[0], a[1]-q[1]) < pxOf()*(ecl > .3 ? .42 : .3) ? 1 : 0; } ecl += (e-ecl)*(1 - Math.exp(-real*3.5)); if (ecl > .6 && !eclSaid){ eclSaid = true; say('toast', 'An eclipse'); chord([0,1,3,5], .07, .25); Sound.note(110, .1, 5); wave(S.x, S.y, .3, 5, [1,.6,.4], 2, .8); } if (ecl < .1) eclSaid = false;
+    if (mode==='learn') learnTick(real);
     const bk = bodies.some(b => b.act?.black) ? 1 : 0; dark += (bk-dark)*(1 - Math.exp(-real*3)); const dim = 1 - .8*Math.max(ecl, dark); view.tint = [1.15*dim, .95*dim, (.95 + w.value*.9)*dim];
     // celebrate
     if (partyT > 0){ partyT -= real; if ((meteorT -= real) < 0){ meteorT = NOMOVE ? 1.2 : .13; meteor(); } signs[Math.floor(rnd(0,12))].flash = .5; if (partyT <= 0){ partyT = 0; if (mode==='play'){ signs.forEach(s => { s.on = false; }); say('lit', 0); } } }
@@ -3460,7 +3577,7 @@ function build(kit, c, stage){
       const z = b.home ? .35 : (b.held ? .95 : .35 + (b.i%3)*.22) + Math.sin(now*.8 + b.i*1.7)*.05; b.z += (z-b.z)*(1 - Math.exp(-real*9)); b.fade = (b.fade ?? 1) + ((b.gone ? .12 : 1) - (b.fade ?? 1))*(1 - Math.exp(-real*8));
       const far = Math.hypot(b.x-(b.lx ?? b.x), b.y-(b.ly ?? b.y)); if (!b.home && speed(b) > 1.9 && far > 0 && far < 2 && !(b.act && b.n==="Venus")){ const m = Math.min(14, Math.ceil(far/.07)); for (let i = 0; i < m; i++){ const u = i/m; spark(b.lx + (b.x-b.lx)*u + rnd(-.03,.03), b.ly + (b.y-b.ly)*u + rnd(-.03,.03), b.z - .05, rnd(-.1,.1), rnd(-.1,.1), 0, rnd(.35,.8), b.r*rnd(9,15), b.hue, .6); } } b.lx = b.x; b.ly = b.y;
       b.H.position.set(b.x, b.y, b.z); b.H.scale.setScalar(kk*b.big*b.fade*(b.held ? 1.1 : 1) || .001); b.mesh.rotation.y += dt*(.3 + speed(b)*.35); b.mat.uniforms.hot.value = b.hot; b.gl.material.opacity = b.gl.userData.op + b.hot*.55;
-      const s = .34*big/(b.big*b.fade)*(kk > .5 ? 1 : .001)*(b.held ? 1.15 : 1); b.lab.scale.set(s*4, s, 1); b.lab.center.set(.5, .5 + (b.r0*b.big + .24)/(.34*big)); b.lab.material.opacity = b.gone ? 0 : b.held || !hands.size ? .95 : .6;
+      const s = .34*big/(b.big*b.fade)*(kk > .5 ? 1 : .001)*(b.held ? 1.15 : 1); b.lab.scale.set(s*4, s, 1); b.lab.center.set(.5, .5 + (b.r0*b.big + .24)/(.34*big)); b.lab.material.opacity = b.gone || LK?.houses.visible ? 0 : b.held || !hands.size ? .95 : .6;
       if (b.rg){ b.rk = (b.rk ?? 1) + ((b.ring ? 2.3 : 1) - (b.rk ?? 1))*(1 - Math.exp(-real*4)); b.rg.scale.setScalar(b.rk); }
       if (b.n==='Moon'){ const q = 1 - .97*ecl; b.mat.uniforms.A.value.copy(b.A).multiplyScalar(q); b.mat.uniforms.B.value.copy(b.B).multiplyScalar(q); } if (b.n==='Sun') b.gl.scale.setScalar(3.6*(1 + ecl*1.3 + b.hot*.25)); if (b.n==='Pluto'){ const q = 1 - .95*dark; b.mat.uniforms.A.value.copy(b.A).multiplyScalar(q); b.mat.uniforms.B.value.copy(b.B).multiplyScalar(q); } });
     if (S){ S.H.getWorldPosition(sunPos); sunPos.z += .6; } bodies.forEach(b => b.mat.uniforms.L.value.copy(sunPos));
@@ -3469,30 +3586,31 @@ function build(kit, c, stage){
   // the name beside whatever is being held
   const tagHand = () => { const h = [...hands.values()].find(q => q.b && q.far); if (!h || mode !== 'home') return say('tag', null); const [x, y] = project(h.b.H, G), r = Math.hypot(h.b.x, h.b.y); say('tag', {x, y:y - (h.b.r*pxOf() + (h.touch ? 74 : 54)), a:h.b.n, b:r > 3.3 ? `This is ${SIGNS[signAt(h.b.x, h.b.y)]}` : `Looking for ${SIGNS[h.b.sign]}`}); };
 
-  function start(m){ mode = m; hands.clear(); done = false; partyT = 0; slow = 0; ecl = 0; began = now; spinV = 0; if (m==='home') spin = 0; if (threads) threads.visible = false; meteors.length = 0; bl = [];
+  function start(m){ if (LK){ cast(all); LK.names.visible = LK.houses.visible = false; focus = []; hfocus = []; point = orb = null; if (figs) figure(null), figs.forEach(g => { g.visible = false; g.userData.o = 0; }); } mode = m; hands.clear(); done = false; partyT = 0; slow = 0; ecl = 0; began = now; spinV = 0; if (m!=='play') spin = 0; if (threads) threads.visible = false; meteors.length = 0; bl = [];
     signs.forEach(s => { s.on = false; s.flash = 0; }); bodies.forEach(b => { const R = b.orb*(m==='home' ? .74 : 1), a = b.i*2.4 + .6; Object.assign(b, {home:null, held:null, act:null, sat:null, gone:0, ring:0, bigTo:1, wrong:0, thrown:0, calm:1, vx:0, vy:0, lx:undefined, ly:undefined}); if (grow < .1){ b.x = Math.cos(a)*R; b.y = Math.sin(a)*R; } }); }
   const view = { key:'game', G, W, items:[], list:[], anim, mats, fit:6.35, tilt:-.46, tint:[1.15,.95,.95], update,
-    game:{ asc, start, down, move, up, bodyAt, tap, settle, bodies, signs, party, rim:(x, y) => onRim(plane(x, y, 0)), get mode(){ return mode; }, get holding(){ return hands.size; }, clear(){ hands.forEach(h => { if (h.b) h.b.held = null; }); hands.clear(); done = false; }, on(f){ say = f; } } };
+    game:{ asc, start, down, move, up, bodyAt, tap, settle, bodies, signs, party, all, learn, good, goodHouse, pop, finale, power(b){ if (!b.act && !b.home && POWER[b.n]) b.act = POWER[b.n](b); }, rim:(x, y) => onRim(plane(x, y, 0)), get mode(){ return mode; }, get holding(){ return hands.size; }, clear(){ hands.forEach(h => { if (h.b) h.b.held = null; }); hands.clear(); done = false; }, on(f){ say = f; } } };
   return view;
 }
 
 // ---------- the words and buttons over the sky ----------
 const HINTS = [['threw','Grab a planet and throw it.'],['power','Tap a planet to see what it can do.'],['well','Press and hold the empty sky, then let go.'],['spun','Spin the outer wheel.']];
-function hud(el, v, {who, ic, mute, full, leave}){
+function hud(el, v, {c, who, ic, mute, full, leave, size}){
   const g = v.game, d = document.createElement('div'), did = new Set(); d.className = 'gm'; let lit = 0, home = 0, th = 0, tk = '', best = '';
-  d.innerHTML = `<header class="gm-top"><div><p class="gm-name">Play Mode</p><p class="gm-who">${esc(who)}\u2019s sky</p></div><div class="pm-tabs" role="group" aria-label="How to play"><button type="button" data-gm="play">Free play</button><button type="button" data-gm="home">Find their homes</button></div><button type="button" class="pm-x" data-gm="leave" aria-label="Leave Play Mode">${ic('<path d="M6 6l12 12M18 6 6 18"/>')}<span>Leave</span></button></header>
+  d.innerHTML = `<header class="gm-top"><div><p class="gm-name">Play Mode</p><p class="gm-who">${esc(who)}\u2019s sky</p></div><div class="pm-tabs" role="group" aria-label="How to play"><button type="button" data-gm="play">Free play</button><button type="button" data-gm="home">Find their homes</button>${g.all.some(b => b.n==='Sun' || b.n==='Moon') ? '<button type="button" data-gm="learn">Learn</button>' : ''}</div><button type="button" class="pm-x" data-gm="leave" aria-label="Leave Play Mode">${ic('<path d="M6 6l12 12M18 6 6 18"/>')}<span>Leave</span></button></header>
    <p class="gm-toast" role="status"></p><div class="pm-tag gm-tag" hidden></div>
    <section class="gm-done" hidden><h2>${esc(who)}\u2019s sky</h2><p></p><div><button type="button" data-gm="again">Play again</button><button type="button" data-gm="play">Free play</button></div></section>
    <p class="gm-hint" aria-live="polite"></p>
+   <section class="gm-learn" aria-label="Lesson"><nav aria-label="Lessons">${[0,1,2,3,4].map(i => `<button type="button" data-ln="${i}"></button>`).join('')}</nav><div aria-live="polite"><h2 class="ln-title"></h2><div class="ln-text"></div><p class="ln-ask"></p></div><div class="ln-foot"><div class="ln-pips"></div><button type="button" class="ln-go"></button></div></section>
    <footer class="pm-bar gm-bar"><div><button type="button" data-gm="again">${ic('<path d="M5 12a7 7 0 1 0 2.2-5.1M5 4.5V8h3.5"/>')}<span>Start over</span></button><button type="button" data-gm="mute">${ic('')}<span></span></button><button type="button" data-gm="full" ${document.fullscreenEnabled ? '' : 'hidden'}>${ic('<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>')}<span>Full screen</span></button></div></footer>`;
-  el.appendChild(d); const q = s => d.querySelector(s);
+  el.appendChild(d); const q = s => d.querySelector(s), lesson = lessons(d, g, {c, who});
   let shown = '';
   const hint = () => { const n = g.bodies.length, next = HINTS.find(h => !did.has(h[0])), [t, sub] = g.mode==='home' ? [home===n ? 'Every planet is home.' : home ? 'Tap a planet for a hint.' : 'Drag each planet to its sign on the wheel. Tap one for a hint.', home ? `${home} of ${n} home` : ''] : [next ? next[1] : lit ? 'Try sliding the Moon over the Sun.' : 'Throw planets at the wheel to light all 12 signs.', lit ? `${lit} of 12 signs lit` : ''], p = q('.gm-hint');
     if (shown !== t){ shown = t; p.innerHTML = `<b>${t}</b><small></small>`; } p.querySelector('small').textContent = sub; };
   const toast = t => { const p = q('.gm-toast'); p.textContent = t; p.classList.remove('on'); void p.offsetWidth; p.classList.add('on'); clearTimeout(th); th = setTimeout(() => p.classList.remove('on'), 2600); };
   const sound = () => { const b = q('[data-gm=mute]'); b.querySelector('span').textContent = Sound.on ? 'Mute' : 'Unmute'; b.querySelector('svg').innerHTML = el.querySelector('[data-pm=mute] svg').innerHTML; b.hidden = Sound.off; };
-  const start = m => { lit = home = 0; g.start(m); q('.gm-done').hidden = true; d.querySelectorAll('.gm-top [data-gm]').forEach(b => b.dataset.gm!=='leave' && b.setAttribute('aria-selected', b.dataset.gm===m)); hint(); if (m==='home') toast('Can you put them back?'); };
-  g.on((k, a, b) => { if (k==='tag'){ const t = q('.gm-tag'); t.hidden = !a; if (!a) return; const s = a.a + a.b; if (s !== tk){ tk = s; t.innerHTML = esc(a.b); } t.style.transform = `translate(${a.x.toFixed(1)}px,${a.y.toFixed(1)}px) translateX(-50%)`; return; }
+  const start = m => { lit = home = 0; lesson.stop(); el.classList.toggle('pm-learn', m==='learn'); size(); if (m==='learn'){ q('.gm-toast').classList.remove('on'); lesson.start(); } else g.start(m); q('.gm-done').hidden = true; d.querySelectorAll('.gm-top [data-gm]').forEach(b => b.dataset.gm!=='leave' && b.setAttribute('aria-selected', b.dataset.gm===m)); hint(); if (m==='home') toast('Can you put them back?'); };
+  g.on((k, a, b) => { if (g.mode==='learn' && k!=='tag') return lesson.hear(k, a, b); if (k==='tag'){ const t = q('.gm-tag'); t.hidden = !a; if (!a) return; const s = a.a + a.b; if (s !== tk){ tk = s; t.innerHTML = esc(a.b); } t.style.transform = `translate(${a.x.toFixed(1)}px,${a.y.toFixed(1)}px) translateX(-50%)`; return; }
     if (k==='toast') return toast(a); if (k==='power'){ did.add('power'); toast(WHO[a.n][2]); } else if (k==='lit') lit = a; else if (k==='home'){ home = a; toast(`${b.n} is home in ${SIGNS[b.sign]}`); }
     else if (k==='done'){ const s = Math.round(a), x = q('.gm-done'); x.querySelector('p').textContent = `Every planet is where it was on ${best || 'the day of birth'}. That took you ${s < 60 ? `${s} seconds` : `${Math.floor(s/60)} min ${s%60} s`}.`; x.hidden = false; q('.gm-toast').classList.remove('on'); } else did.add(k); hint(); });
   d.addEventListener('click', e => { const k = e.target.closest('[data-gm]')?.dataset.gm; if (!k) return; if (k==='leave') leave(); else if (k==='mute'){ mute(); sound(); } else if (k==='full') full(); else start(k==='again' ? g.mode : k); });
@@ -3503,7 +3621,7 @@ function hud(el, v, {who, ic, mute, full, leave}){
     else if (e.type==='pointermove'){ g.move(e.pointerId, x, y); if (e.pointerType==='mouse' && !g.holding) cv.style.cursor = g.bodyAt(x, y) || g.rim(x, y) ? 'grab' : ''; }
     else if (e.type==='pointerup' || e.type==='pointercancel'){ g.up(e.pointerId, e.type==='pointercancel'); cv.style.cursor = ''; } };
   const EV = ['pointerdown','pointermove','pointerup','pointercancel','pointerleave']; EV.forEach(k => el.addEventListener(k, on, true));
-  sound(); return { d, start, sound, born(t){ best = t; }, key(k){ if (k==='r') start(g.mode); else if (/^\d$/.test(k)){ const b = g.bodies[(+k + 9) % 10]; if (b) g.tap(b); } else return false; return true; }, stop(){ clearTimeout(th); g.clear(); g.on(() => {}); EV.forEach(k => el.removeEventListener(k, on, true)); cv.style.cursor = ''; d.remove(); } };
+  sound(); return { d, start, sound, born(t){ best = t; }, key(k){ if (k==='r') start(g.mode); else if (/^\d$/.test(k)){ const b = g.bodies[(+k + 9) % 10]; if (b) g.tap(b); } else return false; return true; }, stop(){ clearTimeout(th); lesson.stop(); el.classList.remove('pm-learn'); g.clear(); g.on(() => {}); EV.forEach(k => el.removeEventListener(k, on, true)); cv.style.cursor = ''; d.remove(); } };
 }
 return {build, hud};
 })();
@@ -3908,7 +4026,7 @@ function lock(it){ S.lock = it; S.hover = null; S.pend = null; S.ghost = null; i
 let play = null;
 function startGame(){
   if (!S || play) return; const from = S.view.key, wide = !!document.fullscreenElement; Sound.wake(); el.classList.add('pm-game'); S.mx = S.my = 0; S.zoom = 1; show('game');
-  play = Game.hud(el, S.view, {who:c.nick || displayName(c).split(' ')[0], ic, mute:() => setSound(!Sound.on), leave:endGame, full:() => full()?.catch?.(() => {})}); play.born(c.birth?.date ? fmtDate(c.birth.date, {month:'long', day:'numeric', year:'numeric'}) : '');
+  play = Game.hud(el, S.view, {c, size:() => S.size(), who:c.nick || displayName(c).split(' ')[0], ic, mute:() => setSound(!Sound.on), leave:endGame, full:() => full()?.catch?.(() => {})}); play.born(c.birth?.date ? fmtDate(c.birth.date, {month:'long', day:'numeric', year:'numeric'}) : '');
   Object.assign(play, {from, wide}); play.start('play'); S.size(); if (!wide) full()?.catch?.(() => {}); play.d.querySelector('[data-gm=leave]').focus({preventScroll:true});
 }
 function endGame(){
@@ -4608,12 +4726,13 @@ const HELP = [
       ['Choose who', 'Pick a person at the top of each side. <b>Swap sides</b> trades their places.'],
       ['Look for matches', 'Rows where both people share a sign are shaded.']
     ], next:['charts', 'family']},
-    {id:'present', title:'Presentation Mode', about:'Show a chart in 3D, full screen.', words:'play mode game presentation 3d present show screen share full screen mute sound pdf download report print', steps:[
+    {id:'present', title:'Presentation Mode', about:'Show a chart in 3D, full screen.', words:'play mode game learn lessons beginner elements presentation 3d present show screen share full screen mute sound pdf download report print', steps:[
       ['Open it', 'Press <b>Presentation Mode</b> on anyone\u2019s page. It\u2019s made to share with a client.', {pic:['present', 'A chart in Presentation Mode']}],
       ['Move around', 'Click a planet, house or number to read about it. Drag to turn the chart. The arrows go to the next one.'],
       ['Switch to a family member', 'Use the name list at the top right. It shows when they have family charts.'],
       ['Mute, or go full screen', 'Both buttons are along the bottom.'],
       ['Try Play Mode', 'Press <b>Play Mode</b> at the bottom. Grab a planet and throw it, or help each one find its sign.'],
+      ['Learn the basics', 'In Play Mode, press <b>Learn</b>. Five short lessons cover the elements, planets, signs, houses and their own chart.'],
       ['Download a PDF', 'Press <b>PDF report</b> at the bottom. Your client gets their whole chart, explained. An admin can change the intro page in <b>Settings</b>.']
     ], next:['logins', 'charts']}
   ]],
@@ -4671,11 +4790,16 @@ const Help = (() => {
   try { Object.assign(D, JSON.parse(sessionStorage.getItem('ins.help') || '{}')); } catch {}
   const keep = () => { try { sessionStorage.setItem('ins.help', JSON.stringify(D)); } catch {} };
 
+  // The legal pages are listed here too, and search finds them by title
+  const legal = () => typeof Legal === 'undefined' ? [] : [
+    {href:'#privacy', title:'Privacy Policy', about:'What\u2019s saved, who can see it and what you can ask for.', words:'privacy legal data policy', steps:[]},
+    {href:'#terms', title:'Terms of Use', about:'What you agree to when you use the app.', words:'terms legal agreement conditions rules', steps:[]}];
+
   // ---------- search ----------
   const wordsIn = q => q.toLowerCase().split(/[^\p{L}\p{N}]+/u).filter(Boolean);
   function find(q){
     const ws = wordsIn(q);
-    return list().map(a => {
+    return [...list(), ...legal()].map(a => {
       const title = a.title.toLowerCase(), about = (a.about + ' ' + a.words).toLowerCase(), steps = a.steps.map(([t, x]) => t + '. ' + plain(x)); let score = 0;
       for (const w of ws){ const s = title.includes(w) ? 10 : about.includes(w) ? 4 : steps.some(x => x.toLowerCase().includes(w)) ? 1 : 0; if (!s) return null; score += s; }
       return {a, score, line:steps.find(x => ws.every(w => x.toLowerCase().includes(w))) || steps.find(x => ws.some(w => x.toLowerCase().includes(w))) || a.about};
@@ -4685,10 +4809,10 @@ const Help = (() => {
   function resultsHTML(q){
     const ws = wordsIn(q); if (!ws.length) return topicsHTML();
     const r = find(q); if (!r.length) return `<p class="hp-none" role="status">Nothing found for \u201c${esc(q.trim())}\u201d. Try one word, like <b>session</b> or <b>photo</b>.</p>`;
-    return `<p class="hp-count" role="status">${r.length} result${r.length === 1 ? '' : 's'}</p><ul class="hp-list">${r.map(({a, line}) => `<li><a href="#help-${a.id}"><b>${mark(a.title, ws)}</b><span>${mark(line, ws)}</span></a></li>`).join('')}</ul>`;
+    return `<p class="hp-count" role="status">${r.length} result${r.length === 1 ? '' : 's'}</p><ul class="hp-list">${r.map(({a, line}) => `<li><a href="${a.href || '#help-' + a.id}"><b>${mark(a.title, ws)}</b><span>${mark(line, ws)}</span></a></li>`).join('')}</ul>`;
   }
-  const row = a => `<li><a href="#help-${a.id}"><b>${esc(a.title)}</b><span>${esc(a.about)}</span></a></li>`;
-  const topicsHTML = () => `<div class="hp-topics">${sections().map(([n, as]) => `<section><h2>${esc(n)}</h2><ul class="hp-list">${as.map(row).join('')}</ul></section>`).join('')}</div>`;
+  const row = a => `<li><a href="${a.href || '#help-' + a.id}"><b>${esc(a.title)}</b><span>${esc(a.about)}</span></a></li>`;
+  const topicsHTML = () => `<div class="hp-topics">${[...sections(), ...(legal().length ? [['Privacy and terms', legal()]] : [])].map(([n, as]) => `<section><h2>${esc(n)}</h2><ul class="hp-list">${as.map(row).join('')}</ul></section>`).join('')}</div>`;
   const searchHTML = q => `<label class="search hp-search">${icon('search')}<input type="search" data-help-q placeholder="Search Help" aria-label="Search Help" autocomplete="off" value="${esc(q)}"></label>`;
 
   // ---------- an article ----------
@@ -4696,7 +4820,7 @@ const Help = (() => {
   function articleHTML(a, small){
     const h = small ? 'h3' : 'h2', here = !small || document.querySelector('.nav');
     return `<ol class="hp-steps">${a.steps.map(([t, x, o = {}], i) => `<li><${h}>${esc(t)}</${h}><p>${x}</p>${o.admin && !helpAdmin() ? `<p class="hp-aside">${esc(o.admin)}</p>` : ''}${o.show && here && canShow(o.show) ? `<button type="button" class="btn ghost sm hp-show" data-help-show="${a.id}.${i}">Show me</button>` : ''}${o.pic ? picHTML(o.pic) : ''}</li>`).join('')}</ol>
-     ${a.id === 'privacy' && document.querySelector('a[href="#privacy"]') ? '<p class="hp-more">Read the <a href="#privacy">Privacy Policy</a> and the <a href="#terms">Terms of Use</a>.</p>' : ''}
+     ${a.id === 'privacy' && legal().length ? '<p class="hp-more">Read the <a href="#privacy">Privacy Policy</a> and the <a href="#terms">Terms of Use</a>.</p>' : ''}
      ${a.again ? '<p class="hp-more"><button type="button" class="btn ghost sm" data-help-tour>Take the tour again</button></p>' : ''}
      ${(a.next || []).some(get) ? `<nav class="hp-next" aria-label="Related help"><${h}>Next</${h}><ul class="hp-list">${a.next.map(get).filter(Boolean).map(row).join('')}</ul></nav>` : ''}`;
   }
@@ -4906,9 +5030,9 @@ const ADMIN_ONLY = ['settings','admin'];
 const isAdmin = () => !CLOUD || DB.role === 'admin';
 const NAV_SUB = ['settings','import','admin'];
 // The smaller links at the bottom of the menu: [page, name, icon, whether it exists]
-const LOW_MENU = [['news','App News','news',() => true], ['changelog','Changelog','log',() => true], ['help','Help','help',() => typeof Help !== 'undefined'], ['privacy','Privacy','lock',() => typeof Legal !== 'undefined'], ['terms','Terms','doc',() => typeof Legal !== 'undefined']];
+const LOW_MENU = [['news','App News','news',() => true], ['changelog','Changelog','log',() => true], ['help','Help','help',() => typeof Help !== 'undefined']];
 function rail(r){
-  const cur = (r.v==='client'||r.v==='family') ? pageOf(byId(r.id)) : r.v==='compare' ? cmpPage() : r.v==='session' ? (V.from.startsWith('#client-') ? pageOf(byId(findSession(r.k).c)) : V.from.slice(1)||'sessions') : r.v;
+  const cur = (r.v==='client'||r.v==='family') ? pageOf(byId(r.id)) : r.v==='compare' ? cmpPage() : r.v==='session' ? (V.from.startsWith('#client-') ? pageOf(byId(findSession(r.k).c)) : V.from.slice(1)||'sessions') : ['privacy','terms'].includes(r.v) ? 'help' : r.v;
   $('rail').innerHTML = `${brandHTML()}
    <nav class="nav" aria-label="Main">${[['home','Home','home'],['clients',PAGE_NAME.clients,'users'],['friends',PAGE_NAME.friends,'heart'],['sessions','Sessions','note'],['calendar','Calendar','calendar'],['settings','Settings','gear'],['admin','Admin','shield'],['import','Import & export','swap']].filter(([h]) => !ADMIN_ONLY.includes(h) || isAdmin()).map(([h,l,ic],i,arr)=>`${NAV_SUB.includes(h) && !NAV_SUB.includes((arr[i-1]||[])[0]) ? '<hr class="nav-hr">' : ''}<a href="#${h}" class="${NAV_SUB.includes(h)?'nav-sub':''}" aria-current="${cur===h?'page':'false'}" title="${esc(l)}">${icon(ic)}<span>${esc(l)}</span></a>`).join('')}${CLOUD && DB.user ? `<button type="button" class="nav-out" data-g-signout title="Log out ${esc(DB.user.email)}">${icon('logout')}<span>Log out</span></button>` : ''}</nav>
    <div class="railend"><nav class="nav-low" aria-label="More">${LOW_MENU.filter(m => m[3]()).map(([h,l,ic]) => `<a href="#${h}" aria-current="${cur===h?'page':'false'}" title="${esc(l)}">${icon(ic)}<span>${esc(l)}</span></a>`).join('')}</nav>
@@ -4967,6 +5091,12 @@ document.addEventListener('pointerdown', e => {
   addEventListener('pointermove', move); addEventListener('pointerup', end); addEventListener('pointercancel', end); raf = requestAnimationFrame(tick);
 });
 const CHANGELOG = [
+  {v:'v3.11', date:'2026-12-24', title:'Learn astrology in Play Mode', items:[
+    'Learn is new in Play Mode. Five short lessons for beginners cover the elements, planets, signs, houses and their own chart.',
+    'Learn has no timer and no score. A wrong answer tells you why.',
+    'Privacy and Terms moved from the menu to the bottom of the Help page.',
+    'On a family member\u2019s Details tab, Compare is now above Login, right under their details.'
+  ]},
   {v:'v3.10', date:'2026-12-24', title:'Play Mode, App News and Help', items:[
     'Play Mode is new in Presentation Mode. Grab the planets, throw them and see what they do.',
     'App News is where new features and announcements show up. Big news pops up on Home once.',
@@ -5245,6 +5375,8 @@ function familyPane(c){
     : `<p class="mute">No family members yet. Add the people whose charts you read alongside ${who}. They get a chart, but no sessions or billing.</p>`}
    <div class="fbtns"><button type="button" class="btn" data-addfam="${c.id}">${icon('plus')}Add family member</button>${fam.length&&SETTINGS.modules.astrology?`<button type="button" class="btn ghost" data-compare="c:${c.id}|f:${c.id}~${fam[0].id}">Compare charts</button>`:''}</div></div>`;
 }
+// Compare with the client or another family member: under the details, and at the end of the other tabs
+const cmpWith = (c, f) => SETTINGS.modules.astrology && !f.isNew && !V.edit ? `<div class="fbtns cmp-with"><label>Compare ${esc(f.nick||f.name)}\u2019s chart with<select data-cmpwith="f:${c.id}~${f.id}">${[`c:${c.id}|${esc(displayName(c))} (client)`, ...(c.family||[]).filter(x=>x.id!==f.id).map(x=>`f:${c.id}~${x.id}|${esc(x.name)}${x.relation?' ('+esc(x.relation)+')':''}`)].map(o=>{const [v,l]=o.split('|');return `<option value="${v}">${l}</option>`;}).join('')}</select></label><button type="button" class="btn ghost sm" data-cmpgo>Compare</button></div>` : '';
 function famDetails(c, f){
   if (V.edit === 'fam' || f.isNew){ const b = f.birth||{};
     return `<form class="form" data-form="fam">${photoRow(f)}<section class="fsec"><div class="fgrid">
@@ -5258,6 +5390,7 @@ function famDetails(c, f){
      <label class="wide">Notes<textarea name="notes" rows="4">${esc(f.notes||'')}</textarea></label></div></section>${formBtns()}</form>`; }
   return `<div class="panehead"><span></span>${editBtn('fam','Edit details')}</div>
    <dl class="pdl">${ddRow('Name',f.name)}${ddRow('Goes by',f.nick)}${ddRow('Relationship',f.relation)}${ddRow('Email',f.email)}${bornLine(f)?`<dt>Born</dt><dd>${bornLine(f).replace(/^Born (in )?/,'')}</dd>`:''}${ddRow('Notes',f.notes,'pre')}</dl>
+  ${cmpWith(c, f)}
   ${isAdmin() ? `<section id="login-box" class="login-box" data-login="${esc(`${c.id}~${f.id}`)}"></section>` : ''}`;
 }
 function familyPage(cid, fid){
@@ -5271,7 +5404,7 @@ function familyPage(cid, fid){
   </section>
   <section class="c-right"><div class="ctabs" role="tablist">${tabs.map(t=>`<button role="tab" aria-selected="${t===V.ftab}" data-ftab="${t}">${t}</button>`).join('')}</div>
    <div class="cpane">${V.ftab==='Details' ? famDetails(c, f) : pane(f, V.ftab)}</div>
-   ${astro&&!f.isNew&&!V.edit?`<div class="fbtns cmp-with"><label>Compare ${esc(f.nick||f.name)}\u2019s chart with<select data-cmpwith="f:${c.id}~${f.id}">${[`c:${c.id}|${esc(displayName(c))} (client)`, ...(c.family||[]).filter(x=>x.id!==f.id).map(x=>`f:${c.id}~${x.id}|${esc(x.name)}${x.relation?' ('+esc(x.relation)+')':''}`)].map(o=>{const [v,l]=o.split('|');return `<option value="${v}">${l}</option>`;}).join('')}</select></label><button type="button" class="btn ghost sm" data-cmpgo>Compare</button></div>`:''}
+   ${V.ftab==='Details' ? '' : cmpWith(c, f)}
    ${V.ftab==='Details' && !f.isNew ? `<div class="fam-del"><button type="button" class="btn dangerbtn sm" data-famdel>${icon('trash')}Delete ${esc(f.name||'family member')}</button></div>` : ''}
   </section></div>`;
 }
