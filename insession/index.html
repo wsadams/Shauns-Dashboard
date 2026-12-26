@@ -956,30 +956,35 @@ a.gl-next:hover .gl-who{text-decoration:underline;text-underline-offset:3px}
 @media(max-width:820px){.hp-home .rq-sec{display:block}.hp-home .rq-sec header{margin-bottom:10px}.rq-item{gap:14px}.rq-form,.rq-private{padding-inline:18px}}
 /* Find an Astrologer: My Listing, the Listings page for admins, and notices on Home */
 .ls{max-width:1120px}.ls [hidden]{display:none!important}
-.ls-top{display:flex;margin-bottom:28px}.ls-top p{margin:6px 0 0;max-width:64ch}
+.ls-hero .hp-hi p{margin-bottom:0}
+.pin-sh{fill:var(--ht);opacity:.22}
+@media(prefers-reduced-motion:no-preference){.pin{animation:lspin .75s calc(var(--i)*.12s) cubic-bezier(.16,1,.3,1) backwards}}
+@keyframes lspin{from{translate:0 -46px;opacity:0}}
 .ls-h{margin:0 0 12px;font-size:19px;outline:0}
 .ls-cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,380px);gap:32px 48px;align-items:start}
 .ls-side{position:sticky;top:20px;display:grid;gap:0}
 /* where it stands, with the buttons */
-.ls-status{display:grid;gap:8px;margin-bottom:26px;padding:18px 20px;border-radius:18px;background:var(--panel);outline:0}.ls-status p{margin:0}
-.ls-state{display:flex;align-items:center;gap:9px;font-size:17px}.ls-state::before{content:'';width:11px;height:11px;border-radius:50%;border:2px solid var(--mute)}
-.ls-state.wait::before{border-color:var(--warn);background:linear-gradient(90deg,var(--warn) 50%,transparent 50%)}.ls-state.live::before{border-color:light-dark(#2f7d4f,#7fd0a0);background:light-dark(#2f7d4f,#7fd0a0)}
-.ls-note{padding-top:8px;border-top:1px solid var(--line);overflow-wrap:anywhere}.ls-note b{display:block;font-size:13.5px}
-.ls-status .gate-row{flex-wrap:wrap;margin-top:6px}
+.ls-status{display:grid;gap:10px;margin-bottom:26px;padding:20px 22px;border-radius:22px;background:var(--hp);outline:0}.ls-status p{margin:0}
+.ls-status header{display:flex;align-items:center;gap:16px}.ls-status header>div{flex:1}.ls-state{color:var(--ht);font-size:19px;line-height:1.25}
+.ls-status.live{background:color-mix(in oklab,var(--hc) 30%,var(--bg))}
+.ls-note{padding-top:10px;border-top:1px solid color-mix(in oklab,var(--hc) 30%,transparent);overflow-wrap:anywhere}.ls-note b{display:block;font-size:13.5px}
+.ls-status .gate-row{flex-wrap:wrap;margin-top:4px}.ls-status .btn{border-radius:99px}.ls-status .btn:not(.ghost){background:var(--ht);color:var(--bg)}.ls-status .btn.ghost{border-color:color-mix(in oklab,var(--hc) 48%,var(--bg));background:var(--bg)}
 /* the form */
-.ls-form{display:grid;gap:34px}.ls-form section{display:grid;gap:16px}.ls-form h2{margin:0;font-size:19px}
-.ls-form section>label,.ls-two>label{display:grid;gap:6px;font-size:15px;font-weight:650}.ls-form label small{font-weight:500;font-size:13.5px;color:var(--mute)}
+.ls-form{display:grid;gap:20px}.ls-form section{display:grid;gap:18px;padding:20px 26px 26px;border-radius:22px;background:var(--hp)}
+.ls-form header{display:flex;align-items:center;gap:14px}.ls-form h2{margin:0;color:var(--ht);font-size:22px;font-weight:800;letter-spacing:-.015em;line-height:1.2}
+.ls-form section>label,.ls-two>label{display:grid;gap:6px;font-size:15px;font-weight:650}.ls-form label small{font-weight:500;font-size:13.5px;color:color-mix(in oklab,var(--mute) 60%,var(--ink))}
 .ls-two>label,.ls-form section>label{align-content:start}.ls-two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-.ls-form :is(input:not([type=radio],[type=checkbox]),textarea){width:100%;padding:11px 13px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit;font-size:16px;font-weight:500}.ls-form textarea{line-height:1.6;resize:vertical}
+.ls-form :is(input:not([type=radio],[type=checkbox]),textarea){width:100%;padding:11px 13px;border:1px solid color-mix(in oklab,var(--hc) 34%,var(--bg));border-radius:14px;background:var(--bg);color:var(--ink);font:inherit;font-size:16px;font-weight:500}.ls-form textarea{line-height:1.6;resize:vertical}
 .ls-pick{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;border:0}.ls-pick legend{margin-bottom:8px;padding:0;font-size:15px;font-weight:650}
 .ls-pick label{position:relative;cursor:pointer}.ls-pick input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
-.ls-pick span{display:block;padding:9px 16px;border:1px solid color-mix(in srgb,var(--mute) 45%,var(--bg));border-radius:99px;font-size:14.5px;font-weight:600}
-.ls-pick label:hover span{border-color:var(--acc)}.ls-pick input:checked+span{border-color:var(--acc);background:var(--acc);color:var(--acc-ink)}.ls-pick input:focus-visible+span{outline:2px solid var(--acc);outline-offset:2px}
+.ls-pick span{display:block;padding:9px 16px;border:1px solid color-mix(in oklab,var(--hc) 48%,var(--bg));border-radius:99px;background:var(--bg);font-size:14.5px;font-weight:600}
+.ls-pick label:hover span{border-color:var(--ht)}.ls-pick input:checked+span{border-color:var(--ht);background:var(--ht);color:var(--bg)}.ls-pick input:focus-visible+span{outline:2px solid var(--ht);outline-offset:2px}
 .ls-prices{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}.ls-prices legend{grid-column:1/-1}.ls-prices span{padding:12px 10px;border-radius:14px;text-align:center}.ls-prices b,.ls-prices small{display:block}.ls-prices b{font-size:18px}.ls-prices small{font-size:13px;font-weight:500}.ls-form .ls-prices input:checked+span small{color:inherit}
 .ls-pick input:disabled{cursor:default}.ls-pick label:has(:disabled) span{border-color:var(--line);color:var(--mute)}
 /* Admin > Specialties */
 .sp-list{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px;padding:0;list-style:none}.sp-list li{display:flex;align-items:center;gap:2px;padding-left:16px;border:1px solid color-mix(in srgb,var(--mute) 45%,var(--bg));border-radius:99px;font-size:14.5px;font-weight:600;overflow-wrap:anywhere}
 .sp-list button{display:grid;place-items:center;flex:none;width:36px;height:36px;border:0;border-radius:50%;background:none;color:var(--mute);cursor:pointer}.sp-list button:hover{color:var(--ink)}[data-sp] form+p,[data-sp] .gate-err+p{margin-top:14px}
+.ls-form .photo-row :is(.btn,.av-pick>summary){border-color:color-mix(in oklab,var(--hc) 48%,var(--bg));border-radius:99px;background:var(--bg)}.ls-form .photo-row :is(.btn,.av-pick>summary):hover{border-color:var(--ht)}
 /* the card on the website */
 .ls-card{display:grid;gap:12px;align-content:start;padding:22px;border-radius:22px;background:var(--hp);overflow-wrap:anywhere}.ls-card p{margin:0}
 .ls-card header{display:flex;align-items:center;gap:14px}.ls-card header>div{flex:1}.ls-card h3{margin:0;color:var(--ht);font-size:19px;line-height:1.25}.ls-card header p{color:color-mix(in oklab,var(--ht) 45%,var(--ink));font-size:14.5px}
@@ -1001,7 +1006,7 @@ a.gl-next:hover .gl-who{text-decoration:underline;text-underline-offset:3px}
 .nt-x{display:grid;place-items:center;flex:none;width:38px;height:38px;border:0;border-radius:10px;background:none;color:var(--mute);cursor:pointer}.nt-x:hover{color:var(--ink)}
 .leave-card .dlg-f textarea{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit;font-size:16px}
 @media(max-width:1080px){.ls-cols{grid-template-columns:minmax(0,1fr)}.ls-side{position:static}}
-@media(max-width:820px){.app.collapsed .nav .nav-n{position:static}.nav .nav-n{margin-left:2px}.ls-row{grid-template-columns:minmax(0,1fr)}.ls-prices{grid-template-columns:1fr 1fr}}
+@media(max-width:820px){.ls-hero .hp-scene{margin-top:0}.ls-form section{padding:16px 18px 20px}.app.collapsed .nav .nav-n{position:static}.nav .nav-n{margin-left:2px}.ls-row{grid-template-columns:minmax(0,1fr)}.ls-prices{grid-template-columns:1fr 1fr}}
 @media(max-width:560px){.ls-two{grid-template-columns:minmax(0,1fr)}.nt li{flex-wrap:wrap}.nt li>div{flex:1 1 60%}.nt li .btn{margin-left:36px}}
 /* Calculate a chart (calcui.js) */
 .ie-main{display:flex;flex-direction:column;gap:28px;min-width:0}
@@ -1219,6 +1224,9 @@ const daysFrom = s => Math.round((parseDate(s) - TODAY) / 864e5);
 const age = c => { const b = parseDate(c.birth.date); let a = TODAY.getFullYear()-b.getFullYear(); if (TODAY < new Date(TODAY.getFullYear(), b.getMonth(), b.getDate())) a--; return a; };
 const initials = n => n.split(' ').map(w=>w[0]).join('').slice(0,2);
 const lon = p => SIGNS.indexOf(p[1])*30 + (p[2]==null ? 15 : p[2] + (p[3]||0)/60);
+// Digestion, Strongest Sense and Environment change during the day, so without a birth time they're never shown, even if they were saved
+const HD_TIMED = ['digestion','sense','environment'];
+const hdShown = (c, k) => HD_TIMED.includes(k) && !(c.birth && c.birth.time && !c.birth.timeUnknown) ? '' : (c.hd||{})[k];
 const hasTime = c => !!(c.birth && c.birth.time) && !!place(c,'ASC');
 const hasDeg = p => p && p[2] != null && p[2] !== '';
 const place = (c, body) => c.placements.find(p => p[0] === body);
@@ -1375,7 +1383,6 @@ function avatarHTML(c, cls='av'){
 const MASTER = [11,22,33];
 const reduce = n => { while (n > 9 && !MASTER.includes(n)) n = String(n).split('').reduce((a,b)=>a+ +b, 0); return n; };
 const LETTER = ch => { const i = ch.toUpperCase().charCodeAt(0) - 65; return i >= 0 && i < 26 ? i % 9 + 1 : 0; };
-const sumLetters = (name, pick) => reduce(name.normalize('NFD').replace(/[^A-Za-z]/g,'').split('').filter(pick).reduce((a,ch)=>a+LETTER(ch),0));
 const isVowel = ch => 'AEIOU'.includes(ch.toUpperCase());
 // Numerology is entered by hand. Nothing shows until a number is added.
 const NUM_BIRTH = ['lifePath','birthDay','personalYear','expression','soulUrge','personality'], NUM_MARRIED = ['expressionMarried','soulUrgeMarried','personalityMarried'];
@@ -1803,22 +1810,22 @@ const CALC = (() => {
     out.hd = humanDesign(s, jd);
     out.phase = phaseAt(B);
     if (!known){
+      HD_TIMED.forEach(f => { out.hd[f] = null; }); // these need the birth time, so noon can't stand in for it
       // Check the whole day for signs and Human Design that depend on the hour
       const first = toUTC(input.date, '00:00', input.zone).ms, hdKey = h => [h.type, h.authority, h.profile, h.definition, h.cross, h.gates.join()].join('|'), noonKey = hdKey(out.hd);
-      const signShift = {}, hdShift = new Set(), varShift = new Set(); let phaseShift = false;
+      const signShift = {}, hdShift = new Set(); let phaseShift = false;
       for (let k = 0; k <= 48; k++){
         const j = julian(s, first + k * 30 * 60000 - (k === 48 ? 60000 : 0)), b = bodiesAt(s, j);
         Object.entries(b).forEach(([n, x]) => { const sg = split(x.lon).sign; if (sg !== out.placements[n].sign) (signShift[n] ||= new Set()).add(sg); });
         const h = humanDesign(s, j);
         if (phaseAt(b) !== out.phase) phaseShift = true;
-        ['digestion','sense','environment'].forEach(f => { if (h[f] !== out.hd[f]) varShift.add(f); });
         if (hdKey(h) !== noonKey){ ['type','authority','profile','definition','cross'].forEach(f => { if (h[f] !== out.hd[f]) hdShift.add(f); }); if (h.gates.join() !== out.hd.gates.join()) hdShift.add('gates'); }
       }
       // Human Design is kept as worked out for 12 noon (Shaun, Dec 26): an estimate, so it isn't empty. Noon is never saved as the birth time.
-      if (hdShift.size || varShift.size){ out.hd.estimated = true; notes.push(`Without a birth time, Human Design is worked out for 12 noon. These parts change during the day, so they may be different: ${[...hdShift, ...varShift].map(f => ({type:'type, strategy, not-self theme and signature', authority:'authority', profile:'profile', definition:'definition', cross:'life theme', gates:'some gates', digestion:'digestion', sense:'strongest sense', environment:'environment'})[f]).join(', ')}.`); }
+      if (hdShift.size){ out.hd.estimated = true; notes.push(`Without a birth time, Human Design is worked out for 12 noon. These parts change during the day, so they may be different: ${[...hdShift].map(f => ({type:'type, strategy, not-self theme and signature', authority:'authority', profile:'profile', definition:'definition', cross:'life theme', gates:'some gates'})[f]).join(', ')}.`); }
       if (phaseShift){ notes.push('The Moon phase changes on this day, so it needs the birth time.'); out.phase = null; }
       Object.entries(signShift).forEach(([n, set]) => notes.push(`${n} changes sign on this day: it is ${out.placements[n].sign} at noon and ${[...set].join(' or ')} at other hours. Check it once you know the birth time.`));
-      if (!hdShift.size && !varShift.size) notes.push('Human Design doesn\u2019t change during this day, so it holds without a birth time.');
+      if (!hdShift.size) notes.push('Human Design doesn\u2019t change during this day, so it holds without a birth time.');
     }
     out.num = {...fromDate(input.date), ...fromName(input.name)};
     return out;
@@ -1911,8 +1918,6 @@ const GATE = {
   63:['Doubt',"Questions things until the facts add up. Their doubt helps them find out what is really true."],
   64:['Confusion',"A mind full of images and memories. It can feel confusing at first, and clarity comes with time."]
 };
-const GATE_WHEEL = [41,19,13,49,30,55,37,63,22,36,25,17,21,51,42,3,27,24,2,23,8,20,16,35,45,12,15,52,39,53,62,56,31,33,7,4,29,59,40,64,47,6,46,18,48,57,32,50,28,44,1,43,14,34,9,5,26,11,10,58,38,54,61,60];
-const earthGate = g => GATE_WHEEL[(GATE_WHEEL.indexOf(+g) + 32) % 64];
 const gateTip = g => GATE[g] ? `Gate ${g}, ${GATE[g][0]}: ${GATE[g][1]}` : `Gate ${g}`;
 
 // ---- Channels: "a-b": [name, meaning] ----
@@ -2311,7 +2316,6 @@ const MEDIUMS = ['In person','Zoom','Call','FaceTime','Google Meet','Text','Marc
 const TYPES = ['Coaching','Astrology reading','Clarity call','IEP Consulting'];
 const serviceList = () => { const l = lines(SETTINGS.services); return l.length ? l : TYPES; };
 const lines = t => (t||'').split('\n').map(x=>x.trim()).filter(Boolean);
-const wordCount = t => (t||'').trim() ? t.trim().split(/\s+/).length : 0;
 
 // The full session page. Returns HTML; call bindSessionPage(root, s) after inserting it.
 function sessionPageHTML(s, o = {}){
@@ -2482,7 +2486,7 @@ const wipeHTML = () => `<section class="acard wide st-danger"><h2>Delete All Dat
      <label class="st-check"><input type="checkbox" data-wipeok>I understand all ${CLIENTS.length} clients and ${SESSIONS.length} sessions will be permanently deleted.</label>
      <label class="st-check"><input type="checkbox" data-wipeok>I have a backup of my data.</label>
      <button type="button" class="btn dangerbtn" data-wipe disabled>Delete All Data</button></div></section>`;
-const APP_VERSION = 'v3.23';
+const APP_VERSION = 'v3.24';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; });
@@ -2846,7 +2850,6 @@ function parseImport(raw){
 // ---------- SQL ----------
 const q = v => v==null || v==='' ? 'null' : typeof v === 'number' ? String(v) : typeof v === 'boolean' ? String(v) : `'${String(v).replace(/'/g,"''")}'`;
 const qArr = a => a && a.length ? `array[${a.map(q).join(',')}]::text[]` : 'null';
-const MEDIUM_ENUM = m => ({'In person':'in_person','Call':'call','FaceTime':'facetime','Zoom':'zoom','Google Meet':'google_meet','Text':'text','Marco Polo':'marco_polo'})[m] || 'other';
 const rateNum = r => { const m = String(r||'').replace(/,/g,'').match(/\d+(\.\d+)?/); return m ? +m[0] : null; };
 function sqlForClient(c, o = {}){
   const pid = personId(c), cid = clientRowId(c), N = numStored(c), b = c.birth||{}, h = c.hd||{};
@@ -5595,7 +5598,7 @@ const ownPeople = c => c.id === SETTINGS.ownerId || ['Family','Friend'].includes
 function hellos(){
   const out = [], days = d => Math.round((midnight(d) - TODAY)/DAY), when = n => n === 0 ? 'today' : n === 1 ? 'tomorrow' : n < 7 ? `in ${n} days` : '';
   const bday = (p, href, own) => { const b = p.birth && p.birth.date; if (!/^\d{4}-\d\d-\d\d$/.test(b || '')) return; const d = parseDate(b), y = TODAY.getFullYear(); let n = new Date(y, d.getMonth(), d.getDate()); if (n < TODAY) n = new Date(y+1, d.getMonth(), d.getDate());
-    const k = days(n), turns = n.getFullYear() - d.getFullYear(); if (k <= AHEAD && turns > 0) out.push({k, p, href, tag:'Birthday', ic:'spark', text:`${own ? esc(firstOf(own)) + '\u2019s ' + esc((p.relation || 'family').toLowerCase()) + ' turns' : 'Turns'} ${turns} ${when(k) || fmtDate(ymd(n),{weekday:'short', month:'short', day:'numeric'})}`}); };
+    const k = days(n), turns = n.getFullYear() - d.getFullYear(); if (k <= AHEAD && turns > 0) out.push({k, p, href, tag:'Birthday', ic:'spark', text:`${own ? (own.id === SETTINGS.ownerId ? 'Your' : esc(firstOf(own)) + '\u2019s') + ' ' + esc((p.relation || 'family member').toLowerCase()) + ' turns' : 'Turns'} ${turns} ${when(k) || fmtDate(ymd(n),{weekday:'short', month:'short', day:'numeric'})}`}); };
   CLIENTS.forEach(c => { bday(c, '#client-' + c.id); if (ownPeople(c)) (c.family || []).forEach(f => bday(f, `#family-${c.id}~${f.id}`, c));
     const ss = SESSIONS.filter(s => s.c === c.id && s.date), past = ss.filter(held).sort((a,b) => b.date.localeCompare(a.date))[0], booked = ss.some(isAppt);
     // The follow-up date starts out as the session's own day, so only a later one was really chosen
@@ -5790,9 +5793,10 @@ const HELP_ART = {
 };
 const HELP_LOOK = {'Start Here':['h-a','bloom'], 'People':['h-b','people'], 'Charts':['h-c','moon'], 'Sessions':['h-d','cup'], 'Presentation Mode':['h-h','planet'], 'Client Logins':['h-e','letter'], 'The App':['h-f','paint'], 'Feature Requests':['h-a','wish'], 'Listing':['h-a','place'], 'Privacy and Terms':['h-g','lock']};
 const helpLook = name => (HELP_LOOK[name] || ['h-a','bloom'])[0];
-const helpArt = name => `<svg class="hp-art" viewBox="0 0 96 96" aria-hidden="true">${HELP_ART[(HELP_LOOK[name] || ['','bloom'])[1]]}</svg>`;
-// Friends under a full moon, among flowers
-function helpScene(){
+const helpDraw = art => `<svg class="hp-art" viewBox="0 0 96 96" aria-hidden="true">${HELP_ART[art]}</svg>`;
+const helpArt = name => helpDraw((HELP_LOOK[name] || ['','bloom'])[1]);
+// The night garden both scenes share: a full moon, stars, clouds, hills and flowers. who: the drawing in the middle, front: in front of the near hill
+function helpScene(who = `<g class="hp-who">${helpFig('bun', 2, 2, 'k3', 'translate(212 126) scale(1.14)')}${helpFig('scarf', 3, 0, 'k2', 'translate(394 122) scale(1.14)')}${helpFig('curls', 5, 0, 'k1', 'translate(292 98) scale(1.32)')}</g>`, front = ''){
   const star = (x, y, r) => `<path d="M${x} ${y-r}q${r*.14} ${r*.86} ${r} ${r}q${-r*.86} ${r*.14} ${-r} ${r}q${-r*.14} ${-r*.86} ${-r} ${-r}q${r*.86} ${-r*.14} ${r} ${-r}z"/>`;
   const flower = (x, y, s, k) => `<g transform="translate(${x} ${y}) scale(${s})"><path d="M0 0c-2 18-1 34 0 56" class="ln"/><path d="M0 34c-3-8-9-11-16-10 1 8 8 12 16 10z" class="k3"/><g class="${k}">${[0,72,144,216,288].map(a => `<ellipse cy="-9" rx="6.500" ry="9.500" transform="rotate(${a})"/>`).join('')}</g><circle r="5" class="kg"/></g>`;
   const sprig = (x, y, s) => `<g transform="translate(${x} ${y}) scale(${s})"><path d="M0 0c4 20 3 40 0 62" class="ln"/><g class="k2">${[6,20,34].map(d => `<path d="M2 ${d+8}c-4-9-10-11-17-9 2 8 9 12 17 9zM2 ${d+4}c3-9 10-12 17-10-2 9-9 13-17 10z"/>`).join('')}</g></g>`;
@@ -5801,10 +5805,15 @@ function helpScene(){
    <g class="kg">${star(178,70,10)}${star(232,34,6)}${star(462,48,11)}${star(520,104,7)}${star(140,142,5)}${star(498,24,4)}</g>
    <g class="cloud"><path d="M428 158c2-14 20-18 28-8 8-12 28-8 30 6 12-2 20 6 20 14h-94c0-8 8-13 16-12z"/><path d="M168 118c2-10 14-13 20-6 6-8 20-6 22 4 8-1 14 4 14 10h-68c0-6 6-9 12-8z"/></g>
    <path d="M60 300c60-78 150-92 236-70s180 4 264-40v110z" class="hill2"/>
-   <g class="hp-who">${helpFig('bun', 2, 2, 'k3', 'translate(212 126) scale(1.14)')}${helpFig('scarf', 3, 0, 'k2', 'translate(394 122) scale(1.14)')}${helpFig('curls', 5, 0, 'k1', 'translate(292 98) scale(1.32)')}</g>
-   <path d="M0 300c90-54 190-66 290-52s190 6 270-24v76z" class="hill1"/>
+   ${who}
+   <path d="M0 300c90-54 190-66 290-52s190 6 270-24v76z" class="hill1"/>${front}
    ${sprig(176, 214, 1.05)}${flower(212, 236, 1.1, 'k0')}${flower(146, 250, .85, 'k3')}${flower(516, 206, 1.3, 'k0')}${sprig(478, 214, 1)}${flower(446, 246, .85, 'k3')}
   </svg>`;
+}
+// The same garden, with practitioners on map pins
+function listingScene(){
+  const pin = (x, y, s, k, coat, i, ...who) => `<ellipse cx="${x}" cy="${y}" rx="${20*s}" ry="${5*s}" class="pin-sh"/><g class="pin" style="--i:${i}"><g transform="translate(${x} ${y}) scale(${s})"><path d="M0 0c-32-34-48-58-48-84a48 48 0 0 1 96 0c0 26-16 50-48 84z" class="${k}"/><clipPath id="ls-pin${i}"><circle cy="-84" r="37"/></clipPath><circle cy="-84" r="37" class="k0"/><g clip-path="url(#ls-pin${i})">${helpFig(...who, coat, 'translate(-37 -121) scale(.77)')}</g></g></g>`;
+  return helpScene('', pin(232, 262, 1, 'k2', 'k1', 1, 'bun', 2, 2) + pin(428, 258, 1.04, 'kh', 'k2', 2, 'scarf', 3, 0) + pin(330, 270, 1.42, 'k1', 'kh', 0, 'curls', 5, 0));
 }
 
 // Help: the docs at #help, a small panel that keeps one open while you work, and the guided tour at the first login.
@@ -6292,7 +6301,7 @@ const LISTING_NAME = 'Find an Astrologer';
 const LISTING_OPEN = false; // turn on the day the public page opens. Until then nothing here says that a listing is already on the website
 const LISTING_PICKS = 12; // the most specialties one listing can have. The list itself is in the database, and admins edit it under Admin > Specialties
 const LISTING_PRICE = ['', 'Under $50', '$50 to $99', '$100 to $199', '$200 and up'];
-const LISTING_HOW = {person:'In Person', online:'Online', both:'In Person and Online'};
+const LISTING_HOW = {person:'In Person', online:'Virtual', both:'In Person and Virtual'};
 Object.assign(ICON, {
   pin:'<path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>',
   cards:'<rect x="4" y="4" width="16" height="7" rx="1.5"/><rect x="4" y="13" width="16" height="7" rx="1.5"/><path d="M7.5 7.5h.01M11 7.5h5.5M7.5 16.5h.01M11 16.5h5.5"/>'
@@ -6359,7 +6368,7 @@ const Listing = (() => {
   // ----- pieces -----
   function status(){
     const x = tidy(d), newer = !same(x, my.sent || my.live), b = (k, l, c = '') => `<button type="button" class="btn ${c}" data-ls-${k} ${busy ? 'disabled' : ''}>${l}</button>`;
-    const say = (dot, t, p, btns) => `<div class="ls-status" data-ls-status tabindex="-1"><p class="ls-state ${dot}"><b>${t}</b></p>${p ? `<p>${p}</p>` : ''}${my.note ? `<p class="ls-note"><b>A note from us</b> ${esc(my.note)}</p>` : ''}${msg ? `<p class="gate-err" role="alert">${esc(msg)}</p>` : ''}<div class="gate-row">${btns}</div></div>`;
+    const say = (dot, t, p, btns) => `<div class="ls-status ${dot || 'draft'} h-a" data-ls-status tabindex="-1"><header>${helpDraw({wait:'moon', live:'bloom'}[dot] || 'lock')}<div><p class="ls-state"><b>${t}</b></p>${p ? `<p>${p}</p>` : ''}</div></header>${my.note ? `<p class="ls-note"><b>A note from us</b> ${esc(my.note)}</p>` : ''}${msg ? `<p class="gate-err" role="alert">${esc(msg)}</p>` : ''}<div class="gate-row">${btns}</div></div>`;
     if (my.sent) return say('wait', my.live ? 'Changes Waiting for Approval' : 'Waiting for Approval', my.live ? 'The approved version stays up until then.' : 'We\u2019ll tell you here when it\u2019s approved.', (newer ? b('publish', 'Send Newest Changes') : '') + b('cancel', 'Cancel Request', 'ghost') + (my.live ? b('off', 'Unpublish', 'ghost') : ''));
     if (my.live) return say('live', 'Published', newer ? 'You\u2019ve made changes that aren\u2019t published yet.' : LISTING_OPEN ? '' : `It shows when ${LISTING_NAME} opens.`, (newer ? b('publish', 'Publish Changes') : '') + b('off', 'Unpublish', 'ghost'));
     return say('', 'Not Published', 'Only you can see it.', b('publish', 'Publish'));
@@ -6367,18 +6376,19 @@ const Listing = (() => {
   const sideHTML = () => `${status()}<h2 class="ls-h">How It Will Look</h2>${listingCard(tidy(d))}`;
   function side(){ const s = document.querySelector('.ls-side'); if (s && my) s.innerHTML = sideHTML(); }
   const picRow = open => `<div class="photo-row" data-ls-pics>${listingPic(d)}<label class="btn ghost sm">${icon('plus')}Upload Photo<input type="file" name="ls-photo" accept="image/*" hidden></label><label class="btn ghost sm">${icon('plus')}Upload Logo<input type="file" name="ls-logo" accept="image/*" hidden></label>${avatarPicker(d, open)}${d.photo ? '<button type="button" class="linkbtn" data-ls-nopic>Use Initials</button>' : ''}</div>`;
+  const head = (t, art) => `<header>${helpDraw(art)}<h2>${t}</h2></header>`;
   const full = () => d.skills.length >= LISTING_PICKS;
   const left = (k, n) => `maxlength="${n}" name="${k}"`;
   const formHTML = () => `<form class="ls-form" data-ls-form novalidate>
-    <section><h2>Your Picture</h2>${picRow()}</section>
-    <section><h2>About You</h2><div class="ls-two"><label>Name<input ${left('name', 80)} value="${esc(d.name)}" autocomplete="off"></label><label><span>Practice <small>Optional</small></span><input ${left('practice', 100)} value="${esc(d.practice)}" autocomplete="off"></label></div>
+    <section class="h-f">${head('Your Picture', 'paint')}${picRow()}</section>
+    <section class="h-c">${head('About You', 'bloom')}<div class="ls-two"><label>Name<input ${left('name', 80)} value="${esc(d.name)}" autocomplete="off"></label><label><span>Practice <small>Optional</small></span><input ${left('practice', 100)} value="${esc(d.practice)}" autocomplete="off"></label></div>
      <label><span>A Fun Fact <small>Optional</small></span><input ${left('fact', 240)} value="${esc(d.fact)}" placeholder="I read charts for my cats" autocomplete="off"></label></section>
-    <section><h2>Where You Work</h2><fieldset class="ls-pick"><legend>How do you meet people?</legend>${Object.entries({person:'In Person', online:'Online', both:'Both'}).map(([k, l]) => `<label><input type="radio" name="how" value="${k}" ${d.how === k ? 'checked' : ''}><span>${l}</span></label>`).join('')}</fieldset>
+    <section class="h-b">${head('Where You Work', 'place')}<fieldset class="ls-pick"><legend>How do you meet people?</legend>${Object.entries({person:'In Person', online:'Virtual', both:'Both'}).map(([k, l]) => `<label><input type="radio" name="how" value="${k}" ${d.how === k ? 'checked' : ''}><span>${l}</span></label>`).join('')}</fieldset>
      <label ${d.how === 'online' ? 'hidden' : ''} data-ls-city>City <small>Only your city, never your street address.</small><input ${left('city', 120)} value="${esc(d.city)}" placeholder="Asheville, North Carolina"></label></section>
-    <section><h2>What You Offer</h2><fieldset class="ls-pick"><legend>Specialties</legend>${[...new Set([...my.skills, ...d.skills])].map(s => `<label><input type="checkbox" name="skill" value="${esc(s)}" ${d.skills.includes(s) ? 'checked' : full() ? 'disabled' : ''}><span>${esc(s)}</span></label>`).join('')}</fieldset>
+    <section class="h-d">${head('What You Offer', 'cup')}<fieldset class="ls-pick"><legend>Specialties</legend>${[...new Set([...my.skills, ...d.skills])].map(s => `<label><input type="checkbox" name="skill" value="${esc(s)}" ${d.skills.includes(s) ? 'checked' : full() ? 'disabled' : ''}><span>${esc(s)}</span></label>`).join('')}</fieldset>
      <label><span>Services <small>Optional</small></span><textarea ${left('services', 600)} rows="4" placeholder="Birth chart readings, 60 minutes">${esc(d.services)}</textarea></label>
      <fieldset class="ls-pick ls-prices"><legend>What does one session usually cost?</legend>${[1,2,3,4].map(n => `<label><input type="radio" name="price" value="${n}" ${d.price === n ? 'checked' : ''}><span><b>${'$'.repeat(n)}</b><small>${LISTING_PRICE[n]}</small></span></label>`).join('')}</fieldset></section>
-    <section><h2>How to Reach You</h2><label>Your Link <small>Your website, Instagram, Linktree or booking page. It opens when someone presses More Info.</small><input ${left('link', 300)} type="url" inputmode="url" value="${esc(d.link)}" placeholder="https://" autocomplete="off"></label></section></form>`;
+    <section class="h-g">${head('How to Reach You', 'letter')}<label>Your Link <small>Your website, Instagram, Linktree or booking page. It opens when someone presses More Info.</small><input ${left('link', 300)} type="url" inputmode="url" value="${esc(d.link)}" placeholder="https://" autocomplete="off"></label></section></form>`;
   const bodyHTML = () => problem ? listingTrouble(problem) : !my ? '<p class="mute">Loading\u2026</p>' : `<div class="ls-cols">${formHTML()}<aside class="ls-side" aria-label="Status and preview">${sideHTML()}</aside></div>`;
   function draw(){ const p = document.querySelector('[data-ls-page]'); if (p) p.innerHTML = bodyHTML(); }
   function setPic(photo, logo){ d.photo = photo; d.logo = !!logo; const r = document.querySelector('[data-ls-pics]'); if (r) r.outerHTML = picRow(!!r.querySelector('.av-pick[open]')); save(); side(); }
@@ -6412,7 +6422,7 @@ const Listing = (() => {
       if (s.avSkin) avPick.skin = +s.avSkin; if (s.avHair) avPick.hair = +s.avHair; setPic(s.av || (cur ? `avatar:${cur.style}.${avPick.skin}.${avPick.hair}` : d.photo), !s.av && !cur && d.logo); document.querySelector('[data-ls-pics] ' + key)?.focus(); }
   });
   return {
-    page(){ msg = ''; return `<div class="ls h-a"><div class="hp-head ls-top">${helpArt('Listing')}<div><h1>Get Listed on Our Website</h1><p><b>${LISTING_NAME}</b> ${LISTING_OPEN ? 'is' : 'will be'} the page where people look for an astrologer near them or online. Being on it is an added benefit of subscribing with us. ${LISTING_OPEN ? 'Fill this in and press Publish.' : 'Publish yours now, and it shows when the page opens.'}</p></div></div><div data-ls-page>${bodyHTML()}</div></div>`; },
+    page(){ msg = ''; return `<div class="ls"><div class="hp-hero ls-hero h-a">${listingScene()}<div class="hp-hi"><h1>Get Listed on Our Website</h1><p><b>${LISTING_NAME}</b> ${LISTING_OPEN ? 'is' : 'will be'} the page where people look for an astrologer near them or online. Being on it is an added benefit of subscribing with us. ${LISTING_OPEN ? 'Fill this in and press Publish.' : 'Publish yours now, and it shows when the page opens.'}</p></div></div><div data-ls-page>${bodyHTML()}</div></div>`; },
     mount(){ if (document.querySelector('[data-ls-page]') && !DB.timers.listing) load(); }
   };
 })();
@@ -6589,7 +6599,7 @@ const Trace = (() => {
       if (R){
         const hd = (next || R).hd || {}, has = v => v != null && v !== '', n = v => (v || []).length;
         Object.assign(d, {placements:next ? n(next.placements) : Object.keys(R.placements).length, cusps:Object.keys((next || R).cusps || {}).length, gates:n(hd.gates), gifts:n(hd.gifts), channels:n(hd.channels), centers:n(hd.defined),
-          empty:HD.filter(k => !has(hd[k])), lost:next ? HD.filter(k => has(R.hd[k]) && !has(hd[k])) : []});
+          empty:HD.filter(k => !has(hd[k]) && (d.time || !HD_TIMED.includes(k))), lost:next ? HD.filter(k => has(R.hd[k]) && !has(hd[k])) : []});
       }
       add('chart', end !== 'no-place' && !(d.lost || []).length, d, c && c.id ? personId(c) : null);
     } catch (e) { console.error('log', e); }
@@ -6700,7 +6710,8 @@ const Todo = (() => {
   return {html, load};
 })();
 
-// In Session: the app shell, pages and editors
+{
+// In Session: icons for the app shell, pages and editors
 Object.assign(ICON, {
   home:'<path d="M4 11 12 4l8 7"/><path d="M6 10v10h12V10"/><path d="M10 20v-5h4v5"/>',
   heart:'<path d="M12 19.5S4 14.8 4 9.3A4.3 4.3 0 0 1 12 7.2a4.3 4.3 0 0 1 8 2.1c0 5.5-8 10.2-8 10.2z"/>',
@@ -6727,19 +6738,24 @@ Object.assign(ICON, {
   grow:'<path d="M14 5h5v5M19 5l-6.5 6.5M10 19H5v-5M5 19l6.5-6.5"/>',
   clock:'<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>'
 });
-{
+
 // Clients deleted in this browser stay deleted, sample ones included
 (() => { const gone = LS.get('deleted', []); if (!gone.length) return; for (let i = CLIENTS.length-1; i >= 0; i--) if (gone.includes(CLIENTS[i].id)) CLIENTS.splice(i,1); for (let i = SESSIONS.length-1; i >= 0; i--) if (gone.includes(SESSIONS[i].c)) SESSIONS.splice(i,1); })();
 const $ = id => document.getElementById(id);
 const V = { collapsed: LS.get('railCollapsed', false), tab:'Chart', body:'Sun', cq:{}, sq:'', sqp:1, sqn: LS.get('sessionsShow', 20), view: LS.get('clientView','cards'), edit:null, y:TODAY.getFullYear(), m:TODAY.getMonth(), from:'#sessions' };
 const iso = d => `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+// Finding a person: by the "client~family member" part of a key or link, or by the two ids (no second id means the client)
+const famAt = key => fById(...key.split('~'));
+const personAt = (id, fid) => fid ? fById(id, fid) : byId(id);
+const byName = (a, b) => displayName(a).localeCompare(displayName(b));
+const byStart = (a, b) => (a.date+a.start).localeCompare(b.date+b.start);
 const route = () => {
   const h = decodeURIComponent(location.hash.slice(1));
   if (h.startsWith('s-') && findSession(h.slice(2)) && !isAppt(findSession(h.slice(2)))) return {v:'session', k:h.slice(2)};
   if (h.startsWith('client-') && byId(h.slice(7))) return {v:'client', id:h.slice(7)};
   if (h.startsWith('family-')){ const [cid, fid] = h.slice(7).split('~'); if (fById(cid, fid)) return {v:'family', id:cid, fid}; }
-  if (h.startsWith('permissions-')){ const [cid, fid] = h.slice(12).split('~'), x = fid ? fById(cid, fid) : byId(cid); if (x && !x.isNew) return {v:'permissions', id:cid, fid}; }
-  if (h.startsWith('birthtime-')){ const [cid, fid] = h.slice(10).split('~'), x = fid ? fById(cid, fid) : byId(cid); if (x && x.birth && x.birth.date) return {v:'birthtime', id:cid, fid}; }
+  if (h.startsWith('permissions-')){ const [cid, fid] = h.slice(12).split('~'), x = personAt(cid, fid); if (x && !x.isNew) return {v:'permissions', id:cid, fid}; }
+  if (h.startsWith('birthtime-')){ const [cid, fid] = h.slice(10).split('~'), x = personAt(cid, fid); if (x && x.birth && x.birth.date) return {v:'birthtime', id:cid, fid}; }
   if (h === 'compare') return {v:'compare'};
   if (ADMIN_ONLY.includes(h) && !isAdmin()) return {v:'home'};
   if (h === 'help' || (h.startsWith('help-') && Help.has(h.slice(5)))) return {v:'help', page:h.slice(5)};
@@ -6757,22 +6773,7 @@ const fmtPhone = v => { const s = String(v||'').trim(), d = s.replace(/\D/g,'');
   if (d.length === 11 && d[0] === '1') return `+1 (${d.slice(1,4)}) ${d.slice(4,7)}-${d.slice(7)}`;
   if (d.length === 7) return `${d.slice(0,3)}-${d.slice(3)}`;
   return s; };
-const KINDS = ['Client','Family','Friend','Other'], LOVED = KINDS.slice(1); // LOVED: the types on Fam & Friends
-const kindOf = c => KINDS.includes(c.kind) ? c.kind : 'Client';
-// Clients and Fam & Friends are two pages over the same list of people; the label decides which one someone is on
-// The owner is the practitioner's own card. Only its id is saved, in the settings, so there can only ever be one.
-const ownerPerson = () => SETTINGS.ownerId ? byId(SETTINGS.ownerId) : undefined;
-const isOwner = c => !!c.id && c.id === SETTINGS.ownerId;
-const setOwner = id => { if ((SETTINGS.ownerId||'') === id) return; SETTINGS.ownerId = id; LS.set('settings', SETTINGS); };
-const kindLabel = c => isOwner(c) ? 'Owner' : kindOf(c);
-const pageOf = c => kindLabel(c)==='Client' ? 'clients' : 'friends';
-const PAGE_NAME = {clients:'Clients', friends:'Fam & Friends'}, PAGE_TITLE = {clients:'Clients', friends:'Family & Friends'};
-const kindTag = c => `<span class="kind kind-${kindLabel(c).toLowerCase()}">${kindLabel(c)}</span>`;
-// Birth time with a Known / Unknown choice
-const timeField = (b, nm='btime') => `<div class="tfield"><span class="tlab">Birth Time</span><span class="trow"><input type="hidden" name="${nm}-f" value="1">
-  <input type="time" name="${nm}" value="${esc(b.timeUnknown?'':(b.time||''))}" ${b.timeUnknown?'disabled':''} aria-label="Birth Time">
-  <label class="tr-opt"><input type="checkbox" name="${nm}-unknown" ${b.timeUnknown?'checked':''}>Unknown</label></span></div>`;
-const timeFrom = (fd, nm='btime') => fd.get(nm+'-unknown') ? {time:'', timeUnknown:true} : {time:(fd.get(nm)||'').toString().trim(), timeUnknown:false};
+const HD_KEYS = ['type','strategy','authority','profile','definition','cross','notSelf','signature','digestion','sense','environment'];
 const HD_FREE = ['digestion','sense','environment'];
 const ADMIN_ONLY = ['settings','admin','listings'];
 const isAdmin = () => !CLOUD || DB.role === 'admin';
@@ -6795,6 +6796,55 @@ const fullPaint = () => { const b = document.querySelector('[data-full]'), on = 
   b.hidden = !document.documentElement.requestFullscreen; b.innerHTML = icon(on ? 'unfull' : 'full'); b.title = say; b.setAttribute('aria-label', say); };
 document.addEventListener('fullscreenchange', fullPaint); fullPaint();
 document.querySelector('[data-full]').addEventListener('click', () => { (document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen()).catch(() => {}); });
+
+const KINDS = ['Client','Family','Friend','Other'], LOVED = KINDS.slice(1); // LOVED: the types on Fam & Friends
+const kindOf = c => KINDS.includes(c.kind) ? c.kind : 'Client';
+// Clients and Fam & Friends are two pages over the same list of people; the label decides which one someone is on
+// The owner is the practitioner's own card. Only its id is saved, in the settings, so there can only ever be one.
+const ownerPerson = () => SETTINGS.ownerId ? byId(SETTINGS.ownerId) : undefined;
+const isOwner = c => !!c.id && c.id === SETTINGS.ownerId;
+const setOwner = id => { if ((SETTINGS.ownerId||'') === id) return; SETTINGS.ownerId = id; LS.set('settings', SETTINGS); };
+const kindLabel = c => isOwner(c) ? 'Owner' : kindOf(c);
+const pageOf = c => kindLabel(c)==='Client' ? 'clients' : 'friends';
+const PAGE_NAME = {clients:'Clients', friends:'Fam & Friends'}, PAGE_TITLE = {clients:'Clients', friends:'Family & Friends'};
+const kindTag = c => `<span class="kind kind-${kindLabel(c).toLowerCase()}">${kindLabel(c)}</span>`;
+// Birth time with a Known / Unknown choice
+const timeField = (b, nm='btime') => `<div class="tfield"><span class="tlab">Birth Time</span><span class="trow"><input type="hidden" name="${nm}-f" value="1">
+  <input type="time" name="${nm}" value="${esc(b.timeUnknown?'':(b.time||''))}" ${b.timeUnknown?'disabled':''} aria-label="Birth Time">
+  <label class="tr-opt"><input type="checkbox" name="${nm}-unknown" ${b.timeUnknown?'checked':''}>Unknown</label></span></div>`;
+const timeFrom = (fd, nm='btime') => fd.get(nm+'-unknown') ? {time:'', timeUnknown:true} : {time:(fd.get(nm)||'').toString().trim(), timeUnknown:false};
+// ---------- Clients ----------
+const big3txt = c => { const b = big3(c).filter(Boolean); return b.length ? b.map((p,i)=>`<span class="sym">${SIGN_GLYPH[p[1]]}${VS}</span> ${esc(p[1])}${['',' Moon',' Rising'][['Sun','Moon','ASC'].indexOf(p[0])]}`).join(' \u00b7 ') : '<span class="mute">Chart not added</span>'; };
+const nextOf = c => SESSIONS.filter(x=>x.c===c.id && x.upcoming).sort((a,b)=>a.date.localeCompare(b.date))[0];
+const lastOf = c => SESSIONS.filter(x=>x.c===c.id && !isAppt(x)).sort((a,b)=>b.date.localeCompare(a.date))[0];
+function clients(page = 'clients'){
+  const fr = page==='friends', all = CLIENTS.filter(c => pageOf(c)===page).sort((a,b) => isOwner(b) - isOwner(a)), astro = SETTINGS.modules.astrology;
+  V.kinds ||= ['Family','Friend']; // Other stays hidden until it's ticked
+  const q = (V.cq[page]||'').trim().toLowerCase(), list = all.filter(c => !fr || isOwner(c) || V.kinds.includes(kindOf(c))).filter(c => !q || [c.name,c.status,(c.services||[]).join(' '),c.email].join(' ').toLowerCase().includes(q));
+  const next = nx => fmtDate(nx.date,{weekday:'short',month:'short',day:'numeric'})+', '+fmtTime(nx.start), svc = c => filled(c.services).join(', ');
+  const status = c => !fr && c.status ? `<span class="tag">${esc(c.status)}</span>` : '', tag = c => fr ? kindTag(c) : '';
+  const body = !list.length ? `<p class="mute">${all.length ? 'No one matches.' : fr ? 'No family or friends yet.' : 'No clients yet.'}</p>` : V.view==='list'
+   ? `<table class="table"><thead><tr><th>Name</th><th>${fr?'Type':'Status'}</th>${astro?'<th>Big Three</th>':''}<th>Next Session</th><th>Last Session</th></tr></thead><tbody>${list.map(c=>{const nx=nextOf(c), ls=lastOf(c);return `<tr><td><a class="rowlink" href="#client-${c.id}">${avatarHTML(c,'av sm')}<span><b>${esc(displayName(c))}</b><span class="sub">${esc(svc(c))}</span></span></a></td><td>${tag(c)}${status(c)}</td>${astro?`<td>${big3txt(c)}</td>`:''}<td>${nx?next(nx):dash}</td><td>${ls?fmtDate(ls.date,{month:'short',day:'numeric'}):dash}</td></tr>`;}).join('')}</tbody></table>`
+   : `<div class="cards">${list.map(c=>{const nx=nextOf(c), sub=svc(c)||(fr?'':'No services yet');return `<a class="ccard k-${kindLabel(c).toLowerCase()}" href="#client-${c.id}"><span class="cc-top">${avatarHTML(c,'av lg')}<span><h3>${esc(displayName(c))}</h3>${sub?`<p>${esc(sub)}</p>`:''}</span><span class="cc-tags">${tag(c)}${status(c)}</span></span>${astro?`<p>${big3txt(c)}</p>`:''}${nx||!fr?`<p class="mute">${nx?'Next: '+next(nx):'Nothing booked'}</p>`:''}</a>`;}).join('')}</div>`;
+  const find = fr ? 'Search family and friends' : 'Search clients';
+  return `${V.note?`<p class="toast" role="status">${esc(V.note)}</p>`:''}${V.deletedName?`<p class="toast" role="status">${esc(V.deletedName)} and their sessions were deleted.</p>`:''}<div class="pagehead"><div><h1>${esc(PAGE_TITLE[page])}</h1>${fr?'<p>Use this page to store the charts of your loved ones.</p>':''}<p>${all.length===1?'1 person':all.length+' people'}${fr&&all.some(c => !isOwner(c) && !V.kinds.includes(kindOf(c)))?`, showing ${list.length}`:''}</p></div><button class="btn" data-newclient="${fr?'Friend':'Client'}">${icon('plus')}${fr?'Add Person':'New Client'}</button></div>
+   <div class="toolbar"><label class="search">${icon('search')}<input id="cq" type="search" placeholder="${find}" aria-label="${find}" value="${esc(V.cq[page]||'')}"></label>
+   ${fr?`<details class="kfilter" ${V.kOpen?'open':''}><summary>Showing: ${V.kinds.length===LOVED.length?'All':V.kinds.join(', ')||'None'}</summary><div class="kf-opts">${LOVED.map(k=>`<label class="st-check"><input type="checkbox" data-kind="${k}" ${V.kinds.includes(k)?'checked':''}><span class="kind kind-${k.toLowerCase()}">${k}</span> <small class="mute">${all.filter(c=>kindLabel(c)===k).length}</small></label>`).join('')}</div></details>`:''}
+   <div class="seg" role="group" aria-label="Show People As"><button type="button" data-view="cards" aria-pressed="${V.view==='cards'}">${icon('grid')}Cards</button><button type="button" data-view="list" aria-pressed="${V.view==='list'}">${icon('list')}List</button></div></div>
+   <div id="clist">${body}</div>`;
+}
+function removeClient(c){
+  if (!c) return;
+  if (CLOUD) DB.deleteClient(c);
+  const gone = LS.get('deleted', []); gone.push(c.id); LS.set('deleted', gone);
+  let saved = {}; try { saved = JSON.parse(localStorage.getItem('ins.clients')||'{}'); } catch {}
+  saved = Object.fromEntries(Object.entries(saved).filter(([k]) => k !== c.id)); try { localStorage.setItem('ins.clients', JSON.stringify(saved)); } catch {}
+  LS.set('added', LS.get('added', []).filter(s => s.c !== c.id));
+  LS.set('edits', Object.fromEntries(Object.entries(LS.get('edits', {})).filter(([k]) => !k.startsWith(c.id+'-'))));
+  for (let i = SESSIONS.length-1; i >= 0; i--) if (SESSIONS[i].c === c.id) SESSIONS.splice(i,1);
+  CLIENTS.splice(CLIENTS.indexOf(c), 1);
+  V.edit = null; V.deletedName = displayName(c); location.hash = pageOf(c); if (isOwner(c)) setOwner('');
+}
 
 // ---------- Changelog ----------
 // Planned features, shown above the newest changes: [key, name, description]. When one ships, take it out here and add it to CHANGELOG.
@@ -6846,6 +6896,11 @@ document.addEventListener('pointerdown', e => {
   addEventListener('pointermove', move); addEventListener('pointerup', end); addEventListener('pointercancel', end); raf = requestAnimationFrame(tick);
 });
 const CHANGELOG = [
+  {v:'v3.24', date:'2026-12-26', title:'A New Look for My Listing', items:[
+    'Human Design: Digestion, Strongest Sense and Environment need a birth time, so they no longer show without one.',
+    'Birthdays on Home say "Your sister" for your own family.',
+    'My Listing has a new look, and says Virtual instead of Online.'
+  ]},
   {v:'v3.23', date:'2026-12-26', title:'Permissions, and Charts That Fill In by Themselves', items:[
     'Permissions: a new button on every person\u2019s page. Choose which charts they see and whether they can log in.',
     'Every page opens in Tropical, with Sidereal one press away.',
@@ -7146,7 +7201,7 @@ function changelog(page = 1){
 const GREET = { morning:['Good Morning','Morning','Rise and Shine'], afternoon:['Good Afternoon','Hello','Welcome Back'], evening:['Good Evening','Evening','Welcome Back'], night:['Hello, Night Owl','Still Up','Good Evening'] };
 const greeting = (() => { const h = new Date().getHours(), k = h<5?'night':h<12?'morning':h<17?'afternoon':h<22?'evening':'night'; const g = GREET[k]; return g[Math.floor(Math.random()*g.length)]; })();
 function home(){
-  const up = SESSIONS.filter(s=>s.upcoming).sort((a,b)=>(a.date+a.start).localeCompare(b.date+b.start));
+  const up = SESSIONS.filter(s=>s.upcoming).sort(byStart);
   return `<div class="pagehead"><div><h1 class="greet">${esc((SETTINGS.greeting||'').trim() || greeting)}, ${esc(firstName())}</h1><p class="date">${TODAY.toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric',year:'numeric'})}</p></div><span class="headbtns"><button class="btn ghost" data-apptnew>${icon('calendar')}New Appointment</button><button class="btn" data-new>${icon('plus')}New Session</button></span></div>
   ${Notices.html()}
   <div class="cols homecols">
@@ -7155,33 +7210,14 @@ function home(){
   </div>`;
 }
 
-// ---------- Clients ----------
-const big3txt = c => { const b = big3(c).filter(Boolean); return b.length ? b.map((p,i)=>`<span class="sym">${SIGN_GLYPH[p[1]]}${VS}</span> ${esc(p[1])}${['',' Moon',' Rising'][['Sun','Moon','ASC'].indexOf(p[0])]}`).join(' \u00b7 ') : '<span class="mute">Chart not added</span>'; };
-const nextOf = c => SESSIONS.filter(x=>x.c===c.id && x.upcoming).sort((a,b)=>a.date.localeCompare(b.date))[0];
-const lastOf = c => SESSIONS.filter(x=>x.c===c.id && !isAppt(x)).sort((a,b)=>b.date.localeCompare(a.date))[0];
-function clients(page = 'clients'){
-  const fr = page==='friends', all = CLIENTS.filter(c => pageOf(c)===page).sort((a,b) => isOwner(b) - isOwner(a)), astro = SETTINGS.modules.astrology;
-  V.kinds ||= ['Family','Friend']; // Other stays hidden until it's ticked
-  const q = (V.cq[page]||'').trim().toLowerCase(), list = all.filter(c => !fr || isOwner(c) || V.kinds.includes(kindOf(c))).filter(c => !q || [c.name,c.status,(c.services||[]).join(' '),c.email].join(' ').toLowerCase().includes(q));
-  const next = nx => fmtDate(nx.date,{weekday:'short',month:'short',day:'numeric'})+', '+fmtTime(nx.start), svc = c => filled(c.services).join(', ');
-  const status = c => !fr && c.status ? `<span class="tag">${esc(c.status)}</span>` : '', tag = c => fr ? kindTag(c) : '';
-  const body = !list.length ? `<p class="mute">${all.length ? 'No one matches.' : fr ? 'No family or friends yet.' : 'No clients yet.'}</p>` : V.view==='list'
-   ? `<table class="table"><thead><tr><th>Name</th><th>${fr?'Type':'Status'}</th>${astro?'<th>Big Three</th>':''}<th>Next Session</th><th>Last Session</th></tr></thead><tbody>${list.map(c=>{const nx=nextOf(c), ls=lastOf(c);return `<tr><td><a class="rowlink" href="#client-${c.id}">${avatarHTML(c,'av sm')}<span><b>${esc(displayName(c))}</b><span class="sub">${esc(svc(c))}</span></span></a></td><td>${tag(c)}${status(c)}</td>${astro?`<td>${big3txt(c)}</td>`:''}<td>${nx?next(nx):dash}</td><td>${ls?fmtDate(ls.date,{month:'short',day:'numeric'}):dash}</td></tr>`;}).join('')}</tbody></table>`
-   : `<div class="cards">${list.map(c=>{const nx=nextOf(c), sub=svc(c)||(fr?'':'No services yet');return `<a class="ccard k-${kindLabel(c).toLowerCase()}" href="#client-${c.id}"><span class="cc-top">${avatarHTML(c,'av lg')}<span><h3>${esc(displayName(c))}</h3>${sub?`<p>${esc(sub)}</p>`:''}</span><span class="cc-tags">${tag(c)}${status(c)}</span></span>${astro?`<p>${big3txt(c)}</p>`:''}${nx||!fr?`<p class="mute">${nx?'Next: '+next(nx):'Nothing booked'}</p>`:''}</a>`;}).join('')}</div>`;
-  const find = fr ? 'Search family and friends' : 'Search clients';
-  return `${V.note?`<p class="toast" role="status">${esc(V.note)}</p>`:''}${V.deletedName?`<p class="toast" role="status">${esc(V.deletedName)} and their sessions were deleted.</p>`:''}<div class="pagehead"><div><h1>${esc(PAGE_TITLE[page])}</h1>${fr?'<p>Use this page to store the charts of your loved ones.</p>':''}<p>${all.length===1?'1 person':all.length+' people'}${fr&&all.some(c => !isOwner(c) && !V.kinds.includes(kindOf(c)))?`, showing ${list.length}`:''}</p></div><button class="btn" data-newclient="${fr?'Friend':'Client'}">${icon('plus')}${fr?'Add Person':'New Client'}</button></div>
-   <div class="toolbar"><label class="search">${icon('search')}<input id="cq" type="search" placeholder="${find}" aria-label="${find}" value="${esc(V.cq[page]||'')}"></label>
-   ${fr?`<details class="kfilter" ${V.kOpen?'open':''}><summary>Showing: ${V.kinds.length===LOVED.length?'All':V.kinds.join(', ')||'None'}</summary><div class="kf-opts">${LOVED.map(k=>`<label class="st-check"><input type="checkbox" data-kind="${k}" ${V.kinds.includes(k)?'checked':''}><span class="kind kind-${k.toLowerCase()}">${k}</span> <small class="mute">${all.filter(c=>kindLabel(c)===k).length}</small></label>`).join('')}</div></details>`:''}
-   <div class="seg" role="group" aria-label="Show People As"><button type="button" data-view="cards" aria-pressed="${V.view==='cards'}">${icon('grid')}Cards</button><button type="button" data-view="list" aria-pressed="${V.view==='list'}">${icon('list')}List</button></div></div>
-   <div id="clist">${body}</div>`;
-}
-
 // ---------- Family members (charts only, no sessions or billing) ----------
-const subj = () => { const r = route(); return r.fid ? fById(r.id, r.fid) : byId(r.id); };
+const subj = () => { const r = route(); return personAt(r.id, r.fid); };
 const saveSubj = x => saveClient(ownerOf(x) || x);
 const newFamily = id => ({ id, name:'', nick:'', relation:'', notes:'', birth:{date:'', time:'', place:'', phase:''}, placements:[], cusps:{}, hd:{type:'', strategy:'', authority:'', profile:'', definition:'', cross:'', defined:[], gifts:[]}, num:{}, isNew:true });
 const RELATIONS = ['Mother','Father','Partner','Spouse','Son','Daughter','Child','Sister','Brother','Grandmother','Grandfather','Aunt','Uncle','Cousin','Friend'];
-function familyTabs(){ const m = SETTINGS.modules; return [m.astrology&&'Chart', m.humanDesign&&'Human Design', m.numerology&&'Numerology', 'Details'].filter(Boolean); }
+// The chart tabs that are switched on, then the page's own
+const chartTabs = (...more) => { const m = SETTINGS.modules; return [m.astrology&&'Chart', m.humanDesign&&'Human Design', m.numerology&&'Numerology', ...more].filter(Boolean); };
+function familyTabs(){ return chartTabs('Details'); }
 function chartColumn(c){
   const v = Sidereal.show(c);
   return `${Sidereal.bar(c)}<div id="wheel">${wheelSVG(v,{size:440,selected:V.body})}</div>
@@ -7233,10 +7269,12 @@ Object.assign(ICON, {
   logas:'<circle cx="9.5" cy="8" r="3.5"/><path d="M3 20c.7-3.6 3.2-5.5 6.5-5.5 1.3 0 2.5.3 3.5.9"/><path d="M13.5 18.5H21M18 15.5l3 3-3 3"/>'
 });
 const keyOf = x => { const o = ownerOf(x); return o ? `f:${o.id}~${x.id}` : `c:${x.id}`; };
+// The same without the letter, as links and logins use it
+const idOf = x => { const o = ownerOf(x); return o ? `${o.id}~${x.id}` : x.id; };
 const callThem = x => x.nick || displayName(x) || x.name || 'them';
 // Log in as: admins only, and not for the owner's own card
 const canViewAs = x => (!!CLOUD || Logins.pretend) && isAdmin() && !(!ownerOf(x) && isOwner(x));
-const permsOf = x => { const o = ownerOf(x); return `permissions-${o ? `${o.id}~${x.id}` : x.id}`; };
+const permsOf = x => `permissions-${idOf(x)}`;
 const editKind = x => ownerOf(x) ? 'fam' : 'profile';
 
 function personHead(x, lines){
@@ -7255,7 +7293,7 @@ function personHead(x, lines){
 function compareDialog(x){
   const o = ownerOf(x) || x, seen = new Set([x]), row = (p, k, note) => { if (seen.has(p) || p.isNew || !p.name) return ''; seen.add(p); return `<option value="${esc(k)}">${esc(displayName(p) || p.name)}${note ? ` (${esc(note)})` : ''}</option>`; };
   const kin = row(o, `c:${o.id}`, '') + (o.family||[]).map(f => row(f, `f:${o.id}~${f.id}`, f.relation)).join('');
-  const rest = [...CLIENTS].filter(c => c !== o).sort((a,b) => displayName(a).localeCompare(displayName(b))).map(c => row(c, `c:${c.id}`, kindLabel(c) === 'Client' ? '' : kindLabel(c))).join('');
+  const rest = [...CLIENTS].filter(c => c !== o).sort(byName).map(c => row(c, `c:${c.id}`, kindLabel(c) === 'Client' ? '' : kindLabel(c))).join('');
   const who = esc(callThem(x));
   if (!kin && !rest) return dialog(`<p><b>No one to compare with yet</b></p><p class="mute small">Add another person first.</p>`, [['Close','no','ghost']], () => {}, 'Compare');
   dialog(`<p><b>Compare ${who}\u2019s chart</b></p><label class="dlg-f">With<select data-cmp-who>${kin ? `<optgroup label="Family">${kin}</optgroup>` : ''}${rest ? `<optgroup label="Everyone else">${rest}</optgroup>` : ''}</select></label>`, [['Compare','go',''],['Cancel','no','ghost']], (v, d) => {
@@ -7272,7 +7310,7 @@ function editMore(x){
 
 // Permissions: what someone can see (sidereal.js) and whether they can log in (portal.js). Logins are for admins, and not for the owner's own card.
 function permissionsPage(x, back){
-  const o = ownerOf(x), key = o ? `${o.id}~${x.id}` : x.id, logins = isAdmin() && !(!o && isOwner(x));
+  const o = ownerOf(x), key = idOf(x), logins = isAdmin() && !(!o && isOwner(x));
   return `<nav class="sp-crumbs"><a href="${esc(back)}">${icon('arrow','i sp-back')}${esc(displayName(x))}</a></nav>
    <div class="pagehead"><div class="c-id">${avatarHTML(x,'av lg')}<div><h1>Permissions</h1><p>${esc(displayName(x))}</p></div></div>${canViewAs(x) ? `<button type="button" class="btn ghost" data-logas>${icon('logas')}Log In As ${esc(callThem(x))}</button>` : ''}</div>
    <div class="perms">${Sidereal.accessBox(x)}
@@ -7286,24 +7324,24 @@ document.addEventListener('click', async e => {
   if (e.target.closest('[data-delopen],[data-delclose]')){ const b = document.querySelector('[data-delopen]'), box = $('delbox'); box.hidden = !box.hidden; b.setAttribute('aria-expanded', !box.hidden); if (box.hidden) b.focus(); else box.scrollIntoView({block:'nearest'}); return; }
   const as = e.target.closest('[data-logas]'); if (!as || as.disabled) return;
   as.disabled = true; as.setAttribute('aria-busy', 'true');
-  try { const x = subj(), o = ownerOf(x); await Portal.viewAs(loginOf(o ? `${o.id}~${x.id}` : x.id), as); }
+  try { await Portal.viewAs(loginOf(idOf(subj())), as); }
   catch (err){ dialog(`<p><b>That didn\u2019t open</b></p><p class="mute small">${esc(err.message || String(err))}</p>`, [['Close','no','ghost']], () => {}, 'Log In As'); }
   as.disabled = false; as.removeAttribute('aria-busy');
 });
 
 // ---------- Compare two charts ----------
-const personOf = k => { if (!k) return null; if (k.startsWith('c:')) return byId(k.slice(2)) || null; const [cid, fid] = k.slice(2).split('~'); return fById(cid, fid) || null; };
-const posTxt = (x, p) => p ? `<span class="sym">${SIGN_GLYPH[p[1]]}${VS}</span> ${esc(p[1])}${hasTime(x)&&hasDeg(p)?` ${p[2]}\u00b0${String(p[3]||0).padStart(2,'0')}\u2032`:''}${p[4]?' <span class="rx">\u211e</span>':''}` : dash;
-const cmpBackLabel = () => { const h = (V.cmpFrom||'').slice(1); if (h.startsWith('client-') && byId(h.slice(7))) return 'Back to ' + displayName(byId(h.slice(7))); if (h.startsWith('family-')){ const [cid, fid] = h.slice(7).split('~'), f = fById(cid, fid); if (f) return 'Back to ' + (f.name || 'family member'); } return PAGE_NAME.clients; };
+const personOf = k => { if (!k) return null; if (k.startsWith('c:')) return byId(k.slice(2)) || null; return famAt(k.slice(2)) || null; };
+const degMin = p => `${p[2]}\u00b0${String(p[3]||0).padStart(2,'0')}\u2032`;
+const posTxt = (x, p) => p ? `<span class="sym">${SIGN_GLYPH[p[1]]}${VS}</span> ${esc(p[1])}${hasTime(x)&&hasDeg(p)?` ${degMin(p)}`:''}${p[4]?' <span class="rx">\u211e</span>':''}` : dash;
+const cmpBackLabel = () => { const h = (V.cmpFrom||'').slice(1); if (h.startsWith('client-') && byId(h.slice(7))) return 'Back to ' + displayName(byId(h.slice(7))); if (h.startsWith('family-')){ const f = famAt(h.slice(7)); if (f) return 'Back to ' + (f.name || 'family member'); } return PAGE_NAME.clients; };
 const cmpPage = () => { const m = /^#(?:client-|family-)([^~]+)/.exec(decodeURIComponent(V.cmpFrom||'')), c = m && byId(m[1]); return c ? pageOf(c) : 'clients'; };
 // Side-by-side tables for Human Design and numerology. Only what was entered; nothing is calculated.
 const cmpRow = (label, a, z, tipA, tipZ) => { const same = a && z && String(a) === String(z); return `<tr class="${same?'same':''}"><th scope="row">${label}</th><td>${a ? (tipA ? tip(esc(a), tipA) : esc(a)) : dash}</td><td>${z ? (tipZ ? tip(esc(z), tipZ) : esc(z)) : dash}</td><td>${same?'Same':''}</td></tr>`; };
 function cmpHD(P){
   if (!P[0] || !P[1]) return '';
   const A = P[0].hd||{}, Z = P[1].hd||{}, head = `<thead><tr><th></th><th>${esc(displayName(P[0]))}</th><th>${esc(displayName(P[1]))}</th><th></th></tr></thead>`;
-  const keys = ['type','strategy','authority','profile','definition','cross','notSelf','signature','digestion','sense','environment'];
   const list = v => (v||[]).join(', ');
-  const rows = keys.map(k => cmpRow(tip(esc(HD_LABEL[k][0]), HD_LABEL[k][0]+': '+HD_LABEL[k][1]), A[k], Z[k], A[k]&&hdTip(k,A[k]), Z[k]&&hdTip(k,Z[k]))).join('')
+  const rows = HD_KEYS.map(k => { const a = hdShown(P[0], k), z = hdShown(P[1], k); return HD_TIMED.includes(k) && !a && !z ? '' : cmpRow(tip(esc(HD_LABEL[k][0]), HD_LABEL[k][0]+': '+HD_LABEL[k][1]), a, z, a&&hdTip(k,a), z&&hdTip(k,z)); }).join('')
     + cmpRow('Defined Centers', list(A.defined), list(Z.defined)) + cmpRow('Channels', list(A.channels), list(Z.channels));
   // Centers and channels compared, and channels the two complete together (one has each gate), when gates were imported
   const ga = new Set((A.gates||[]).map(g=>+String(g).match(/\d+/))), gz = new Set((Z.gates||[]).map(g=>+String(g).match(/\d+/)));
@@ -7349,7 +7387,7 @@ function comparePage(){
 }
 
 // ---------- Client page ----------
-function clientTabs(){ const m = SETTINGS.modules; return [m.astrology&&'Chart', m.humanDesign&&'Human Design', m.numerology&&'Numerology', 'Sessions', 'Family', 'Profile'].filter(Boolean); }
+function clientTabs(){ return chartTabs('Sessions', 'Family', 'Profile'); }
 // Profiles leave out anything that hasn't been filled in, label included. The edit forms still show every field.
 const filled = a => (a||[]).filter(v => v != null && String(v).trim());
 const ddRow = (l, v, cls='') => filled([v]).length ? `<dt>${l}</dt><dd${cls?` class="${cls}"`:''}>${esc(v)}</dd>` : '';
@@ -7361,7 +7399,7 @@ function readoutHTML(c){
   const bodies = chartBodies(c); if (!bodies.length) return '';
   const p = bodies.find(x=>x[0]===V.body) || bodies[0], h = houseOf(c,p), t = hasTime(c) && hasDeg(p);
   const g = BODY_GLYPH[p[0]], rx = p[4] && RETRO[p[0]];
-  return `<div class="ro"><span class="ro-g sym">${g.length<2?g+VS:esc(g)}</span><div><b>${esc(p[0])} in ${esc(p[1])}${t?`, ${p[2]}\u00b0${String(p[3]||0).padStart(2,'0')}\u2032`:''}${p[4]?' <span class="rx">\u211e retrograde</span>':''}</b>
+  return `<div class="ro"><span class="ro-g sym">${g.length<2?g+VS:esc(g)}</span><div><b>${esc(p[0])} in ${esc(p[1])}${t?`, ${degMin(p)}`:''}${p[4]?' <span class="rx">\u211e retrograde</span>':''}</b>
    <p>${esc(BODY_MEANING[p[0]]||'')}</p>
    ${h && !['ASC','MC'].includes(p[0])?`<p class="ro-sign"><b>${ORD(h)} house:</b> ${esc(HOUSE_MEANING[h-1])}</p>`:''}
    ${SIGN_MEANING[p[1]]?`<p class="ro-sign"><b>${esc(p[1])}:</b> ${esc(SIGN_MEANING[p[1]])}</p>`:''}
@@ -7385,7 +7423,7 @@ const formBtns = x => x && !x.isNew ? `<div class="fbtns autosave"><button type=
 const optList = (arr, v, blank, off) => (blank?`<option value="">${blank}</option>`:'') + arr.map(x=>`<option ${x===v?'selected':''} ${x===off?'disabled':''}>${esc(x)}</option>`).join('');
 function pane(c, tab = V.tab){
   if (tab==='Family') return familyPane(c);
-  if (tab==='Sessions'){ const ss = sessionsFor(c.id), ap = SESSIONS.filter(s => s.c===c.id && isAppt(s)).sort((a,b)=>(a.date+a.start).localeCompare(b.date+b.start)); return `${ap.length?`<h3 class="ap-h">Appointments</h3><div class="slist">${ap.map(s=>`<a class="scard up" ${apptLink(s)}><span class="scard-b"><b>${fmtDate(s.date,{weekday:'long',month:'long',day:'numeric',year:'numeric'})}</b><span>${fmtTime(s.start)} \u00b7 ${esc(s.medium)}${s.upcoming?'':' \u00b7 ready to write up'}</span></span></a>`).join('')}</div><h3 class="ap-h">Sessions</h3>`:''}<div class="slist">${ss.map(s=>sessionCard(s)).join('') || '<p class="mute">No sessions yet.</p>'}<button class="addsess" data-new="${c.id}">${icon('plus')}New Session With ${esc(c.nick||displayName(c))}</button><button class="addsess" data-apptnew data-with="${c.id}">${icon('calendar')}New Appointment With ${esc(c.nick||displayName(c))}</button></div>`; }
+  if (tab==='Sessions'){ const ss = sessionsFor(c.id), ap = SESSIONS.filter(s => s.c===c.id && isAppt(s)).sort(byStart); return `${ap.length?`<h3 class="ap-h">Appointments</h3><div class="slist">${ap.map(s=>`<a class="scard up" ${apptLink(s)}><span class="scard-b"><b>${fmtDate(s.date,{weekday:'long',month:'long',day:'numeric',year:'numeric'})}</b><span>${fmtTime(s.start)} \u00b7 ${esc(s.medium)}${s.upcoming?'':' \u00b7 ready to write up'}</span></span></a>`).join('')}</div><h3 class="ap-h">Sessions</h3>`:''}<div class="slist">${ss.map(s=>sessionCard(s)).join('') || '<p class="mute">No sessions yet.</p>'}<button class="addsess" data-new="${c.id}">${icon('plus')}New Session With ${esc(c.nick||displayName(c))}</button><button class="addsess" data-apptnew data-with="${c.id}">${icon('calendar')}New Appointment With ${esc(c.nick||displayName(c))}</button></div>`; }
   if (tab==='Chart') return chartView(c);
   if (tab==='Human Design') return hdView(c);
   if (tab==='Numerology') return numView(c);
@@ -7411,8 +7449,8 @@ function hdView(c){
   if (!h.type) return `<div class="panehead"><p class="mute">No Human Design added yet.</p>${calcBtn(c)}</div>${gifts.length?giftsHTML:''}`;
   const row = (k, v) => filled([v]).length ? `<dt>${tip(esc(HD_LABEL[k][0]), HD_LABEL[k][0]+': '+HD_LABEL[k][1])}</dt><dd>${tip(esc(v), hdTip(k, v))}</dd>` : '';
   return `<div class="panehead"><p class="mute">Hover or tap any word to see what it means.</p>${est ? calcBtn(c) : ''}</div>
-  ${est ? `<p class="numnote">${icon('info')}<span>Estimated: birth time unknown, so this is worked out for 12 noon. Type, authority and profile can change with the time. <a href="#birthtime-${esc(ownerOf(c) ? ownerOf(c).id + '~' + c.id : c.id)}">Find the birth time</a></span></p>` : ''}
-  <div class="hd">${bodygraphSVG(c)}<dl>${row('type',h.type)}${row('strategy',h.strategy)}${row('authority',h.authority)}${row('profile',h.profile)}${row('definition',h.definition)}${row('cross',h.cross)}${row('notSelf',h.notSelf)}${row('signature',h.signature)}${row('digestion',h.digestion)}${row('sense',h.sense)}${row('environment',h.environment)}
+  ${est ? `<p class="numnote">${icon('info')}<span>Estimated: birth time unknown, so this is worked out for 12 noon. Type, authority and profile can change with the time. <a href="#birthtime-${esc(idOf(c))}">Find the birth time</a></span></p>` : ''}
+  <div class="hd">${bodygraphSVG(c)}<dl>${HD_KEYS.map(k => row(k, hdShown(c, k))).join('')}
    ${(h.channels||[]).length?`<dt>${tip('Channels','Channels: Two gates that join up and connect two centers. A steady energy they always have.')}</dt><dd class="centers">${h.channels.map(ch=>tip(esc(String(ch)), channelTip(ch))).join('')}</dd>`:''}
    ${(h.gates||[]).length?`<dt>${tip('Gates','Gates: Traits they carry. The 64 gates come from the I Ching.')}</dt><dd class="centers">${h.gates.map(g=>{ const n=(String(g).match(/\d{1,2}/)||[])[0]; return tip(esc(String(g)), n?gateTip(+n):String(g)); }).join('')}</dd>`:''}
    <dt>${tip('Defined Centers', HD_LABEL.defined[0]+': '+HD_LABEL.defined[1])}</dt><dd class="centers">${h.defined.length?h.defined.map(n=>tip(esc(n), HD_CENTER_TIP(n))).join(''):tip('None, fully open', HD_MEANING.None)}</dd></dl></div>${giftsHTML}`;
@@ -7444,6 +7482,7 @@ function deleteHTML(c){
    <div id="del-out"></div>
    <div class="fbtns"><button type="button" class="btn dangerbtn" data-delete disabled>Delete ${nm} and all their data</button><button type="button" class="btn ghost" data-delclose>Cancel</button></div></section>`;
 }
+
 const photoRow = (x, open) => `<div class="photo-row">${avatarHTML(x,'av xl')}<label class="btn ghost sm">${icon('plus')}${x.photo && !avParts(x.photo)?'Change Photo':'Upload Photo'}<input type="file" name="photo" accept="image/*" hidden></label>${avatarPicker(x, open)}${x.photo?`<button type="button" class="linkbtn" data-rmphoto>Use Initials</button>`:''}<small class="mute">Saved privately in your storage.</small></div>`;
 // Saves a new photo or avatar (or none, for initials) and redraws it wherever it shows
 function setPhoto(photo){
@@ -7462,6 +7501,8 @@ function nameFields(c){
     <label>Goes By<input name="nick" value="${esc(c.nick||'')}"></label>
     <label class="st-check wide numfull"><input type="checkbox" name="numFull" ${c.numFull ? 'checked' : ''}>Calculate Full Numerology<small>Needs the full birth name, and the married name if married. Without it, only the Life Path is worked out.</small></label>`;
 }
+// Reads a form's fields as trimmed text
+const fieldsOf = fd => k => (fd.get(k)||'').toString().trim();
 const namesFrom = g => ({name:g('name'), marriedName:g('marriedName'), display:g('display'), nick:g('nick') || shortName(g('name')).split(' ')[0]});
 function profileForm(c){
   const b = c.birth||{}, f = (n,l,v,extra='') => `<label>${l}<input name="${n}" value="${esc(v||'')}" ${extra}></label>`;
@@ -7496,7 +7537,7 @@ function profileForm(c){
 // What the Save-time chart prompt compares: birth details and names
 const calcKey = c => JSON.stringify([c.birth && c.birth.date, c.birth && c.birth.time, !!(c.birth && c.birth.timeUnknown), c.birth && c.birth.place]) + '|' + JSON.stringify([c.name||'', c.marriedName||'', !!c.numFull]);
 function saveForm(form, c, auto){
-  const fd = new FormData(form), g = k => (fd.get(k)||'').toString().trim(), kind = form.dataset.form;
+  const fd = new FormData(form), g = fieldsOf(fd), kind = form.dataset.form;
   const fp0 = (kind==='profile' || kind==='fam') && !c.calcFp && hasChart(c) ? calcFp(c) : null;
   const before = (kind==='profile' || kind==='fam') && !c.isNew ? calcKey(c) : null;
   if (kind==='profile'){
@@ -7511,6 +7552,52 @@ function saveForm(form, c, auto){
   if (fp0) c.calcFp = fp0; // a chart saved before this was tracked counts as worked out from the old details
   delete c.isNew; saveSubj(c);
   if (before != null && !auto) calcOffer(c, before);
+}
+// Photo zoom and crop: drag to move, slider or scroll to zoom, saves a 320px square (shown as a circle)
+function cropPhoto(file, done){
+  const img = new Image(), url = URL.createObjectURL(file);
+  img.onload = () => {
+    const V_ = 300, OUT = 320; let z = 1, ox = 0, oy = 0, rot = 0, src = img, base = 1;
+    // Rotating redraws the picture onto a turned canvas and re-centers it
+    const turn = () => { if (!rot) { src = img; } else { const c = document.createElement('canvas'), q = rot % 180 !== 0; c.width = q ? img.height : img.width; c.height = q ? img.width : img.height; const x = c.getContext('2d'); x.translate(c.width/2, c.height/2); x.rotate(rot * Math.PI/180); x.drawImage(img, -img.width/2, -img.height/2); src = c; } base = Math.max(V_/src.width, V_/src.height); z = 1; ox = (V_ - src.width*base)/2; oy = (V_ - src.height*base)/2; };
+    turn();
+    dialog(`<p><b>Position the Photo</b></p><p class="mute small">Drag to move. Use the slider or scroll to zoom, and the arrows to rotate.</p>
+      <div class="crop"><canvas width="${V_*2}" height="${V_*2}" data-crop style="width:${V_}px;height:${V_}px"></canvas></div>
+      <div class="crop-tools"><label class="crop-z">${icon('search')}<input type="range" min="1" max="4" step="0.01" value="1" data-cropz aria-label="Zoom"></label><button type="button" class="btn ghost sm" data-croprot="-90" aria-label="Rotate Left">\u21ba Rotate Left</button><button type="button" class="btn ghost sm" data-croprot="90" aria-label="Rotate Right">Rotate Right \u21bb</button></div>`,
+      [['Save Photo','save',''],['Cancel','no','ghost']], (v, d) => {
+        if (v === 'save'){ const o = document.createElement('canvas'); o.width = o.height = OUT; draw(o.getContext('2d'), OUT / V_); done(o.toDataURL('image/jpeg', .88)); }
+        URL.revokeObjectURL(url);
+      }, 'Position the Photo');
+    const cv = document.querySelector('[data-crop]'), ctx = cv.getContext('2d'), zr = document.querySelector('[data-cropz]');
+    const clamp = () => { const w = src.width*base*z, h = src.height*base*z; ox = Math.min(0, Math.max(V_ - w, ox)); oy = Math.min(0, Math.max(V_ - h, oy)); };
+    function draw(c, k){ c.clearRect(0,0,V_*k,V_*k); c.drawImage(src, ox*k, oy*k, src.width*base*z*k, src.height*base*z*k); }
+    const paint = () => { clamp(); draw(ctx, 2); };
+    const zoomTo = (nz, cx = V_/2, cy = V_/2) => { nz = Math.min(4, Math.max(1, nz)); ox = cx - (cx - ox) * nz / z; oy = cy - (cy - oy) * nz / z; z = nz; zr.value = z; paint(); };
+    paint();
+    document.querySelectorAll('[data-croprot]').forEach(b => b.addEventListener('click', () => { rot = (rot + +b.dataset.croprot + 360) % 360; turn(); zr.value = 1; paint(); }));
+    zr.addEventListener('input', () => zoomTo(+zr.value));
+    cv.addEventListener('wheel', e => { e.preventDefault(); const r = cv.getBoundingClientRect(); zoomTo(z * (e.deltaY < 0 ? 1.08 : 1/1.08), e.clientX - r.left, e.clientY - r.top); }, {passive:false});
+    let drag = null;
+    cv.addEventListener('pointerdown', e => { drag = {x:e.clientX, y:e.clientY, ox, oy}; cv.setPointerCapture(e.pointerId); });
+    cv.addEventListener('pointermove', e => { if (!drag) return; ox = drag.ox + e.clientX - drag.x; oy = drag.oy + e.clientY - drag.y; paint(); });
+    cv.addEventListener('pointerup', () => { drag = null; });
+  };
+  img.onerror = () => { URL.revokeObjectURL(url); dialog('<p><b>That file isn\u2019t a photo this browser can open.</b></p><p class="mute">Try a JPG or PNG.</p>', [['OK','ok','']], () => {}); };
+  img.src = url;
+}
+// Birth city suggestions from Photon (photon.komoot.io, OpenStreetMap data). Only the typed text is sent.
+let cityT = null; const cityCache = {};
+function citySuggest(inp){
+  let dl = document.getElementById('city-list'); if (!dl){ dl = document.createElement('datalist'); dl.id = 'city-list'; document.body.appendChild(dl); }
+  inp.setAttribute('list', 'city-list'); inp.setAttribute('autocomplete', 'off');
+  const q = inp.value.trim(); clearTimeout(cityT); if (q.length < 3 || /,\s*\S+.*,/.test(q)) return;
+  cityT = setTimeout(async () => {
+    try {
+      const key = q.toLowerCase(); const list = cityCache[key] || (cityCache[key] = await fetch(`https://photon.komoot.io/api/?q=${encodeURIComponent(q)}&limit=7&lang=en&layer=city&layer=locality&layer=district`, {referrerPolicy:'no-referrer', credentials:'omit'}).then(r => r.ok ? r.json() : {features:[]}).then(j => [...new Set((j.features||[]).map(f => { const p = f.properties||{}; return [p.name, p.state && p.state !== p.name ? p.state : '', p.country].filter(Boolean).join(', '); }).filter(Boolean))]));
+      if (inp.value.trim() !== q) return;
+      dl.innerHTML = list.map(s => `<option value="${esc(s)}">`).join('');
+    } catch {}
+  }, 300);
 }
 
 // ---------- Sessions ----------
@@ -7528,7 +7615,7 @@ function sessions(){
   const all = heldSessions().filter(s => !V.sqc || s.c === V.sqc).filter(s => !q || [displayName(byId(s.c)), s.notes, s.extra, s.type, s.medium, V.sqTx ? s.transcript : ''].join(' ').toLowerCase().includes(q)).sort((a,b)=>(b.date+b.start).localeCompare(a.date+a.start));
   const per = SHOW_N.includes(V.sqn) ? V.sqn : SHOW_N[0], n = Math.max(1, Math.ceil(all.length/per)), p = V.sqp = Math.min(Math.max(V.sqp, 1), n), from = (p-1)*per, some = all.slice(from, from+per);
   return `<div class="pagehead"><div><h1>Sessions</h1><p>Click a session to open its full page.</p></div><button class="btn" data-new>${icon('plus')}New Session</button></div>
-  <div class="toolbar"><label class="search">${icon('search')}<input id="sq" type="search" placeholder="${V.sqc?'Search this client\u2019s summaries and notes':'Search clients, summaries and notes'}" aria-label="Search Sessions" value="${esc(V.sq)}"></label><label class="sq-client"><span class="sr-only">Client</span><select id="sqc" aria-label="Only this client"><option value="">Everyone</option>${[...CLIENTS].filter(c=>c.name && heldSessions().some(s=>s.c===c.id)).sort((a,b)=>displayName(a).localeCompare(displayName(b))).map(c=>`<option value="${esc(c.id)}" ${V.sqc===c.id?'selected':''}>${esc(displayName(c))}</option>`).join('')}</select></label><label class="txtog"><input type="checkbox" id="sqtx" ${V.sqTx?'checked':''}>Include Transcripts</label><label class="sq-show">Show<select id="sqn" aria-label="Sessions per Page">${SHOW_N.map(k=>`<option ${k===per?'selected':''}>${k}</option>`).join('')}</select></label></div>
+  <div class="toolbar"><label class="search">${icon('search')}<input id="sq" type="search" placeholder="${V.sqc?'Search this client\u2019s summaries and notes':'Search clients, summaries and notes'}" aria-label="Search Sessions" value="${esc(V.sq)}"></label><label class="sq-client"><span class="sr-only">Client</span><select id="sqc" aria-label="Only this client"><option value="">Everyone</option>${[...CLIENTS].filter(c=>c.name && heldSessions().some(s=>s.c===c.id)).sort(byName).map(c=>`<option value="${esc(c.id)}" ${V.sqc===c.id?'selected':''}>${esc(displayName(c))}</option>`).join('')}</select></label><label class="txtog"><input type="checkbox" id="sqtx" ${V.sqTx?'checked':''}>Include Transcripts</label><label class="sq-show">Show<select id="sqn" aria-label="Sessions per Page">${SHOW_N.map(k=>`<option ${k===per?'selected':''}>${k}</option>`).join('')}</select></label></div>
   <div id="slist">${all.length?`<table class="table compact"><thead><tr><th>Date</th><th>Client</th><th>Summary</th><th>Medium</th>${SETTINGS.modules.payments?'<th>Payment</th>':''}</tr></thead><tbody>${some.map(s=>{const c=byId(s.c);return `<tr><td class="nowrap"><a href="#s-${KEY(s)}">${fmtDate(s.date,{weekday:'short',month:'short',day:'numeric'})}</a><span class="sub">${fmtTime(s.start)}</span></td><td class="nowrap"><a class="clink" href="#client-${esc(c.id)}">${esc(displayName(c))}</a></td><td><span class="sub ink">${esc((s.notes||'').replace(/\s+/g,' ').slice(0,150))}${(s.notes||'').length>150?'\u2026':''}</span></td><td class="nowrap">${mediumIcon(s.medium)} ${esc(s.medium)}</td>${SETTINGS.modules.payments?`<td class="nowrap">${paidLike(s.payment)||!s.payment?esc(payText(s))||dash:`<span class="warn">${esc(payText(s))}</span>`}</td>`:''}</tr>`;}).join('')}</tbody></table>${n > 1 ? `<p class="sq-count" role="status">${from+1} to ${from+some.length} of ${all.length} sessions</p>` : ''}${sessionsPager(p, n)}`:`<p class="mute">${q || V.sqc ? 'No sessions match.' : 'No sessions yet. After you meet with someone, add the session here.'}</p>`}</div>`;
 }
 
@@ -7540,7 +7627,7 @@ function removeAppt(a){ dialog(`<p><b>Remove this appointment?</b></p><p class="
 function apptDialog(a, o = {}){
   if (!CLIENTS.some(c => c.name)){ V.note = 'Add a client first, then you can make an appointment with them.'; if (location.hash === '#clients') render(); else location.hash = 'clients'; return; }
   const x = a || {c:o.c || '', date:o.date || localDay(), start:'10:00', end:'11:00', medium:'', type:''}, past = a && !isUpcoming(a);
-  const who = a ? `<p class="ap-who">${avatarHTML(byId(a.c))}<b>${esc(displayName(byId(a.c)))}</b></p>` : `<label class="dlg-f">Who Is It With?<select data-ap="c"><option value="">Choose someone</option>${CLIENTS.filter(c=>c.name).sort((p,q)=>displayName(p).localeCompare(displayName(q))).map(c=>`<option value="${esc(c.id)}" ${c.id===x.c?'selected':''}>${esc(displayName(c))}${kindLabel(c)!=='Client'?' ('+esc(kindLabel(c))+')':''}</option>`).join('')}</select></label>`;
+  const who = a ? `<p class="ap-who">${avatarHTML(byId(a.c))}<b>${esc(displayName(byId(a.c)))}</b></p>` : `<label class="dlg-f">Who Is It With?<select data-ap="c"><option value="">Choose someone</option>${CLIENTS.filter(c=>c.name).sort(byName).map(c=>`<option value="${esc(c.id)}" ${c.id===x.c?'selected':''}>${esc(displayName(c))}${kindLabel(c)!=='Client'?' ('+esc(kindLabel(c))+')':''}</option>`).join('')}</select></label>`;
   const opts = (l, v, none) => `${none?`<option value="">${none}</option>`:''}${[...new Set([...l, ...(v?[v]:[])])].map(m=>`<option ${m===v?'selected':''}>${esc(m)}</option>`).join('')}`;
   const prefers = id => { const c = byId(id); return (c && c.contact) || 'Zoom'; };
   dialog(`<p><b>${a ? 'Appointment' : 'New Appointment'}</b></p>${who}
@@ -7567,7 +7654,7 @@ function apptDialog(a, o = {}){
 function calendar(){
   const first = new Date(V.y, V.m, 1), start = new Date(V.y, V.m, 1 - ((first.getDay()+6)%7));
   const days = []; for (let i=0;i<42;i++){ const d = new Date(start.getFullYear(), start.getMonth(), start.getDate()+i); if (i>=35 && d.getMonth()!==V.m) break; days.push(d); }
-  const inMonth = SESSIONS.filter(s => { const d = parseDate(s.date); return d.getFullYear()===V.y && d.getMonth()===V.m; }).sort((a,b)=>(a.date+a.start).localeCompare(b.date+b.start));
+  const inMonth = SESSIONS.filter(s => { const d = parseDate(s.date); return d.getFullYear()===V.y && d.getMonth()===V.m; }).sort(byStart);
   const byDay = {}; inMonth.forEach(s => (byDay[s.date] ||= []).push(s));
   const title = first.toLocaleDateString('en-US',{month:'long',year:'numeric'});
   const chip = s => { const c = byId(s.c); return `<a class="chip ${virtual(s.medium)?'v':'p'} ${isAppt(s)?'up':''}" ${apptLink(s)}><b>${mediumIcon(s.medium)}${fmtTime(s.start)} ${esc(c.nick||displayName(c))}</b><span>${esc(s.type)}</span></a>`; };
@@ -7583,9 +7670,8 @@ const chipOk = (ok, t) => `<span class="chip2 ${ok?'ok':'miss'}">${ok?icon('chec
 const ASTRO_SEEK_URL = 'https://horoscopes.astro-seek.com/calculate-birth-chart-horoscope-online/';
 const impFam = () => /^(new)?fam:/.test(V.impWho||'');
 const impOwner = () => byId((V.impWho||'').replace(/^(new)?fam:/,'').split('~')[0]);
-const impBase = () => { const w = V.impWho||''; if (w.startsWith('fam:')){ const [cid, fid] = w.slice(4).split('~'); return fById(cid, fid); } if (w.startsWith('newfam:') || !w) return null; return byId(w); };
 // "Who is it for?": a search box over clients and family members instead of one long list
-const whoLabel = w => { if (!w) return 'A New Client'; if (w.startsWith('newfam:')){ const c = byId(w.slice(7)); return c ? `New family member of ${displayName(c)}` : 'A New Client'; } if (w.startsWith('fam:')){ const [cid, fid] = w.slice(4).split('~'), f = fById(cid, fid), c = byId(cid); return f ? `${f.name||'Unnamed'}${f.relation?`, ${f.relation}`:''} of ${displayName(c)}` : 'A New Client'; } const c = byId(w); return c ? `${displayName(c)} (${kindLabel(c).toLowerCase()})` : 'A New Client'; };
+const whoLabel = w => { if (!w) return 'A New Client'; if (w.startsWith('newfam:')){ const c = byId(w.slice(7)); return c ? `New family member of ${displayName(c)}` : 'A New Client'; } if (w.startsWith('fam:')){ const f = famAt(w.slice(4)); return f ? `${f.name||'Unnamed'}${f.relation?`, ${f.relation}`:''} of ${displayName(ownerOf(f))}` : 'A New Client'; } const c = byId(w); return c ? `${displayName(c)} (${kindLabel(c).toLowerCase()})` : 'A New Client'; };
 function whoMatches(q){
   q = q.trim().toLowerCase(); const out = [], has = s => (s||'').toLowerCase().includes(q);
   for (const c of CLIENTS.filter(c=>c.name)){
@@ -7630,16 +7716,16 @@ function importPage(){
 function reviewHTML(){
   // A calculated chart can be looked over but not retyped, so a slip can't get in. A pasted one can still be fixed here.
   const R = V.imp, lock = R.calc ? ' inert' : '', P = R.placements, bodies = [...BODIES_ALL, ...(P['South Node']?['South Node']:[])];
-  const found = BODIES_ALL.filter(b => P[b]).length, hdKeys = ['type','strategy','authority','profile','definition','cross','notSelf','signature','digestion','sense','environment'], hdFound = hdKeys.filter(k=>R.hd[k]).length;
+  const found = BODIES_ALL.filter(b => P[b]).length, hdFound = HD_KEYS.filter(k=>R.hd[k]).length;
   const flags = [...R.dupes, ...R.checks];
   if (!R.time) flags.push(R.timeUnknown ? 'Birth time is marked unknown, so degrees, houses, the Ascendant and the MC will stay blank.' : 'No birth time found. Add it below if you have it.');
   const missing = BODIES_ALL.filter(b => !P[b]); if (missing.length && found) flags.push(`Missing placements: ${missing.join(', ')}.`);
   const f = (k, l, v, type='text', okv) => `<label>${l} ${chipOk(okv ?? !!v)}<input name="${k}" type="${type}" value="${esc(v||'')}"></label>`;
   return `<form class="form review" data-imp-form>
-   <div class="rv-sum"><b>${R.calc?'Here\u2019s the calculated chart.':'Here\u2019s what I read.'}</b> ${found} of ${BODIES_ALL.length} placements, ${Object.keys(R.cusps).length} house cusps, ${hdFound} of ${hdKeys.length} Human Design details, ${NUM_KEYS.filter(k=>R.num[k]!=null).length} of ${NUM_KEYS.length} numerology numbers. ${R.calc ? 'Look it over, then save. If something is off, change the birth details above and calculate again.' : 'Check anything flagged, fix it in place, then save.'}</div>
+   <div class="rv-sum"><b>${R.calc?'Here\u2019s the calculated chart.':'Here\u2019s what I read.'}</b> ${found} of ${BODIES_ALL.length} placements, ${Object.keys(R.cusps).length} house cusps, ${hdFound} of ${HD_KEYS.length} Human Design details, ${NUM_KEYS.filter(k=>R.num[k]!=null).length} of ${NUM_KEYS.length} numerology numbers. ${R.calc ? 'Look it over, then save. If something is off, change the birth details above and calculate again.' : 'Check anything flagged, fix it in place, then save.'}</div>
    ${flags.length?`<ul class="rv-flags">${flags.map(x=>`<li>${icon('info')}<span>${esc(x)}</span></li>`).join('')}</ul>`:''}
    <h3>Birth Details</h3>
-   <div class="fgrid">${impBase() ? `<p class="small mute wide">${R.calc ? `Updating ${esc(impBase().name||'this person')}. Saving also saves these birth details: ${esc(fmtDate(R.date,{month:'long',day:'numeric',year:'numeric'}))}, ${R.time?esc(fmtTime(R.time)):'time unknown'}, ${esc(R.place)}.` : `Updating ${esc(impBase().name||'this person')}: their name and birth details stay as saved.`}</p>` : `${f('name','Name',R.name || (impBase()?impBase().name:''), 'text', !!R.name)}${(V.impWho||'').startsWith('newfam:')?`<label>Relationship To ${esc(impOwner().nick||impOwner().name)}<input name="relation" list="rel-list" placeholder="Mother, son, partner\u2026"><datalist id="rel-list">${RELATIONS.map(r=>`<option value="${r}">`).join('')}</datalist></label>`:''}<div class="wide fgrid"${lock}>${f('date','Birth Date',R.date,'date')}${timeField({time:R.time||'', timeUnknown:!!R.timeUnknown}, 'time')}${f('place','Birth Place',R.place)}</div>`}
+   <div class="fgrid">${calcPerson() ? `<p class="small mute wide">${R.calc ? `Updating ${esc(calcPerson().name||'this person')}. Saving also saves these birth details: ${esc(fmtDate(R.date,{month:'long',day:'numeric',year:'numeric'}))}, ${R.time?esc(fmtTime(R.time)):'time unknown'}, ${esc(R.place)}.` : `Updating ${esc(calcPerson().name||'this person')}: their name and birth details stay as saved.`}</p>` : `${f('name','Name',R.name || (calcPerson()?calcPerson().name:''), 'text', !!R.name)}${(V.impWho||'').startsWith('newfam:')?`<label>Relationship To ${esc(impOwner().nick||impOwner().name)}<input name="relation" list="rel-list" placeholder="Mother, son, partner\u2026"><datalist id="rel-list">${RELATIONS.map(r=>`<option value="${r}">`).join('')}</datalist></label>`:''}<div class="wide fgrid"${lock}>${f('date','Birth Date',R.date,'date')}${timeField({time:R.time||'', timeUnknown:!!R.timeUnknown}, 'time')}${f('place','Birth Place',R.place)}</div>`}
     <label${lock}>Moon Phase ${chipOk(!!R.phase, R.phase?'Found':'Not found, so none will show')}<select name="phase">${phaseOpts(R.phase, '\u2014')}</select></label></div>
    <h3>Placements</h3>
    <div class="tscroll"${lock}><table class="ptab edit"><thead><tr><th>Body</th><th></th><th>Sign</th><th>Degree</th><th>Minute</th><th>House</th><th>\u211e</th></tr></thead><tbody>
@@ -7660,10 +7746,11 @@ function reviewHTML(){
    <div id="imp-out">${V.out && V.out.where==='imp' ? outHTML(V.out) : ''}</div>
   </form>`;
 }
+const fileSlug = (name, other) => (name||other).toLowerCase().replace(/[^a-z0-9]+/g,'-');
 function outHTML(o){ return `<div class="outbox"><div class="ob-head"><span><b>${esc(o.name)}</b> <span class="mute small">${(new Blob([o.text]).size/1024).toFixed(1)} KB</span></span><span class="fbtns"><button type="button" class="btn ghost sm" data-copy>Copy</button><button type="button" class="btn sm" data-dl>Download</button></span></div><textarea readonly rows="12" aria-label="${esc(o.name)}">${esc(o.text)}</textarea><p class="ob-msg small mute" aria-live="polite"></p></div>`; }
 function reviewToClient(form){
-  const fd = new FormData(form), g = k => (fd.get(k)||'').toString().trim();
-  const base = impBase();
+  const fd = new FormData(form), g = fieldsOf(fd);
+  const base = calcPerson();
   const c = base ? JSON.parse(JSON.stringify(base)) : impFam() ? newFamily('f' + V.impNewId.slice(1)) : { id:V.impNewId, name:'', nick:'', num:{}, status:'Prospect', services:[], contact:'', email:'', phone:'', start:'', referral:'', rate:'', billing:'', birth:{}, goals:'', placements:[], hd:{defined:[]}, wins:[] };
   c.name = g('name') || c.name; if (!base) c.nick = c.name.split(' ')[0];
   if (impFam() && !base){ c.relation = g('relation'); delete c.isNew; }
@@ -7676,7 +7763,7 @@ function reviewToClient(form){
   if (base){ const got = new Set(c.placements.map(x => x[0])); c.placements = [...(base.placements||[]).filter(x => !got.has(x[0])), ...c.placements]; }
   c.cusps = Object.keys(V.imp.cusps||{}).length ? V.imp.cusps : (base && base.cusps) || {};
   c.num = {...(c.num||{}), ...Object.fromEntries(NUM_KEYS.filter(k => g('num-'+k)!=='').map(k => [k, +g('num-'+k)]))};
-  const nh = {type:g('hd-type'), strategy:g('hd-strategy'), authority:g('hd-authority'), profile:g('hd-profile'), definition:g('hd-definition'), cross:g('hd-cross'), notSelf:g('hd-notSelf'), signature:g('hd-signature'), digestion:g('hd-digestion'), sense:g('hd-sense'), environment:g('hd-environment'), defined:fd.getAll('hd-defined'), gifts:lines(fd.get('hd-gifts')||'')};
+  const nh = {...Object.fromEntries(HD_KEYS.map(k => [k, g('hd-'+k)])), defined:fd.getAll('hd-defined'), gifts:lines(fd.get('hd-gifts')||'')};
   // Updating someone saved: anything the paste didn't have keeps its saved value
   const oh = c.hd || {};
   c.hd = {...oh, ...Object.fromEntries(Object.entries(nh).filter(([k,v]) => !base || (Array.isArray(v) ? v.length : v)))};
@@ -7703,8 +7790,8 @@ document.addEventListener('click', async e => {
   const wb = e.target.closest('[data-who]'); if (wb){ V.impWho = wb.dataset.who; $('imp-who').value = V.impWho; document.querySelector('[data-who-cur]').textContent = whoLabel(V.impWho); document.querySelectorAll('[data-who]').forEach(b => b.setAttribute('aria-pressed', b === wb)); return; }
   if (e.target.closest('[data-imp-sample]')){ $('imp-text').value = IMPORT_SAMPLE; V.impText = IMPORT_SAMPLE; $('imp-who').value = ''; V.impWho = ''; return; }
   if (e.target.closest('[data-imp-read]')){ V.impText = $('imp-text').value; V.impWho = $('imp-who').value; V.imp = parseImport(V.impText); V.impNewId = 'c' + Date.now().toString(36); V.out = null; $('imp-review').innerHTML = reviewHTML(); $('imp-review').scrollIntoView({behavior:'smooth', block:'start'}); return; }
-  if (e.target.closest('[data-imp-sql]') && impFam()){ const f = reviewToClient(e.target.closest('form')), o = JSON.parse(JSON.stringify(impOwner())); o.family = (o.family||[]).filter(x => x.id !== f.id).concat(f); V.out = {where:'imp', name:`${(f.name||'family').toLowerCase().replace(/[^a-z0-9]+/g,'-')}-import.sql`, type:'text/plain', text: sqlWrap(sqlForClient(o), `import of ${f.name||'a family member'} (family of ${displayName(o)})`)}; const box = document.getElementById('imp-out'); if (box) box.innerHTML = outHTML(V.out); else render(); return; }
-  if (e.target.closest('[data-imp-sql]')){ const c = reviewToClient(e.target.closest('form')); V.out = {where:'imp', name:`${(c.name||'client').toLowerCase().replace(/[^a-z0-9]+/g,'-')}-import.sql`, type:'text/plain', text: sqlWrap(sqlForClient(c), `import for ${c.name||'a new client'}`)}; $('imp-out').innerHTML = outHTML(V.out); $('imp-out').scrollIntoView({behavior:'smooth', block:'nearest'}); return; }
+  if (e.target.closest('[data-imp-sql]') && impFam()){ const f = reviewToClient(e.target.closest('form')), o = JSON.parse(JSON.stringify(impOwner())); o.family = (o.family||[]).filter(x => x.id !== f.id).concat(f); V.out = {where:'imp', name:`${fileSlug(f.name, 'family')}-import.sql`, type:'text/plain', text: sqlWrap(sqlForClient(o), `import of ${f.name||'a family member'} (family of ${displayName(o)})`)}; const box = document.getElementById('imp-out'); if (box) box.innerHTML = outHTML(V.out); else render(); return; }
+  if (e.target.closest('[data-imp-sql]')){ const c = reviewToClient(e.target.closest('form')); V.out = {where:'imp', name:`${fileSlug(c.name, 'client')}-import.sql`, type:'text/plain', text: sqlWrap(sqlForClient(c), `import for ${c.name||'a new client'}`)}; $('imp-out').innerHTML = outHTML(V.out); $('imp-out').scrollIntoView({behavior:'smooth', block:'nearest'}); return; }
   const ex = e.target.closest('[data-export]'); if (ex){ V.out = {where:'ex', ...exportFile(ex.dataset.export)}; $('ex-out').innerHTML = outHTML(V.out); return; }
   if (e.target.closest('[data-copy]')){ const box = e.target.closest('.outbox'), ta = box.querySelector('textarea'), msg = box.querySelector('.ob-msg'); try { await navigator.clipboard.writeText(ta.value); msg.textContent = 'Copied.'; } catch { ta.focus(); ta.select(); msg.textContent = 'Selected. Press \u2318C to copy.'; } return; }
   if (e.target.closest('[data-dl]')){ const box = e.target.closest('.outbox'); saveOut(V.out, box); return; }
@@ -7721,7 +7808,8 @@ document.addEventListener('submit', e => {
 // Uses CALC (calc.js) and hands the result to the same review screen as a paste, so nothing is saved until Save is pressed.
 const SOURCE_URL = 'https://github.com/wsadams/Shauns-Dashboard';
 const CALC_ABOUT = `Worked out with Swiss Ephemeris and set to match Astro-Seek: Placidus houses, mean node, mean Lilith. Human Design uses the true node. Numerology is Pythagorean. <a href="${SOURCE_URL}" target="_blank" rel="noopener noreferrer">Source Code</a> (free under the AGPL license).`;
-const calcPerson = w => { w = w ?? V.impWho ?? ''; if (w.startsWith('fam:')){ const [cid, fid] = w.slice(4).split('~'); return fById(cid, fid); } if (!w || w.startsWith('newfam:')) return null; return byId(w); };
+// Who the Import page is working on (or the one given): null for someone new
+const calcPerson = w => { w = w ?? V.impWho ?? ''; if (w.startsWith('fam:')) return famAt(w.slice(4)); if (!w || w.startsWith('newfam:')) return null; return byId(w); };
 const calcPlace = () => V.calcPlace || null;
 const calcEst = () => V.calcEst && V.calcEst.who === V.impWho ? V.calcEst : null;
 function calcFields(p){
@@ -7788,7 +7876,7 @@ function calcDiffs(R, base){
   if (added.length) out.unshift(`Not saved before, now filled in: ${added.join(', ')}.`);
   const h = base.hd || {};
   ['type','authority','profile','definition'].forEach(k => { if (h[k] && R.hd[k] && h[k] !== R.hd[k]) out.push(`Human Design ${HD_LABEL[k][0].toLowerCase()}: saved ${h[k]}, calculated ${R.hd[k]}.`); });
-  ['digestion','sense','environment'].forEach(k => { if (h[k] && R.hd[k] && !varSame(h[k], R.hd[k])) out.push(`${HD_LABEL[k][0]}: saved ${h[k]}, calculated ${R.hd[k]}.`); });
+  HD_FREE.forEach(k => { if (h[k] && R.hd[k] && !varSame(h[k], R.hd[k])) out.push(`${HD_LABEL[k][0]}: saved ${h[k]}, calculated ${R.hd[k]}.`); });
   const gs = x => (x||[]).map(Number).sort((a,b) => a-b).join(',');
   if (h.cross && R.hd.cross && (crossInfo(h.cross).gates||[]).join() !== (crossInfo(R.hd.cross).gates||[]).join()) out.push(`Life theme: saved ${h.cross}, calculated ${R.hd.cross}.`);
   if ((h.defined||[]).length && [...h.defined].sort().join() !== [...R.hd.defined].sort().join()) out.push(`Defined centers: saved ${h.defined.join(', ')}, calculated ${R.hd.defined.join(', ')}.`);
@@ -7813,10 +7901,9 @@ function calcToReview(res, input, base){
   if (h.cross && (crossInfo(h.cross).gates||[]).join() === (crossInfo(hd.cross).gates||[]).join()) hd.cross = h.cross;
   // Digestion, sense, environment: keep the saved wording when it names the same thing; with no answer (no birth time) keep what's saved
   // With no birth time, whatever can't be worked out is cleared on save (R.clear), not kept
-  const HD_TEXT = ['type','strategy','authority','profile','definition','cross','notSelf','signature','digestion','sense','environment'];
-  const clear = !input.time ? HD_TEXT.filter(k => hd[k] == null) : [];
-  HD_TEXT.forEach(k => { if (hd[k] == null) hd[k] = ''; });
-  ['digestion','sense','environment'].forEach(k => { if (hd[k] && h[k] && varSame(h[k], hd[k])) hd[k] = h[k]; });
+  const clear = !input.time ? HD_KEYS.filter(k => hd[k] == null) : [];
+  HD_KEYS.forEach(k => { if (hd[k] == null) hd[k] = ''; });
+  HD_FREE.forEach(k => { if (hd[k] && h[k] && varSame(h[k], hd[k])) hd[k] = h[k]; });
   // Numerology: Life Path always; the name numbers and married-name numbers only with full numerology on
   const num = input.full ? {...res.num} : {lifePath:res.num.lifePath};
   if (input.full && input.married){ const m = CALC.fromName(input.married); Object.assign(num, {expressionMarried:m.expression, soulUrgeMarried:m.soulUrge, personalityMarried:m.personality}); }
@@ -7844,7 +7931,7 @@ function calcToReview(res, input, base){
 // ----- events -----
 // Finds the typed birth place, or uses the coordinates in the form. Returns the place, or null after saying what's missing. Also used by birthtime.js.
 async function calcLocate(form, text){
-  const msg = form.querySelector('[data-calc-msg]'), fd = new FormData(form), g = k => (fd.get(k)||'').toString().trim();
+  const msg = form.querySelector('[data-calc-msg]'), fd = new FormData(form), g = fieldsOf(fd);
   let pl = calcPlace();
   if (!pl || pl.query !== text){
     msg.textContent = 'Finding the birth place\u2026';
@@ -7867,7 +7954,7 @@ async function calcLocate(form, text){
   return pl;
 }
 async function calcRun(form){
-  const msg = form.querySelector('[data-calc-msg]'), fd = new FormData(form), g = k => (fd.get(k)||'').toString().trim();
+  const msg = form.querySelector('[data-calc-msg]'), fd = new FormData(form), g = fieldsOf(fd);
   const base = calcPerson(), tf = timeFrom(fd, 'ctime');
   const input = {date:g('cdate'), time:tf.timeUnknown ? '' : tf.time, place:g('place'), name: base ? base.name : g('cname'), full: base ? !!base.numFull : !!form.querySelector('[name=cnumfull]:checked'), married: base ? base.marriedName || '' : ''};
   if (!input.date){ msg.textContent = 'Add the birth date.'; form.querySelector('[name=cdate]').focus(); return; }
@@ -7944,24 +8031,13 @@ async function calcInPlace(c, est, btn, auto){
       [['Save Chart','save',''],['Cancel','no','ghost']], v => { if (v !== 'save') Trace.chart(c, 'cancelled', log); done(v === 'save' ? save() : false); }, 'Recalculate Chart'));
   } catch (e) { console.error('calculate', e); Trace.error('calculate', e); return fail('Something went wrong while calculating. Check your connection and try again.'); }
 }
-// Admin > General > Menu
-document.addEventListener('change', e => { if (!e.target.matches('[data-a-showimport]')) return; SETTINGS.showImport = e.target.checked; LS.set('settings', SETTINGS); rail(route()); });
 function calcOpen(who, est){ V.calcEst = est ? {...est, who} : null; V.impWho = who; V.imp = null; V.out = null; V.calcPlace = null; V.calcAuto = true; location.hash = 'import'; }
-// Narrow down a birth time (birthtime.js): what it needs from here, and its clicks
-Object.assign(Trace.app, {route, version:CHANGELOG[0].v});
-Object.assign(ChartDock.app, {chartColumn, chartView, hdView, numView, hideTip});
-Object.assign(BirthTime.app, {V, calcLocate, calcWhere, render, callThem, bornLine, kindLabel, saveSubj, keyOf, calcOpen:(key, est) => { const p = calcPerson(key.startsWith('f:') ? 'fam:' + key.slice(2) : key.slice(2)); calcInPlace(p, est).then(done => { if (done) calcShowChart(p); }); }});
-Object.assign(Sidereal.app, {V, render, subj, saveSubj, isOwner});
-document.addEventListener('submit', e => { const f = e.target.closest('[data-bt-form]'); if (!f) return; e.preventDefault(); e.stopImmediatePropagation(); BirthTime.run(subj(), f); }, true);
-document.addEventListener('click', e => { if (route().v === 'birthtime') BirthTime.click(e, subj()); });
-document.addEventListener('change', e => { if (route().v === 'birthtime') BirthTime.change(e); });
-document.addEventListener('input', e => { if (e.target.id === 'bt-at') BirthTime.move(subj(), +e.target.value); });
 // After the birth details or the name are edited and saved: work the chart out again by itself.
 function calcOffer(c, before){
   const m = SETTINGS.modules; if (!m.astrology && !m.humanDesign && !m.numerology) return;
   const b = c.birth || {}, cut = before.lastIndexOf('|'), birthChanged = before.slice(0, cut) !== JSON.stringify([b.date, b.time, !!b.timeUnknown, b.place]), nameChanged = before.slice(cut + 1) !== JSON.stringify([c.name||'', c.marriedName||'', !!c.numFull]);
   if (!birthChanged && !(nameChanged && c.numFull)) return;
-  if (!(b.date && b.place && (b.time || b.timeUnknown))) return;
+  if (!calcReady(c)) return;
   setTimeout(() => calcInPlace(c, null, null, true), 0);
 }
 // A short note at the bottom of the screen
@@ -7971,101 +8047,21 @@ function calcAfterRender(){
   if (!V.calcAuto) return; const f = document.querySelector('[data-calc-form]'); if (!f) return;
   V.calcAuto = false; const p = calcPerson(), b = {...(p && p.birth), ...(calcEst() && {time:calcEst().time})};
   f.scrollIntoView({block:'start'});
-  if (b.date && b.place && (b.time || b.timeUnknown)) calcRun(f); else f.querySelector('[data-calc-msg]').textContent = 'Fill in the missing birth details, then press Calculate.';
+  if (calcReady({birth:b})) calcRun(f); else f.querySelector('[data-calc-msg]').textContent = 'Fill in the missing birth details, then press Calculate.';
 }
 
-function removeClient(c){
-  if (!c) return;
-  if (CLOUD) DB.deleteClient(c);
-  const gone = LS.get('deleted', []); gone.push(c.id); LS.set('deleted', gone);
-  let saved = {}; try { saved = JSON.parse(localStorage.getItem('ins.clients')||'{}'); } catch {}
-  saved = Object.fromEntries(Object.entries(saved).filter(([k]) => k !== c.id)); try { localStorage.setItem('ins.clients', JSON.stringify(saved)); } catch {}
-  LS.set('added', LS.get('added', []).filter(s => s.c !== c.id));
-  LS.set('edits', Object.fromEntries(Object.entries(LS.get('edits', {})).filter(([k]) => !k.startsWith(c.id+'-'))));
-  for (let i = SESSIONS.length-1; i >= 0; i--) if (SESSIONS[i].c === c.id) SESSIONS.splice(i,1);
-  CLIENTS.splice(CLIENTS.indexOf(c), 1);
-  V.edit = null; V.deletedName = displayName(c); location.hash = pageOf(c); if (isOwner(c)) setOwner('');
-}
-// ---------- Render and events ----------
-let last = '';
-// Drops family members that were started with Add family member but never saved, once you leave their page
-function dropAbandonedFamily(r){
-  for (const o of CLIENTS){ const keep = (o.family||[]).filter(f => !(f.isNew && !(r.v==='family' && r.id===o.id && r.fid===f.id)));
-    if (keep.length !== (o.family||[]).length){ o.family = keep; saveClient(o); } }
-}
-function render(){
-  const r = route(); dropAbandonedFamily(r); if (Sound.sampling && r.v!=='settings') Sound.stop(); rail(r); const m = $('main');
-  if (r.v!=='session' && r.v!=='settings' && r.v!=='admin') V.from = location.hash || '#home';
-  // The session on screen is never redrawn over what's being typed. Only the charts beside it are.
-  if (r.v==='session' && m.firstElementChild?.dataset.sk===r.k) return ChartDock.mount(byId(findSession(r.k).c));
-  if (r.v==='session'){
-    const s = findSession(r.k), back = V.from.startsWith('#client') ? ['Back to '+displayName(byId(s.c)), V.from] : V.from==='#calendar' ? ['Back to Calendar','#calendar'] : V.from==='#home' ? ['Back to Home','#home'] : ['Back to Sessions','#sessions'];
-    m.innerHTML = sessionPageHTML(s,{back, clientHref:'#client-'+s.c}); bindSessionPage(m.firstElementChild, s);
-  }
-  else if (r.v==='admin'){ m.innerHTML = adminPageHTML(); bindAdmin(m, () => { if (route().v==='admin') { m.innerHTML = adminPageHTML(); } }); }
-  else if (r.v==='settings'){ m.innerHTML = settingsPageHTML(); bindSettings(m.firstElementChild); applyTheme(); }
-  else if (r.v==='help') m.innerHTML = Help.page(r.page);
-  else m.innerHTML = r.v==='clients'||r.v==='friends'?clients(r.v):r.v==='client'?client(r.id):r.v==='sessions'?sessions():r.v==='calendar'?calendar():r.v==='import'?importPage():r.v==='changelog'?changelog(r.page):r.v==='news'?News.page():r.v==='my-listing'?Listing.page():r.v==='listings'?Listings.page():r.v==='privacy'||r.v==='terms'?Legal.page(r.v):r.v==='family'?familyPage(r.id, r.fid):r.v==='compare'?comparePage():r.v==='permissions'?permissionsPage(subj(), r.fid?`#family-${r.id}~${r.fid}`:`#client-${r.id}`):r.v==='birthtime'?BirthTime.page(subj(), r.fid?`#family-${r.id}~${r.fid}`:`#client-${r.id}`):home();
-  Logins.mount(); ChartDock.mount(r.v==='session' ? byId(findSession(r.k).c) : null); Help.mount(); Listing.mount(); Listings.mount(); Notices.check(6e4);
-  if (r.v==='home' && V.on!=='home') Home.play(m); V.on = r.v;
-  if (location.hash!==last){ scrollTo(0,0); last = location.hash; }
-  calcAfterRender(); if (r.v==='birthtime') BirthTime.mount(subj());
-}
-// Small in-page dialog. buttons: [[label, value, cls]]; body may hold form controls; onPick(value, dlg)
-function dialog(html, buttons, onPick, label='Confirm'){
-  const d = document.createElement('div'); d.className = 'leave-dlg'; d.setAttribute('role','alertdialog'); d.setAttribute('aria-label', label);
-  d.innerHTML = `<div class="leave-card">${html}<div class="fbtns">${buttons.map(([l,v,c])=>`<button type="button" class="btn ${c||''}" data-dv="${v}">${l}</button>`).join('')}</div></div>`;
-  document.body.appendChild(d); (d.querySelector('select,input') || d.querySelector('[data-dv]')).focus();
-  const close = () => { d.remove(); removeEventListener('keydown', esc_); };
-  const esc_ = e => { if (e.key==='Escape') close(); }; addEventListener('keydown', esc_);
-  d.addEventListener('click', e => { if (e.target === d) return close(); const b = e.target.closest('[data-dv]'); if (!b) return; const keep = onPick(b.dataset.dv, d); if (keep !== true) close(); });
-}
-// Photo zoom and crop: drag to move, slider or scroll to zoom, saves a 320px square (shown as a circle)
-function cropPhoto(file, done){
-  const img = new Image(), url = URL.createObjectURL(file);
-  img.onload = () => {
-    const V_ = 300, OUT = 320; let z = 1, ox = 0, oy = 0, rot = 0, src = img, base = 1;
-    // Rotating redraws the picture onto a turned canvas and re-centers it
-    const turn = () => { if (!rot) { src = img; } else { const c = document.createElement('canvas'), q = rot % 180 !== 0; c.width = q ? img.height : img.width; c.height = q ? img.width : img.height; const x = c.getContext('2d'); x.translate(c.width/2, c.height/2); x.rotate(rot * Math.PI/180); x.drawImage(img, -img.width/2, -img.height/2); src = c; } base = Math.max(V_/src.width, V_/src.height); z = 1; ox = (V_ - src.width*base)/2; oy = (V_ - src.height*base)/2; };
-    turn();
-    dialog(`<p><b>Position the Photo</b></p><p class="mute small">Drag to move. Use the slider or scroll to zoom, and the arrows to rotate.</p>
-      <div class="crop"><canvas width="${V_*2}" height="${V_*2}" data-crop style="width:${V_}px;height:${V_}px"></canvas></div>
-      <div class="crop-tools"><label class="crop-z">${icon('search')}<input type="range" min="1" max="4" step="0.01" value="1" data-cropz aria-label="Zoom"></label><button type="button" class="btn ghost sm" data-croprot="-90" aria-label="Rotate Left">\u21ba Rotate Left</button><button type="button" class="btn ghost sm" data-croprot="90" aria-label="Rotate Right">Rotate Right \u21bb</button></div>`,
-      [['Save Photo','save',''],['Cancel','no','ghost']], (v, d) => {
-        if (v === 'save'){ const o = document.createElement('canvas'); o.width = o.height = OUT; draw(o.getContext('2d'), OUT / V_); done(o.toDataURL('image/jpeg', .88)); }
-        URL.revokeObjectURL(url);
-      }, 'Position the Photo');
-    const cv = document.querySelector('[data-crop]'), ctx = cv.getContext('2d'), zr = document.querySelector('[data-cropz]');
-    const clamp = () => { const w = src.width*base*z, h = src.height*base*z; ox = Math.min(0, Math.max(V_ - w, ox)); oy = Math.min(0, Math.max(V_ - h, oy)); };
-    function draw(c, k){ c.clearRect(0,0,V_*k,V_*k); c.drawImage(src, ox*k, oy*k, src.width*base*z*k, src.height*base*z*k); }
-    const paint = () => { clamp(); draw(ctx, 2); };
-    const zoomTo = (nz, cx = V_/2, cy = V_/2) => { nz = Math.min(4, Math.max(1, nz)); ox = cx - (cx - ox) * nz / z; oy = cy - (cy - oy) * nz / z; z = nz; zr.value = z; paint(); };
-    paint();
-    document.querySelectorAll('[data-croprot]').forEach(b => b.addEventListener('click', () => { rot = (rot + +b.dataset.croprot + 360) % 360; turn(); zr.value = 1; paint(); }));
-    zr.addEventListener('input', () => zoomTo(+zr.value));
-    cv.addEventListener('wheel', e => { e.preventDefault(); const r = cv.getBoundingClientRect(); zoomTo(z * (e.deltaY < 0 ? 1.08 : 1/1.08), e.clientX - r.left, e.clientY - r.top); }, {passive:false});
-    let drag = null;
-    cv.addEventListener('pointerdown', e => { drag = {x:e.clientX, y:e.clientY, ox, oy}; cv.setPointerCapture(e.pointerId); });
-    cv.addEventListener('pointermove', e => { if (!drag) return; ox = drag.ox + e.clientX - drag.x; oy = drag.oy + e.clientY - drag.y; paint(); });
-    cv.addEventListener('pointerup', () => { drag = null; });
-  };
-  img.onerror = () => { URL.revokeObjectURL(url); dialog('<p><b>That file isn\u2019t a photo this browser can open.</b></p><p class="mute">Try a JPG or PNG.</p>', [['OK','ok','']], () => {}); };
-  img.src = url;
-}
-// Birth city suggestions from Photon (photon.komoot.io, OpenStreetMap data). Only the typed text is sent.
-let cityT = null; const cityCache = {};
-function citySuggest(inp){
-  let dl = document.getElementById('city-list'); if (!dl){ dl = document.createElement('datalist'); dl.id = 'city-list'; document.body.appendChild(dl); }
-  inp.setAttribute('list', 'city-list'); inp.setAttribute('autocomplete', 'off');
-  const q = inp.value.trim(); clearTimeout(cityT); if (q.length < 3 || /,\s*\S+.*,/.test(q)) return;
-  cityT = setTimeout(async () => {
-    try {
-      const key = q.toLowerCase(); const list = cityCache[key] || (cityCache[key] = await fetch(`https://photon.komoot.io/api/?q=${encodeURIComponent(q)}&limit=7&lang=en&layer=city&layer=locality&layer=district`, {referrerPolicy:'no-referrer', credentials:'omit'}).then(r => r.ok ? r.json() : {features:[]}).then(j => [...new Set((j.features||[]).map(f => { const p = f.properties||{}; return [p.name, p.state && p.state !== p.name ? p.state : '', p.country].filter(Boolean).join(', '); }).filter(Boolean))]));
-      if (inp.value.trim() !== q) return;
-      dl.innerHTML = list.map(s => `<option value="${esc(s)}">`).join('');
-    } catch {}
-  }, 300);
-}
+// Admin > General > Menu
+document.addEventListener('change', e => { if (!e.target.matches('[data-a-showimport]')) return; SETTINGS.showImport = e.target.checked; LS.set('settings', SETTINGS); rail(route()); });
+// Narrow down a birth time (birthtime.js): what it needs from here, and its clicks
+Object.assign(Trace.app, {route, version:CHANGELOG[0].v});
+Object.assign(ChartDock.app, {chartColumn, chartView, hdView, numView, hideTip});
+Object.assign(BirthTime.app, {V, calcLocate, calcWhere, render, callThem, bornLine, kindLabel, saveSubj, keyOf, calcOpen:(key, est) => { const p = personOf(key); calcInPlace(p, est).then(done => { if (done) calcShowChart(p); }); }});
+Object.assign(Sidereal.app, {V, render, subj, saveSubj, isOwner});
+document.addEventListener('submit', e => { const f = e.target.closest('[data-bt-form]'); if (!f) return; e.preventDefault(); e.stopImmediatePropagation(); BirthTime.run(subj(), f); }, true);
+document.addEventListener('click', e => { if (route().v === 'birthtime') BirthTime.click(e, subj()); });
+document.addEventListener('change', e => { if (route().v === 'birthtime') BirthTime.change(e); });
+document.addEventListener('input', e => { if (e.target.id === 'bt-at') BirthTime.move(subj(), +e.target.value); });
+
 // Copy as text: a plain, labeled summary of a person (and chosen family) to paste into an AI or a note
 function personText(x, o = {}){
   const L = [], add = (k, v) => { if (v != null && v !== '' && !(Array.isArray(v) && !v.length)) L.push(`${k}: ${Array.isArray(v) ? v.join(', ') : v}`); };
@@ -8075,13 +8071,13 @@ function personText(x, o = {}){
   if (x.nick && x.nick !== (x.name||'').split(' ')[0]) add('Goes By', x.nick);
   if (!own && o.contact){ add('Status', x.status); add('Services', x.services); add('Email', x.email); add('Phone', fmtPhone(x.phone||'')); add('Prefers to Meet By', x.contact); add('Client Since', x.start); }
   add('Birth Date', b.date); add('Birth Time', b.timeUnknown ? 'unknown' : b.time); add('Birth Place', b.place); add('Moon Phase', b.phase && phaseName(b.phase));
-  const chart = (c, title) => { const ps = chartBodies(c); if (!ps.length) return; L.push('', title); ps.forEach(p => { const h = houseOf(c,p), k = c.sidereal && Sidereal.nakshatra(p); L.push(`- ${p[0]}${c.sidereal && Sidereal.VEDIC_NAME[p[0]] ? ` (${Sidereal.VEDIC_NAME[p[0]]})` : ''}: ${p[1]}${hasTime(c)&&hasDeg(p)?` ${p[2]}\u00b0${String(p[3]||0).padStart(2,'0')}\u2032`:''}${h?`, ${ORD(h)} house`:''}${p[4]?', retrograde':''}${k?`, ${k.name} nakshatra, pada ${k.pada}`:''}`); }); if (c.sidereal && Sidereal.note(c)) L.push(Sidereal.note(c)); };
+  const chart = (c, title) => { const ps = chartBodies(c); if (!ps.length) return; L.push('', title); ps.forEach(p => { const h = houseOf(c,p), k = c.sidereal && Sidereal.nakshatra(p); L.push(`- ${p[0]}${c.sidereal && Sidereal.VEDIC_NAME[p[0]] ? ` (${Sidereal.VEDIC_NAME[p[0]]})` : ''}: ${p[1]}${hasTime(c)&&hasDeg(p)?` ${degMin(p)}`:''}${h?`, ${ORD(h)} house`:''}${p[4]?', retrograde':''}${k?`, ${k.name} nakshatra, pada ${k.pada}`:''}`); }); if (c.sidereal && Sidereal.note(c)) L.push(Sidereal.note(c)); };
   // One zodiac or the other, never both: they're two systems, and an AI mixes them up
   if (!o.sidereal) chart(x, 'Astrology placements:');
   else if (!Sidereal.can(x)){ if (chartBodies(x).length) L.push('', 'Astrology placements (sidereal): needs a birth date.'); }
   else chart(Sidereal.showAny(x), `Astrology placements (sidereal, Lahiri ayanamsa${hasTime(x) ? ', whole sign houses' : ''}):`);
   const h = x.hd || {};
-  if (h.type || (h.gifts||[]).length){ L.push('', 'Human Design:'); ['type','strategy','authority','profile','definition','cross','notSelf','signature','digestion','sense','environment'].forEach(k => add(`- ${HD_LABEL[k][0]}`, h[k])); add('- Defined centers', h.defined); if (h.type) add('- Open centers', CENTERS.map(c=>c[0]).filter(n => !(h.defined||[]).includes(n))); add('- Channels', (h.channels||[]).map(k => CHANNEL[channelKey(k)] ? `${channelKey(k)} ${CHANNEL[channelKey(k)][0]}` : k)); add('- Gates', h.gates); add('- Gifts', (h.gifts||[]).map(g => { const m = String(g).match(/^gift\s+(\d{1,2})(\s*\(most important\))?$/i); return m && GATE[m[1]] ? `Gift ${m[1]}: ${GATE[m[1]][0]}${m[2]||''}` : g; })); }
+  if (h.type || (h.gifts||[]).length){ L.push('', 'Human Design:'); HD_KEYS.forEach(k => add(`- ${HD_LABEL[k][0]}`, hdShown(x, k))); add('- Defined centers', h.defined); if (h.type) add('- Open centers', CENTERS.map(c=>c[0]).filter(n => !(h.defined||[]).includes(n))); add('- Channels', (h.channels||[]).map(k => CHANNEL[channelKey(k)] ? `${channelKey(k)} ${CHANNEL[channelKey(k)][0]}` : k)); add('- Gates', h.gates); add('- Gifts', (h.gifts||[]).map(g => { const m = String(g).match(/^gift\s+(\d{1,2})(\s*\(most important\))?$/i); return m && GATE[m[1]] ? `Gift ${m[1]}: ${GATE[m[1]][0]}${m[2]||''}` : g; })); }
   const N = numerology(x), nk = NUM_KEYS.filter(k => N[k] != null);
   if (nk.length){ L.push('', 'Numerology (Pythagorean):'); if (x.marriedName) add('- Married name', x.marriedName); nk.forEach(k => add(`- ${NUM_LABEL[k][0]}`, N[k])); }
   if (!own && x.goals) { L.push(''); add('Goal', x.goals.replace(/\s+/g,' ').trim()); }
@@ -8104,6 +8100,50 @@ function copyTextDialog(key){
       return true;
     }, 'Copy as Text');
 }
+
+// ---------- Render and events ----------
+let last = '';
+// Drops family members that were started with Add family member but never saved, once you leave their page
+function dropAbandonedFamily(r){
+  for (const o of CLIENTS){ const keep = (o.family||[]).filter(f => !(f.isNew && !(r.v==='family' && r.id===o.id && r.fid===f.id)));
+    if (keep.length !== (o.family||[]).length){ o.family = keep; saveClient(o); } }
+}
+const personHref = r => r.fid ? `#family-${r.id}~${r.fid}` : `#client-${r.id}`;
+// The pages that are only HTML. Session, Admin, Settings and Help are drawn in render(); anything else is Home.
+const PAGES = {
+  clients: () => clients('clients'), friends: () => clients('friends'), client: r => client(r.id), family: r => familyPage(r.id, r.fid),
+  sessions: () => sessions(), calendar: () => calendar(), import: () => importPage(), compare: () => comparePage(),
+  changelog: r => changelog(r.page), news: () => News.page(), 'my-listing': () => Listing.page(), listings: () => Listings.page(),
+  privacy: () => Legal.page('privacy'), terms: () => Legal.page('terms'),
+  permissions: r => permissionsPage(subj(), personHref(r)), birthtime: r => BirthTime.page(subj(), personHref(r))
+};
+function render(){
+  const r = route(); dropAbandonedFamily(r); if (Sound.sampling && r.v!=='settings') Sound.stop(); rail(r); const m = $('main');
+  if (r.v!=='session' && r.v!=='settings' && r.v!=='admin') V.from = location.hash || '#home';
+  // The session on screen is never redrawn over what's being typed. Only the charts beside it are.
+  if (r.v==='session' && m.firstElementChild?.dataset.sk===r.k) return ChartDock.mount(byId(findSession(r.k).c));
+  if (r.v==='session'){
+    const s = findSession(r.k), back = V.from.startsWith('#client') ? ['Back to '+displayName(byId(s.c)), V.from] : V.from==='#calendar' ? ['Back to Calendar','#calendar'] : V.from==='#home' ? ['Back to Home','#home'] : ['Back to Sessions','#sessions'];
+    m.innerHTML = sessionPageHTML(s,{back, clientHref:'#client-'+s.c}); bindSessionPage(m.firstElementChild, s);
+  }
+  else if (r.v==='admin'){ m.innerHTML = adminPageHTML(); bindAdmin(m, () => { if (route().v==='admin') { m.innerHTML = adminPageHTML(); } }); }
+  else if (r.v==='settings'){ m.innerHTML = settingsPageHTML(); bindSettings(m.firstElementChild); applyTheme(); }
+  else if (r.v==='help') m.innerHTML = Help.page(r.page);
+  else m.innerHTML = (PAGES[r.v] || home)(r);
+  Logins.mount(); ChartDock.mount(r.v==='session' ? byId(findSession(r.k).c) : null); Help.mount(); Listing.mount(); Listings.mount(); Notices.check(6e4);
+  if (r.v==='home' && V.on!=='home') Home.play(m); V.on = r.v;
+  if (location.hash!==last){ scrollTo(0,0); last = location.hash; }
+  calcAfterRender(); if (r.v==='birthtime') BirthTime.mount(subj());
+}
+// Small in-page dialog. buttons: [[label, value, cls]]; body may hold form controls; onPick(value, dlg)
+function dialog(html, buttons, onPick, label='Confirm'){
+  const d = document.createElement('div'); d.className = 'leave-dlg'; d.setAttribute('role','alertdialog'); d.setAttribute('aria-label', label);
+  d.innerHTML = `<div class="leave-card">${html}<div class="fbtns">${buttons.map(([l,v,c])=>`<button type="button" class="btn ${c||''}" data-dv="${v}">${l}</button>`).join('')}</div></div>`;
+  document.body.appendChild(d); (d.querySelector('select,input') || d.querySelector('[data-dv]')).focus();
+  const close = () => { d.remove(); removeEventListener('keydown', esc_); };
+  const esc_ = e => { if (e.key==='Escape') close(); }; addEventListener('keydown', esc_);
+  d.addEventListener('click', e => { if (e.target === d) return close(); const b = e.target.closest('[data-dv]'); if (!b) return; const keep = onPick(b.dataset.dv, d); if (keep !== true) close(); });
+}
 let leaveTo = null;
 function leaveDialog(){
   const d = document.createElement('div'); d.className = 'leave-dlg'; d.setAttribute('role','alertdialog'); d.setAttribute('aria-label','Unsaved Changes');
@@ -8117,6 +8157,7 @@ addEventListener('hashchange', () => {
   if (location.hash !== last && SP_NEW){ deleteSession(SP_NEW, false); SP_NEW = null; }
   if (!['#clients','#friends'].includes(location.hash)) { V.deletedName = null; V.note = null; } V.edit = null; hideTip(); render();
   if (V.calcLater){ const {c, before} = V.calcLater; V.calcLater = null; calcOffer(c, before); } });
+
 document.addEventListener('click', e => {
   const ap = e.target.closest('[data-appt]'); if (ap){ const s = findSession(ap.dataset.appt); e.preventDefault(); if (s) apptDialog(s); return; }
   const an = e.target.closest('[data-apptnew]'); if (an){ apptDialog(null, {date:an.dataset.apptnew, c:an.dataset.with}); return; }
@@ -8124,7 +8165,7 @@ document.addEventListener('click', e => {
   const ax = e.target.closest('[data-apptoff]'); if (ax){ const s = findSession(ax.dataset.apptoff); if (s) removeAppt(s); return; }
   const n = e.target.closest('[data-new]');
   if (n && !n.dataset.new && CLIENTS.length > 1){
-    const opts = [...CLIENTS].sort((a,b)=>displayName(a).localeCompare(displayName(b))).map(c=>`<option value="${c.id}">${esc(displayName(c))}${kindLabel(c)!=='Client'?' ('+esc(kindLabel(c))+')':''}</option>`).join('');
+    const opts = [...CLIENTS].sort(byName).map(c=>`<option value="${c.id}">${esc(displayName(c))}${kindLabel(c)!=='Client'?' ('+esc(kindLabel(c))+')':''}</option>`).join('');
     dialog(`<p><b>New Session</b></p><label class="dlg-f">Who Is It With?<select data-dlg-client>${opts}</select></label>`, [['Start Session','go',''],['Cancel','no','ghost']], (v, d) => { if (v!=='go') return; const s = newSession(d.querySelector('[data-dlg-client]').value); if (s) location.hash = 's-'+KEY(s); }, 'New Session');
     return;
   }
@@ -8136,7 +8177,7 @@ document.addEventListener('click', e => {
   if (e.target.closest('[data-backup-all]')){ V.out = {where:'wipe', ...exportFile('json')}; $('wipe-out').innerHTML = outHTML(V.out); return; }
   if (e.target.closest('[data-wipe]')){ if (!isAdmin()) return; if (CLOUD) DB.wipe(); const gone = LS.get('deleted', []); CLIENTS.forEach(c => gone.push(c.id)); LS.set('deleted', [...new Set(gone)]); try { localStorage.setItem('ins.clients', '{}'); } catch {} LS.set('added', []); LS.set('edits', {}); CLIENTS.splice(0); SESSIONS.splice(0); V.deletedName = 'Everyone'; location.hash = 'clients'; return; }
   if (e.target.closest('[data-dup]')){ const src = byId(route().id), c = JSON.parse(JSON.stringify(src)); c.id = 'c' + Date.now().toString(36); c.name = displayName(src) + ' (copy)'; c.nick = src.nick; CLIENTS.push(c); saveClient(c); V.tab = 'Profile'; location.hash = 'client-' + c.id; setTimeout(() => { V.edit = 'profile'; render(); const f = document.querySelector('[name=name]'); f?.focus(); f?.select(); }); return; }
-  if (e.target.closest('[data-backup]')){ const c = byId(route().id); V.out = {where:'del', name:`${(c.name||'client').toLowerCase().replace(/[^a-z0-9]+/g,'-')}-backup.json`, type:'application/json', text: JSON.stringify({app:SETTINGS.appName, exported_at:new Date().toISOString(), client:c, sessions:SESSIONS.filter(s=>s.c===c.id)}, null, 2)}; $('del-out').innerHTML = outHTML(V.out); return; }
+  if (e.target.closest('[data-backup]')){ const c = byId(route().id); V.out = {where:'del', name:`${fileSlug(c.name, 'client')}-backup.json`, type:'application/json', text: JSON.stringify({app:SETTINGS.appName, exported_at:new Date().toISOString(), client:c, sessions:SESSIONS.filter(s=>s.c===c.id)}, null, 2)}; $('del-out').innerHTML = outHTML(V.out); return; }
   if (e.target.closest('[data-delete]')){ removeClient(byId(route().id)); return; }
   const zd = e.target.closest('[data-zod]'); if (zd){ V.sidereal = zd.dataset.zod; render(); document.querySelector(`[data-zod="${V.sidereal}"]`)?.focus(); return; }
   const vw = e.target.closest('[data-view]'); if (vw){ V.view = vw.dataset.view; LS.set('clientView', V.view); render(); return; }
@@ -8214,8 +8255,8 @@ addEventListener('scroll', hideTip, {passive:true});
 applyAccent(); document.title = SETTINGS.appName; Present.opening.start(SETTINGS.appName);
 const first = () => { render(); Present.opening.ready(); };
 if (CLOUD) DB.boot(first); else useBuiltIn().then(async found => { if (found) return; DB.first = await Legal.check(); ungate(); first(); Idle.start('local'); News.afterLogin(DB.first); });
-}
 
+}
 
 </script>
 </body>
