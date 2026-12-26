@@ -427,6 +427,7 @@ h1,h2,.brand b,.sp-title,.tile b,.num b,.greet,.ccard h3,.iecard h2,.calhead h1{
 .crop{display:grid;place-items:center;margin:10px 0}.crop canvas{border-radius:50%;background:var(--panel);cursor:grab;touch-action:none;box-shadow:0 0 0 1px var(--line)}.crop canvas:active{cursor:grabbing}
 .crop-z{display:flex;align-items:center;gap:10px;color:var(--mute)}.crop-z input{flex:1;accent-color:var(--acc)}
 .crop-tools{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.crop-tools .crop-z{flex:1 1 160px}
+.crop-light{display:flex;align-items:center;gap:10px;margin:12px 0 4px;color:var(--mute);font-size:14px}.crop-light input{flex:1;min-width:0;accent-color:var(--acc)}
 .cmp-bar{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin:6px 0 22px}.cmp-tabs{margin:0;flex:1}
 .cmp-bg{display:grid;place-items:center;padding:10px 0}.cmp-bg .bodygraph{width:min(260px,100%)}
 .cmp-3 td:last-child{color:var(--acc);font-weight:600;white-space:nowrap}.cmp-notes{margin:0;padding-left:18px;display:grid;gap:6px}
@@ -516,7 +517,7 @@ a.clink{color:var(--ink);text-decoration:underline;text-decoration-color:var(--l
 .pm-read h2{margin:0;font:400 clamp(30px,2.9vw,46px)/1.08 Marcellus,Georgia,serif;letter-spacing:0;text-wrap:balance;color:var(--pi)}
 .pm-read p{margin:12px 0 0;color:#ecd7d0}.pm-read .where{margin-top:8px;color:var(--pa);font-weight:600;font-size:16px}.pm-read .lead{font-size:clamp(18px,1.45vw,22px);line-height:1.45;color:var(--pi)}
 .pm-read h3{margin:22px 0 6px;font:600 15px/1.3 Manrope,sans-serif;color:var(--pm);letter-spacing:0}
-.pm-read ul{list-style:none;margin:0;padding:0}.pm-three{margin-top:16px!important}
+.pm-read ul{list-style:none;margin:0;padding:0}.pm-read .pm-asp{margin-top:12px}.pm-read .pm-asp li+li{margin-top:6px}.pm-three{margin-top:16px!important}
 .pm .pm-link{display:flex;gap:12px;align-items:center;width:100%;min-height:44px;padding:5px 10px;margin-left:-10px;border-radius:12px}.pm .pm-link:hover{background:#ffffff14}
 .pm-link i{width:28px;text-align:center;font-size:22px;line-height:1;color:#ffd9c6;flex:none}.pm-three .pm-link i{font-size:32px;width:38px}.pm-three .pm-link{min-height:56px}.pm-three b{font-size:19px}
 .pm-link b{display:block;font-weight:600;line-height:1.3}.pm-link small{display:block;font-size:14px;line-height:1.35;color:var(--pm)}
@@ -1008,6 +1009,42 @@ a.gl-next:hover .gl-who{text-decoration:underline;text-underline-offset:3px}
 @media(max-width:1080px){.ls-cols{grid-template-columns:minmax(0,1fr)}.ls-side{position:static}}
 @media(max-width:820px){.ls-hero .hp-scene{margin-top:0}.ls-form section{padding:16px 18px 20px}.app.collapsed .nav .nav-n{position:static}.nav .nav-n{margin-left:2px}.ls-row{grid-template-columns:minmax(0,1fr)}.ls-prices{grid-template-columns:1fr 1fr}}
 @media(max-width:560px){.ls-two{grid-template-columns:minmax(0,1fr)}.nt li{flex-wrap:wrap}.nt li>div{flex:1 1 60%}.nt li .btn{margin-left:36px}}
+/* Referrals: the link in the menu that stands out, and its page */
+.nav a.nav-gift{position:relative;overflow:hidden;margin:6px 0;border-radius:99px;font-weight:750;color:light-dark(#4a2028,#2b1418);background:linear-gradient(100deg,light-dark(#f7d9a0,#f0c987),light-dark(#f3b9b4,#e8a9b5));box-shadow:0 2px 12px color-mix(in srgb,light-dark(#e8b260,#f0c987) 38%,transparent)}
+.nav a.nav-gift span{font-weight:750}.nav a.nav-gift .i,.nav a.nav-gift[aria-current=page] .i{color:inherit;stroke-width:2}
+.nav a.nav-gift:hover{filter:brightness(1.05)}.nav a.nav-gift[aria-current=page]{box-shadow:0 0 0 2px var(--rail),0 0 0 4px var(--acc)}
+/* light crosses it on the same beat as the name at the top of the menu */
+.nav a.nav-gift::after{content:'';position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,#fffc 50%,transparent 65%);translate:-100% 0;pointer-events:none}
+@media(prefers-reduced-motion:no-preference){.nav a.nav-gift::after{animation:rf-light 9s ease-in-out infinite}}
+@keyframes rf-light{0%,58%{translate:-100% 0}80%,100%{translate:100% 0}}
+
+.rf{max-width:1120px}
+.rf-shut{margin:0 0 16px;padding:14px 20px;border-radius:16px;background:color-mix(in srgb,var(--acc) 13%,var(--bg))}.rf .btn:disabled{opacity:.5;cursor:default}
+.rf-link{display:flex;gap:6px;padding:6px;border-radius:99px;background:var(--bg);box-shadow:0 6px 24px color-mix(in srgb,var(--ht) 16%,transparent)}
+.rf-link input{flex:1;height:44px;padding:0 6px 0 18px;border:0;border-radius:99px;background:none;color:var(--ink);font:inherit;font-size:16px;font-weight:650;text-overflow:ellipsis}
+.rf .btn{border-radius:99px;justify-content:center;background:var(--ht);color:var(--bg)}.rf-link .btn{flex:none;min-width:116px;min-height:44px}
+.rf-cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:stretch}
+.rf-box{padding:20px 26px 26px;border-radius:22px;background:var(--hp)}
+.rf-box header{display:flex;align-items:center;gap:14px;margin-bottom:12px}.rf-box h2{margin:0;color:var(--ht);font-size:22px;font-weight:800;letter-spacing:-.015em;line-height:1.2}
+.rf-box p{margin:0}.rf-box header p{margin-top:2px;font-size:14.5px}
+.rf-people{margin:0;padding:0;list-style:none}
+.rf-people li{display:flex;align-items:center;gap:14px;padding:12px 0;border-top:1px solid color-mix(in oklab,var(--hc) 24%,transparent)}.rf-people li:last-child{padding-bottom:0}
+.rf-people li>div{flex:1}.rf-people :is(b,span){display:block}.rf-people b{font-size:15.5px}.rf-people span{font-size:14px;color:color-mix(in oklab,var(--mute) 60%,var(--ink))}
+.rf-people strong{flex:none;padding:4px 12px;border-radius:99px;background:var(--bg);color:var(--ht);font-size:13.5px}
+.rf-moon{flex:none;width:34px;height:34px}.rf-moon circle{fill:color-mix(in oklab,var(--hc) 22%,var(--bg));stroke:var(--k2);stroke-width:1.5}.rf-moon path{fill:var(--kg)}.rf-moon.paid circle{fill:var(--kg);stroke:var(--kg)}
+.rf-how{margin-bottom:20px}
+.rf-new{display:grid;grid-template-rows:auto 1fr}.rf-none{display:flex;flex-wrap:wrap;justify-content:center;align-content:center;gap:18px;padding:20px 0}.rf-none .rf-moon{width:64px;height:64px}.rf-none p{flex:1 1 100%;max-width:38ch;text-align:center}
+.rf-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 28px;margin:0;padding:0;list-style:none;counter-reset:rf}
+.rf-steps li{counter-increment:rf;position:relative;padding:2px 0 0 42px}.rf-steps li::before{content:counter(rf);position:absolute;left:0;top:0;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:color-mix(in oklab,var(--hc) 26%,var(--bg));color:var(--ht);font-size:14px;font-weight:800}
+.rf-send{display:flex;flex-direction:column;gap:12px}.rf-send header{margin:0}.rf-send label{font-size:15px}.rf-send .btn{align-self:start;min-height:44px}
+.rf-text{display:grid;gap:8px;padding:8px;border-radius:24px 24px 24px 6px;background:var(--bg)}
+.rf-text textarea{width:100%;min-height:108px;field-sizing:content;padding:12px 14px;border:0;border-radius:18px;background:none;color:var(--ink);font:inherit;font-size:16px;line-height:1.55;resize:none}
+.rf-link-card{display:flex;align-items:center;gap:14px;padding:16px 18px;border-radius:18px;background:linear-gradient(110deg,light-dark(#fbe7c2,#4a3a26),light-dark(#f7d3d0,#4a2c33))}
+.rf-link-card :is(b,span){display:block}.rf-link-card b{font-size:18px;line-height:1.3;color:var(--ink)}.rf-link-card span{font-size:14px;overflow-wrap:anywhere;color:color-mix(in oklab,var(--mute) 45%,var(--ink))}
+.rf-said{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip-path:inset(50%)}
+@media(max-width:1080px){.rf-cols{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:820px){.rf-steps{grid-template-columns:minmax(0,1fr)}.nav a.nav-gift{margin:0;padding:0 14px}.rf-box{padding:18px}.rf-people li{gap:12px}}
+@media(max-width:560px){.rf-link{flex-wrap:wrap;border-radius:28px}.rf-link input{flex:1 1 100%;text-align:center;padding:0 10px}.rf-link .btn{flex:1}}
 /* Calculate a chart (calcui.js) */
 .ie-main{display:flex;flex-direction:column;gap:28px;min-width:0}
 .calc-f .fgrid{align-items:end}
@@ -1127,6 +1164,18 @@ a.gl-next:hover .gl-who{text-decoration:underline;text-underline-offset:3px}
 .pm-zod{display:flex;align-self:flex-start;gap:2px;margin:0 0 8px 24px;padding:3px;border-radius:99px;background:#1b0f12d9;border:1px solid #ffffff1f}.pm-zod[hidden]{display:none}
 .pm .pm-zod button{height:36px;padding:0 14px;border-radius:99px;font-size:14px;font-weight:600;color:var(--pm)}.pm .pm-zod button:hover{color:var(--pi)}.pm .pm-zod [aria-pressed=true]{background:#f0a9b638;color:var(--pi)}
 @media(max-width:940px){.pm-zod{align-self:center;margin:0 0 4px}.pm .pm-zod button{height:44px}}
+/* Aspects: the list on the Chart tab and the lines on the wheel (aspects.js). Blue flows, red pulls. */
+.asps{--as-soft:light-dark(#2f6fae,#8fc0f0);--as-hard:light-dark(#b8432f,#ff9a86);margin-top:28px}
+.wheel{--as-soft:light-dark(#2f6fae,#8fc0f0);--as-hard:light-dark(#b8432f,#ff9a86)}
+.asp-top{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px 16px;margin-bottom:8px}.asps h3{margin:0;font-size:17px}.asps>p{margin:6px 0 0;font-size:14px}
+.asp-top .seg button{height:44px}.asp-top .seg .mute{font-weight:500}
+.asp-t tbody tr{cursor:default}.asp-t :is(th,td):last-child{text-align:right;white-space:nowrap}
+.asp-n{display:inline-flex;align-items:center;gap:10px;cursor:help}.asp-n b{font-weight:650}
+.as-i{width:18px;height:18px;flex:none;fill:none;stroke:var(--mute);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+:is(.as-i,.w-aline):is(.as-sextile,.as-trine){stroke:var(--as-soft)}:is(.as-i,.w-aline):is(.as-square,.as-opposition){stroke:var(--as-hard)}
+.w-aline{stroke-width:1.5}.w-aline.as-sextile{stroke-dasharray:4 3}
+.w-asp{cursor:help}.w-asp.dim .w-aline{stroke-width:1;stroke-opacity:.42}.w-asp:hover .w-aline{stroke-width:2.5;stroke-opacity:1}
+.w-ahit{stroke:transparent;stroke-width:8}
 /* Charts beside the session notes (chartdock.js) */
 #chartstab{position:fixed;z-index:29;right:0;top:50vh;translate:0 -50%;display:flex;align-items:center;gap:8px;width:36px;padding:16px 0;border:0;border-radius:14px 0 0 14px;background:var(--acc);color:var(--acc-ink);font:inherit;font-size:14px;font-weight:700;writing-mode:vertical-rl;cursor:pointer;transition:translate .26s cubic-bezier(.16,1,.3,1),width .18s}
 #chartstab:hover{width:40px}#chartstab .i{width:18px;height:18px}
@@ -1287,6 +1336,7 @@ function wheelSVG(c, o = {}) {
     const [hx,hy] = pt(mid, rInner + R*0.05);
     g += `<g class="w-hhit" tabindex="0" data-tip="${esc(houseClientTip(c, h+1))}" aria-label="${ORD(h+1)} house"><circle cx="${hx}" cy="${hy}" r="${R*0.052}"/><text x="${hx}" y="${hy}" class="w-hnum" text-anchor="middle" dominant-baseline="central">${h+1}</text></g>`;
   }
+  if (o.aspects) g += Aspects.lines(c, L => pt(L, rInner), o.selected);
   // planets, nudged apart when crowded
   const ps = chartBodies(c).filter(p => p[0] !== 'ASC' && p[0] !== 'MC' && SIGNS.includes(p[1])).map(p => ({p, L: lon(p)})).sort((a,b) => a.L-b.L);
   const pos = ps.map(x => x.L);
@@ -2486,7 +2536,7 @@ const wipeHTML = () => `<section class="acard wide st-danger"><h2>Delete All Dat
      <label class="st-check"><input type="checkbox" data-wipeok>I understand all ${CLIENTS.length} clients and ${SESSIONS.length} sessions will be permanently deleted.</label>
      <label class="st-check"><input type="checkbox" data-wipeok>I have a backup of my data.</label>
      <button type="button" class="btn dangerbtn" data-wipe disabled>Delete All Data</button></div></section>`;
-const APP_VERSION = 'v3.25';
+const APP_VERSION = 'v3.26';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; });
@@ -3219,9 +3269,11 @@ function localData(){
   const sessions = added.map(s => ({...s, ...(edits[KEY(s)]||{})})).filter(s => clients.some(c => c.id === s.c));
   return {clients, sessions};
 }
-// Admin > General: show or hide Import & Export in the menu. Hidden, the page still works at #import.
+// Admin > General: show or hide Import & Export and the Referral page in the menu. Hidden, they still work at #import and #refer.
 const menuCardHTML = () => `<section class="acard"><h2>Menu</h2><label class="st-check ad-check"><input type="checkbox" data-a-showimport ${SETTINGS.showImport !== false ? 'checked' : ''}>Show Import & Export in the menu</label>
-  <p class="small mute">Charts are calculated on each person now, so you may not need it. Hiding it deletes nothing: backups and spreadsheets are still there at <a class="ad-link" href="#import">Import & Export</a>.</p></section>`;
+  <p class="small mute">Charts are calculated on each person now, so you may not need it. Hiding it deletes nothing: backups and spreadsheets are still there at <a class="ad-link" href="#import">Import & Export</a>.</p>
+  <label class="st-check ad-check"><input type="checkbox" data-a-showrefer ${SETTINGS.showRefer === true ? 'checked' : ''}>Show ${REFER.name} in the menu</label>
+  <p class="small mute">The <a class="ad-link" href="#refer">Referral page</a>. ${referOpen() ? 'Every practitioner sees it.' : 'Only admins see it until plans and payments are ready.'}</p></section>`;
 function adminPageHTML(){
   const head = `<div class="pagehead"><div><h1>Admin</h1><p>App News, agreements, sign-in, the Supabase connection, and who can use ${esc(SETTINGS.appName)}.</p></div></div>`;
   const cur = (V_ADMIN.tab === 'skills' && !Specialties.on()) ? 'general' : V_ADMIN.tab, panel = k => `<div class="admin" role="tabpanel" id="adp-${k}" aria-labelledby="adt-${k}" ${k===cur?'':'hidden'}>`;
@@ -4464,14 +4516,14 @@ const Sidereal = (() => {
   const app = {}; // filled in by app.js: V (what's on screen) and render
   // ----- Permissions: what someone sees in Presentation Mode and with their own login -----
   // c.see: the ticked parts, or nothing saved yet, which means the usual set. At least one zodiac is always on.
-  // The database has the same usual set, in clidash_charts_of (clidash-v1.13.sql), so change them together.
-  const PARTS = [['tropical','Tropical Chart','astrology'],['sidereal','Sidereal Chart','astrology'],['hd','Human Design','humanDesign'],['num','Numerology','numerology']], USUAL = ['tropical','hd','num'];
+  // The database has the same usual set, in clidash_charts_of (clidash-v1.13.sql), and a list of every part (clidash-v1.18.sql), so change them together.
+  const PARTS = [['tropical','Tropical Chart','astrology'],['sidereal','Sidereal Chart','astrology'],['aspects','Aspects','astrology'],['hd','Human Design','humanDesign'],['num','Numerology','numerology']], USUAL = ['tropical','hd','num'];
   const sees = c => { const s = Array.isArray(c && c.see) ? c.see : USUAL; return s.includes('tropical') || s.includes('sidereal') ? s : ['tropical', ...s]; };
   const zodiacs = (c, see) => ['tropical','sidereal'].filter(z => see.includes(z) && (z === 'tropical' || can(c)));
   function accessBox(x){
     const s = sees(x), who = esc(x.nick || displayName(x)), own = !ownerOf(x) && app.isOwner(x), last = s.includes('tropical') !== s.includes('sidereal');
-    return `<section id="see-box" class="login-box perm"><h2>What ${own ? 'You' : who} Can See</h2><p class="mute">${own ? 'In Presentation Mode. Your page always has both charts.' : 'In Presentation Mode and when they log in. You always see both charts on their page.'}</p>
-      <div class="see-set">${PARTS.filter(p => SETTINGS.modules[p[2]]).map(([k, t, m]) => `<label class="st-check"><input type="checkbox" data-see="${k}" ${s.includes(k) ? 'checked' : ''} ${m === 'astrology' && last && s.includes(k) ? 'disabled' : ''}><span>${t}</span></label>`).join('')}</div>${SETTINGS.modules.astrology && last ? `<p class="mute small">At least one chart stays on.</p>` : ''}</section>`;
+    return `<section id="see-box" class="login-box perm"><h2>What ${own ? 'You' : who} Can See</h2><p class="mute">${own ? 'In Presentation Mode. Your page always has both charts and the aspects.' : 'In Presentation Mode and when they log in. You always see both charts and the aspects on their page.'}</p>
+      <div class="see-set">${PARTS.filter(p => SETTINGS.modules[p[2]]).map(([k, t, m]) => `<label class="st-check"><input type="checkbox" data-see="${k}" ${s.includes(k) ? 'checked' : ''} ${last && (k === 'tropical' || k === 'sidereal') && s.includes(k) ? 'disabled' : ''}><span>${t}</span></label>`).join('')}</div>${SETTINGS.modules.astrology && last ? `<p class="mute small">At least one chart stays on.</p>` : ''}</section>`;
   }
   function setSee(x, k, on){ const s = sees(x).filter(v => v !== k); if (on) s.push(k); x.see = PARTS.map(p => p[0]).filter(v => s.includes(v)); }
   // The 27 nakshatras, 13 degrees 20 minutes each from 0 Aries: [name, symbol]. Rulers repeat in this order.
@@ -4523,6 +4575,64 @@ document.addEventListener('change', e => {
   const t = e.target.closest('[data-see]'); if (!t) return; const x = Sidereal.app.subj(); Sidereal.setSee(x, t.dataset.see, t.checked); Sidereal.app.saveSubj(x);
   document.getElementById('see-box').outerHTML = Sidereal.accessBox(x); document.querySelector(`[data-see="${t.dataset.see}"]`)?.focus();
 });
+
+// ---------- Aspects: the angles between the planets in a chart ----------
+// Worked out live from the saved degrees, nothing extra is saved. The list and the lines on the wheel are for the practitioner,
+// on a person's page and beside the session notes. Presentation Mode has its own (present.js), by the same rule but without the angles, and only when Aspects is ticked in Permissions.
+const Aspects = (() => {
+  // [name, degrees apart, how far off it may be, what it means]
+  const KINDS = [
+    ['Conjunction', 0, 7, 'The two act as one, and each makes the other stronger.'],
+    ['Sextile', 60, 4, 'The two help each other. It tends to grow when they use it.'],
+    ['Square', 90, 6, 'The two pull against each other. The tension may push them to act and get stronger.'],
+    ['Trine', 120, 6.5, 'The two work together easily. It may come so naturally that they don\u2019t notice it.'],
+    ['Opposition', 180, 7, 'The two sit across from each other. They may swing between them until they find a balance.']
+  ];
+  const ANGLES = ['ASC','MC'], POINT = /Node|Chiron|Lilith/, POINT_ORB = 3;
+  const ICONS = {
+    Conjunction:'<circle cx="9" cy="15" r="5"/><path d="M12.6 11.4 19 5"/>',
+    Sextile:'<path d="M12 4v16M5 8l14 8M19 8 5 16"/>',
+    Square:'<path d="M5.5 5.5h13v13h-13z"/>',
+    Trine:'<path d="M12 5l8 14H4z"/>',
+    Opposition:'<circle cx="7.5" cy="16.5" r="3.7"/><circle cx="16.5" cy="7.5" r="3.7"/><path d="M10.1 13.9l3.8-3.8"/>'
+  };
+  const VERB = {Conjunction:'conjunct', Sextile:'sextile', Square:'square', Trine:'trine', Opposition:'opposite'};
+  const cls = n => 'as-' + n.toLowerCase(), glyph = n => `<svg class="as-i ${cls(n)}" viewBox="0 0 24 24" aria-hidden="true">${ICONS[n]}</svg>`;
+  // Every aspect in a chart: {a, b, n, off}. off is how far it is from exact, in degrees.
+  function of(c, angles = true){
+    const ps = chartBodies(c).filter(p => BODY_MEANING[p[0]] && SIGNS.includes(p[1]) && hasDeg(p) && !/^Lot/.test(p[0]) && (angles || !ANGLES.includes(p[0]))), out = [];
+    for (let i = 0; i < ps.length; i++) for (let j = i+1; j < ps.length; j++){
+      const a = ps[i][0], b = ps[j][0]; if ([/Node/, /^(ASC|MC)$/].some(r => r.test(a) && r.test(b))) continue; // always opposite, or always about square
+      const d = Math.abs((lon(ps[i]) - lon(ps[j]) + 540) % 360 - 180), most = POINT.test(a+b) ? POINT_ORB : 9;
+      for (const [n, deg, orb] of KINDS) if (Math.abs(d - deg) <= Math.min(orb, most)) out.push({a, b, n, off:Math.abs(d - deg)});
+    }
+    return out;
+  }
+  // The angles between planets are the same in both zodiacs, so a sidereal view uses the saved tropical degrees
+  const forPage = c => hasTime(c) ? of(c.tropical || c).map(x => ANGLES.includes(x.a) ? {...x, a:x.b, b:x.a} : x) : []; // reads as "Venus conjunct ASC"
+  const offTxt = x => { const m = Math.round(x.off * 60); return `${Math.floor(m/60)}\u00b0${String(m%60).padStart(2,'0')}\u2032`; };
+  const has = (x, body) => x.a === body || x.b === body;
+  const about = x => `${x.a} ${VERB[x.n]} ${x.b}, ${offTxt(x)} from exact\n\n${KINDS.find(k => k[0] === x.n)[3]}\n\n${[x.a, x.b].map(b => `${b}: ${BODY_MEANING[b]}`).join('\n')}`;
+  // Lines across the middle of the wheel. at(longitude) gives a point on the inner circle. The picked planet's lines stand out.
+  function lines(c, at, picked){
+    const spot = Object.fromEntries(chartBodies(c).map(p => [p[0], at(lon(p))])), list = forPage(c).filter(x => x.n !== 'Conjunction'), any = list.some(x => has(x, picked));
+    return `<g class="w-asps">${list.sort((x, y) => has(x, picked) - has(y, picked)).map(x => {
+      const [x1, y1] = spot[x.a], [x2, y2] = spot[x.b], xy = `x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"`;
+      return `<g class="w-asp${any && !has(x, picked) ? ' dim' : ''}" data-tip="${esc(about(x))}"><line ${xy} class="w-ahit"/><line ${xy} class="w-aline ${cls(x.n)}"/></g>`; }).join('')}</g>`;
+  }
+  // The list under the placements, closest first
+  function list(c, picked, only){
+    if (!c.placements.length) return '';
+    const head = '<h3>Aspects</h3>', all = forPage(c).sort((x, y) => x.off - y.off);
+    if (!hasTime(c)) return `<section class="asps">${head}<p class="mute">Aspects need a birth time.</p></section>`;
+    if (!all.length) return `<section class="asps">${head}<p class="mute">No aspects in this chart.</p></section>`;
+    const mine = all.filter(x => has(x, picked)), pick = BODY_MEANING[picked] && !/^Lot/.test(picked), shown = only && pick ? mine : all;
+    const btn = (v, t, n) => `<button type="button" data-asp="${v}" aria-pressed="${!!v === !!(only && pick)}">${esc(t)} <span class="mute">${n}</span></button>`;
+    return `<section class="asps"><div class="asp-top">${head}${pick ? `<div class="seg" role="group" aria-label="Show Aspects">${btn('', 'All', all.length)}${btn('1', picked, mine.length)}</div>` : ''}</div><p class="mute">Closest to exact first. Hover over one to see what it means.</p>
+      ${shown.length ? `<table class="ptab asp-t"><thead><tr><th>Aspect</th><th>From Exact</th></tr></thead><tbody>${shown.map(x => `<tr class="${!only && has(x, picked) ? 'on' : ''}"><td><span class="asp-n" tabindex="0" data-tip="${esc(about(x))}">${glyph(x.n)}<span><b>${esc(x.a)}</b> ${VERB[x.n]} <b>${esc(x.b)}</b></span></span></td><td>${offTxt(x)}</td></tr>`).join('')}</tbody></table>` : `<p class="mute">No aspects to ${esc(picked)}.</p>`}</section>`;
+  }
+  return {of, forPage, lines, list};
+})();
 
 // Presentation Mode: a full-window, moving view of one person's chart, Human Design and numbers.
 // Open with Present.open(client, fromElement). Uses the app's own data helpers (data.js, astro.js, meanings.js).
@@ -4611,15 +4721,9 @@ function buildSky(scene, renderer){
 const LOOK = { Sun:['#ff9a3d','#ffe3a0',{emit:1, rim:'#ffb35c', freq:2.6}, .36], Moon:['#8b8a92','#f4efe9',{freq:3.4, rim:'#dfe6ff'}, .27], Mercury:['#6d625c','#cbb8a4',{freq:4}, .18], Venus:['#d99a6c','#ffe6c4',{band:5, freq:1.6, rim:'#ffd6b0'}, .235], Mars:['#7d2a17','#ef7a4b',{freq:2.6, rim:'#ff9a78'}, .21],
   Jupiter:['#8f5a3c','#f3d9b8',{band:19, freq:1.6, rim:'#f7d3ac'}, .33], Saturn:['#a98352','#f1ddab',{band:24, freq:1.1, rim:'#f4dba8'}, .23], Uranus:['#4fa9b3','#bff2ee',{band:3, freq:1, rim:'#a9fff5'}, .245], Neptune:['#1f3f9c','#6ea6ff',{band:6, freq:1.6, rim:'#8fb8ff'}, .245], Pluto:['#5a4038','#d9b79c',{freq:3}, .165],
   Chiron:['#5d7d6a','#d5f2dc',{freq:2, rim:'#c9ffd8'}, .165], Lilith:['#0d0509','#3a1524',{freq:2, rim:'#ff5f86'}, .2], 'North Node':['#c98a63','#ffe1c4',{freq:1, rim:'#ffdcb8'}, .17], 'South Node':['#6a5a72','#cdbbd8',{freq:1, rim:'#e1ccf0'}, .17], 'Lot of Fortune':['#b98a3c','#fff0b8',{freq:1}, .14], 'Lot of Spirit':['#9fb7d9','#fff',{freq:1}, .14] };
-const ASPECTS = [['Conjunction',0,7],['Sextile',60,4],['Square',90,6],['Trine',120,6.5],['Opposition',180,7]];
 const AS_COL = {Conjunction:'#ffe1c4', Sextile:'#9fd4e6', Trine:'#8fc6ee', Square:'#ff8f7a', Opposition:'#ff7f9b'};
-function aspectsOf(c){
-  const ps = chartBodies(c).filter(p => LOOK[p[0]] && hasDeg(p) && !/^Lot/.test(p[0])), out = [];
-  for (let i = 0; i < ps.length; i++) for (let j = i+1; j < ps.length; j++){ const a = ps[i][0], b = ps[j][0]; if (/Node/.test(a) && /Node/.test(b)) continue;
-    const d = Math.abs((lon(ps[i]) - lon(ps[j]) + 540) % 360 - 180), minor = /Node|Chiron|Lilith/.test(a+b) ? 3 : 0;
-    for (const [n, deg, orb] of ASPECTS) if (Math.abs(d - deg) <= (minor && orb > minor ? minor : orb)) out.push({a, b, n, off:Math.abs(d-deg)}); }
-  return out;
-}
+// Only when Aspects is ticked in Permissions. Covers the threads, the list, the PDF and the end of a game.
+const aspectsOf = c => see.includes('aspects') ? Aspects.of(c, false).filter(x => LOOK[x.a] && LOOK[x.b]) : [];
 const dms = p => hasDeg(p) ? `${p[2]}\u00b0${String(p[3]||0).padStart(2,'0')}\u2032` : '';
 function buildChart(c){
   const G = new T.Group(), W = new T.Group(); G.add(W);
@@ -4805,7 +4909,7 @@ function readChart(it){
   if (it.id==='p:phase') return `<h2>${phaseName(it.v)}</h2>${P('Your Moon Phase', 'where')}${P(PM.phase[it.v]?.[0], 'lead')}${P(PM.phase[it.v]?.[1])}`;
   if (it.p){ const p = it.p, h = houseOf(c,p), as = aspectsOf(c).filter(a => a.a===n || a.b===n).sort((a,b) => a.off-b.off).slice(0,5);
     return `<h2>${n==='ASC' ? `${esc(p[1])} Rising` : `${n==='MC' ? 'Midheaven' : esc(n)} in ${esc(p[1])}`}</h2>${P([hasTime(c)?dms(p):'', h && n!=='ASC' && n!=='MC' ? ORD(h)+' house' : '', p[4] ? 'retrograde' : '', c.sidereal && Sidereal.nakshatra(p) ? Sidereal.nakshatra(p).name + ' nakshatra' : ''].filter(Boolean).join(', '), 'where')}${P(PM.body[n]||'', 'lead')}${P(signText(n, p[1]))}${h && n!=='ASC' && n!=='MC' ? P(`Your ${esc(n)} is in your ${ORD(h)} house, which covers ${PM.house[h-1]}.`) : ''}${p[4] && RETRO[n] && !/Node/.test(n) ? P(esc(n) + ' was retrograde when you were born, so you may feel this inside before you show it.') : ''}
-     ${PM.big[n]?.[p[1]] ? `<h3>Your Superpower</h3>${P(PM.big[n][p[1]][1])}` : ''}${as.length ? `<h3>Connected To</h3><ul class="pm-asp">${as.map(a => { const o = a.a===n ? a.b : a.a; return `<li>${linkTo('b:'+o, `<i class="sym" style="color:${AS_COL[a.n]}">${BODY_GLYPH[o]}${VS}</i><span><b>${esc(o)}</b><small>${a.n}, ${PM.aspect[a.n]}</small></span>`)}</li>`; }).join('')}</ul>` : ''}`; }
+     ${PM.big[n]?.[p[1]] ? `<h3>Your Superpower</h3>${P(PM.big[n][p[1]][1])}` : ''}${as.length ? `<h3>Aspects</h3><ul class="pm-asp">${as.map(a => { const o = a.a===n ? a.b : a.a; return `<li>${linkTo('b:'+o, `<i class="sym" style="color:${AS_COL[a.n]}">${BODY_GLYPH[o]}${VS}</i><span><b>${esc(o)}</b><small>${a.n}, ${PM.aspect[a.n]}</small></span>`)}</li>`; }).join('')}</ul>` : ''}`; }
   const here = f => { const l = chartBodies(c).filter(f); return l.length ? `<h3>In This Sign</h3><ul class="pm-asp">${l.map(p => `<li>${linkTo('b:'+p[0], `<i class="sym">${BODY_GLYPH[p[0]]}${BODY_GLYPH[p[0]].length<2?VS:''}</i><span><b>${p[0]==='ASC'?'Rising':p[0]==='MC'?'Midheaven':esc(p[0])}</b></span>`)}</li>`).join('')}</ul>` : P('You have no planets in this sign, so you may notice it less.', 'where'); };
   if (it.id[0]==='s') return `<h2>${n}</h2>${P(ELEMENT[n][0].toUpperCase()+ELEMENT[n].slice(1)+' sign', 'where')}${P(PM.signOf[n], 'lead')}${here(p => p[1]===n)}`;
   const x = houseInfo(c, +n), row = p => `<li>${linkTo('b:'+p[0], `<i class="sym">${BODY_GLYPH[p[0]]}${BODY_GLYPH[p[0]].length<2?VS:''}</i><span><b>${esc(p[0])} in ${esc(p[1])}</b><small>${HOUSE_BODY[p[0]][0].toUpperCase()+HOUSE_BODY[p[0]].slice(1)}</small></span>`)}</li>`;
@@ -5782,6 +5886,8 @@ const HELP_ART = {
   planet:`<path d="M17 62C5 72 5 80 13 80c13 0 48-22 64-41 8-10 6-16-3-15" class="ln t"/><circle cx="47" cy="50" r="25" class="k1"/><path d="M32 41a17 17 0 0 1 12-9" class="hi"/><path d="M15 78c14-2 44-20 60-38" class="ln t"/><path d="M18 14q1 8 9 9-8 1-9 9-1-8-9-9 8-1 9-9zM80 62q1 8 9 9-8 1-9 9-1-8-9-9 8-1 9-9z" class="kg"/><circle cx="60" cy="12" r="3.500" class="kg"/>`,
   // a private invitation
   letter:`<path d="M12 44 48 17l36 27v38H12z" class="k2"/><rect x="21" y="22" width="54" height="50" rx="4" class="k0"/><path d="M31 33h34M31 41h22" class="ln s"/><path d="M12 45l36 24 36-24v33a5 5 0 0 1-5 5H17a5 5 0 0 1-5-5z" class="k1"/><path d="M14 82l27-21M82 82 55 61" class="hi"/><circle cx="48" cy="67" r="10" class="kg"/><path d="M48 72c-4-3-5.500-4.500-5.500-6.500a2.700 2.700 0 0 1 5.500-1 2.700 2.700 0 0 1 5.500 1c0 2-1.500 3.500-5.500 6.500z" class="k0"/>`,
+  // a gift with a bow
+  gift:`<ellipse cx="48" cy="87" rx="34" ry="5" class="k3"/><path d="M48 33C40 9 17 9 18 23c1 9 14 11 30 10zM48 33c8-24 31-24 30-10-1 9-14 11-30 10z" class="kg"/><rect x="17" y="44" width="62" height="42" rx="5" class="k1"/><rect x="11" y="31" width="74" height="17" rx="5" class="k2"/><path d="M42 31h12v55H42z" class="kg"/><path d="M25 56v18" class="hi"/><path d="M84 6q1 7 8 8-7 1-8 8-1-7-8-8 7-1 8-8z" class="kg"/>`,
   // a paint palette
   paint:`<path d="M47 14c23 0 39 14 39 32 0 13-10 17-20 16-8-1-12 4-9 11 2 6-3 10-10 10-22 0-38-15-38-35S25 14 47 14z" class="k1"/><circle cx="29" cy="45" r="6.500" class="kg"/><circle cx="41" cy="29" r="6.500" class="k3"/><circle cx="60" cy="29" r="6.500" class="k0"/><circle cx="71" cy="44" r="5.500" class="k2"/><circle cx="37" cy="64" r="7" class="kh"/><path d="M88 8 66 40" class="ln t"/>`,
   // a wish in a speech bubble
@@ -5814,6 +5920,11 @@ function helpScene(who = `<g class="hp-who">${helpFig('bun', 2, 2, 'k3', 'transl
 function listingScene(){
   const pin = (x, y, s, k, coat, i, ...who) => `<ellipse cx="${x}" cy="${y}" rx="${20*s}" ry="${5*s}" class="pin-sh"/><g class="pin" style="--i:${i}"><g transform="translate(${x} ${y}) scale(${s})"><path d="M0 0c-32-34-48-58-48-84a48 48 0 0 1 96 0c0 26-16 50-48 84z" class="${k}"/><clipPath id="ls-pin${i}"><circle cy="-84" r="37"/></clipPath><circle cy="-84" r="37" class="k0"/><g clip-path="url(#ls-pin${i})">${helpFig(...who, coat, 'translate(-37 -121) scale(.77)')}</g></g></g>`;
   return helpScene('', pin(232, 262, 1, 'k2', 'k1', 1, 'bun', 2, 2) + pin(428, 258, 1.04, 'kh', 'k2', 2, 'scarf', 3, 0) + pin(330, 270, 1.42, 'k1', 'kh', 0, 'curls', 5, 0));
+}
+// The same garden, with one friend handing a gift to another
+function giftScene(){
+  const gift = `<g class="hp-who"><g transform="translate(276 158) scale(1.12)">${HELP_ART.gift.replace(/<path d="M84 6[^>]*>/, '')}</g></g>`; // without its sparkle, which would sit on a face
+  return helpScene(`<g class="hp-who">${helpFig('curls', 5, 0, 'k1', 'translate(196 96) scale(1.34)')}${helpFig('bun', 2, 2, 'k2', 'translate(340 100) scale(1.3)')}</g>`, gift);
 }
 
 // Help: the docs at #help, a small panel that keeps one open while you work, and the guided tour at the first login.
@@ -5869,16 +5980,16 @@ const HELP = [
       ['Share Family Charts', 'Tick the family members they can see. A family member can have their own login too, from <b>Permissions</b> on their page.'],
       ['Turn It Off', 'Untick <b>Can Log In</b> anytime.']
     ], next:['permissions', 'clientview', 'games']},
-    {id:'permissions', title:'Choose What Someone Sees', about:'Tropical, sidereal, Human Design and numerology.', words:'permissions can see allow hide show tropical sidereal human design numerology access', steps:[
-      ['Open Permissions', 'It\u2019s beside <b>Edit Details</b> at the top of anyone\u2019s page: clients, friends, family and you.', {pic:['permissions', 'The Permissions page, with the four boxes and Can Log In'], show:[['', '[data-see]'], ['', '[data-perms]'], ['clients', '.ccard']]}],
-      ['Tick What They See', '<b>Tropical Chart</b>, <b>Sidereal Chart</b>, <b>Human Design</b> and <b>Numerology</b>. It covers Presentation Mode and their login, and saves as you tick.', {show:[['', '[data-see]'], ['', '[data-perms]'], ['clients', '.ccard']]}],
-      ['Sidereal Starts Off', 'Everyone starts with tropical, Human Design and numerology. Tick <b>Sidereal Chart</b> to add it. You always have both on their page.'],
+    {id:'permissions', title:'Choose What Someone Sees', about:'Charts, aspects, Human Design and numerology.', words:'aspects permissions can see allow hide show tropical sidereal human design numerology access', steps:[
+      ['Open Permissions', 'It\u2019s beside <b>Edit Details</b> at the top of anyone\u2019s page: clients, friends, family and you.', {pic:['permissions', 'The Permissions page, with the boxes and Can Log In'], show:[['', '[data-see]'], ['', '[data-perms]'], ['clients', '.ccard']]}],
+      ['Tick What They See', '<b>Tropical Chart</b>, <b>Sidereal Chart</b>, <b>Aspects</b>, <b>Human Design</b> and <b>Numerology</b>. It covers Presentation Mode and their login, and saves as you tick.', {show:[['', '[data-see]'], ['', '[data-perms]'], ['clients', '.ccard']]}],
+      ['Sidereal and Aspects Start Off', 'Everyone starts with tropical, Human Design and numerology. Tick <b>Sidereal Chart</b> or <b>Aspects</b> to add them. You always have both on their page.'],
       ['Family Charts', 'When a client looks at a family member\u2019s chart, the client\u2019s own boxes apply.']
     ], next:['clientview', 'sidereal']},
     {id:'clientview', title:'What Your Client Sees', about:'Their own chart, and nothing else.', words:'client view see private log in as phone dashboard password forgot reset', steps:[
       ['Their Own Chart', 'They log in and land in <b>Presentation Mode</b>. They never see your notes, your other clients or the rest of the app.', {pic:['clientview', 'What a client sees after logging in']}],
       ['Everything They Can Do', 'Read about each part of their chart, play the games, take the lessons and download their PDF.'],
-      ['Choose What They See', 'On their page, press <b>Permissions</b> and tick Tropical, Sidereal, Human Design or Numerology.', {show:[['', '[data-see]'], ['', '[data-perms]'], ['clients', '.ccard']]}],
+      ['Choose What They See', 'On their page, press <b>Permissions</b> and tick Tropical, Sidereal, Aspects, Human Design or Numerology.', {show:[['', '[data-see]'], ['', '[data-perms]'], ['clients', '.ccard']]}],
       ['See It for Yourself', 'An admin can press <b>Log In As</b> at the top of the client\u2019s page. Press <b>Exit</b> to come back.', {show:[['', '[data-logas]'], ['clients', '.ccard']]}],
       ['They Forgot Their Password', 'An admin can open their <b>Permissions</b>, press <b>Reset Password</b> and send the new link.']
     ], next:['logins', 'permissions', 'games']}
@@ -5888,7 +5999,7 @@ const HELP = [
       ['Add a Client', 'Open <b>Clients</b> and press <b>New Client</b>. Only a name is needed. The rest can wait.', {pic:['clients', 'The Clients page with the New client button marked'], show:[['clients', '[data-newclient]']]}],
       ['Change Their Details', 'On their page, press <b>Edit Details</b> at the top. Empty boxes don\u2019t show on their page.'],
       ['Keep Notes', 'The <b>Notes</b> box in <b>Edit Details</b> is for anything worth remembering, like a birth time you\u2019re not sure of. They show on the <b>Details</b> tab, and clients never see them.'],
-      ['Add a Photo', 'In the same form, upload a photo or choose an avatar. Without one, you\u2019ll see their initials.'],
+      ['Add a Photo', 'In the same form, upload a photo or choose an avatar. You can zoom, rotate, brighten or darken a photo before you save it. Without one, you\u2019ll see their initials.'],
       ['Find Someone', 'Type in the search box above the cards. Switch between <b>Cards</b> and <b>List</b> beside it.', {show:[['clients', '.search']]}],
       ['Copy It All as Text', 'Press <b>Copy as Text</b> at the top of their page, then paste it into a note or an AI chat.'],
       ['Delete Someone', 'Press <b>Edit Details</b>, then <b>Delete</b> at the bottom. It removes their sessions too, and can\u2019t be undone.']
@@ -5900,8 +6011,9 @@ const HELP = [
     ], next:['compare', 'present']}
   ]],
   ['Charts', [
-    {id:'charts', title:'Read a Chart', about:'The wheel, the placements and what they mean.', words:'astrology wheel planet house sign degree ascendant rising placements natal birth elements retrograde', steps:[
+    {id:'charts', title:'Read a Chart', about:'The wheel, the placements and what they mean.', words:'astrology wheel planet house sign degree ascendant rising placements natal birth elements retrograde aspects trine square sextile opposition conjunction', steps:[
       ['Pick a Planet', 'Click any planet on the wheel or in the table. Its sign and house are explained under the wheel.', {pic:['chart', 'A client\u2019s chart, with the wheel and the placements table']}],
+      ['See the Aspects', 'They\u2019re under the placements, closest first, and drawn across the wheel. Blue lines flow and red lines pull. Want them to see aspects too? Tick <b>Aspects</b> in <b>Permissions</b>.', {show:[['', '.asps'], ['clients', '.ccard']]}],
       ['See What a Word Means', 'Hover over a word, or tap it on a phone.'],
       ['Something Looks Off?', 'Check their birth date, time and place in <b>Edit Details</b>. When you change them, the chart is worked out again by itself.', {admin:'Admins also have a <b>Recalculate Chart</b> button on the Chart tab.'}],
       ['No Birth Time?', 'Tick <b>Unknown</b>. The chart still shows the signs, without houses, degrees or a Rising sign. The Birth Time Finder can help you narrow it down.']
@@ -6518,6 +6630,63 @@ const Notices = (() => {
   return { badge, check, html:() => `<ul class="nt" data-nt aria-label="Notices" ${items.length ? '' : 'hidden'}>${inner()}</ul>` };
 })();
 
+// Referrals: a practitioner's own link, the free months it has earned, and a message to send with it (#refer).
+// Nothing counts sign-ups or gives free months yet: that needs accounts, plans and payments. Until then only admins can open
+// this page, it says that it isn't open, and there's no link to copy. The preview is open, with its own REFER_SAMPLE.
+// Admin > General > Menu shows it in the menu (SETTINGS.showRefer, off to start). Hidden, it still works at #refer.
+// REFER_SAMPLE.mine() gives {link, people:[{name, state (trial, paid, left), days (left in the trial)}]}, newest first
+const REFER = {name:'Get a Free Month', trial:14, usual:7};
+Object.assign(ICON, {gift:'<rect x="4" y="11" width="16" height="9.500" rx="1.5"/><path d="M3 7.500h18V11H3zM12 7.500v13"/><path d="M12 7.500C10.500 3.500 6.500 3 6.500 5.300c0 1.500 2 2.200 5.500 2.200zM12 7.500c1.500-4 5.500-4.500 5.500-2.200 0 1.500-2 2.200-5.500 2.200z"/>'});
+const referOpen = () => typeof REFER_SAMPLE !== 'undefined' && !window.PV_REFER_SHUT;
+const referOn = () => referOpen() || helpAdmin();
+
+const Refer = (() => {
+  const MESSAGE = 'I keep my clients, charts and session notes in Akasha Charts. This link gives you 14 days free to try it. If you stay, I get a free month too.';
+  const mine = () => referOpen() ? REFER_SAMPLE.mine() : {link:'', people:[]}, message = () => LS.get('referMessage', MESSAGE);
+  const plural = (n, word) => `${n} ${word}${n === 1 ? '' : 's'}`;
+  const first = () => (SETTINGS.owner || '').trim().split(/\s+/)[0];
+  // The person who signed up, as a moon: half lit during the free trial, full once they've paid
+  const moon = state => `<svg class="rf-moon ${state}" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="17"/>${state === 'trial' ? '<path d="M20 3a17 17 0 0 1 0 34z"/>' : ''}</svg>`;
+  const SAYS = {trial:p => `On their free trial, ${plural(p.days, 'day')} left`, paid:() => 'Paid their first month', left:() => 'Didn\u2019t stay after the trial'};
+  const row = p => `<li>${moon(p.state)}<div><b>${esc(p.name)}</b><span>${SAYS[p.state](p)}</span></div>${p.state === 'paid' ? '<strong>1 Free Month</strong>' : ''}</li>`;
+
+  function rewards(people){
+    const n = people.filter(p => p.state === 'paid').length;
+    return `<section class="rf-box ${people.length ? '' : 'rf-new'} h-a"><header>${helpDraw('moon')}<div><h2>${n ? `${plural(n, 'Free Month')} Earned` : 'Your Free Months'}</h2>${n ? '<p>They come off your next bills by themselves.</p>' : ''}</div></header>
+     ${people.length ? `<ul class="rf-people">${people.map(row).join('')}</ul>` : `<div class="rf-none">${moon('left')}${moon('trial')}${moon('paid')}<p>No one has joined from your link yet. When someone does, you\u2019ll see them here.</p></div>`}</section>`;
+  }
+  const steps = () => `<section class="rf-box rf-how h-d"><header>${helpDraw('gift')}<div><h2>How It Works</h2></div></header>
+     <ol class="rf-steps"><li><b>Share your link</b> with another practitioner.</li><li><b>They get ${REFER.trial} days free</b> instead of ${REFER.usual}.</li><li><b>You get a free month</b> when they pay for their first one.</li></ol></section>`;
+  // The message, with the link under it the way it looks in a text
+  const send = link => `<section class="rf-box rf-send h-c"><header>${helpDraw('letter')}<div><h2>Send It in a Message</h2></div></header>
+     <label for="rf-message">Change the words to sound like you.</label>
+     <div class="rf-text"><textarea id="rf-message" rows="5" maxlength="600">${esc(message())}</textarea>
+      <div class="rf-link-card">${helpDraw('gift')}<div><b>${first() ? `${esc(first())} sent you` : 'You\u2019ve been sent'} ${REFER.trial} days free</b>${link ? `<span>${esc(link)}</span>` : ''}</div></div></div>
+     <button type="button" class="btn" data-rf-copy="message" ${link ? '' : 'disabled'}>${icon('doc')}<span>Copy Message and Link</span></button></section>`;
+
+  function page(){
+    const {link, people} = mine();
+    return `<div class="rf">${link ? '' : '<p class="rf-shut"><b>Not open yet.</b> Only admins can see this page. Links start working when plans and payments are ready.</p>'}<div class="hp-hero rf-hero h-a">${giftScene()}<div class="hp-hi"><h1>${REFER.name}</h1><p>Share your link with another practitioner. When they pay for their first month, your next one is free.</p>
+      <div class="rf-link"><input id="rf-link" value="${esc(link) || 'Your link will be here'}" readonly aria-label="Your link"><button type="button" class="btn" data-rf-copy="link" ${link ? '' : 'disabled'}><span>Copy Link</span></button></div></div></div>
+     ${steps()}<div class="rf-cols">${rewards(people)}${send(link)}</div><p class="rf-said" role="status"></p></div>`;
+  }
+
+  async function copy(b){
+    const {link} = mine(), whole = b.dataset.rfCopy === 'message', field = document.getElementById(whole ? 'rf-message' : 'rf-link'), label = b.querySelector('span'), was = label.dataset.was ||= label.textContent;
+    let said = 'Copied';
+    try { await navigator.clipboard.writeText(whole ? `${field.value.trim()}\n\nhttps://${link}` : `https://${link}`); }
+    catch { field.focus(); field.select(); said = 'Press Ctrl or \u2318 C'; }
+    label.textContent = said; document.querySelector('.rf-said').textContent = said;
+    clearTimeout(b.timer); b.timer = setTimeout(() => { label.textContent = was; }, 2000);
+  }
+  document.addEventListener('click', e => {
+    const b = e.target.closest('[data-rf-copy]'); if (b) return copy(b);
+    if (e.target.id === 'rf-link') e.target.select();
+  });
+  document.addEventListener('input', e => { if (e.target.id === 'rf-message') LS.set('referMessage', e.target.value); });
+  return {page};
+})();
+
 // ---------- Charts beside the session notes ----------
 // A tab on the edge of a session page slides in that person's chart, Human Design and numerology, and slides them back out.
 // The panel lives outside the page, so opening, closing or clicking around in it never redraws the notes being typed.
@@ -6762,6 +6931,7 @@ const route = () => {
   if (/^changelog-\d+$/.test(h)) return {v:'changelog', page:+h.slice(10)};
   if (['clients','friends','sessions','calendar','import','settings','admin','changelog','news','privacy','terms'].includes(h)) return {v:h};
   if (['my-listing','listings'].includes(h) && listingOn()) return {v:h};
+  if (h === 'refer' && referOn()) return {v:h};
   return {v:'home'};
 };
 const tip = (text, t, cls='tip') => `<span class="${cls}" tabindex="0" data-tip="${esc(t)}">${text}</span>`;
@@ -6777,13 +6947,13 @@ const HD_KEYS = ['type','strategy','authority','profile','definition','cross','n
 const HD_FREE = ['digestion','sense','environment'];
 const ADMIN_ONLY = ['settings','admin','listings'];
 const isAdmin = () => !CLOUD || DB.role === 'admin';
-const NAV_SUB = ['settings','admin','listings','import'];
+const NAV_SUB = ['settings','refer','admin','listings','import'];
 // The smaller links at the bottom of the menu: [page, name, icon, whether it exists]
 const LOW_MENU = [['news','App News','news',() => true], ['changelog','Changelog','log',() => true], ['help','Help','help',() => typeof Help !== 'undefined']];
 function rail(r){
   const cur = (r.v==='client'||r.v==='family'||r.v==='birthtime'||r.v==='permissions') ? pageOf(byId(r.id)) : r.v==='compare' ? cmpPage() : r.v==='session' ? (V.from.startsWith('#client-') ? pageOf(byId(findSession(r.k).c)) : V.from.slice(1)||'sessions') : ['privacy','terms'].includes(r.v) ? 'help' : r.v;
   $('rail').innerHTML = `${brandHTML()}
-   <nav class="nav" aria-label="Main">${[['home','Home','home'],['clients',PAGE_NAME.clients,'users'],['friends',PAGE_NAME.friends,'heart'],['sessions','Sessions','note'],['calendar','Calendar','calendar'],...(listingOn() ? [['my-listing','My Listing','pin']] : []),['settings','Settings','gear'],['admin','Admin','shield'],...(listingOn() ? [['listings','Listings','cards']] : []),['import','Import & Export','swap']].filter(([h]) => (!ADMIN_ONLY.includes(h) || isAdmin()) && (h !== 'import' || SETTINGS.showImport !== false)).map(([h,l,ic],i,arr)=>`${NAV_SUB.includes(h) && !NAV_SUB.includes((arr[i-1]||[])[0]) ? '<hr class="nav-hr">' : ''}<a href="#${h}" class="${NAV_SUB.includes(h)?'nav-sub':''}" aria-current="${cur===h?'page':'false'}" title="${esc(l)}">${icon(ic)}<span>${esc(l)}</span>${h==='home' ? Notices.badge() : h==='listings' ? Listings.badge() : ''}</a>`).join('')}${CLOUD && DB.user ? `<button type="button" class="nav-out" data-g-signout title="Log Out ${esc(DB.user.email)}">${icon('logout')}<span>Log Out</span></button>` : ''}</nav>
+   <nav class="nav" aria-label="Main">${[['home','Home','home'],['clients',PAGE_NAME.clients,'users'],['friends',PAGE_NAME.friends,'heart'],['sessions','Sessions','note'],['calendar','Calendar','calendar'],...(listingOn() ? [['my-listing','My Listing','pin']] : []),['settings','Settings','gear'],...(referOn() && SETTINGS.showRefer === true ? [['refer',REFER.name,'gift']] : []),['admin','Admin','shield'],...(listingOn() ? [['listings','Listings','cards']] : []),['import','Import & Export','swap']].filter(([h]) => (!ADMIN_ONLY.includes(h) || isAdmin()) && (h !== 'import' || SETTINGS.showImport !== false)).map(([h,l,ic],i,arr)=>`${NAV_SUB.includes(h) && !NAV_SUB.includes((arr[i-1]||[])[0]) ? '<hr class="nav-hr">' : ''}<a href="#${h}" class="${NAV_SUB.includes(h)?'nav-sub':''}${h==='refer'?' nav-gift':''}" aria-current="${cur===h?'page':'false'}" title="${esc(l)}">${icon(ic)}<span>${esc(l)}</span>${h==='home' ? Notices.badge() : h==='listings' ? Listings.badge() : ''}</a>`).join('')}${CLOUD && DB.user ? `<button type="button" class="nav-out" data-g-signout title="Log Out ${esc(DB.user.email)}">${icon('logout')}<span>Log Out</span></button>` : ''}</nav>
    <div class="railend"><nav class="nav-low" aria-label="More">${LOW_MENU.filter(m => m[3]()).map(([h,l,ic]) => `<a href="#${h}" aria-current="${cur===h?'page':'false'}" title="${esc(l)}">${icon(ic)}<span>${esc(l)}</span>${h==='changelog' ? ` <small class="nav-ver">${APP_VERSION}</small>` : h==='help' ? Requests.badge() : ''}</a>`).join('')}</nav>
    <div class="railfoot">${themeSwitchHTML()}<button type="button" class="railsaver" data-saver-menu aria-label="Start the Screensaver" title="Start the Screensaver">${icon('saver')}</button></div></div>${practiceHTML(ownerPerson())}`;
   applyTheme(); document.querySelector('.app').classList.toggle('collapsed', !!V.collapsed);
@@ -6896,6 +7066,12 @@ document.addEventListener('pointerdown', e => {
   addEventListener('pointermove', move); addEventListener('pointerup', end); addEventListener('pointercancel', end); raf = requestAnimationFrame(tick);
 });
 const CHANGELOG = [
+  {v:'v3.26', date:'2026-12-26', title:'Aspects', items:[
+    'Aspects are on every chart with a birth time: a list under the placements, and lines across the wheel. Click a planet to see just its own.',
+    'They\u2019re in the Charts panel beside your session notes too.',
+    'Permissions has a new Aspects box. Tick it to show aspects in Presentation Mode, in their login and in the PDF. It starts off for everyone.',
+    'Brighten or darken a photo when you upload it.'
+  ]},
   {v:'v3.25', date:'2026-12-26', title:'New People Get Their Chart Right Away', items:[
     'A new person\u2019s chart fills in as soon as their birth details are saved. Ticking Calculate Full Numerology works it out too.',
     'For admins, the button says Calculate Chart until there\u2019s a chart, then Recalculate Chart.'
@@ -7224,7 +7400,7 @@ const chartTabs = (...more) => { const m = SETTINGS.modules; return [m.astrology
 function familyTabs(){ return chartTabs('Details'); }
 function chartColumn(c){
   const v = Sidereal.show(c);
-  return `${Sidereal.bar(c)}<div id="wheel">${wheelSVG(v,{size:440,selected:V.body})}</div>
+  return `${Sidereal.bar(c)}<div id="wheel">${wheelSVG(v,{size:440,selected:V.body,aspects:true})}</div>
    ${BirthTime.invite(c) || (!hasTime(c)&&c.birth.date?`<p class="notice">${icon('info')}<span>No birth time for ${esc(c.nick||displayName(c))}. Houses, degrees, the Ascendant and the MC stay blank until one is added. The wheel shows signs only.</span></p>`:'')}
    ${!c.placements.length?`<p class="notice">${icon('info')}<span>No chart yet. Add the birth details in Edit Details, and it fills in by itself.</span></p>`:''}
    ${readoutHTML(v)}${v.placements.length?notesHTML(v):''}`;
@@ -7444,7 +7620,7 @@ function chartView(o){
   const e = elementCounts(c), t = hasTime(c);
   return `<div class="panehead"><p class="mute">${sid?`Lahiri ayanamsa${t?', whole sign houses':''}. ${esc(Sidereal.note(c))}`:t?(cuspLons(c)?'Houses from the saved cusps.':'Equal houses from the Ascendant.'):'Signs only until a birth time is added.'} Click a row or a planet on the wheel.${t?' Hover over a house number to see what it means for them.':''}</p><span class="fbtns">${calcBtn(c)}</span></div>
    <div class="els">${Object.entries(e).map(([k,v])=>`<div class="el el-${k}" tabindex="0" data-tip="${esc(ELEMENT_MEANING[k[0].toUpperCase()+k.slice(1)]||k)}"><span>${k}</span><b>${v}</b></div>`).join('')}</div>
-   ${c.placements.length?`<table class="ptab${sid?' sid':''}"><thead><tr><th>Body</th><th>Sign</th><th>Degree</th><th>House</th>${sid&&t?'<th>Nakshatra</th>':''}</tr></thead><tbody>${chartBodies(c).map(p=>`<tr data-b="${esc(p[0])}" tabindex="0" class="${p[0]===V.body?'on':''}"><td>${tip(esc(p[0]), (BODY_MEANING[p[0]]?p[0]+': '+BODY_MEANING[p[0]]:p[0])+(p[0]==='South Node'?' The app fills this in for you, opposite the North Node.':''), 'tip quiet')}${p[4]?' <span class="rx" title="Retrograde">\u211e</span>':''}${sid&&Sidereal.VEDIC_NAME[p[0]]?`<small>${Sidereal.VEDIC_NAME[p[0]]}</small>`:''}</td><td>${tip(`<span class="sym">${SIGN_GLYPH[p[1]]}${VS}</span> ${esc(p[1])}`, p[1]+': '+(SIGN_MEANING[p[1]]||''), 'tip quiet')}${sid?`<small>${esc((chartBodies(o).find(x=>x[0]===p[0])||[])[1]||'')} in tropical</small>`:''}</td><td>${t&&hasDeg(p)?`${p[2]}\u00b0 ${String(p[3]||0).padStart(2,'0')}\u2032`:dash}</td><td>${houseOf(c,p)?tip(String(houseOf(c,p)), houseClientTip(c, houseOf(c,p)), 'tip quiet'):dash}</td>${sid&&t?`<td>${(k => k?tip(`${k.name} ${k.pada}`, Sidereal.nakTip(k), 'tip quiet'):dash)(Sidereal.nakshatra(p))}</td>`:''}</tr>`).join('')}</tbody></table>`:'<p class="mute">No placements yet.</p>'}`;
+   ${c.placements.length?`<table class="ptab${sid?' sid':''}"><thead><tr><th>Body</th><th>Sign</th><th>Degree</th><th>House</th>${sid&&t?'<th>Nakshatra</th>':''}</tr></thead><tbody>${chartBodies(c).map(p=>`<tr data-b="${esc(p[0])}" tabindex="0" class="${p[0]===V.body?'on':''}"><td>${tip(esc(p[0]), (BODY_MEANING[p[0]]?p[0]+': '+BODY_MEANING[p[0]]:p[0])+(p[0]==='South Node'?' The app fills this in for you, opposite the North Node.':''), 'tip quiet')}${p[4]?' <span class="rx" title="Retrograde">\u211e</span>':''}${sid&&Sidereal.VEDIC_NAME[p[0]]?`<small>${Sidereal.VEDIC_NAME[p[0]]}</small>`:''}</td><td>${tip(`<span class="sym">${SIGN_GLYPH[p[1]]}${VS}</span> ${esc(p[1])}`, p[1]+': '+(SIGN_MEANING[p[1]]||''), 'tip quiet')}${sid?`<small>${esc((chartBodies(o).find(x=>x[0]===p[0])||[])[1]||'')} in tropical</small>`:''}</td><td>${t&&hasDeg(p)?`${p[2]}\u00b0 ${String(p[3]||0).padStart(2,'0')}\u2032`:dash}</td><td>${houseOf(c,p)?tip(String(houseOf(c,p)), houseClientTip(c, houseOf(c,p)), 'tip quiet'):dash}</td>${sid&&t?`<td>${(k => k?tip(`${k.name} ${k.pada}`, Sidereal.nakTip(k), 'tip quiet'):dash)(Sidereal.nakshatra(p))}</td>`:''}</tr>`).join('')}</tbody></table>`:'<p class="mute">No placements yet.</p>'}${Aspects.list(c, V.body, V.aspOnly)}`;
 }
 function hdView(c){
   const h = c.hd||{}, gifts = h.gifts||[];
@@ -7555,29 +7731,38 @@ function saveForm(form, c, auto){
   delete c.isNew; saveSubj(c);
   if (kind==='profile' || kind==='fam') calcSoon(c, !auto);
 }
-// Photo zoom and crop: drag to move, slider or scroll to zoom, saves a 320px square (shown as a circle)
+// Brightens (up to 100) or darkens (down to -100) a drawn picture. It bends the midtones, so pure black and pure white stay put and nothing washes out.
+function relight(ctx, size, amount){
+  if (!amount) return;
+  const curve = Uint8ClampedArray.from({length:256}, (_, v) => 255 * (v/255) ** (2 ** (-amount/70))), shot = ctx.getImageData(0, 0, size, size), px = shot.data;
+  for (let i = 0; i < px.length; i += 4){ px[i] = curve[px[i]]; px[i+1] = curve[px[i+1]]; px[i+2] = curve[px[i+2]]; }
+  ctx.putImageData(shot, 0, 0);
+}
+// Photo zoom, crop and brightness: drag to move, slider or scroll to zoom, saves a 320px square (shown as a circle)
 function cropPhoto(file, done){
   const img = new Image(), url = URL.createObjectURL(file);
   img.onload = () => {
-    const V_ = 300, OUT = 320; let z = 1, ox = 0, oy = 0, rot = 0, src = img, base = 1;
+    const V_ = 300, OUT = 320; let z = 1, ox = 0, oy = 0, rot = 0, light = 0, src = img, base = 1;
     // Rotating redraws the picture onto a turned canvas and re-centers it
     const turn = () => { if (!rot) { src = img; } else { const c = document.createElement('canvas'), q = rot % 180 !== 0; c.width = q ? img.height : img.width; c.height = q ? img.width : img.height; const x = c.getContext('2d'); x.translate(c.width/2, c.height/2); x.rotate(rot * Math.PI/180); x.drawImage(img, -img.width/2, -img.height/2); src = c; } base = Math.max(V_/src.width, V_/src.height); z = 1; ox = (V_ - src.width*base)/2; oy = (V_ - src.height*base)/2; };
     turn();
-    dialog(`<p><b>Position the Photo</b></p><p class="mute small">Drag to move. Use the slider or scroll to zoom, and the arrows to rotate.</p>
+    dialog(`<p><b>Position the Photo</b></p><p class="mute small">Drag to move. Scroll to zoom.</p>
       <div class="crop"><canvas width="${V_*2}" height="${V_*2}" data-crop style="width:${V_}px;height:${V_}px"></canvas></div>
-      <div class="crop-tools"><label class="crop-z">${icon('search')}<input type="range" min="1" max="4" step="0.01" value="1" data-cropz aria-label="Zoom"></label><button type="button" class="btn ghost sm" data-croprot="-90" aria-label="Rotate Left">\u21ba Rotate Left</button><button type="button" class="btn ghost sm" data-croprot="90" aria-label="Rotate Right">Rotate Right \u21bb</button></div>`,
+      <div class="crop-tools"><label class="crop-z">${icon('search')}<input type="range" min="1" max="4" step="0.01" value="1" data-cropz aria-label="Zoom"></label><button type="button" class="btn ghost sm" data-croprot="-90" aria-label="Rotate Left">\u21ba Rotate Left</button><button type="button" class="btn ghost sm" data-croprot="90" aria-label="Rotate Right">Rotate Right \u21bb</button></div>
+      <label class="crop-light"><span>Darker</span><input type="range" min="-100" max="100" step="10" value="0" data-croplight aria-label="Brightness"><span>Brighter</span></label>`,
       [['Save Photo','save',''],['Cancel','no','ghost']], (v, d) => {
         if (v === 'save'){ const o = document.createElement('canvas'); o.width = o.height = OUT; draw(o.getContext('2d'), OUT / V_); done(o.toDataURL('image/jpeg', .88)); }
         URL.revokeObjectURL(url);
       }, 'Position the Photo');
-    const cv = document.querySelector('[data-crop]'), ctx = cv.getContext('2d'), zr = document.querySelector('[data-cropz]');
+    const cv = document.querySelector('[data-crop]'), ctx = cv.getContext('2d', {willReadFrequently:true}), zr = document.querySelector('[data-cropz]');
     const clamp = () => { const w = src.width*base*z, h = src.height*base*z; ox = Math.min(0, Math.max(V_ - w, ox)); oy = Math.min(0, Math.max(V_ - h, oy)); };
-    function draw(c, k){ c.clearRect(0,0,V_*k,V_*k); c.drawImage(src, ox*k, oy*k, src.width*base*z*k, src.height*base*z*k); }
+    function draw(c, k){ c.clearRect(0,0,V_*k,V_*k); c.drawImage(src, ox*k, oy*k, src.width*base*z*k, src.height*base*z*k); relight(c, V_*k, light); }
     const paint = () => { clamp(); draw(ctx, 2); };
     const zoomTo = (nz, cx = V_/2, cy = V_/2) => { nz = Math.min(4, Math.max(1, nz)); ox = cx - (cx - ox) * nz / z; oy = cy - (cy - oy) * nz / z; z = nz; zr.value = z; paint(); };
     paint();
     document.querySelectorAll('[data-croprot]').forEach(b => b.addEventListener('click', () => { rot = (rot + +b.dataset.croprot + 360) % 360; turn(); zr.value = 1; paint(); }));
     zr.addEventListener('input', () => zoomTo(+zr.value));
+    document.querySelector('[data-croplight]').addEventListener('input', e => { light = +e.target.value; paint(); });
     cv.addEventListener('wheel', e => { e.preventDefault(); const r = cv.getBoundingClientRect(); zoomTo(z * (e.deltaY < 0 ? 1.08 : 1/1.08), e.clientX - r.left, e.clientY - r.top); }, {passive:false});
     let drag = null;
     cv.addEventListener('pointerdown', e => { drag = {x:e.clientX, y:e.clientY, ox, oy}; cv.setPointerCapture(e.pointerId); });
@@ -8058,7 +8243,12 @@ function calcAfterRender(){
 }
 
 // Admin > General > Menu
-document.addEventListener('change', e => { if (!e.target.matches('[data-a-showimport]')) return; SETTINGS.showImport = e.target.checked; LS.set('settings', SETTINGS); rail(route()); });
+document.addEventListener('change', e => {
+  if (e.target.matches('[data-a-showimport]')) SETTINGS.showImport = e.target.checked;
+  else if (e.target.matches('[data-a-showrefer]')) SETTINGS.showRefer = e.target.checked;
+  else return;
+  LS.set('settings', SETTINGS); rail(route());
+});
 // Narrow down a birth time (birthtime.js): what it needs from here, and its clicks
 Object.assign(Trace.app, {route, version:CHANGELOG[0].v});
 Object.assign(ChartDock.app, {chartColumn, chartView, hdView, numView, hideTip});
@@ -8120,7 +8310,7 @@ const personHref = r => r.fid ? `#family-${r.id}~${r.fid}` : `#client-${r.id}`;
 const PAGES = {
   clients: () => clients('clients'), friends: () => clients('friends'), client: r => client(r.id), family: r => familyPage(r.id, r.fid),
   sessions: () => sessions(), calendar: () => calendar(), import: () => importPage(), compare: () => comparePage(),
-  changelog: r => changelog(r.page), news: () => News.page(), 'my-listing': () => Listing.page(), listings: () => Listings.page(),
+  changelog: r => changelog(r.page), news: () => News.page(), 'my-listing': () => Listing.page(), listings: () => Listings.page(), refer: () => Refer.page(),
   privacy: () => Legal.page('privacy'), terms: () => Legal.page('terms'),
   permissions: r => permissionsPage(subj(), personHref(r)), birthtime: r => BirthTime.page(subj(), personHref(r))
 };
@@ -8187,6 +8377,7 @@ document.addEventListener('click', e => {
   if (e.target.closest('[data-backup]')){ const c = byId(route().id); V.out = {where:'del', name:`${fileSlug(c.name, 'client')}-backup.json`, type:'application/json', text: JSON.stringify({app:SETTINGS.appName, exported_at:new Date().toISOString(), client:c, sessions:SESSIONS.filter(s=>s.c===c.id)}, null, 2)}; $('del-out').innerHTML = outHTML(V.out); return; }
   if (e.target.closest('[data-delete]')){ removeClient(byId(route().id)); return; }
   const zd = e.target.closest('[data-zod]'); if (zd){ V.sidereal = zd.dataset.zod; render(); document.querySelector(`[data-zod="${V.sidereal}"]`)?.focus(); return; }
+  const as = e.target.closest('[data-asp]'); if (as){ V.aspOnly = !!as.dataset.asp; render(); document.querySelector(`[data-asp="${as.dataset.asp}"]`)?.focus({preventScroll:true}); return; }
   const vw = e.target.closest('[data-view]'); if (vw){ V.view = vw.dataset.view; LS.set('clientView', V.view); render(); return; }
   const mv = e.target.closest('[data-mv]'); if (mv){ const d = +mv.dataset.mv; if (!d){ V.y=TODAY.getFullYear(); V.m=TODAY.getMonth(); } else { const x = new Date(V.y, V.m+d, 1); V.y=x.getFullYear(); V.m=x.getMonth(); } render(); document.querySelector(`[data-mv="${d}"]`)?.focus(); return; }
   const ft = e.target.closest('[data-ftab]'); if (ft){ V.ftab = ft.dataset.ftab; V.edit = null; render(); return; }
