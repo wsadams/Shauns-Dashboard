@@ -89,6 +89,7 @@ dt{color:var(--mute)}dd{margin:0;font-weight:600}
 .sp-title{font-size:clamp(24px,3vw,34px);font-weight:800;letter-spacing:-.02em;line-height:1.15;margin:2px 0 0}
 .sp-chart{margin:0;color:var(--mute);font-size:14px}
 .sp-meta{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;padding:14px;border:1px solid var(--line);border-radius:14px}
+.sp-money{position:relative;display:block}.sp-money::before{content:'$';position:absolute;left:11px;top:0;line-height:42px;font-size:15px;font-weight:500;color:var(--mute)}.sp-meta .sp-money input{padding-left:23px}.sp-money input::placeholder{color:var(--mute);opacity:.75}
 .sp-meta label{display:flex;flex-direction:column;gap:4px;font-size:12.5px;color:var(--mute);font-weight:600}
 .sp-meta input,.sp-meta select{height:42px;border:1px solid var(--line);border-radius:9px;background:var(--bg);color:var(--ink);padding:0 10px;font:inherit;font-size:15px;font-weight:500;width:100%}
 .sp-body{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:28px;align-items:start}
@@ -181,9 +182,9 @@ details.soon summary:hover::after{border-color:var(--ink)}
 .soon-list li:first-child [data-soon-mv="-1"],.soon-list li:last-child [data-soon-mv="1"]{opacity:.3;cursor:default}
 .soon-say{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip-path:inset(50%)}
 .pager{max-width:760px;margin-top:24px;display:flex;align-items:center;justify-content:space-between;gap:12px}
-.pager a{display:inline-flex;align-items:center;justify-content:center;min-width:44px;height:44px;border-radius:10px;color:var(--ink);font-weight:650;text-decoration:none}
-.pager a:hover{background:var(--panel)}.pager a[aria-current=page]{background:var(--acc);color:var(--acc-ink)}
-.pg-step{min-width:84px}.pager a.pg-step{border:1px solid var(--line);padding:0 16px}.pg-nums{display:flex;flex-wrap:wrap;justify-content:center;gap:2px}.pg-of{display:none;color:var(--mute)}
+.pager button{border:0;background:none;font:inherit;cursor:pointer}.pager :is(a,button){display:inline-flex;align-items:center;justify-content:center;min-width:44px;height:44px;border-radius:10px;color:var(--ink);font-weight:650;text-decoration:none}
+.pager :is(a,button):hover{background:var(--panel)}.pager :is(a,button)[aria-current=page]{background:var(--acc);color:var(--acc-ink)}
+.pg-step{min-width:84px}.pager :is(a,button).pg-step{border:1px solid var(--line);padding:0 16px}.pg-nums{display:flex;flex-wrap:wrap;justify-content:center;gap:2px}.pg-of{display:none;color:var(--mute)}.pg-gap{align-self:center;padding:0 6px;color:var(--mute)}.sq-count{margin:14px 0 0;font-size:13.5px;color:var(--mute)}#slist .pager{max-width:none;margin-top:12px}.sq-show{display:inline-flex;align-items:center;gap:8px;margin-left:auto;font-size:14px;font-weight:600;color:var(--mute)}
 @media(max-width:700px){details.soon summary{padding:14px 18px}.soon-tip{padding:0 18px 6px}.soon-list{padding:0 18px 10px}.soon-list li{gap:4px}.soon-mv{flex-direction:column}.soon-mv button{height:36px}.pg-nums{display:none}.pg-of{display:block}}
 .nav{--menu-row:calc(var(--menu-size,14px)*1.5 + var(--menu-gap,12px));font-size:var(--menu-size,14px);display:flex;flex-direction:column;gap:2px}
 .nav a{display:flex;align-items:center;gap:11px;padding:0 12px;height:var(--menu-row);border-radius:10px;color:var(--ink);text-decoration:none;font-weight:650}
@@ -196,6 +197,7 @@ details.soon summary:hover::after{border-color:var(--ink)}
 /* the collapse button sits on the line between the menu and the page, halfway down the window */
 .railtog{position:fixed;left:232px;top:50vh;translate:-50% -50%;z-index:4;width:30px;height:30px;padding:0;border:1px solid var(--line);border-radius:50%;background:var(--bg);color:var(--mute);display:grid;place-items:center;cursor:pointer;transition:left .2s ease}.railtog::after{content:'';position:absolute;inset:-7px}.railtog .i{width:15px;height:15px}.railtog:hover{color:var(--ink);border-color:var(--acc)}.railtog:focus-visible{border-radius:50%}
 .app.collapsed .railtog{left:68px}
+.fullbtn{grid-area:1/2;justify-self:end;align-self:start;z-index:3;margin:10px 14px 0 0;width:34px;height:34px;padding:0;border:0;border-radius:10px;background:none;color:var(--mute);display:grid;place-items:center;cursor:pointer}.fullbtn:hover{color:var(--ink);background:var(--panel)}.fullbtn[hidden]{display:none}#main{grid-area:1/2}
 main{padding:30px 40px 64px;max-width:1480px}
 h1{font-size:32px;line-height:1.1;margin:0;font-weight:800;letter-spacing:-.02em}
 h2{font-size:16px;margin:0 0 12px;font-weight:750}
@@ -385,7 +387,7 @@ details{font-size:14px}details summary{cursor:pointer;color:var(--mute);font-wei
 .app.collapsed .nav :is(a,.nav-out){width:44px;padding:0;justify-content:center}
 .sp-tx{min-height:22vh!important}
 .sp-mid{min-height:130px}
-@media(max-width:820px){.railtog{display:none}.app.collapsed{grid-template-columns:minmax(0,1fr)}.app.collapsed .brand{display:flex}.app.collapsed .nav :is(a,.nav-out) span{display:inline}}
+@media(max-width:820px){.railtog,.fullbtn{display:none}#main{grid-area:auto}.app.collapsed{grid-template-columns:minmax(0,1fr)}.app.collapsed .brand{display:flex}.app.collapsed .nav :is(a,.nav-out) span{display:inline}}
 /* fonts and palettes */
 body{font-family:var(--font-body,Manrope),system-ui,sans-serif}
 h1,h2,.brand b,.sp-title,.tile b,.num b,.greet,.ccard h3,.iecard h2,.calhead h1{font-family:var(--font-head,Manrope);font-weight:var(--head-w,800);letter-spacing:var(--head-ls,-.02em)}
@@ -438,7 +440,7 @@ h1,h2,.brand b,.sp-title,.tile b,.num b,.greet,.ccard h3,.iecard h2,.calhead h1{
 
 .brand-title{display:block;padding-right:34px;line-height:1.15}.brand-title b{display:inline}.brand-title .ver{margin-left:7px;vertical-align:.35em;position:relative}
 .app.collapsed .brand-title .ver{display:none}
-.sq-client select{height:42px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);padding:0 10px;font:inherit;font-size:14px;max-width:240px}
+:is(.sq-client,.sq-show) select{height:42px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);padding:0 10px;font:inherit;font-size:14px;max-width:240px}
 a.clink{color:var(--ink);text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px}a.clink:hover{color:var(--acc);text-decoration-color:var(--acc)}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
@@ -501,7 +503,7 @@ a.clink{color:var(--ink);text-decoration:underline;text-decoration-color:var(--l
 .pm .pm-tabs button{height:44px;padding:0 20px;border-radius:99px;font-weight:600;font-size:15.5px;color:var(--pm);white-space:nowrap}.pm .pm-tabs button:hover{color:var(--pi)}.pm .pm-tabs [aria-selected=true],.pm .pm-tabs [aria-selected=true]:hover{background:var(--pa);color:#2b1418}
 .pm .pm-x,.pm .pm-bar button{white-space:nowrap;display:inline-flex;align-items:center;gap:8px;height:44px;min-width:44px;justify-content:center;padding:0 14px;border-radius:99px;font-size:15px;font-weight:600;color:var(--pm)}.pm .pm-x:hover,.pm .pm-bar button:hover{background:#ffffff17;color:var(--pi)}.pm .pm-bar [aria-pressed=true]{color:var(--pa)}
 .pm-side{grid-area:list;padding-top:14px;display:flex;flex-direction:column;justify-content:flex-start;min-height:0}.pm-groups{display:flex;flex-wrap:wrap;gap:2px;padding:0 0 8px 24px}.pm-groups[hidden]{display:none}.pm .pm-groups button{height:40px;padding:0 6px;border-radius:99px;font-size:14px;font-weight:600;color:var(--pm)}.pm .pm-groups button:hover{color:var(--pi);background:#ffffff14}.pm .pm-groups [aria-pressed=true]{color:var(--pi);background:#f0a9b638}
-.pm-list{overflow-y:auto;padding:8px 6px 16px 24px;display:flex;flex-direction:column;scrollbar-width:none;min-height:0;mask-image:linear-gradient(transparent,#000 14px calc(100% - 26px),transparent)}
+.pm-list{overflow-y:auto;padding:8px 6px 16px 24px;display:flex;flex-direction:column;gap:6px;scrollbar-width:none;min-height:0;mask-image:linear-gradient(transparent,#000 14px calc(100% - 26px),transparent)}
 .pm .pm-list button{display:flex;gap:12px;align-items:center;min-height:44px;padding:4px 12px 4px 8px;border-radius:12px;flex:none;transition:background .2s}
 .pm-list b{display:block;font-weight:600;font-size:15px;line-height:1.25}.pm-list small{display:block;font-size:13.5px;line-height:1.3;color:var(--pm)}
 .pm-list i{flex:none;width:28px;text-align:center;font-style:normal;font-size:20px;line-height:1;color:#ffd9c6}.pm-list i.n{font:400 26px/1 Marcellus,Georgia,serif;width:32px}
@@ -532,11 +534,10 @@ a.clink{color:var(--ink);text-decoration:underline;text-decoration-color:var(--l
 .op{z-index:95;display:block;background:radial-gradient(90% 80% at 38% 30%,#2c1118,#0c0708 72%);cursor:pointer}.op .pm-free{position:absolute;inset:4vh 4vw}
 .op .pm-title{opacity:0;background:radial-gradient(closest-side,#0c0708c4,#0c070880 55%,transparent)}.op.named .pm-title{opacity:1;transition:opacity .7s;animation:none}
 .op .op-name{margin:0 auto;max-width:12em;font:400 min(var(--open-size,56px),10vw)/1.04 Marcellus,Georgia,serif;color:var(--pi);text-wrap:balance}.op .op-by{margin:6px auto 0;font-size:16px;line-height:1.4;color:var(--pm)}.op .op-note{margin-top:10px;min-height:1.6em;font-size:16px}
-/* the name is white with a rose glow that breathes, and a star twinkles as it does in the menu (brand-star is in app.css) */
-.op .op-name{position:relative;color:#fff;filter:drop-shadow(0 0 5px #f0a9b680) drop-shadow(0 0 20px #f0a9b6a6);animation:op-glow 4.5s ease-in-out infinite}
-@keyframes op-glow{0%,100%{filter:drop-shadow(0 0 5px #f0a9b659) drop-shadow(0 0 16px #f0a9b659)}50%{filter:drop-shadow(0 0 5px #f0a9b6b3) drop-shadow(0 0 26px #f0a9b6f2)}}
+/* the name is white with a steady rose glow, and a star twinkles as it does in the menu (brand-star is in app.css) */
+.op .op-name{position:relative;color:#fff;filter:drop-shadow(0 0 5px #f0a9b699) drop-shadow(0 0 22px #f0a9b6cc)}
 .op .op-name::after{content:'';position:absolute;right:-.36em;top:-.2em;width:.45em;height:.45em;background:#fff3ee;clip-path:polygon(50% 0,58% 42%,100% 50%,58% 58%,50% 100%,42% 58%,0 50%,42% 42%);opacity:0;animation:brand-star 9s ease-in-out -4s infinite}
-@media(prefers-reduced-motion:reduce){.op .op-name,.op .op-name::after{animation:none}}
+@media(prefers-reduced-motion:reduce){.op .op-name::after{animation:none}}
 @media(forced-colors:active){.op .op-name{color:CanvasText;filter:none}}
 .op.leaving{pointer-events:none;opacity:0;transition:opacity .8s .1s}.op.leaving .pm-title{opacity:0;transform:scale(1.14);transition:opacity .5s,transform .9s}
 .op.gated{cursor:default}.op.gated .op-note{display:none}
@@ -576,6 +577,9 @@ a.clink{color:var(--ink);text-decoration:underline;text-decoration-color:var(--l
 .sv{z-index:100;cursor:none;outline:0;animation:pmfade .8s}.sv .pm-title{transition:none}.sv.leaving{transition:opacity .3s}
 .sv .op-gate{text-align:center}
 #idlenote{position:fixed;left:50%;top:18px;translate:-50% 0;z-index:99;width:max-content;max-width:calc(100vw - 32px);margin:0;padding:12px 20px;border-radius:12px;background:#2c171c;color:#fff3ee;border:1px solid #f3cfc466;font:600 16px/1.45 Manrope,system-ui,sans-serif;text-align:center}
+/* the practice name big, with the app's name small under it (ownBranding in session.js) */
+.pm-under{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 14px;margin-top:3px}.pm-under .pm-by{margin:0;font:400 13.5px/1.35 Marcellus,Georgia,serif;letter-spacing:.02em}.pm-name.long{font-size:22px}.pm-name:has(+.pm-under){text-wrap:balance;overflow-wrap:anywhere}
+@media(max-width:940px){.pm-name.long{font-size:17px}.pm-under{margin-top:2px}.pm-under .pm-by{font-size:12.5px}}
 /* Play and Learn, over Presentation Mode. Hidden, not removed, so the opening title doesn't play again on the way back */
 .pm-game>:is(.pm-top,.pm-side,.pm-read,.pm-bar,.pm-shade,.pm-title,.pm-tag),.pm-game>:is(.pm-top,.pm-side,.pm-read,.pm-bar) *{visibility:hidden!important}
 .pm-game .pm-free{grid-area:auto;position:absolute;inset:64px 12px 56px}
@@ -626,6 +630,9 @@ a.clink{color:var(--ink);text-decoration:underline;text-decoration-color:var(--l
 @media(min-width:941px) and (max-width:1180px){.pm-hint{display:none}.pm-bar{justify-content:flex-end}}
 @media(min-width:941px){.pm-bar>div{flex:none}}
 @media(prefers-reduced-motion:reduce){.gm-hint.new,.gm-lit b.pop,.gm-won.pop,.pm .gm-lit .todo,.pm .ln-go.ready{animation:none}.ln-sky line,.ln-sky .st path{animation:none!important;transition:none}}
+/* with the practice name at the top, the game's words stay below it on a computer, however tall they get */
+.gm-own .gm-who{margin:0;font-size:14px}
+@media(min-width:941px){.gm-own :is(.gm-play,.gm-learn){top:96px;bottom:60px;translate:none;flex-direction:column;justify-content:safe center}.gm-own .gm-play,.pm-learn .gm-own .gm-learn{display:flex}.pm-learn .gm-own .gm-play{display:none}.gm-own .gm-learn>*{flex:none}}
 
 /* Home: at a glance */
 .stats{container:stats/inline-size}
@@ -785,6 +792,7 @@ a.gl-next:hover .gl-who{text-decoration:underline;text-underline-offset:3px}
 .lg-count{display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 6px;margin-left:4px;border-radius:99px;background:var(--acc);color:var(--acc-ink);font-size:12px;font-weight:700;line-height:1}
 .lg-admin>p{max-width:68ch}
 .lg-since{display:flex;align-items:center;gap:14px}.lg-since b{font-size:38px;line-height:1;color:var(--acc)}.lg-since span{font-weight:600}.lg-since small{display:block;font-size:14px;font-weight:500;color:var(--mute)}
+.lg-ways{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:14px;margin-top:6px}.lg-ways>div{display:grid;gap:8px;align-content:start;grid-template-rows:auto 1fr auto;padding:18px 20px;border-radius:14px;background:var(--bg)}.lg-ways h3{margin:0;font-size:16px}.lg-ways .btn{justify-self:start;margin-top:6px}.lg-ways .btn:disabled{opacity:.45;cursor:not-allowed}
 .lg-changes{list-style:none;margin:0;padding:0}.lg-changes li{display:grid;grid-template-columns:130px minmax(0,1fr) auto;gap:4px 16px;padding:10px 0;border-top:1px solid var(--line)}.lg-changes time{color:var(--mute);font-size:14px}
 @media(max-width:600px){.lg-changes li{grid-template-columns:minmax(0,1fr) auto}.lg-changes span{grid-column:1/-1;grid-row:2}}
 /* the smaller links above Light, Dark and Auto */
@@ -1023,6 +1031,7 @@ a.gl-next:hover .gl-who{text-decoration:underline;text-underline-offset:3px}
 .ad-check input{width:20px;height:20px;accent-color:var(--acc)}
 .ad-link{color:var(--acc);font-weight:600}
 .fbtns.autosave{align-items:center;gap:14px}
+.calc-toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:60;margin:0;box-shadow:0 6px 24px rgba(0,0,0,.25)}
 /* The top of a person's page. Sized by its own width, so it also fits beside the open Help panel. */
 .phead{container:phead/inline-size;margin:4px 0 26px}
 .phead-in{display:flex;align-items:center;justify-content:space-between;gap:20px 32px}
@@ -1036,15 +1045,18 @@ a.gl-next:hover .gl-who{text-decoration:underline;text-underline-offset:3px}
 .pact:hover .pact-i{background:color-mix(in srgb,var(--acc) 24%,var(--bg))}
 .pact[aria-current] .pact-i{background:var(--acc);color:var(--acc-ink)}
 .pact:disabled{cursor:progress}.pact:disabled .pact-i{opacity:.55}
-.phead .btn{height:48px;padding:0 20px}
-@container phead (max-width:880px){.phead-in{flex-direction:column;align-items:stretch}.phead .c-id{flex:none}.ptools{flex-direction:row-reverse;justify-content:flex-end}.pacts{margin-left:0}}
-@container phead (max-width:560px){.ptools{flex-direction:column-reverse;align-items:stretch;gap:16px}.pacts{justify-content:space-around;gap:0}.pact{flex:1 1 0;width:auto;max-width:96px}.phead .av.xl{width:64px;height:64px;font-size:21px}.phead .c-id{gap:14px}}
+.phead .btn{height:42px;padding:0 16px;font-size:14px}
+/* Presentation Mode glows, and the light and star from the name in the menu cross it on the same beat (brand-star is in app.css) */
+.btn.present-go{--glint:light-dark(color-mix(in srgb,var(--acc) 65%,#fff),#fff);position:relative;background:linear-gradient(100deg,var(--acc) 42%,var(--glint) 50%,var(--acc) 58%) 100% 0/260% 100%;box-shadow:0 0 18px 1px color-mix(in srgb,var(--acc) 50%,transparent);animation:brand-light 9s linear var(--at,0s) infinite}
+.present-go:hover{box-shadow:0 0 26px 4px color-mix(in srgb,var(--acc) 65%,transparent)}
+.present-go::after{content:'';position:absolute;right:-10px;top:-12px;width:15px;height:15px;background:var(--acc);clip-path:polygon(50% 0,58% 42%,100% 50%,58% 58%,50% 100%,42% 58%,0 50%,42% 42%);opacity:0;animation:brand-star 9s ease-in-out var(--at,0s) infinite}
+@media(prefers-reduced-motion:reduce){.btn.present-go,.present-go::after{animation:none}}
+@container phead (max-width:960px){.phead-in{flex-direction:column;align-items:stretch}.phead .c-id{flex:none}.ptools{flex-direction:row-reverse;justify-content:flex-end}.pacts{margin-left:0}}
+@container phead (max-width:560px){.ptools{flex-direction:column-reverse;align-items:stretch;gap:16px}.pacts{justify-content:space-around;gap:0}.pact{flex:1 1 0;width:auto;min-width:0;max-width:96px;padding-inline:3px;align-content:start}.phead .av.xl{width:64px;height:64px;font-size:21px}.phead .c-id{gap:14px}}
 .client{margin-top:0}
-/* Edit details: the login, then Duplicate and Delete, under the form */
-.form+.login-box{margin-top:26px;padding:16px;border-top:1px solid var(--line);max-width:none}
+/* Edit details: Duplicate and Delete, under the form */
 .ed-end{margin-top:26px;display:grid;gap:16px}.ed-end .fbtns{flex-wrap:wrap}
 .ed-end [data-delopen][aria-expanded=true]{border-color:var(--warn)}
-.form+.login-box .lg-link{background:var(--bg);border:1px solid var(--line)}
 /* The help line above a tab drops below its buttons before it gets squeezed */
 .panehead p{flex:1 1 240px}
 /* A calculated chart, shown for checking only */
@@ -1098,9 +1110,14 @@ a.gl-next:hover .gl-who{text-decoration:underline;text-underline-offset:3px}
 .zod{align-self:center}.zod button{height:44px;min-width:104px;justify-content:center}
 .ptab small{display:block;color:var(--mute);font-size:12.5px;line-height:1.35}
 @media(max-width:640px){.ptab.sid th,.ptab.sid td{padding-inline:5px}.ptab.sid{font-size:13px}}
-/* What They Can See, in the login box on Edit Details */
-.see-part{display:grid;gap:8px}.see-part h4{margin:0;font-size:15px}.lg-head~.see-part{border-top:1px solid var(--line);padding-top:14px}
-.see-set{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:4px 20px;max-width:440px}
+/* Permissions page: what they can see, then their login */
+.perms{display:grid;gap:20px;max-width:680px}.pagehead:has(+.perms){max-width:680px;align-items:center}
+.login-box.perm{margin:0;padding:22px 24px;border:1px solid var(--line);border-radius:16px;background:var(--panel);max-width:none}.perm h2{margin:0;font-size:19px}
+.perm #login-box{display:grid;gap:14px}.perm .lg-link{background:var(--bg);border:1px solid var(--line)}
+.see-set{display:grid;grid-template-columns:repeat(2,minmax(0,220px));gap:4px 20px}.perm .see-set .st-check,.perm .lg-on,.perm .lg-fam .st-check{align-items:center;min-height:44px}.perm .lg-on{align-items:flex-start;padding-top:8px}
+.perm-mail{display:grid;gap:6px;font-size:14px;font-weight:650;max-width:380px}.perm-mail input{height:44px;border:1px solid var(--line);border-radius:9px;background:var(--bg);color:var(--ink);padding:0 12px;font:inherit;font-size:15px;font-weight:500}
+@media(max-width:640px){.login-box.perm{padding:18px 16px}}
+.cmp-bar .zod{align-self:center}
 /* Presentation Mode */
 .pm-zod{display:flex;align-self:flex-start;gap:2px;margin:0 0 8px 24px;padding:3px;border-radius:99px;background:#1b0f12d9;border:1px solid #ffffff1f}.pm-zod[hidden]{display:none}
 .pm .pm-zod button{height:36px;padding:0 14px;border-radius:99px;font-size:14px;font-weight:600;color:var(--pm)}.pm .pm-zod button:hover{color:var(--pi)}.pm .pm-zod [aria-pressed=true]{background:#f0a9b638;color:var(--pi)}
@@ -1136,6 +1153,20 @@ a.gl-next:hover .gl-who{text-decoration:underline;text-underline-offset:3px}
 @media(max-width:820px){#chartstab{top:auto;right:auto;left:16px;bottom:18px;translate:none;width:auto;height:46px;padding:0 18px 0 14px;border-radius:99px;writing-mode:horizontal-tb;box-shadow:0 6px 24px rgb(0 0 0/.2)}#chartstab:hover{width:auto}.charts-open #chartstab{translate:0 90px}.has-charts main{padding-bottom:84px}.charts-open main{padding-bottom:56vh}.charts-open .rail{position:static}}
 @media(max-width:480px){#chartdock .ptab :is(th,td){padding-inline:5px}}
 @media(prefers-reduced-motion:reduce){#chartstab,#chartdock,.charts-open #chartdock,.has-charts .app{transition:none}}
+/* Admin: Log and To-Do */
+.tr-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:6px}
+.tr-pick{display:flex;gap:4px}.tr-pick button{min-height:36px;padding:0 14px;border:1px solid transparent;border-radius:99px;background:none;color:var(--mute);font:inherit;font-size:14px;font-weight:650;cursor:pointer}.tr-pick button:hover{color:var(--ink)}.tr-pick button[aria-pressed=true]{border-color:var(--line);background:var(--bg);color:var(--ink)}
+.tr-list,.td-list{list-style:none;margin:0;padding:0}
+.tr-list li{display:grid;grid-template-columns:190px minmax(0,1fr);gap:4px 20px;padding:14px 0;border-bottom:1px solid var(--line);font-size:14.5px;overflow-wrap:anywhere}.tr-list li:last-child{border-bottom:0}
+.tr-when{color:var(--mute);font-size:13.5px}.tr-tag{display:block;margin-top:2px;color:var(--ink);font-size:14px}.tr-tag.bad{color:var(--warn)}
+.tr-list a{color:var(--ink);font-weight:700;text-decoration:none}.tr-list a:hover{color:var(--acc)}.tr-list small{display:block;margin-top:3px;color:var(--mute);font-size:13px}
+.td-list li{display:flex;align-items:center;gap:4px;min-height:48px;border-bottom:1px solid var(--line)}
+.td-list label{flex:1;min-width:0;display:flex;align-items:flex-start;gap:12px;padding:12px 0;font-size:16px;cursor:pointer;overflow-wrap:anywhere}.td-list label input{flex:none;width:20px;height:20px;margin:2px 0 0;accent-color:var(--acc)}
+.td-done label span{color:var(--mute);text-decoration:line-through}
+.td-b{flex:none;display:grid;place-items:center;width:40px;height:40px;border:0;border-radius:50%;background:none;color:var(--mute);cursor:pointer}.td-b:hover{color:var(--ink);background:var(--bg)}.td-b .i{width:17px;height:17px}
+.td-edit{flex:1;display:flex;flex-wrap:wrap;gap:8px;padding:8px 0}.td-edit input{flex:1;min-width:200px;padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit;font-size:16px}
+.td-add{margin-top:18px}.td-add label{flex:1;min-width:200px}.td-more{margin-top:18px}
+@media(max-width:600px){.tr-list li{grid-template-columns:1fr}.tr-when{display:flex;justify-content:space-between;gap:10px}.tr-tag{margin:0}}
 
 </style>
 </head>
@@ -1144,6 +1175,7 @@ a.gl-next:hover .gl-who{text-decoration:underline;text-underline-offset:3px}
 <div class="app">
  <aside class="rail" id="rail"></aside>
  <button type="button" class="railtog" data-railtog></button>
+ <button type="button" class="fullbtn" data-full hidden></button>
  <main id="main"></main>
 </div>
 <script>
@@ -1216,7 +1248,9 @@ const ICON = {
   calendar:'<rect x="4" y="5" width="16" height="15" rx="1.5"/><path d="M4 10h16M8 3v4M16 3v4"/>',
   gear:'<circle cx="12" cy="12" r="3"/><path d="M12 3v2.5M12 18.5V21M3 12h2.5M18.5 12H21M5.6 5.6l1.8 1.8M16.6 16.6l1.8 1.8M5.6 18.4l1.8-1.8M16.6 7.4l1.8-1.8"/>',
   saver:'<rect x="3" y="4.5" width="18" height="12.5" rx="1.5"/><path d="M9 20.5h6M12 7.4l.9 2.45 2.45.9-2.45.9-.9 2.45-.9-2.45-2.45-.9 2.45-.9z"/>',
-  close:'<path d="M6 6l12 12M18 6 6 18"/>'
+  close:'<path d="M6 6l12 12M18 6 6 18"/>',
+  full:'<path d="M4.5 9V4.5H9M15 4.5h4.5V9M19.5 15v4.5H15M9 19.5H4.5V15"/>',
+  unfull:'<path d="M9 4.5V9H4.5M19.5 9H15V4.5M15 19.5V15h4.5M4.5 15H9v4.5"/>'
 };
 const icon = (k, cls='i') => `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON[k]}</svg>`;
 const mediumIcon = m => icon(m==='In person'?'person':m==='Call'?'phone':(m==='Text'||m==='Marco Polo')?'message':'video');
@@ -1703,16 +1737,17 @@ const CALC = (() => {
 
   // ----- a stretch of the day, for someone whose birth time isn't known -----
   // input: {date, from, to (minutes after midnight, both included), lat, lon, zone}
+  // sidereal: true reads the signs in the sidereal zodiac, with whole sign houses.
   // Returns {rows: {name: [{from, to, v}]}}: what each thing is, and the minutes it holds. Rising and Midheaven runs also carry
   // their first and last position (a, z). Looks every 4 minutes, then to the exact minute wherever something changed.
   const clock = m => `${String(Math.floor(m / 60)).padStart(2,'0')}:${String(m % 60).padStart(2,'0')}`;
   async function span(input){
-    const s = await swe(), seen = new Map();
+    const s = await swe(), seen = new Map(), back = input.sidereal ? ayanamsa(input.date) : 0, at = L => split(norm(L - back)), whole = (L, asc) => (Math.floor(norm(L - back) / 30) - Math.floor(norm(asc - back) / 30) + 12) % 12 + 1;
     const look = m => {
       if (seen.has(m)) return seen.get(m);
       const jd = julian(s, toUTC(input.date, clock(m), input.zone).ms), B = bodiesAt(s, jd), h = s.houses(jd, input.lat, input.lon, 'P'), cusps = Array.from(h.cusps).slice(1, 13);
-      const asc = split(h.ascmc[0]), mc = split(h.ascmc[1]), v = {rising:asc.sign, mc:mc.sign, 'house Sun':houseIn(B.Sun.lon, cusps), 'house Moon':houseIn(B.Moon.lon, cusps), phase:phaseAt(B)};
-      Object.entries(B).forEach(([n, b]) => v['sign ' + n] = split(b.lon).sign);
+      const asc = at(h.ascmc[0]), mc = at(h.ascmc[1]), inHouse = L => back ? whole(L, h.ascmc[0]) : houseIn(L, cusps), v = {rising:asc.sign, mc:mc.sign, 'house Sun':inHouse(B.Sun.lon), 'house Moon':inHouse(B.Moon.lon), phase:phaseAt(B), type:humanDesign(s, jd).type};
+      Object.entries(B).forEach(([n, b]) => v['sign ' + n] = at(b.lon).sign);
       const x = {v, asc, mc, key:JSON.stringify(v)}; seen.set(m, x); return x; };
     const refine = (a, b) => { if (b - a < 2 || look(a).key === look(b).key) return; const c = (a + b) >> 1; look(c); refine(a, c); refine(c, b); };
     for (let m = input.from; m < input.to; m += 4) refine(m, Math.min(m + 4, input.to));
@@ -1770,31 +1805,20 @@ const CALC = (() => {
     if (!known){
       // Check the whole day for signs and Human Design that depend on the hour
       const first = toUTC(input.date, '00:00', input.zone).ms, hdKey = h => [h.type, h.authority, h.profile, h.definition, h.cross, h.gates.join()].join('|'), noonKey = hdKey(out.hd);
-      const signShift = {}, hdShift = new Set(), varShift = new Set(), keepG = new Set(out.hd.gates), keepC = new Set(out.hd.channels), keepD = new Set(out.hd.defined); let phaseShift = false;
+      const signShift = {}, hdShift = new Set(), varShift = new Set(); let phaseShift = false;
       for (let k = 0; k <= 48; k++){
         const j = julian(s, first + k * 30 * 60000 - (k === 48 ? 60000 : 0)), b = bodiesAt(s, j);
         Object.entries(b).forEach(([n, x]) => { const sg = split(x.lon).sign; if (sg !== out.placements[n].sign) (signShift[n] ||= new Set()).add(sg); });
         const h = humanDesign(s, j);
         if (phaseAt(b) !== out.phase) phaseShift = true;
-        const hg = new Set(h.gates), hc = new Set(h.channels), hd = new Set(h.defined);
-        keepG.forEach(g => hg.has(g) || keepG.delete(g)); keepC.forEach(k => hc.has(k) || keepC.delete(k)); keepD.forEach(c => hd.has(c) || keepD.delete(c));
         ['digestion','sense','environment'].forEach(f => { if (h[f] !== out.hd[f]) varShift.add(f); });
         if (hdKey(h) !== noonKey){ ['type','authority','profile','definition','cross'].forEach(f => { if (h[f] !== out.hd[f]) hdShift.add(f); }); if (h.gates.join() !== out.hd.gates.join()) hdShift.add('gates'); }
       }
-      if (varShift.size){ notes.push(`Without a birth time, ${[...varShift].map(f => ({digestion:'digestion', sense:'strongest sense', environment:'environment'})[f]).join(', ')} can\u2019t be worked out: ${varShift.size === 1 ? 'it changes' : 'they change'} during the day.`); varShift.forEach(f => out.hd[f] = null); }
+      // Human Design is kept as worked out for 12 noon (Shaun, Dec 26): an estimate, so it isn't empty. Noon is never saved as the birth time.
+      if (hdShift.size || varShift.size){ out.hd.estimated = true; notes.push(`Without a birth time, Human Design is worked out for 12 noon. These parts change during the day, so they may be different: ${[...hdShift, ...varShift].map(f => ({type:'type, strategy, not-self theme and signature', authority:'authority', profile:'profile', definition:'definition', cross:'life theme', gates:'some gates', digestion:'digestion', sense:'strongest sense', environment:'environment'})[f]).join(', ')}.`); }
       if (phaseShift){ notes.push('The Moon phase changes on this day, so it needs the birth time.'); out.phase = null; }
       Object.entries(signShift).forEach(([n, set]) => notes.push(`${n} changes sign on this day: it is ${out.placements[n].sign} at noon and ${[...set].join(' or ')} at other hours. Check it once you know the birth time.`));
-      // Anything in Human Design that changes during the day is left empty; gates, channels and centers keep only what holds all day
-      if (hdShift.size){
-        const H = out.hd, sunGate = +H.gifts[0].match(/\d+/)[0];
-        if (hdShift.has('type')) Object.assign(H, {type:null, strategy:null, notSelf:null, signature:null});
-        ['authority','profile','definition','cross'].forEach(f => { if (hdShift.has(f)) H[f] = null; });
-        if (hdShift.has('gates') || hdShift.has('definition') || hdShift.has('type')){
-          H.gates = H.gates.filter(g => keepG.has(g)); H.channels = H.channels.filter(k => keepC.has(k)); H.defined = H.defined.filter(c => keepD.has(c));
-          H.gifts = [...(keepG.has(sunGate) ? [`Gift ${sunGate} (most important)`] : []), ...H.gates.filter(g => g !== sunGate).map(g => `Gift ${g}`)];
-        }
-        notes.push(`Without a birth time, these Human Design parts change during the day, so they\u2019re left empty: ${[...hdShift].map(f => ({type:'type, strategy, not-self theme and signature', authority:'authority', profile:'profile', definition:'definition', cross:'life theme', gates:'the gates that change'})[f]).join(', ')}.`);
-      } else notes.push('Human Design doesn\u2019t change during this day, so it holds without a birth time.');
+      if (!hdShift.size && !varShift.size) notes.push('Human Design doesn\u2019t change during this day, so it holds without a birth time.');
     }
     out.num = {...fromDate(input.date), ...fromName(input.name)};
     return out;
@@ -2239,6 +2263,13 @@ function isUpcoming(s){
 }
 const refreshUpcoming = () => SESSIONS.forEach(s => { s.upcoming = isUpcoming(s); });
 refreshUpcoming();
+// Money is always dollars and cents. An empty amount stays empty: it means nobody has filled it in, which isn't the same as $0.00.
+const money = v => (+v).toLocaleString('en-US', {minimumFractionDigits:2, maximumFractionDigits:2});
+const moneyIn = t => { const m = String(t).replace(/[^\d.]/g,'').match(/^\d*\.?\d{0,2}/)[0]; return /\d/.test(m) ? +m : ''; };
+// The gray hint: what this client pays, or the usual rate from Settings
+const moneyHint = c => money(rateNum(c?.rate) ?? rateNum(SETTINGS.rate) ?? 0);
+// What a session says about payment in lists: nothing when it hasn't been filled in, and the amount only while it's owed
+const payText = s => paidLike(s.payment) ? s.payment : [s.payment, s.amount ? '$' + money(s.amount) : ''].filter(Boolean).join(' ');
 const paidLike = v => !!v && !/not paid|unpaid|due|owed|pending/i.test(v);
 const findSession = k => SESSIONS.find(s => KEY(s) === k);
 function saveSession(s){
@@ -2261,9 +2292,9 @@ function deleteSession(s, saved = true){
 function newSession(clientId){
   const c = clientId || (CLIENTS[0] && CLIENTS[0].id); if (!c) return null;
   const n = Math.max(0, ...SESSIONS.filter(s => s.c===c).map(s=>s.n)) + 1;
-  const cl = byId(c), plan = /package|month/i.test(cl.billing||'');
+  const cl = byId(c);
   const d = TODAY, ds = `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
-  const s = {c, n, date: ds, start:'10:00', end:'11:00', medium: cl.contact==='In person'?'In person':cl.contact, type: '', headline:'', summary:'', notes:'', transcript:'', breakthrough:'', theirs:'', mine:'', follow: ds, payment: plan ? 'On plan' : 'Not paid', extra:'', email:'', paid: plan, amount: plan?0:(parseInt((cl.rate||SETTINGS.rate||'').replace(/[^0-9]/g,''))||0), upcoming:false, isNew:true};
+  const s = {c, n, date: ds, start:'10:00', end:'11:00', medium: cl.contact==='In person'?'In person':cl.contact, type: '', headline:'', summary:'', notes:'', transcript:'', breakthrough:'', theirs:'', mine:'', follow: ds, payment:'', extra:'', email:'', paid:false, amount:'', upcoming:false, isNew:true};
   SESSIONS.push(s); // saved only when Save is pressed
   return s;
 }
@@ -2302,7 +2333,7 @@ function sessionPageHTML(s, o = {}){
     <label>Service<select data-f="type"><option value="">Not set</option>${opt([...new Set([...serviceList(), ...(s.type?[s.type]:[])])], s.type)}</select></label>
 
     <label>Follow Up On<input type="date" data-f="follow" value="${esc(s.follow||'')}"></label>
-    ${SETTINGS.modules.payments?`<label class="sp-pay">Payment<select data-f="payment">${opt([...new Set([...lines(SETTINGS.paymentOptions), ...(s.payment?[s.payment]:[])])], s.payment)}</select></label><label>Amount<input type="number" min="0" step="1" data-f="amount" value="${s.amount??''}"></label>`:''}
+    ${SETTINGS.modules.payments?`<label class="sp-pay">Payment<select data-f="payment"><option value="">Choose</option>${opt([...new Set([...lines(SETTINGS.paymentOptions), ...(s.payment?[s.payment]:[])])], s.payment)}</select></label><label>Amount<span class="sp-money"><input type="text" inputmode="decimal" maxlength="13" autocomplete="off" data-f="amount" placeholder="${moneyHint(c)}" value="${s.amount===''||s.amount==null?'':money(s.amount)}"></span></label>`:''}
    </section>
    <p class="sp-len" role="status" hidden></p>
    <div class="sp-body">
@@ -2335,11 +2366,12 @@ function bindSessionPage(root, s, onChange){
   function discard(){ Object.keys(draft).forEach(k => delete draft[k]); if (s.isNew) deleteSession(s, false); SP_DIRTY = null; SP_NEW = null; }
   root.addEventListener('input', e => {
     const f = e.target.dataset.f; if (!f) return;
-    const v = f==='amount' ? (e.target.value===''?0:+e.target.value) : e.target.value;
-    if (v === s[f]) delete draft[f]; else draft[f] = v;
+    const v = f==='amount' ? moneyIn(e.target.value) : e.target.value;
+    if (v === (s[f] ?? '')) delete draft[f]; else draft[f] = v;
     if (f==='date'){ const h = root.querySelector('.sp-title'); if (h && v) h.textContent = fmtDate(v,{weekday:'long',month:'long',day:'numeric',year:'numeric'}); }
     grow(e.target); mark();
   });
+  root.querySelector('[data-f=amount]')?.addEventListener('blur', e => { const v = moneyIn(e.target.value); e.target.value = v==='' ? '' : money(v); });
   root.addEventListener('keydown', e => { if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase()==='s'){ e.preventDefault(); if (dirty()) save(); } });
   root.addEventListener('click', async e => {
     if (e.target.closest('[data-ssave]')){ save(); return; }
@@ -2428,6 +2460,12 @@ function setFavicon(){
   let l = document.querySelector('link[rel=icon]'); if (!l){ l = document.createElement('link'); l.rel='icon'; document.head.appendChild(l); }
   l.href = 'data:image/svg+xml,' + encodeURIComponent(iconSVG(64));
 }
+// What clients see at the top of Presentation Mode, Play, Learn and the PDF: the practice name big, with the app's name small under it.
+// Without a practice name, or on a plan that doesn't include it, the app's name is the big one and nothing sits under it.
+// Switched off for everyone until the app has plans. It's a Constellation feature: then return whether the practitioner's plan includes it. A client's login needs that answer from clidash_my_charts.
+const ownBranding = () => false;
+const clientBrand = () => { const app = SETTINGS.appName, name = ownBranding() ? (SETTINGS.subtitle||'').trim() : ''; return name && name !== app ? {big:name, small:app} : {big:app, small:''}; };
+const clientBrandHTML = (after = '') => { const {big, small} = clientBrand(); return `<p class="pm-name${big.length > 24 ? ' long' : ''}">${esc(big)}</p>${small || after ? `<div class="pm-under">${small ? `<p class="pm-by">${esc(small)}</p>` : ''}${after}</div>` : ''}`; };
 function brandHTML(cls='brand'){ return `<a class="${cls}" href="#home" title="Home"><span class="brand-title" style="--at:-${Math.round(performance.now()%BRAND_LOOP)}ms"><b data-brand="appName">${esc(SETTINGS.appName)}</b></span><span class="brand-tag">${TAGLINE}</span></a>`; }
 // The light that crosses the name keeps its place in the loop when the menu is redrawn
 const BRAND_LOOP = 9000;
@@ -2444,7 +2482,7 @@ const wipeHTML = () => `<section class="acard wide st-danger"><h2>Delete All Dat
      <label class="st-check"><input type="checkbox" data-wipeok>I understand all ${CLIENTS.length} clients and ${SESSIONS.length} sessions will be permanently deleted.</label>
      <label class="st-check"><input type="checkbox" data-wipeok>I have a backup of my data.</label>
      <button type="button" class="btn dangerbtn" data-wipe disabled>Delete All Data</button></div></section>`;
-const APP_VERSION = 'v3.22';
+const APP_VERSION = 'v3.23';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; });
@@ -2453,7 +2491,7 @@ const isInstalled = () => matchMedia('(display-mode: standalone)').matches || na
 if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost') && window.top === window) navigator.serviceWorker.register('sw.js', {scope:'./'}).catch(() => {});
 const saverFirst = () => !SETTINGS.saverOn || !SETTINGS.logoutOn || +SETTINGS.saverMins < +SETTINGS.logoutMins;
 let setTab = 'practice'; // the open tab, kept while the app is open
-const SET_TABS = [['practice','Practice'],['look','Look'],['sound','Sound'],['sessions','Sessions and Billing'],['security','Security'],['app','Install']];
+const SET_TABS = [['practice','My Practice'],['look','Look'],['sound','Sound'],['sessions','Sessions and Billing'],['security','Security'],['app','Install']];
 function settingsPageHTML(){
   Object.keys(FONTS).forEach(loadFont);
   const cur = setTab;
@@ -2470,7 +2508,7 @@ function settingsPageHTML(){
    <div class="ctabs" role="tablist" aria-label="Settings">${SET_TABS.map(([k,l])=>`<button type="button" role="tab" id="stt-${k}" data-stab="${k}" aria-controls="stp-${k}" aria-selected="${k===cur}" tabindex="${k===cur?0:-1}">${l}</button>`).join('')}</div>
    ${panel('practice', `<div class="st-sec">
      ${t('appName','App Name','Shown at the top of the menu.')}
-     ${t('subtitle','Practice Name','At the bottom of the menu, and in Presentation Mode.')}
+     ${t('subtitle','Practice Name',ownBranding() ? 'Clients see it big in Presentation Mode, the games and the PDF.' : 'At the bottom of the menu, and in Presentation Mode.')}
      ${t('owner','Your Name','Your first name is used in the Home greeting.')}
      ${t('greeting','Home Greeting','Leave blank for a greeting that changes with the time of day. Your first name is added after it.')}
      ${t('email','Contact Email')}
@@ -2502,7 +2540,7 @@ function settingsPageHTML(){
      ${row('presentVolume','Volume','Also changes the sample while it plays.', `<input type="range" ${by('presentVolume',1)} min="5" max="100" step="5" value="${SETTINGS.presentVolume}"><output for="set-presentVolume" data-out="presentVolume" data-unit="%">${SETTINGS.presentVolume}%</output>`)}
     </div>`)}
    ${panel('sessions', `<div class="st-sec">
-     ${t('rate','Default Rate per Session')}
+     ${t('rate','Default Rate per Session','A gray hint on each session, unless the client has their own rate. You still fill in the amount.')}
      ${t('currency','Currency')}
     </div>
     <div class="st-sec"><h2>Menu Choices</h2><p>These fill the menus on your sessions and clients. Put one choice on each line.</p>
@@ -2957,7 +2995,7 @@ const DB = {
   // key: what is being written. A write that failed is kept under it until a newer one for the same thing goes through.
   unsaved:new Map(),
   run(label, fn, key=label){
-    this.queue = this.queue.then(fn).then(() => { this.unsaved.delete(key); this.saved(label); }, e => { this.unsaved.set(key, [label, fn]); this.failed(label, e); });
+    this.queue = this.queue.then(fn).then(() => { this.unsaved.delete(key); this.saved(label); }, e => { this.unsaved.set(key, [label, fn]); this.failed(label, e); Trace.error(key[1] === ':' ? key[0] : key, e); });
     return this.queue;
   },
   // Saves anything waiting, and with retry anything that failed. True once nothing is left.
@@ -3183,13 +3221,15 @@ const menuCardHTML = () => `<section class="acard"><h2>Menu</h2><label class="st
   <p class="small mute">Charts are calculated on each person now, so you may not need it. Hiding it deletes nothing: backups and spreadsheets are still there at <a class="ad-link" href="#import">Import & Export</a>.</p></section>`;
 function adminPageHTML(){
   const head = `<div class="pagehead"><div><h1>Admin</h1><p>App News, agreements, sign-in, the Supabase connection, and who can use ${esc(SETTINGS.appName)}.</p></div></div>`;
-  const cur = (!CLOUD && V_ADMIN.tab === 'history') || (V_ADMIN.tab === 'skills' && !Specialties.on()) ? 'general' : V_ADMIN.tab, panel = k => `<div class="admin" role="tabpanel" id="adp-${k}" aria-labelledby="adt-${k}" ${k===cur?'':'hidden'}>`;
-  const tabs = `<div class="ctabs ad-tabs" role="tablist" aria-label="Admin">${[['general','General'],['news','App News'],['legal','Privacy & Terms'],['skills','Specialties'],['size','Size & Spacing'],['history','Login History']].filter(([k]) => k === 'skills' ? Specialties.on() : CLOUD || k !== 'history').map(([k,l]) => `<button type="button" role="tab" id="adt-${k}" data-adtab="${k}" aria-controls="adp-${k}" aria-selected="${k===cur}" tabindex="${k===cur?0:-1}">${k === 'legal' ? l + Legal.tabCount() : l}</button>`).join('')}</div>`;
+  const cur = (V_ADMIN.tab === 'skills' && !Specialties.on()) ? 'general' : V_ADMIN.tab, panel = k => `<div class="admin" role="tabpanel" id="adp-${k}" aria-labelledby="adt-${k}" ${k===cur?'':'hidden'}>`;
+  const tabs = `<div class="ctabs ad-tabs" role="tablist" aria-label="Admin">${[['general','General'],['news','App News'],['legal','Privacy & Terms'],['skills','Specialties'],['size','Size & Spacing'],['todo','To-Do'],['log','Log']].filter(([k]) => k !== 'skills' || Specialties.on()).map(([k,l]) => `<button type="button" role="tab" id="adt-${k}" data-adtab="${k}" aria-controls="adp-${k}" aria-selected="${k===cur}" tabindex="${k===cur?0:-1}">${k === 'legal' ? l + Legal.tabCount() : l}</button>`).join('')}</div>`;
   if (!CLOUD) return `${head}${tabs}
   ${panel('news')}${News.adminHTML()}</div>
   ${panel('legal')}${Legal.adminHTML()}</div>
   ${Specialties.on() ? `${panel('skills')}${Specialties.html()}</div>` : ''}
   ${panel('size')}${sizesHTML()}</div>
+  ${panel('todo')}${Todo.html()}</div>
+  ${panel('log')}${historyHTML()}${Trace.html()}</div>
   ${panel('general')}
     ${menuCardHTML()}
     <section class="acard"><h2>Connect to Supabase</h2><p>Right now everything is saved in this browser only. Connect to keep your clients in your Supabase database, behind a sign-in.</p>
@@ -3201,7 +3241,8 @@ function adminPageHTML(){
   ${panel('legal')}${Legal.adminHTML()}</div>
   ${Specialties.on() ? `${panel('skills')}${Specialties.html()}</div>` : ''}
   ${panel('size')}${sizesHTML()}</div>
-  ${panel('history')}${historyHTML()}</div>
+  ${panel('todo')}${Todo.html()}</div>
+  ${panel('log')}${historyHTML()}${Trace.html()}</div>
   ${panel('general')}
    ${menuCardHTML()}
    <section class="acard"><h2>Your Account</h2>
@@ -3232,6 +3273,7 @@ function adminPageHTML(){
 // Who logged in, and when. Newest first.
 const logWhen = d => { const x = new Date(d); return `${fmtDate(iso10(x), {month:'short', day:'numeric', year:'numeric'})}, ${x.toLocaleTimeString([], {hour:'numeric', minute:'2-digit'})}`; };
 function historyHTML(){
+  if (!CLOUD && !V_ADMIN.log) return '';
   const L = V_ADMIN.log, few = 15, who = r => { const f = r.person_id && CLIENTS.flatMap(c => c.family||[]).find(f => personId(f) === r.person_id), c = f || (r.client_id && CLIENTS.find(c => clientRowId(c) === r.client_id)); return c ? `<a href="#${f ? `family-${esc(ownerOf(f).id)}~` : 'client-'}${esc(c.id)}">${esc(displayName(c))}</a><small>${esc(r.email)}</small>` : esc(r.email); };
   return `<section class="acard wide"><h2>Login History</h2>${V_ADMIN.logMsg ? `<p class="mute">${esc(V_ADMIN.logMsg)}</p>` : L === null ? '<p class="mute">Loading\u2026</p>' : !L.length ? '<p class="mute">No logins yet.</p>'
     : `<div class="log-scroll"><table class="table compact loglist"><thead><tr><th>Who</th><th>Role</th><th>Logged In</th><th>Last Seen</th></tr></thead><tbody>${(V_ADMIN.logAll ? L : L.slice(0, few)).map(r => `<tr><td>${who(r)}</td><td>${esc(r.role[0].toUpperCase() + r.role.slice(1))}</td><td>${logWhen(r.logged_in_at)}</td><td>${logWhen(r.last_seen_at)}</td></tr>`).join('')}</tbody></table></div>${L.length > few ? `<button type="button" class="btn ghost sm" data-a-logall>${V_ADMIN.logAll ? 'Show Fewer' : 'Show More'}</button>` : ''}`}</section>`;
@@ -3249,6 +3291,7 @@ async function bindAdmin(root, rerender){
   if (!News.loaded) News.load().then(() => News.redraw());
   if (root) Legal.loadPushed().then(() => Legal.redraw()).catch(() => {});
   if (root) Specialties.load();
+  if (root){ Todo.load(); Trace.load(); }
   if (!CLOUD || !DB.sb) return;
   if (V_ADMIN.mfa === null){ const r = await DB.sb.auth.mfa.listFactors(); V_ADMIN.mfa = {on: !!(r.data && r.data.totp && r.data.totp.length)}; rerender(); }
   if (root){ await loadHistory(); rerender(); } // fresh each time the page opens
@@ -3330,7 +3373,7 @@ const Idle = {
   rest(){ this.warn(false); Present.saver.show(() => { if (this.ranOut()) return this.logOut(); this.write(Date.now()); Present.saver.hide(); }); },
   warn(on){
     if (on === this.warned) return; this.warned = on; document.getElementById('idlenote')?.remove(); if (!on) return;
-    const p = document.createElement('p'); p.id = 'idlenote'; p.setAttribute('role', 'alert'); p.textContent = 'You\u2019ll be logged out in a minute. Move the mouse or tap to stay.'; (document.fullscreenElement || document.body).appendChild(p); // in full screen only what is inside it shows
+    const p = document.createElement('p'); p.id = 'idlenote'; p.setAttribute('role', 'alert'); p.textContent = 'You\u2019ll be logged out in a minute. Move the mouse or tap to stay.'; (document.body.contains(document.fullscreenElement) ? document.fullscreenElement : document.body).appendChild(p); // in full screen only what is inside it shows
   },
   // Covers the screen first, then saves what was typed, then logs out. If saving fails it stays covered and keeps trying.
   async logOut(){
@@ -3410,7 +3453,7 @@ const Portal = {
   async fetch(){ const {data, error} = await DB.sb.rpc('clidash_my_charts'); if (error) throw error; return data; },
   // Opens Presentation Mode. Nothing is kept in the browser, and the rest of the app stays hidden.
   open(d){
-    const set = d.settings || {}; Object.assign(SETTINGS, set, {modules:Object.assign({}, SETTINGS_DEFAULT.modules, set.modules)}); applyAccent(); document.title = SETTINGS.appName;
+    const set = d.settings || {}; Object.assign(SETTINGS, set, {modules:Object.assign({}, SETTINGS_DEFAULT.modules, set.modules)}); applyAccent(); document.title = clientBrand().big;
     const people = this.people(d);
     Present.open(people[0], null, {logOut:() => DB.logOut()}, people); Idle.start('client');
     // if the login is switched off while the chart is open, close it
@@ -3432,13 +3475,13 @@ document.addEventListener('click', async e => {
   if (e.target.closest('[data-w-switch]')){ DB.leaving = true; try { await DB.sb.auth.signOut({scope:'local'}); } finally { DB.leaving = false; } Portal.form(); }
 });
 
-// ---------- The practitioner's side: logins, under the form on Edit details ----------
+// ---------- The practitioner's side: logins, on the Permissions page ----------
 // Whose login a box is about: a client's id, or client~family member. col and id find their row in clidash_client_logins.
 const loginOf = key => { const [cid, fid] = key.split('~'), fam = fid !== undefined, x = fam ? fById(cid, fid) : byId(cid); return {key, x, fam, col:fam ? 'person_id' : 'client_id', id:fam ? personId(x) : clientRowId(x)}; };
 const Logins = {
   row:{}, shares:{}, link:{}, msg:{}, busy:'', ready:null, missing:false,
-  // The email as it stands. One typed in the form above counts too, so there's no need to save and come back.
-  typed(){ const i = document.querySelector('[data-form=profile] [name=email],[data-form=fam] [name=email]'); return i && i.value.trim() && i.checkValidity() ? i.value.trim() : ''; },
+  // The email as it stands, while it's being typed too
+  typed(){ const i = document.querySelector('.perm-mail [name=email]'); return i && i.value.trim() && i.checkValidity() ? i.value.trim() : ''; },
   box:() => document.getElementById('login-box'),
   mount(){ const b = this.box(); if (!b) return; const w = loginOf(b.dataset.login); this.paint(); if (CLOUD && !(w.key in this.row)) this.load(w); },
   async load(w){
@@ -3450,13 +3493,13 @@ const Logins = {
   },
   html(w){
     const c = w.x, r = this.row[w.key], on = !!(r && r.enabled), who = esc(c.nick || displayName(c)), L = this.link[w.key], fam = w.fam ? [] : (c.family||[]).filter(f => f.name), day = d => fmtDate(iso10(new Date(d)), {month:'long', day:'numeric'}), busy = this.busy === w.key;
-    const wrap = (s, after = '') => `<div class="lg-head"><h3>${w.fam ? 'Login' : 'Client Login'}</h3><button type="button" class="linkbtn" data-help-open="logins">How This Works</button></div>${s}${Sidereal.accessSet(c)}${after}`;
+    const wrap = (s, after = '') => `${s}${after}`;
     if (!CLOUD && !this.pretend) return wrap('<p class="mute">Connect your database on the Admin page to give people a login.</p>');
     if (this.missing) return wrap('<p class="mute">Client logins aren\u2019t set up in your database yet.</p>');
     if (!(w.key in this.row)) return wrap(this.msg[w.key] ? `<p class="gate-err" role="alert">${esc(this.msg[w.key])}</p>` : '<p class="mute">Checking\u2026</p>');
-    const email = (this.typed() || c.email||'').trim().toLowerCase(), moved = on && email && r.email !== email;
+    const email = (this.box() && document.querySelector('.perm-mail') ? this.typed() : c.email||'').trim().toLowerCase(), moved = on && email && r.email !== email;
     const state = !on ? '' : r.accepted_at ? `Logs in as ${esc(r.email)}. ${r.last_seen_at ? 'Last seen ' + day(r.last_seen_at) + '.' : ''}` : r.token_expires && new Date(r.token_expires) > new Date() ? `Invited as ${esc(r.email)}. The link works until ${day(r.token_expires)}.` : `Invited as ${esc(r.email)}. The link has expired.`;
-    return wrap(`<label class="st-check lg-on"><input type="checkbox" data-lg-on ${on ? 'checked' : ''} ${busy || (!on && !email) ? 'disabled' : ''}><span>Can Log In<small>${!on && !email ? 'Add their email above first.' : w.fam ? `${who} sees only their own chart, in Presentation Mode.` : `${who} sees only Presentation Mode.`}</small></span></label>
+    return wrap(`<label class="st-check lg-on"><input type="checkbox" data-lg-on ${on ? 'checked' : ''} ${busy || (!on && !email) ? 'disabled' : ''}><span>Can Log In<small>${!on && !email ? 'Add their email first.' : w.fam ? `${who} sees only their own chart, in Presentation Mode.` : `${who} sees only Presentation Mode.`}</small></span></label>
      ${on ? `<p class="lg-state" role="status">${state}</p>` : ''}
      ${moved ? `<p class="notice">${icon('info')}<span>Their email is now ${esc(email)}. Send a new link to switch the login to it.</span></p>` : ''}
      ${on && this.ready === false ? `<p class="notice">${icon('info')}<span>Links won\u2019t open on other people\u2019s devices yet. The app\u2019s connection file still has to be added.</span></p>` : ''}
@@ -3464,10 +3507,10 @@ const Logins = {
        <input readonly value="${esc(L.link)}" aria-label="Private Link" data-lg-sel><div class="fbtns"><button type="button" class="btn sm" data-lg-copy>Copy Link</button><a class="btn ghost sm" href="${esc(this.mail(c, L))}">Write the Email</a></div></div>` : ''}
      ${on ? `<div class="fbtns"><button type="button" class="btn ghost sm" data-lg-new ${busy ? 'disabled' : ''}>${r.accepted_at && !moved ? 'Reset Password' : 'New Link'}</button></div>` : ''}
      ${busy ? '<p class="mute" role="status">One moment\u2026</p>' : ''}${this.msg[w.key] ? `<p class="gate-err" role="alert">${esc(this.msg[w.key])}</p>` : ''}
-`, on && fam.length ? `<fieldset class="lg-fam"><legend>Family charts ${who} can see</legend>${fam.map(f => `<label class="st-check"><input type="checkbox" data-lg-share="${esc(personId(f))}" ${(this.shares[w.key]||[]).includes(personId(f)) ? 'checked' : ''}><span>${esc(f.name)}${f.relation ? `<small>${esc(f.relation)}</small>` : ''}</span></label>`).join('')}<p class="small mute">What\u2019s ticked above applies to these charts too. Ask adults before you share their chart.</p></fieldset>` : '');
+`, on && fam.length ? `<fieldset class="lg-fam"><legend>Family charts ${who} can see</legend>${fam.map(f => `<label class="st-check"><input type="checkbox" data-lg-share="${esc(personId(f))}" ${(this.shares[w.key]||[]).includes(personId(f)) ? 'checked' : ''}><span>${esc(f.name)}${f.relation ? `<small>${esc(f.relation)}</small>` : ''}</span></label>`).join('')}<p class="small mute">What\u2019s ticked under What ${who} Can See applies to these charts too. Ask adults before you share their chart.</p></fieldset>` : '');
   },
   mail(c, L){ return `mailto:${encodeURIComponent(L.email)}?subject=${encodeURIComponent('Your chart is ready')}&body=${encodeURIComponent(`Hi ${c.nick || displayName(c)},\n\nYour chart is ready to see. Choose a password here:\n\n${L.link}\n\nThis link is private and works once, for 7 days.\n\n${SETTINGS.owner || SETTINGS.subtitle || ''}`)}`; },
-  paint(){ const b = this.box(); if (!b) return; const a = document.activeElement, key = b.contains(a) ? ['data-lg-on','data-lg-new','data-lg-copy','data-lg-share','data-see'].find(k => a.hasAttribute(k)) : '', val = key && a.getAttribute(key); b.innerHTML = this.html(loginOf(b.dataset.login)); if (key) b.querySelector(val ? `[${key}="${val}"]` : `[${key}]`)?.focus(); },
+  paint(){ const b = this.box(); if (!b) return; const a = document.activeElement, key = b.contains(a) ? ['data-lg-on','data-lg-new','data-lg-copy','data-lg-share'].find(k => a.hasAttribute(k)) : '', val = key && a.getAttribute(key); b.innerHTML = this.html(loginOf(b.dataset.login)); if (key) b.querySelector(val ? `[${key}="${val}"]` : `[${key}]`)?.focus(); },
   async act(w, fn){ if (this.busy) return; this.busy = w.key; this.msg[w.key] = ''; this.paint(); try { await fn(); } catch (e){ this.msg[w.key] = e.message || String(e); } this.busy = ''; await this.load(w); },
   keepEmail(w){ const t = this.typed(); if (t && t !== w.x.email){ w.x.email = t; saveClient(ownerOf(w.x) || w.x); } },
   invite(w){ this.keepEmail(w); return this.act(w, async () => { delete this.link[w.key]; await DB.flush(); if (DB.status) throw new Error(DB.status); this.link[w.key] = await loginCall({action:'invite', [w.col]:w.id, app:location.origin + location.pathname}); }); },
@@ -3483,16 +3526,22 @@ document.addEventListener('click', async e => {
   if (e.target.matches('[data-lg-sel]')) return e.target.select();
   const cp = e.target.closest('[data-lg-copy]'); if (cp){ const i = b.querySelector('[data-lg-sel]'); try { await navigator.clipboard.writeText(i.value); cp.textContent = 'Copied'; } catch { i.focus(); i.select(); cp.textContent = 'Press \u2318C or Ctrl+C'; } }
 });
-// Typing their email in the form unlocks Can log in right away
-document.addEventListener('input', e => { if (Logins.box() && e.target.matches('.form [name=email]')) Logins.paint(); });
+// Typing their email unlocks Can log in right away. It's saved when they leave the box.
+document.addEventListener('input', e => { if (Logins.box() && e.target.matches('.perm-mail [name=email]')) Logins.paint(); });
+document.addEventListener('change', e => { if (!Logins.box() || !e.target.matches('.perm-mail [name=email]') || !e.target.reportValidity()) return; const x = loginOf(Logins.box().dataset.login).x, t = e.target.value.trim(); if (t !== (x.email||'')){ x.email = t; saveClient(ownerOf(x) || x); } });
 
 // The Privacy Policy and Terms of Use, and the step where someone with the full app accepts both the first time they log in.
 // Clients and family members with their own login never see that step.
 // Whenever the words change, add a line at the TOP of LEGAL.changes with a new version: the date, then .2, .3 and so on for more on the same day.
-// The change goes in quietly, and new people accept the newest wording. Everyone else is asked again only when an admin presses the button
-// in Admin > Privacy & Terms, which also counts the changes made since the last time.
+// The change goes in quietly, and new people accept the newest wording. Everyone else hears about it from Admin > Privacy & Terms, which counts
+// the changes nobody has been told about: a notice on Home for most updates, or a new agreement for very important ones.
 // Before the app goes public: add the business email as LEGAL.contact, and confirm LEGAL.state and LEGAL.by once the business is registered.
 const LEGAL = { by:'11:11 Tribe Software, LLC', contact:'', state:'Maryland', changes:[
+  {v:'2026-12-26.2', doc:'privacy', what:'Added the app log: chart calculations and errors.'},
+  {v:'2026-12-26', doc:'privacy', what:'Spells out that we never sell your clients\u2019 emails or use them for marketing.'},
+  {v:'2026-12-26', doc:'terms', what:'Spells out that we never sell your clients\u2019 emails or use them for marketing.'},
+  {v:'2026-12-26', doc:'privacy', what:'Most updates now come with a notice on Home.'},
+  {v:'2026-12-26', doc:'terms', what:'Most updates now come with a notice on Home.'},
   {v:'2026-12-25.2', doc:'privacy', what:'Added listings: what the app keeps, and who can see it.'},
   {v:'2026-12-25.2', doc:'privacy', what:'Small updates now go in without asking you to agree again.'},
   {v:'2026-12-25.2', doc:'terms', what:'Small updates now go in without asking you to agree again.'},
@@ -3508,7 +3557,7 @@ const ask = () => LEGAL.contact ? `<p>Questions? Write to <a href="mailto:${esc(
 Object.assign(LEGAL, {
   privacy:{ title:'Privacy Policy', version:newest('privacy'), short:[
       'Your clients\u2019 information belongs to you.',
-      'We never sell it. There are no ads and no trackers.',
+      'We never sell it, and we never use your clients\u2019 emails for marketing. There are no ads and no trackers.',
       'We look at it only when you ask for help, to fix or protect the app, or if the law requires it.' ],
     parts:() => [
     ['Who We Are', `<p>${LEGAL.by} runs Akasha Charts. \u201cWe\u201d means us. This policy is for everyone who uses the app, including clients and family members with their own login.</p>`],
@@ -3518,8 +3567,10 @@ Object.assign(LEGAL, {
       <li><b>Your practice:</b> appointments, session notes, transcripts, goals, notes about people, rates and whether a session was paid. The app never asks for card numbers.</li>
       <li><b>Your settings.</b></li>
       <li><b>Feature requests:</b> what you suggest and what you vote for.</li>
-      <li><b>Your listing:</b> what you write for ${LISTING_NAME}, if you choose to make one.</li></ul>`],
+      <li><b>Your listing:</b> what you write for ${LISTING_NAME}, if you choose to make one.</li>
+      <li><b>An app log:</b> chart calculations and errors, with whose login and whose chart it was. We leave out names, birth details, contact details and notes. Entries older than 30 days are cleared as new ones come in.</li></ul>`],
     ['How We Use It', `<p>To run the app: show charts, save your work, let people log in and keep everything secure. We don\u2019t use it for marketing or to train AI.</p>`],
+    ['Your Clients\u2019 Emails', `<p>Emails and phone numbers you add for clients, family and friends are there for you. We never sell them, put them on a mailing list, use them for marketing or give them to anyone else to use. The app uses an email for one thing: that person\u2019s own login, if you turn it on.</p>`],
     ['Who Can See It', `<ul>
       <li><b>Your practice:</b> everyone with full access to the same practice sees the same people and notes.</li>
       <li><b>Clients with a login:</b> their own chart, and family charts you choose to share with them.</li>
@@ -3540,7 +3591,7 @@ Object.assign(LEGAL, {
     ['Changing or Deleting Information', `<p>You can edit or delete anyone you\u2019ve added, at any time. Deleting a person also deletes their chart and sessions. Copies can stay in backups for a while.</p>
       <p>To close your account or ask for a copy of your information, write to us. If you\u2019re a client or family member, ask your practitioner first.</p>`],
     ['Children', `<p>The full app is for adults. Add a child\u2019s chart only if you\u2019re their parent or guardian, or have that person\u2019s permission. Children under 13 shouldn\u2019t have their own login.</p>`],
-    ['Changes to This Policy', `<p>We\u2019ll update the date at the top. Small updates go in quietly. If something important changes, practitioners will be asked to accept the new version when they log in.</p>`],
+    ['Changes to This Policy', `<p>We\u2019ll update the date at the top. For most updates, practitioners will see a notice in the app. If something important changes, they\u2019ll be asked to accept the new version when they log in.</p>`],
     ['Contact Us', ask()]] },
   terms:{ title:'Terms of Use', version:newest('terms'), short:[
       'Use the app with care, and never to hurt anyone.',
@@ -3557,14 +3608,14 @@ Object.assign(LEGAL, {
     ['Respect the Work', `<p>A lot of care went into Akasha Charts. Its code is open source under the GNU Affero General Public License, version 3 (AGPL). You may use, copy and change the code under that license, which also asks you to share your changes the same way. The source is at <a href="https://github.com/wsadams/Shauns-Dashboard" target="_blank" rel="noopener noreferrer">GitHub</a>.</p>
       <p>The Akasha Charts name and logo belong to ${LEGAL.by}. Please don\u2019t use them for your own version of the app.</p>
       <p>The charts and PDF reports you make are for sharing. Give them to your clients freely.</p>`],
-    ['Your Work Is Yours', `<p>Your clients, notes and everything else you add stay yours. You let us store and display them only so the app can work for you.</p>`],
+    ['Your Work Is Yours', `<p>Your clients, notes and everything else you add stay yours. You let us store and display them only so the app can work for you. We never sell them, and we never use your clients\u2019 emails for marketing.</p>`],
     ['The People You Add', `<p>Make sure you have permission to keep someone\u2019s information, and follow the rules of your profession. The app isn\u2019t set up for medical records covered by HIPAA, so please don\u2019t store those here.</p>`],
     ['What Charts Are For', `<p>Astrology, Human Design and numerology are for reflection and self-discovery. They\u2019re not medical, mental health, legal or financial advice, so please don\u2019t present them that way.</p>`],
     ['Your Login', `<p>Keep your password to yourself. If you think someone else has used your login, change your password and tell us.</p>`],
     ['The App Itself', `<p>Akasha Charts is still growing, so features will change and it may sometimes be down. It\u2019s provided as is, without guarantees. Keep your own copy of anything you can\u2019t afford to lose.</p>
       <p>As far as the law allows, we aren\u2019t responsible for lost data, lost income or other indirect losses from using the app.</p>`],
     ['Leaving', `<p>You can stop using the app at any time. We may pause or close an account that breaks these terms. When we can, we\u2019ll tell you first so you can save your work.</p>`],
-    ['Changes to These Terms', `<p>We\u2019ll update the date at the top. Small updates go in quietly. If something important changes, you\u2019ll be asked to accept the new version when you log in.</p>`],
+    ['Changes to These Terms', `<p>We\u2019ll update the date at the top. For most updates, you\u2019ll see a notice in the app. If something important changes, you\u2019ll be asked to accept the new version when you log in.</p>`],
     ['The Law That Applies', `<p>These terms follow the laws of ${gap(LEGAL.state, 'your state')}.</p>`],
     ['Contact Us', ask()]] }
 });
@@ -3588,14 +3639,16 @@ const Legal = {
     if (CLOUD) return DB.must(DB.sb.rpc('clidash_agree', {p_docs:Object.fromEntries(docs.map(k => [k, LEGAL[k].version]))}));
     const a = LS.get('agreed', {}); docs.forEach(k => { a[k] = [...(a[k]||[]), LEGAL[k].version]; }); localSet('agreed', a);
   },
-  // The version of each document everyone was last asked to accept, as {privacy:{v, at}, terms:{v, at}}
-  pushed:null, noPush:false, pushMsg:'',
+  // The version of each document everyone was last asked to accept, and last told about, as {privacy:{v, at, told, toldAt}, terms:{...}}
+  pushed:null, noPush:false, noTell:false, pushMsg:'',
   async loadPushed(){
+    this.noTell = !listingOn(); // the notices need clidash-v1.14.sql, and other people to read them
     if (!CLOUD) return this.pushed = LS.get('legalPushed', {privacy:{v:'2026-12-25', at:'2026-12-25T12:00:00Z'}, terms:{v:'2026-12-25', at:'2026-12-25T12:00:00Z'}});
     let rows = []; this.noPush = false;
-    try { rows = await DB.must(DB.sb.from('clidash_legal_pushes').select('doc,version,pushed_at')); }
+    try { rows = await DB.must(DB.sb.from('clidash_legal_pushes').select('*')); }
     catch (e){ if (!/PGRST205|42P01/.test(e.code||'')) throw e; this.noPush = true; } // clidash-v1.15.sql isn't there yet: nobody is asked twice
-    return this.pushed = Object.fromEntries(rows.map(r => [r.doc, {v:r.version, at:r.pushed_at}]));
+    if (rows.some(r => !('told_version' in r))) this.noTell = true; // clidash-v1.16.sql isn't there yet
+    return this.pushed = Object.fromEntries(rows.map(r => [r.doc, {v:r.version, at:r.pushed_at, told:r.told_version, toldAt:r.told_at}]));
   },
   // Someone new accepts both documents. Anyone else is asked only for a document that was sent out after the version they accepted.
   // A browser still on an older copy of the app can't show the newer words, so it waits for the refresh.
@@ -3618,21 +3671,36 @@ const Legal = {
   },
 
   // ----- Admin > Privacy & Terms -----
-  // Changes made since everyone was last asked
+  // Changes made since everyone was last asked to agree, and the ones they haven't been told about in any way
   waiting(){ return this.pushed ? LEGAL.changes.filter(c => c.v > (this.pushed[c.doc]?.v || '')) : []; },
-  tabCount(){ const n = this.noPush ? 0 : this.waiting().length; return n ? ` <span class="lg-count" aria-label="${n} ${n === 1 ? 'change' : 'changes'} since the last agreement">${n}</span>` : ''; },
+  untold(){ return this.waiting().filter(c => c.v > (this.pushed[c.doc]?.told || '')); },
+  tabCount(){ const n = this.noPush ? 0 : this.untold().length; return n ? ` <span class="lg-count" aria-label="${n} ${n === 1 ? 'change' : 'changes'} people haven\u2019t been told about">${n}</span>` : ''; },
   adminHTML(){
     const wrap = s => `<section class="acard wide lg-admin"><h2>Privacy & Terms</h2>${s}</section>`, day = d => fmtDate(iso10(new Date(d)), {month:'long', day:'numeric', year:'numeric'});
     if (this.noPush) return wrap('<p>This isn\u2019t set up in your database yet. Run <b>clidash-v1.15.sql</b> in the Supabase SQL editor, then refresh this page.</p>');
     if (!this.pushed) return wrap('<p class="mute">Loading\u2026</p>');
-    const W = this.waiting(), n = W.length, last = Object.values(this.pushed).map(p => p.at).sort().pop();
-    return wrap(`<p>Updates go in quietly. New people agree to the newest version when they first log in. Everyone else is asked again only when you press the button.</p>
-     <p class="lg-since"><b>${n}</b><span>${n === 1 ? 'change' : 'changes'} since everyone was last asked${last ? `<small>${day(last)}</small>` : ''}</span></p>
+    const W = this.untold(), n = W.length, all = this.waiting().length, newest = f => Object.values(this.pushed).flatMap(f).filter(Boolean).sort().pop(), asked = newest(p => p.at), last = newest(p => [p.at, p.toldAt]);
+    return wrap(`<p>Updates go in quietly. New people agree to the newest version when they first log in. You choose how everyone else hears about it.</p>
+     <p class="lg-since"><b>${n}</b><span>${n === 1 ? 'change' : 'changes'} people haven\u2019t been told about${last ? `<small>Last told ${day(last)}</small>` : ''}</span></p>
      ${n ? `<ul class="lg-changes">${W.map(c => `<li><a class="ad-link" href="#${c.doc}">${LEGAL[c.doc].title}</a><span>${esc(c.what)}</span><time datetime="${c.v.slice(0,10)}">${fmtDate(c.v.slice(0,10), {month:'short', day:'numeric'})}</time></li>`).join('')}</ul>` : ''}
      ${this.pushMsg ? `<p class="small" role="status">${esc(this.pushMsg)}</p>` : ''}
-     <div class="gate-row"><button type="button" class="btn" data-lg-push ${n ? '' : 'disabled'}>Ask Everyone to Agree Again</button></div>`);
+     <div class="lg-ways">
+      <div><h3>For Most Updates</h3><p>Puts a notice on Home that says what changed, with a link to read it.</p>
+       ${!this.noTell ? `<button type="button" class="btn" data-lg-tell ${n ? '' : 'disabled'}>Let Everyone Know</button>` : CLOUD ? '<p class="small mute">To use this, run <b>clidash-v1.16.sql</b> in the Supabase SQL editor, then refresh this page.</p>' : '<p class="small mute">This works once you connect to Supabase.</p>'}</div>
+      <div><h3>For Very Important Ones</h3><p>No one can use the app until they agree. ${all} ${all === 1 ? 'change' : 'changes'} since everyone was last asked${asked ? `, ${day(asked)}` : ''}.</p>
+       <button type="button" class="btn ghost" data-lg-push ${all ? '' : 'disabled'}>Ask Everyone to Agree Again</button></div></div>`);
   },
   redraw(){ const p = document.getElementById('adp-legal'), t = document.getElementById('adt-legal'); if (p) p.innerHTML = this.adminHTML(); if (t) t.innerHTML = 'Privacy & Terms' + this.tabCount(); },
+  // The notice on Home, for everyone with the full app except the admin who sends it
+  async tell(){
+    const W = this.untold(), docs = Object.fromEntries(this.DOCS.filter(k => W.some(c => c.doc === k)).map(k => [k, {v:LEGAL[k].version, what:W.filter(c => c.doc === k).map(c => c.what).join(' ')}])); this.pushMsg = '';
+    try {
+      const n = await listingCall('legal_notify', {p_docs:docs});
+      if (!CLOUD) localSet('legalPushed', {...this.pushed, ...Object.fromEntries(Object.entries(docs).map(([k, d]) => [k, {...this.pushed[k], told:d.v, toldAt:new Date().toISOString()}]))});
+      await this.loadPushed(); this.pushMsg = n ? `Done. The notice is on Home for ${n} ${n === 1 ? 'person' : 'people'}.` : 'Done. There\u2019s no one else to tell right now.';
+    } catch (e){ console.error('legal notify', e); this.pushMsg = 'That didn\u2019t go through. Check your internet connection and try again.'; }
+    this.redraw();
+  },
   async push(){
     const docs = Object.fromEntries([...new Set(this.waiting().map(c => c.doc))].map(k => [k, LEGAL[k].version])); this.pushMsg = '';
     try {
@@ -3668,6 +3736,9 @@ document.addEventListener('submit', async e => {
   try { await Legal.save(Legal.need); } catch (err){ console.error('agreement', err); return Legal.ask('That didn\u2019t save. Check your internet connection and try again.', true); }
   Legal.done();
 });
+document.addEventListener('click', e => { if (!e.target.closest('[data-lg-tell]')) return;
+  const names = Legal.DOCS.filter(k => Legal.untold().some(c => c.doc === k)).map(k => LEGAL[k].title).join(' and ');
+  dialog(`<p><b>Let everyone know?</b></p><p class="mute">Everyone with the full app gets a notice on Home about the new ${names}. They can read it or dismiss it, and keep working.</p>`, [['Let Everyone Know','yes'],['Cancel','no','ghost']], v => { if (v === 'yes') Legal.tell(); }, 'Let everyone know?'); });
 document.addEventListener('click', e => { if (!e.target.closest('[data-lg-push]')) return;
   const names = Legal.DOCS.filter(k => Legal.waiting().some(c => c.doc === k)).map(k => LEGAL[k].title).join(' and ');
   dialog(`<p><b>Ask everyone to agree again?</b></p><p class="mute">Everyone with the full app will have to accept the new ${names} before they can continue. Clients and family members aren\u2019t asked. Pressing Ask Everyone counts as your own agreement.</p>`, [['Ask Everyone','yes'],['Cancel','no','ghost']], v => { if (v === 'yes') Legal.push(); }, 'Ask everyone to agree again?'); });
@@ -4329,10 +4400,10 @@ function build(kit, c, stage){
 const STEPS = [['twelve','Throw planets to light up all 12 signs.','Press on a planet, drag it fast toward an unlit sign, and let go.','rose','You lit all 12 signs.','unlit'],['power','Meet every planet.','Tap a glowing planet to see what it can do, and read what it means.','gold','','planets',true],['sign','Meet all 12 constellations.','Tap a glowing sign on the wheel to see its constellation and the planet that rules it.','lilac','','signs',true],
   ['well','Press and hold an empty spot inside the wheel.','The planets come to you. Let go and they fly apart.','sky','You pulled the planets in.','well'],['spun','Spin the wheel.','Press on the outer ring, where the signs are, and drag it around.','mint','You spun the wheel.','rim'],['eclipse','Make an eclipse.','Drag the Moon on top of the Sun and hold it there.','gold','You made an eclipse.','eclipse']];
 function hud(el, v, {c, who, ic, mute, full, flat, leave, size, way}){
-  const g = v.game, d = document.createElement('div'), q = s => d.querySelector(s); d.className = 'gm'; const learning = way==='learn', name = learning ? 'Learn' : 'Play'; let tab = learning ? 'learn' : 'play', lit = 0, round = 0, gold = -1, shown = '', th = 0, task = 0, won = false; const face = {play:false, home:true, learn:true}, seen = new Set(), met = new Set(); // met is what this task has shown so far
+  const g = v.game, d = document.createElement('div'), q = s => d.querySelector(s); d.className = ownBranding() ? 'gm gm-own' : 'gm'; const learning = way==='learn', name = learning ? 'Learn' : 'Play'; let tab = learning ? 'learn' : 'play', lit = 0, round = 0, gold = -1, shown = '', th = 0, task = 0, won = false; const face = {play:false, home:true, learn:true}, seen = new Set(), met = new Set(); // met is what this task has shown so far
   const IDLE = ['Twelve Gifts', '', 'Each sign has something to give. Light one up to find out what it is.'], the = n => (n==='Sun' || n==='Moon' ? 'the ' : '') + n;
   const steps = STEPS.filter(s => s[0]!=='eclipse' || (g.all.some(b => b.n==='Sun') && g.all.some(b => b.n==='Moon')));
-  d.innerHTML = `<header class="gm-top"><div><p class="gm-name">${name}</p><p class="gm-who">${esc(who)}\u2019s sky</p></div>${learning ? '<span class="gm-gap"></span>' : '<div class="pm-tabs" role="group" aria-label="What to play"><button type="button" data-gm="play">Free Play</button><button type="button" data-gm="home">Find Their Homes</button></div>'}<div class="gm-right"><p class="gm-won" role="status"><svg viewBox="-8 -8 16 16" aria-hidden="true"><path d="${STAR}"/></svg><b>0</b><span>stars</span></p><button type="button" class="pm-x" data-gm="leave" aria-label="Leave ${name}">${ic('<path d="M6 6l12 12M18 6 6 18"/>')}<span>Leave</span></button></div></header>
+  d.innerHTML = `<header class="gm-top">${ownBranding() ? `<div class="pm-brand">${clientBrandHTML(`<p class="gm-who">${esc(who)}\u2019s sky</p>`)}</div>` : `<div><p class="gm-name">${name}</p><p class="gm-who">${esc(who)}\u2019s sky</p></div>`}${learning ? '<span class="gm-gap"></span>' : '<div class="pm-tabs" role="group" aria-label="What to play"><button type="button" data-gm="play">Free Play</button><button type="button" data-gm="home">Find Their Homes</button></div>'}<div class="gm-right"><p class="gm-won" role="status"><svg viewBox="-8 -8 16 16" aria-hidden="true"><path d="${STAR}"/></svg><b>0</b><span>stars</span></p><button type="button" class="pm-x" data-gm="leave" aria-label="Leave ${name}">${ic('<path d="M6 6l12 12M18 6 6 18"/>')}<span>Leave</span></button></div></header>
    <p class="gm-toast" role="status"></p>
    <section class="gm-play" aria-label="Free play"><div class="gm-hint" aria-live="polite"><p class="gm-new"></p><p class="gm-ask"></p><p class="gm-how"></p><button type="button" class="gm-go"></button></div><div class="gm-lit"><p><b>0</b><span>of 12 signs lit</span></p><ul>${SIGNS.map((s, i) => `<li><button type="button" data-sign="${i}" aria-pressed="false">${SIGN_GLYPH[s]+VS}</button></li>`).join('')}</ul><p class="gm-left"></p></div><div class="gm-card" aria-live="polite"></div></section>
    <section class="gm-learn" aria-label="Lesson"><nav aria-label="Lessons">${[0,1,2,3,4].map(i => `<button type="button" data-ln="${i}"></button>`).join('')}</nav><div aria-live="polite"><h2 class="ln-title"></h2><div class="ln-text"></div><p class="ln-done"></p><p class="ln-ask"></p></div><div class="ln-foot"><div class="ln-won"><svg class="ln-sky" viewBox="0 0 120 80" aria-hidden="true"></svg><p class="ln-count"></p></div><button type="button" class="ln-go"></button></div></section>
@@ -4388,17 +4459,17 @@ return {build, hud};
 // Houses are whole sign, counted from the sidereal Rising sign, and house rulers are the seven visible planets.
 const Sidereal = (() => {
   const app = {}; // filled in by app.js: V (what's on screen) and render
-  // ----- what someone sees in Presentation Mode and with their own login -----
+  // ----- Permissions: what someone sees in Presentation Mode and with their own login -----
   // c.see: the ticked parts, or nothing saved yet, which means the usual set. At least one zodiac is always on.
+  // The database has the same usual set, in clidash_charts_of (clidash-v1.13.sql), so change them together.
   const PARTS = [['tropical','Tropical Chart','astrology'],['sidereal','Sidereal Chart','astrology'],['hd','Human Design','humanDesign'],['num','Numerology','numerology']], USUAL = ['tropical','hd','num'];
   const sees = c => { const s = Array.isArray(c && c.see) ? c.see : USUAL; return s.includes('tropical') || s.includes('sidereal') ? s : ['tropical', ...s]; };
   const zodiacs = (c, see) => ['tropical','sidereal'].filter(z => see.includes(z) && (z === 'tropical' || can(c)));
-  function accessSet(x, h = 'h4'){
+  function accessBox(x){
     const s = sees(x), who = esc(x.nick || displayName(x)), own = !ownerOf(x) && app.isOwner(x), last = s.includes('tropical') !== s.includes('sidereal');
-    return `<div class="see-part"><${h}>What ${own ? 'You' : who} Can See</${h}><p class="mute small">${own ? 'In your Presentation Mode.' : 'In Presentation Mode and when they log in.'}</p>
-      <div class="see-set">${PARTS.filter(p => SETTINGS.modules[p[2]]).map(([k, t, m]) => `<label class="st-check"><input type="checkbox" data-see="${k}" ${s.includes(k) ? 'checked' : ''} ${m === 'astrology' && last && s.includes(k) ? 'disabled' : ''}><span>${t}</span></label>`).join('')}</div></div>`;
+    return `<section id="see-box" class="login-box perm"><h2>What ${own ? 'You' : who} Can See</h2><p class="mute">${own ? 'In Presentation Mode. Your page always has both charts.' : 'In Presentation Mode and when they log in. You always see both charts on their page.'}</p>
+      <div class="see-set">${PARTS.filter(p => SETTINGS.modules[p[2]]).map(([k, t, m]) => `<label class="st-check"><input type="checkbox" data-see="${k}" ${s.includes(k) ? 'checked' : ''} ${m === 'astrology' && last && s.includes(k) ? 'disabled' : ''}><span>${t}</span></label>`).join('')}</div>${SETTINGS.modules.astrology && last ? `<p class="mute small">At least one chart stays on.</p>` : ''}</section>`;
   }
-  const accessBox = x => `<section id="see-box" class="login-box fsec">${accessSet(x, 'h3')}</section>`; // on its own, where there's no login box
   function setSee(x, k, on){ const s = sees(x).filter(v => v !== k); if (on) s.push(k); x.see = PARTS.map(p => p[0]).filter(v => s.includes(v)); }
   // The 27 nakshatras, 13 degrees 20 minutes each from 0 Aries: [name, symbol]. Rulers repeat in this order.
   const NAK = [['Ashwini','a horse\u2019s head'],['Bharani','the womb'],['Krittika','a flame or blade'],['Rohini','an ox cart'],['Mrigashira','a deer\u2019s head'],['Ardra','a teardrop'],['Punarvasu','a quiver of arrows'],['Pushya','a flower'],['Ashlesha','a coiled serpent'],['Magha','a throne'],['Purva Phalguni','the front legs of a bed'],['Uttara Phalguni','the back legs of a bed'],['Hasta','a hand'],['Chitra','a bright jewel'],['Swati','a young plant in the wind'],['Vishakha','an archway'],['Anuradha','a lotus'],['Jyeshtha','a round amulet'],['Mula','a bunch of roots'],['Purva Ashadha','a fan'],['Uttara Ashadha','an elephant\u2019s tusk'],['Shravana','an ear'],['Dhanishta','a drum'],['Shatabhisha','an empty circle'],['Purva Bhadrapada','the front legs of a cot'],['Uttara Bhadrapada','the back legs of a cot'],['Revati','a fish']];
@@ -4408,12 +4479,17 @@ const Sidereal = (() => {
   const VEDIC_NAME = {'North Node':'Rahu', 'South Node':'Ketu'};
   const signs = {}; // birth date -> signs that hold all day, 'wait' or 'failed'
   const can = c => !!(c.birth && c.birth.date && c.placements.length);
+  // The practitioner always has both on a person's page, whatever is ticked. It opens in tropical.
   const on = c => app.V.sidereal === c.id && can(c);
   const nakshatra = p => { if (!hasDeg(p)) return null; const x = lon(p) + 0.5/60, i = Math.floor(x * 27 / 360) % 27; return {name:NAK[i][0], symbol:NAK[i][1], lord:LORD[i % 9], pada:Math.floor(x * 108 / 360) % 4 + 1}; };
   const nakTip = k => `${k.name}: One of the 27 nakshatras, the Moon\u2019s stations in Vedic astrology.\n\nSymbol: ${k.symbol}\nRuled by ${k.lord}\nPada ${k.pada} of 4`;
 
+  // Signs come in a moment later for someone with no birth time. The page is drawn again once no one is typing in it.
+  let due = 0;
+  function redraw(){ clearTimeout(due); due = setTimeout(() => { if (app.V.edit || document.activeElement?.matches('input,textarea,select,[contenteditable]')) return document.addEventListener('focusout', redraw, {once:true}); app.render(); }, 60); }
   // The same person with sidereal placements, ready for the wheel, table and notes. Never saved.
   function view(c){
+    if (!can(c)) return {...c, placements:[], cusps:{}, sidereal:true, tropical:c, need:[], state:null}; // no birth date, nothing to work it out from
     const date = c.birth.date, a = CALC.ayanamsa(date), need = [], ps = [];
     chartBodies(c).forEach(p => {
       if (!SIGNS.includes(p[1])) return;
@@ -4423,12 +4499,14 @@ const Sidereal = (() => {
     const v = {...c, placements:ps, cusps:{}, sidereal:true, tropical:c, need, state:need.length ? signs[date] : null};
     const asc = hasTime(v) && place(v,'ASC');
     if (asc){ const i = SIGNS.indexOf(asc[1]); for (let h = 0; h < 12; h++) v.cusps[h+1] = {sign:SIGNS[(i+h)%12], deg:0, min:0}; ps.forEach(p => { p[5] = (SIGNS.indexOf(p[1]) - i + 12) % 12 + 1; }); }
-    if (need.length && !signs[date]){ v.state = signs[date] = 'wait'; CALC.siderealSigns(date).then(r => signs[date] = r, () => signs[date] = 'failed').then(() => { if (app.V.sidereal === c.id && !app.V.edit) app.render(); }); }
+    if (need.length && !signs[date]){ v.state = signs[date] = 'wait'; CALC.siderealSigns(date).then(r => signs[date] = r, () => signs[date] = 'failed').then(redraw); }
     return v;
   }
   // For Presentation Mode and Copy as Text: waits until the signs of someone with no birth time are worked out
   async function ready(c){ if (!can(c)) return; const d = c.birth.date; if ((signs[d] && typeof signs[d] === 'object') || c.placements.every(hasDeg)) return; try { signs[d] = await CALC.siderealSigns(d); } catch { signs[d] = 'failed'; } }
   const show = c => on(c) ? view(c) : c;
+  // A tropical position as it reads in sidereal, for the list of what a new calculation changes
+  const shift = (date, p) => { const L = (SIGNS.indexOf(p.sign) * 30 + p.deg + (p.min||0)/60 + 0.5/60 - CALC.ayanamsa(date) + 360) % 360, d = Math.floor(L % 30); return {...p, sign:SIGNS[Math.floor(L / 30)], deg:d, min:Math.floor((L % 30 - d) * 60), house:null}; };
   const bar = c => !can(c) ? '' : `<div class="seg zod" role="group" aria-label="Zodiac">${[['','Tropical'],[c.id,'Sidereal']].map(([k, t]) => `<button type="button" data-zod="${esc(k)}" aria-pressed="${on(c) === !!k}">${t}</button>`).join('')}</div>`;
   const list = a => a.length < 2 ? a.join('') : a.slice(0,-1).join(', ') + ' and ' + a[a.length-1];
   function note(v){
@@ -4436,11 +4514,11 @@ const Sidereal = (() => {
     if (v.state === 'failed') return 'The signs couldn\u2019t be worked out. Check your connection, then reload the page.';
     return v.need.length ? `${list(v.need)} ${v.need.length > 1 ? 'need' : 'needs'} a birth time.` : '';
   }
-  return { app, DATES, can, sees, zodiacs, accessSet, accessBox, setSee, ready, on, show, showAny:view, NAMES:NAK.map(x => x[0]), bar, note, nakshatra, nakTip, VEDIC_NAME };
+  return { app, DATES, can, sees, zodiacs, accessBox, setSee, ready, on, show, shift, showAny:view, NAMES:NAK.map(x => x[0]), bar, note, nakshatra, nakTip, VEDIC_NAME };
 })();
 document.addEventListener('change', e => {
   const t = e.target.closest('[data-see]'); if (!t) return; const x = Sidereal.app.subj(); Sidereal.setSee(x, t.dataset.see, t.checked); Sidereal.app.saveSubj(x);
-  const b = document.getElementById('see-box'); if (!b) return Logins.paint(); b.outerHTML = Sidereal.accessBox(x); document.querySelector(`[data-see="${t.dataset.see}"]`)?.focus();
+  document.getElementById('see-box').outerHTML = Sidereal.accessBox(x); document.querySelector(`[data-see="${t.dataset.see}"]`)?.focus();
 });
 
 // Presentation Mode: a full-window, moving view of one person's chart, Human Design and numbers.
@@ -4874,7 +4952,7 @@ function shell(){
   const tabs = tabsOf(c);
   const d = document.createElement('div'); d.className = 'pm'; d.setAttribute('role','dialog'); d.setAttribute('aria-modal','true'); d.setAttribute('aria-label', dialogName());
   d.innerHTML = `<canvas class="pm-cv" aria-hidden="true"></canvas><div class="pm-shade"></div><div class="pm-tag" hidden></div>
-   <header class="pm-top"><div class="pm-brand"><p class="pm-name">${esc(SETTINGS.appName)}</p>${SETTINGS.subtitle ? `<p class="pm-by">Presented by ${esc(SETTINGS.subtitle)}</p>` : ''}</div><div class="pm-tabs" role="tablist">${tabsHTML(tabs)}</div><div class="pm-right"><div class="pm-who">${people.length > 1 ? `<label class="pm-pick"><select aria-label="Whose Chart">${people.map((p, i) => `<option value="${i}" ${p===base?'selected':''}>${esc(displayName(p))}</option>`).join('')}</select>${ic('<path d="m7 10 5 5 5-5"/>')}</label>` : `<p>${esc(displayName(c))}</p>`}<div class="pm-born">${bornHTML()}</div></div><button type="button" class="pm-x" data-pm="close" aria-label="${portal ? 'Log Out' : 'Leave Presentation Mode'}">${ic(portal ? ICON.logout : '<path d="M6 6l12 12M18 6 6 18"/>')}<span>${portal ? 'Log Out' : 'Leave'}</span></button></div></header>
+   <header class="pm-top"><div class="pm-brand">${ownBranding() ? clientBrandHTML() : `<p class="pm-name">${esc(SETTINGS.appName)}</p>${SETTINGS.subtitle ? `<p class="pm-by">Presented by ${esc(SETTINGS.subtitle)}</p>` : ''}`}</div><div class="pm-tabs" role="tablist">${tabsHTML(tabs)}</div><div class="pm-right"><div class="pm-who">${people.length > 1 ? `<label class="pm-pick"><select aria-label="Whose Chart">${people.map((p, i) => `<option value="${i}" ${p===base?'selected':''}>${esc(displayName(p))}</option>`).join('')}</select>${ic('<path d="m7 10 5 5 5-5"/>')}</label>` : `<p>${esc(displayName(c))}</p>`}<div class="pm-born">${bornHTML()}</div></div><button type="button" class="pm-x" data-pm="close" aria-label="${portal ? 'Log Out' : 'Leave Presentation Mode'}">${ic(portal ? ICON.logout : '<path d="M6 6l12 12M18 6 6 18"/>')}<span>${portal ? 'Log Out' : 'Leave'}</span></button></div></header>
    <div class="pm-side"><div class="pm-zod" role="group" aria-label="Zodiac" hidden><button type="button" data-zodiac="tropical">Tropical</button><button type="button" data-zodiac="sidereal">Sidereal</button></div><div class="pm-groups" role="group" aria-label="What to List"></div><nav class="pm-list" aria-label="Details to Explore"></nav></div><div class="pm-free"></div><section class="pm-read" aria-live="polite"></section>
    <footer class="pm-bar"><p class="pm-hint"></p><div><div class="pm-ways" ${tabs.includes('chart') ? '' : 'hidden'}><button type="button" class="pm-play" data-pm="play">${ic('<circle cx="12" cy="12" r="4.5"/><path d="M4.6 15.6c-1.7 1.7-2.4 3.1-1.8 3.7 1.2 1.2 6.3-1.9 11.3-6.9s8.1-10.1 6.9-11.3c-.6-.6-2 .1-3.7 1.8"/>')}<span>Play</span></button><button type="button" class="pm-play pm-study" data-pm="learn" >${ic('<path d="M12 6.5C10 5 7 4.5 3.5 4.8v13c3.5-.3 6.5.2 8.5 1.7 2-1.5 5-2 8.5-1.7v-13C17 4.5 14 5 12 6.5zM12 6.5v13"/>')}<span>Learn</span></button></div><button type="button" data-pm="prev" aria-label="Previous">${ic('<path d="M15 5l-7 7 7 7"/>')}</button><button type="button" data-pm="next" aria-label="Next">${ic('<path d="M9 5l7 7-7 7"/>')}</button><button type="button" data-pm="pause" aria-pressed="false">${ic('')}<span></span></button><button type="button" data-pm="flat" aria-pressed="false">${ic('<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="3"/>')}<span>Face On</span></button><button type="button" data-pm="mute" ${Sound.off ? 'hidden' : ''}>${ic('')}<span></span></button><button type="button" data-pm="full" aria-label="Full Screen" ${document.fullscreenEnabled ? '' : 'hidden'}>${ic('<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>')}<span>Full Screen</span></button><button type="button" data-pm="pdf" aria-label="Download a PDF Report" ${tabs.length ? '' : 'hidden'}>${ic('<path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 19.5h14"/>')}<span>PDF Report</span></button></div></footer>
    <div class="pm-title">${titleHTML()}</div>`;
@@ -4966,7 +5044,7 @@ function redraw(named){
   show(tabs.includes(key) ? key : tabs[0]); if (S.view.key===key){ if (S.view.list.some(i => i.grp===grp)) group(grp); const it = held && find(held); if (it) lock(it); } S.rect();
 }
 async function open(client, from, as = null, list = [client], who = client){
-  opening.stop(); if (el) return; viewer = who; see = Sidereal.sees(who); base = c = client; zod = 'tropical'; zod = zodFor(client); portal = as; people = list.filter((p, i) => p===client || (as && !i) || tabsOf(p).length); back = document.activeElement; const [d, tabs] = shell(); el = d; if (tabs.length){ Sound.start(); setSound(Sound.on); }
+  opening.stop(); if (el) return; viewer = who; see = Sidereal.sees(who); base = c = client; zod = ''; zod = zodFor(client); portal = as; people = list.filter((p, i) => p===client || (as && !i) || tabsOf(p).length); back = document.activeElement; const [d, tabs] = shell(); el = d; if (tabs.length){ Sound.start(); setSound(Sound.on); }
   const r = from ? from.getBoundingClientRect() : {left:innerWidth/2, top:innerHeight/2, width:0, height:0}; origin = `${r.left + r.width/2}px ${r.top + r.height/2}px`; const start = Math.min(r.width, r.height)/2;
   document.body.appendChild(d); document.documentElement.classList.add('pm-open'); document.querySelectorAll('.app').forEach(a => a.inert = true); addEventListener('keydown', onKey, true); d.querySelector('[data-pm=close]').addEventListener('click', () => { if (!S) leave(); });
   if (portal?.as){ d.classList.add('pm-as'); d.insertAdjacentHTML('afterbegin', `<div class="pm-asbar" role="status"><span>You\u2019re logged in as <b>${esc(portal.as)}</b></span><button type="button" data-pm="exit">Exit</button></div>`); d.querySelector('[data-pm=exit]').addEventListener('click', e => { e.stopPropagation(); close(); }); }
@@ -4983,7 +5061,7 @@ async function open(client, from, as = null, list = [client], who = client){
   readKey = ''; bind(); setPause(NOMOVE); S.size(); show(tabs[0]); S.size(); S.on = true; ro = new ResizeObserver(() => S && S.size()); ro.observe(d); d.classList.add('pm-ready'); if (!Present.manual) S.raf = requestAnimationFrame(loop);
 }
 function close(now){ // now: skip the closing animation, to show someone else's chart
-  if (!el) return; play?.stop(); play = null; const d = el; Sound.stop(); removeEventListener('keydown', onKey, true); ro?.disconnect(); clearTimeout(dwell); if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+  if (!el) return; play?.stop(); play = null; const d = el; Sound.stop(); removeEventListener('keydown', onKey, true); ro?.disconnect(); clearTimeout(dwell); if (document.fullscreenElement === d) document.exitFullscreen().catch(() => {}); // the app's own full screen stays on
   document.documentElement.classList.remove('pm-open'); document.querySelectorAll('.app').forEach(a => a.inert = false);
   const s = S, done = () => { if (s) drop(s); d.remove(); if (el===d) el = null; back?.focus?.({preventScroll:true}); };
   if (now || NOMOVE || !d.animate) done(); else { d.style.pointerEvents = 'none'; d.animate([{clipPath:`circle(${Math.hypot(innerWidth,innerHeight)}px at ${origin})`},{clipPath:`circle(0px at ${origin})`}], {duration:650, easing:'cubic-bezier(.6,0,.3,1)', fill:'forwards'}).onfinish = done; }
@@ -5120,7 +5198,8 @@ const sub = s => s[0].toUpperCase() + s.slice(1);
 
 function cover(tabs){
   const b = p.birth || {}, cy = tabs.includes('chart') ? 372 : 330, R = 176; sky(H, W/2, cy, R, [[60,34,492,58],[40,620,532,152],[W/2-R*.8, cy-R*.8, R*1.6, R*1.6]]);
-  line(SETTINGS.appName, W/2, 62, 'Serif', 21, CREAM, 'center'); if (SETTINGS.subtitle) line('Presented by ' + SETTINGS.subtitle, W/2, 80, 'Sans5', 9.5, DIM, 'center');
+  if (ownBranding()){ const {big, small} = clientBrand(), [bz, bl] = fit(big, 'Serif', 27, 440, 18); let by = bl.length > 1 ? 52 : 62; bl.forEach(l => { line(l, W/2, by, 'Serif', bz, CREAM, 'center'); by += bz*1.1; }); if (small) line(small, W/2, by - bz*1.1 + 17, 'Serif', 11, DIM, 'center'); }
+  else { line(SETTINGS.appName, W/2, 62, 'Serif', 21, CREAM, 'center'); if (SETTINGS.subtitle) line('Presented by ' + SETTINGS.subtitle, W/2, 80, 'Sans5', 9.5, DIM, 'center'); }
   if (tabs.includes('chart')) wheel(W/2, cy, R, true); else if (tabs.includes('hd')) bodygraph(W/2, 140, 390); else numberStar(W/2, cy, 130, Object.values(numerology(p)).find(v => v != null) || 1);
   const [z, ls] = fit(displayName(p), 'Serif', 46, W - M*2, 28); let q = 668 - (ls.length-1)*z; ls.forEach(l => { line(l, W/2, q, 'Serif', z, CREAM, 'center'); q += z*1.08; });
   const when = [b.date && fmtDate(b.date, {month:'long', day:'numeric', year:'numeric'}), b.time && fmtTime(b.time)].filter(Boolean).join(', '); q = 694; [when, b.place].filter(Boolean).forEach(s => wrap(s, 'Sans5', 12.5, W - M*2).forEach(l => { line(l, W/2, q, 'Sans5', 12.5, DIM, 'center'); q += 18; }));
@@ -5202,11 +5281,12 @@ function build(person){
   p = person; night.clear(); d = new window.jspdf.jsPDF({unit:'pt', format:'letter', compress:true, putOnlyUsedFonts:true}); Object.entries(window.REPORT_FONTS).forEach(([k, v]) => { d.addFileToVFS(k + '.ttf', v); d.addFont(k + '.ttf', k, 'normal'); });
   const w = gather(); d.setProperties({title:`${displayName(p)}, chart report`, author:SETTINGS.subtitle || SETTINGS.appName, creator:SETTINGS.appName}); d.setLanguage('en-US');
   cover(w.tabs); intro(); if (w.tabs.includes('chart')) chartPages(w); if (w.tabs.includes('hd')) hdPages(w); if (w.tabs.includes('num')) numPages(w);
-  let foot = displayName(p); while (foot.length > 4 && width(foot, 'Sans5', 8.4) > 190) foot = foot.replace(/\u2026$/,'').slice(0, -1).trimEnd() + '\u2026';
-  const n = d.getNumberOfPages(); for (let i = 2; i <= n; i++){ d.setPage(i); const c = night.has(i) ? DIM : SOFT; line(foot, M, H - 28, 'Sans5', 8.4, c); line(SETTINGS.appName, W/2, H - 28, 'Serif', 10, night.has(i) ? PINK : ROSE, 'center'); line(String(i), W - M, H - 28, 'Sans5', 8.4, c, 'right'); }
+  const {big, small} = clientBrand(), short = (s, font, size, w) => { while (s.length > 4 && width(s, font, size) > w) s = s.replace(/\u2026$/,'').slice(0, -1).trimEnd() + '\u2026'; return s; };
+  const [bz] = fit(big, 'Serif', small ? 10.5 : 10, 230, 8), brand = short(clean(big), 'Serif', bz, 230), foot = short(displayName(p), 'Sans5', 8.4, Math.min(190, W/2 - M - width(brand, 'Serif', bz)/2 - 14));
+  const n = d.getNumberOfPages(); for (let i = 2; i <= n; i++){ d.setPage(i); const c = night.has(i) ? DIM : SOFT; line(foot, M, H - 28, 'Sans5', 8.4, c); line(brand, W/2, H - (small ? 31 : 28), 'Serif', bz, night.has(i) ? PINK : ROSE, 'center'); if (small) line(small, W/2, H - 20, 'Serif', 7.5, c, 'center'); line(String(i), W - M, H - 28, 'Sans5', 8.4, c, 'right'); }
   return d;
 }
-const fileName = c => `${displayName(c)}${c.sidereal ? ' - Sidereal' : ''} - ${SETTINGS.appName}.pdf`.replace(/[\\/:*?"<>|]/g, '');
+const fileName = c => `${displayName(c)}${c.sidereal ? ' - Sidereal' : ''} - ${clientBrand().big}.pdf`.replace(/[\\/:*?"<>|]/g, '');
 // An installed iPhone or iPad app has no downloads folder to hand, so it opens the share sheet, which offers Save to Files.
 async function save(blob, name){
   const file = new File([blob], name, {type:'application/pdf'});
@@ -5242,6 +5322,7 @@ const BirthTime = (() => {
   const TOP6 = ['Sun','Moon','ASC','Mercury','Venus','Mars'], NEAR = TOP6.filter(b => b !== 'ASC'), WORD = b => b === 'ASC' ? 'Rising' : b;
   const DAY = [['Early Morning',0,359],['Morning',360,719],['Afternoon',720,1079],['Evening',1080,1439],['Whole Day',0,1439]];
   const app = {}, hhmm = CALC.clock, mins = t => { const [h, m] = (t||'').split(':').map(Number); return isFinite(h) && isFinite(m) ? h * 60 + m : null; };
+  const seen = x => Sidereal.show(x); // their chart in the zodiac that's showing for them
   const at = m => fmtTime(hhmm(m)), glyph = s => `<span class="sym">${SIGN_GLYPH[s]}${VS}</span>`, orList = a => a.length < 3 ? a.join(' or ') : `${a.slice(0, -1).join(', ')} or ${a[a.length-1]}`;
   const B = () => app.V.bt, who = x => esc(app.callThem(x)), poss = n => `${n}\u2019${/s$/i.test(n) ? '' : 's'}`;
 
@@ -5250,7 +5331,7 @@ const BirthTime = (() => {
   const from12 = t => { const m = t.match(/(\d+)(?::(\d+))? ([AP])/); return (+m[1] % 12 + (m[3] === 'P' ? 12 : 0)) * 60 + +(m[2]||0); };
   function learned(x){ const m = (x.notes||'').match(LINE); return m ? {from:from12(m[1]), to:from12(m[2]), rising:m[4] || ''} : null; }
   const withLine = (notes, line) => LINE.test(notes||'') ? notes.replace(LINE, () => line) : [notes, line].filter(v => (v||'').trim()).join('\n');
-  function line(b, est){ const S = signs(b).map(g => g.sign); return `Birth time: between ${at(b.from)} and ${at(b.to)}${est ? `, using ${at(b.at)} as an estimate` : ''}.${S.length === 1 ? ` Probably ${S[0]} Rising.` : S.length < 4 ? ` ${orList(S)} Rising.` : ''}`; }
+  function line(b, est){ const S = signs(b).map(g => g.sign), z = b.sid ? 'sidereal ' : ''; return `Birth time: between ${at(b.from)} and ${at(b.to)}${est ? `, using ${at(b.at)} as an estimate` : ''}.${S.length === 1 ? ` Probably ${z}${S[0]} Rising.` : S.length < 4 ? ` ${z ? 'Sidereal ' : ''}${orList(S)} Rising.` : ''}`; }
 
   // ----- the ways in: under the wheel, and beside Born on Details -----
   const link = x => `#birthtime-${app.keyOf(x).slice(2)}`, needs = x => !x.isNew && SETTINGS.modules.astrology && !!x.birth && !!x.birth.date && !x.birth.time;
@@ -5263,15 +5344,15 @@ const BirthTime = (() => {
 
   // ----- the page -----
   function open(x){
-    const V = app.V, key = app.keyOf(x), sig = JSON.stringify([x.birth.date, x.birth.place]);
+    const V = app.V, key = app.keyOf(x), sid = Sidereal.on(x), sig = JSON.stringify([x.birth.date, x.birth.place, sid]);
     if (V.bt && V.bt.key === key && V.bt.sig === sig) return V.bt;
     const k = learned(x); V.calcPlace = null;
-    return V.bt = {key, sig, from:k ? k.from : null, to:k ? k.to : null, place:x.birth.place||'', out:null, at:null, ticks:{}, wide:null, auto:!!k, note:''};
+    return V.bt = {key, sig, sid, from:k ? k.from : null, to:k ? k.to : null, place:x.birth.place||'', out:null, at:null, ticks:{}, wide:null, auto:!!k, note:''};
   }
   function page(x, back){
     const b = open(x);
     return `<nav class="sp-crumbs"><a href="${esc(back)}">${icon('arrow','i sp-back')}${esc(displayName(x))}</a></nav>
-    <div class="pagehead"><div><h1>${NAME}</h1><p>Don\u2019t know ${poss(who(x))} birth time? Narrow it down.</p><p class="small">${app.bornLine(x)}</p></div></div>
+    <div class="pagehead"><div><h1>${NAME}</h1><p>Don\u2019t know ${poss(who(x))} birth time? Narrow it down.${b.sid ? ' Signs are sidereal.' : ''}</p><p class="small">${app.bornLine(x)}</p></div></div>
     <form class="form iecard bt-form" data-bt-form novalidate>
      <div class="bt-ask"><label>Earliest It Could Be<input type="time" name="from" value="${b.from == null ? '' : hhmm(b.from)}"></label>
       <label>Latest It Could Be<input type="time" name="to" value="${b.to == null ? '' : hhmm(b.to)}"></label>
@@ -5293,7 +5374,7 @@ const BirthTime = (() => {
     const chosen = p => ['Partner','Spouse','Friend'].includes(p.relation);
     return [...new Set(all)].filter(p => p !== x && !chosen(p) && !(p === o && chosen(x)) && !p.isNew && TOP6.some(b => place(p, b)));
   }
-  const matches = (sign, kin) => kin.map(p => [p, TOP6.filter(b => (place(p, b)||[])[1] === sign).map(WORD)]).filter(m => m[1].length).map(([p, l]) => `${poss(app.callThem(p))} ${l.length < 3 ? l.join(' and ') : `${l.slice(0, -1).join(', ')} and ${l[l.length-1]}`}`);
+  const matches = (b, sign, kin) => kin.map(p => [p, (v => TOP6.filter(b => (place(v, b)||[])[1] === sign))(b.sid ? Sidereal.showAny(p) : p).map(WORD)]).filter(m => m[1].length).map(([p, l]) => `${poss(app.callThem(p))} ${l.length < 3 ? l.join(' and ') : `${l.slice(0, -1).join(', ')} and ${l[l.length-1]}`}`);
 
   const pct = (b, m) => (m - b.from) / (b.to - b.from) * 100;
   // One bar: what it is, and when it changes. Clicking a part, or a time under it, moves the slider there.
@@ -5306,10 +5387,12 @@ const BirthTime = (() => {
     const R = b.out.rows, S = signs(b), astro = r => `el-${ELEMENT[r.v]}`, sg = r => `${glyph(r.v)}<em>${r.v}</em>`, word = r => `<em>${esc(r.v)}</em>`, house = r => `${ORD(r.v)}<em>&nbsp;house</em>`, inHouse = r => `${ORD(r.v)} house`;
     const moved = k => R[k].length > 1, bodies = Object.keys(R).filter(k => k.startsWith('sign '));
     const phase = R.phase.map(r => ({...r, v:phaseName(r.v)}));
-    const rows = [bar(b, 'Rising', R.rising, sg, astro), bar(b, 'Midheaven', R.mc, sg, astro), ...bodies.filter(moved).map(k => bar(b, `${k.slice(5)} sign`, R[k], sg, astro)), bar(b, 'Sun\u2019s House', R['house Sun'], house, null, inHouse), bar(b, 'Moon\u2019s House', R['house Moon'], house, null, inHouse), moved('phase') ? bar(b, 'Moon Phase', phase, word) : ''].join('');
+    const rows = [bar(b, 'Rising', R.rising, sg, astro), bar(b, 'Midheaven', R.mc, sg, astro), ...bodies.filter(moved).map(k => bar(b, `${k.slice(5)} sign`, R[k], sg, astro)), bar(b, 'Sun\u2019s House', R['house Sun'], house, null, inHouse), bar(b, 'Moon\u2019s House', R['house Moon'], house, null, inHouse), moved('phase') ? bar(b, 'Moon Phase', phase, word) : '',
+      // The only Human Design here (Shaun, Dec 25)
+      SETTINGS.modules.humanDesign ? bar(b, 'Human Design Type', R.type, word) : ''].join('');
     const still = [...NEAR.filter(p => !moved('sign ' + p)).map(p => [p, `${glyph(R['sign ' + p][0].v)} ${R['sign ' + p][0].v}`]), ...(moved('phase') ? [] : [['Moon Phase', esc(phase[0].v)]])];
     const lead = S.length === 1 ? `${S[0].sign} Rising the whole time` : S.length === 2 ? `${S[0].sign} or ${S[1].sign} Rising` : `${S.length} possible Rising signs`;
-    const kin = relatives(x), known = NEAR.map(p => place(x, p)).filter(Boolean);
+    const kin = relatives(x), known = NEAR.map(p => place(seen(x), p)).filter(Boolean);
     return `<section class="bt-lead"><div><h2>${lead}</h2><p>Between ${at(b.from)} and ${at(b.to)}${b.wide ? `. <button type="button" class="linkbtn" data-bt-wide>Back to ${at(b.wide[0])} to ${at(b.wide[1])}</button>` : ''}</p></div>
       <button type="button" class="btn ghost sm" data-bt-save>${icon('check')}Save to Notes</button></section>
     <div class="bt-main"><div class="bt-now"><div data-bt-wheel></div><div class="bt-use"><p data-bt-read></p><button type="button" class="btn" data-bt-use></button><p class="small mute">You check the chart before anything is saved.</p></div></div>
@@ -5319,17 +5402,17 @@ const BirthTime = (() => {
       ${still.length ? `<section><h3>Stays the Same</h3><dl class="bt-still">${still.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${v}</dd></div>`).join('')}</dl></section>` : ''}</div></div>
     <section class="bt-sec"><h2>Does This Sound Like ${who(x)}?</h2><p class="mute">Tick what fits when people first meet ${who(x)}.</p>
      <div class="bt-cards">${S.map(g => card(x, b, g, S.length)).join('')}</div></section>
-    <section class="bt-sec"><h2>Seen in the Family</h2>${kin.length ? family(S, known, kin) : `<p class="mute">No family charts yet. Add them and shared signs show here.</p>`}</section>`;
+    <section class="bt-sec"><h2>Seen in the Family</h2>${kin.length ? family(b, S, known, kin) : `<p class="mute">No family charts yet. Add them and shared signs show here.</p>`}</section>`;
   }
   function card(x, b, g, n){
-    const t = b.ticks[g.sign] || [], sun = place(x, 'Sun'), alike = sun && ELEMENT[sun[1]] === ELEMENT[g.sign];
+    const t = b.ticks[g.sign] || [], sun = place(seen(x), 'Sun'), alike = sun && ELEMENT[sun[1]] === ELEMENT[g.sign];
     return `<article class="bt-card el-${ELEMENT[g.sign]}"><header><span class="bt-g">${glyph(g.sign)}</span><div><h3>${g.sign} Rising</h3><p>${g.runs.map(r => `${stretch(r)}, ${degs(r)}`).join('<br>')}</p></div><b data-bt-score="${g.sign}">${t.length ? `${t.length} of 4` : ''}</b></header>
      ${RISING[g.sign].map((d, i) => `<label><input type="checkbox" data-bt-tick="${g.sign}|${i}" ${t.includes(i) ? 'checked' : ''}><span>${esc(d)}</span></label>`).join('')}
      ${alike ? `<p class="bt-hint">${sun[1] === g.sign ? 'Same sign as' : `${ELEMENT[g.sign][0].toUpperCase() + ELEMENT[g.sign].slice(1)}, like`} their ${esc(sun[1])} Sun, so it can be hard to tell apart.</p>` : ''}
      ${n > 1 ? `<button type="button" class="btn ghost sm" data-bt-only="${g.sign}">Only Look At ${g.sign}</button>` : ''}</article>`;
   }
-  function family(S, known, kin){
-    const row = (k, sign, cls) => { const m = matches(sign, kin); return `<tr class="${cls}"><th scope="row">${k}</th><td>${glyph(sign)} ${esc(sign)}</td><td>${m.length ? esc(m.join('; ')) : '<span class="mute">No one yet</span>'}</td></tr>`; };
+  function family(b, S, known, kin){
+    const row = (k, sign, cls) => { const m = matches(b, sign, kin); return `<tr class="${cls}"><th scope="row">${k}</th><td>${glyph(sign)} ${esc(sign)}</td><td>${m.length ? esc(m.join('; ')) : '<span class="mute">No one yet</span>'}</td></tr>`; };
     return `<p class="mute">Shared signs in the top 6: Sun, Moon, Rising, Mercury, Venus and Mars. A clue, not proof, since big families share signs by chance.</p>
      <div class="tablewrap"><table class="table compact bt-fam"><thead><tr><th>Placement</th><th>Sign</th><th>Also in the Family</th></tr></thead><tbody>${S.map(g => row(S.length > 1 ? 'Possible Rising' : 'Rising', g.sign, 'on')).join('')}${known.map(p => row(esc(p[0]), p[1], '')).join('')}</tbody></table></div>`;
   }
@@ -5341,9 +5424,9 @@ const BirthTime = (() => {
     b.at = Math.max(b.from, Math.min(b.to, Math.round(m))); const mine = ++turn, r = q('#bt-at');
     r.value = b.at; r.setAttribute('aria-valuetext', at(b.at)); q('[data-bt-clock]').textContent = at(b.at); q('.bt-line b').style.left = pct(b, b.at) + '%'; q('[data-bt-use]').textContent = `Use ${at(b.at)}`;
     const c = await CALC.compute({date:x.birth.date, time:hhmm(b.at), ...b.pl, name:''}); if (mine !== turn || !q('[data-bt-wheel]')) return;
-    const p = {...x, birth:{...x.birth, time:hhmm(b.at)}, placements:Object.entries(c.placements).map(([n, v]) => [n, v.sign, v.deg, v.min, v.rx, v.house]), cusps:c.cusps};
+    let p = {...x, birth:{...x.birth, time:hhmm(b.at)}, placements:Object.entries(c.placements).map(([n, v]) => [n, v.sign, v.deg, v.min, v.rx, v.house]), cusps:c.cusps}; if (b.sid) p = Sidereal.showAny(p);
     q('[data-bt-wheel]').innerHTML = wheelSVG(p, {size:440});
-    const say = (n, l) => { const v = c.placements[n]; return `<span><b>${l}</b> ${v.deg}\u00b0 ${v.sign}</span>`; };
+    const say = (n, l) => { const v = place(p, n); return `<span><b>${l}</b> ${v[2]}\u00b0 ${v[1]}</span>`; };
     q('[data-bt-read]').innerHTML = say('ASC', 'Rising') + say('MC', 'Midheaven');
   }
 
@@ -5359,11 +5442,11 @@ const BirthTime = (() => {
       const pl = await app.calcLocate(form, f('place').value.trim()); b.place = f('place').value.trim();
       if (!pl){ b.note = document.querySelector('[data-calc-msg]')?.textContent || ''; return; }
       say('Calculating\u2026'); b.wide = null; await work(x, from, to, {lat:pl.lat, lon:pl.lon, zone:pl.zone});
-    } catch (e) { console.error('birth time', e); say('Something went wrong while calculating. Check your connection and try again.'); }
+    } catch (e) { console.error('birth time', e); Trace.error('birth time', e); say('Something went wrong while calculating. Check your connection and try again.'); }
     finally { btn.disabled = false; }
   }
   async function work(x, from, to, pl){
-    const b = B(), out = await CALC.span({date:x.birth.date, from, to, ...pl}); if (B() !== b) return;
+    const b = B(), out = await CALC.span({date:x.birth.date, from, to, sidereal:b.sid, ...pl}); if (B() !== b) return;
     Object.assign(b, {from, to, pl, out, note:'', at:b.at >= from && b.at <= to && b.at != null ? b.at : (from + to) >> 1});
     app.render();
   }
@@ -5736,15 +5819,16 @@ const HELP = [
       ['Add Yourself', 'Open <b>Fam & Friends</b> and press <b>Add Person</b>. Your own chart lives here, beside the people you love.', {pic:['friends', 'The Fam & Friends page with the Add person button marked'], show:[['friends', '[data-newclient]']]}],
       ['Say It\u2019s You', 'Type your name. Under <b>This Person Is</b>, choose <b>Owner</b>. Your photo then shows at the bottom of the menu.', {admin:'Only an admin can choose Owner. If you don\u2019t see it, pick Friend for now.', pic:['owner', 'The profile form with This person is set to Owner'], show:[['', '[data-form=profile] label:has([name=kind])'], ['friends', '[data-newclient]']]}],
       ['Enter Your Birth Info', 'Scroll down to <b>Birth</b> and add your date, time and place. Tick <b>Unknown</b> if you don\u2019t have the time. Then press <b>Save</b>.', {pic:['birth', 'The Birth part of the form, with date, time and place filled in'], show:[['', '[data-form=profile] .fsec:has([name=bdate])'], [() => myCard() || 'friends', '[data-tab=Profile],[data-newclient]']]}],
-      ['Add Your Chart', 'Add your birth date, time and place in <b>Edit Details</b>. Then open the <b>Chart</b> tab and press <b>Calculate Chart</b> when it glows. The app works out your astrology, Human Design and Life Path.', {pic:['calculate', 'The glowing Calculate Chart button'], show:[['', '[data-calc-form]'], ['', '[data-calc-for]'], ['', '[data-tab=Chart]'], [() => myCard() || 'friends', '[data-tab=Chart],[data-newclient]']]}],
+      ['See Your Chart', 'Once your birth details are saved, the app works out your astrology, Human Design and Life Path. Open the <b>Chart</b> tab to see them.', {show:[['', '[data-tab=Chart]'], [() => myCard() || 'friends', '[data-tab=Chart],[data-newclient]']]}],
       ['See It in 3D', 'Press <b>Presentation Mode</b> on your page. Click a planet to read about it.', {pic:['present', 'A chart in Presentation Mode'], show:[['', '[data-present]'], [() => myCard() || 'friends', '[data-present],[data-newclient]']]}],
       ['Add Your First Client', 'Open <b>Clients</b>, press <b>New Client</b>, and fill in their page the same way.', {show:[['clients', '[data-newclient]']]}]
     ], next:['clients', 'sessions', 'present']},
-    {id:'menu', title:'Find Your Way Around', about:'What each part of the menu is for.', words:'menu navigation collapse light dark theme screensaver home', steps:[
+    {id:'menu', title:'Find Your Way Around', about:'What each part of the menu is for.', words:'menu navigation collapse light dark theme screensaver full screen fullscreen home', steps:[
       ['The Main Pages', '<b>Home</b> shows what\u2019s coming up. <b>Clients</b> and <b>Fam & Friends</b> hold your people. <b>Sessions</b> holds your notes, and <b>Calendar</b> shows your month.', {show:[['home', '.nav a[href="#home"]']]}],
       ['Make the Menu Smaller', 'Press the round button on the line beside the menu. Press it again to bring the menu back.', {show:[['', '.railtog']]}],
       ['Light or Dark', 'Choose <b>Light</b>, <b>Dark</b> or <b>Auto</b> at the bottom of the menu. Auto follows your computer.', {show:[['', '.railfoot .themesw']]}],
-      ['Hide Your Screen', 'The icon beside it starts the screensaver. Click anywhere to come back.', {show:[['', '.railsaver']]}]
+      ['Hide Your Screen', 'The icon beside it starts the screensaver. Click anywhere to come back.', {show:[['', '.railsaver']]}],
+      ['Fill the Whole Screen', 'Press the corners icon at the top right of the page. Press it again, or press <b>Esc</b>, to go back.', {show:[['', '.fullbtn']]}]
     ], again:true, next:['start', 'settings']}
   ]],
   ['Presentation Mode', [
@@ -5769,20 +5853,26 @@ const HELP = [
   ]],
   ['Client Logins', [
     {id:'logins', admin:true, title:'Give a Client a Login', about:'Send them a link to their own chart.', words:'client login log in invite send link password email family access dashboard turn off', steps:[
-      ['Open Edit Details', 'Go to the client\u2019s page and press <b>Edit Details</b>. Make sure their email is there.', {show:[['', '[data-edit]'], ['clients', '.ccard']]}],
-      ['Tick Can Log In', 'It\u2019s under the form. A private link appears.', {pic:['login', 'Can log in is ticked, with the private link and the Write the email button'], show:[['', '#login-box .lg-on']]}],
+      ['Open Permissions', 'Go to the client\u2019s page and press <b>Permissions</b>. Add their email if it isn\u2019t there.', {show:[['', '.perm-mail'], ['', '[data-perms]'], ['clients', '.ccard']]}],
+      ['Tick Can Log In', 'A private link appears.', {pic:['login', 'Can log in is ticked, with the private link and the Write the email button'], show:[['', '#login-box .lg-on']]}],
       ['Send the Link', 'Press <b>Write the Email</b>. The message is already written, so you only press send. Or copy the link and text it.', {show:[['', '.lg-link .fbtns']]}],
       ['They Pick a Password', 'That\u2019s it. They go straight to their chart. The link works once, for 7 days. If it runs out, press <b>New Link</b>.'],
-      ['Share Family Charts', 'Tick the family members they can see. A family member can have their own login too, from <b>Edit Details</b> on their page.'],
+      ['Share Family Charts', 'Tick the family members they can see. A family member can have their own login too, from <b>Permissions</b> on their page.'],
       ['Turn It Off', 'Untick <b>Can Log In</b> anytime.']
-    ], next:['clientview', 'games']},
+    ], next:['permissions', 'clientview', 'games']},
+    {id:'permissions', title:'Choose What Someone Sees', about:'Tropical, sidereal, Human Design and numerology.', words:'permissions can see allow hide show tropical sidereal human design numerology access', steps:[
+      ['Open Permissions', 'It\u2019s beside <b>Edit Details</b> at the top of anyone\u2019s page: clients, friends, family and you.', {pic:['permissions', 'The Permissions page, with the four boxes and Can Log In'], show:[['', '[data-see]'], ['', '[data-perms]'], ['clients', '.ccard']]}],
+      ['Tick What They See', '<b>Tropical Chart</b>, <b>Sidereal Chart</b>, <b>Human Design</b> and <b>Numerology</b>. It covers Presentation Mode and their login, and saves as you tick.', {show:[['', '[data-see]'], ['', '[data-perms]'], ['clients', '.ccard']]}],
+      ['Sidereal Starts Off', 'Everyone starts with tropical, Human Design and numerology. Tick <b>Sidereal Chart</b> to add it. You always have both on their page.'],
+      ['Family Charts', 'When a client looks at a family member\u2019s chart, the client\u2019s own boxes apply.']
+    ], next:['clientview', 'sidereal']},
     {id:'clientview', title:'What Your Client Sees', about:'Their own chart, and nothing else.', words:'client view see private log in as phone dashboard password forgot reset', steps:[
       ['Their Own Chart', 'They log in and land in <b>Presentation Mode</b>. They never see your notes, your other clients or the rest of the app.', {pic:['clientview', 'What a client sees after logging in']}],
       ['Everything They Can Do', 'Read about each part of their chart, play the games, take the lessons and download their PDF.'],
-      ['Choose What They See', 'In their <b>Edit Details</b>, in the <b>Client Login</b> box, tick Tropical, Sidereal, Human Design or Numerology.'],
+      ['Choose What They See', 'On their page, press <b>Permissions</b> and tick Tropical, Sidereal, Human Design or Numerology.', {show:[['', '[data-see]'], ['', '[data-perms]'], ['clients', '.ccard']]}],
       ['See It for Yourself', 'An admin can press <b>Log In As</b> at the top of the client\u2019s page. Press <b>Exit</b> to come back.', {show:[['', '[data-logas]'], ['clients', '.ccard']]}],
-      ['They Forgot Their Password', 'An admin can open their <b>Edit Details</b>, press <b>Reset Password</b> and send the new link.']
-    ], next:['logins', 'games']}
+      ['They Forgot Their Password', 'An admin can open their <b>Permissions</b>, press <b>Reset Password</b> and send the new link.']
+    ], next:['logins', 'permissions', 'games']}
   ]],
   ['People', [
     {id:'clients', title:'Add and Edit Clients', about:'Contact details, birth info and goals.', words:'client new notes edit details delete duplicate copy text photo avatar prospect inactive status', steps:[
@@ -5804,26 +5894,26 @@ const HELP = [
     {id:'charts', title:'Read a Chart', about:'The wheel, the placements and what they mean.', words:'astrology wheel planet house sign degree ascendant rising placements natal birth elements retrograde', steps:[
       ['Pick a Planet', 'Click any planet on the wheel or in the table. Its sign and house are explained under the wheel.', {pic:['chart', 'A client\u2019s chart, with the wheel and the placements table']}],
       ['See What a Word Means', 'Hover over a word, or tap it on a phone.'],
-      ['Something Looks Off?', 'Check their birth date, time and place in <b>Edit Details</b>. When you change them, <b>Recalculate Chart</b> glows on the <b>Chart</b> tab. Press it, look over what changes, then save.'],
+      ['Something Looks Off?', 'Check their birth date, time and place in <b>Edit Details</b>. When you change them, the chart is worked out again by itself.', {admin:'Admins also have a <b>Recalculate Chart</b> button on the Chart tab.'}],
       ['No Birth Time?', 'Tick <b>Unknown</b>. The chart still shows the signs, without houses, degrees or a Rising sign. The Birth Time Finder can help you narrow it down.']
     ], next:['sidereal', 'birthtime', 'hd', 'compare', 'present']},
     {id:'sidereal', title:'Sidereal Charts', about:'The same chart, by the stars.', words:'sidereal vedic jyotish tropical lahiri nakshatra zodiac whole sign rahu ketu', steps:[
-      ['Switch Zodiacs', 'On the <b>Chart</b> tab, press <b>Sidereal</b> above the wheel. Press <b>Tropical</b> to go back.', {show:[['', '[data-zod]']]}],
+      ['Switch Zodiacs', 'Every page opens in tropical. On the <b>Chart</b> tab, press <b>Sidereal</b> above the wheel. Press <b>Tropical</b> to go back.', {show:[['', '[data-zod]'], ['clients', '.ccard']]}],
       ['What Changes', 'Lahiri, whole sign houses, the nakshatra for each planet, and Rahu and Ketu. Nothing new is saved: it’s worked out from the chart you have.'],
-      ['Everywhere Else', '<b>Presentation Mode</b>, the PDF and the games follow the zodiac that’s showing. <b>Copy as Text</b> asks which one.'],
-      ['Choose What They See', 'In <b>Edit Details</b>, in the <b>Client Login</b> box, tick what they see: Tropical, Sidereal, Human Design and Numerology. It covers Presentation Mode and their login.', {show:[['', '[data-see]']]}]
-    ], next:['charts', 'clientview', 'present']},
+      ['Everywhere Else', '<b>Copy as Text</b> and <b>Compare</b> let you pick one. The PDF and the games follow the zodiac showing in <b>Presentation Mode</b>.'],
+      ['Show It to Them', 'Press <b>Permissions</b> on their page and tick <b>Sidereal Chart</b>. Then it’s in Presentation Mode and their login.', {show:[['', '[data-see]'], ['', '[data-perms]'], ['clients', '.ccard']]}]
+    ], next:['permissions', 'charts', 'present']},
     {id:'birthtime', title:BirthTime.NAME, about:'Don\u2019t know the birth time? Narrow it down.', words:'rectification rectify unknown birth time guess rising ascendant midheaven window estimate', steps:[
       ['Open It', 'On the page of someone with no birth time, press <b>Narrow Down the Time</b> under the wheel.'],
       ['Enter the Window', 'Type the earliest and latest it could be, or pick a part of the day.'],
-      ['Move Through the Time', 'Drag the slider and watch the wheel. The bars show what holds and when the rest changes.'],
+      ['Move Through the Time', 'Drag the slider and watch the wheel. The bars show what holds and when the rest changes, including their Human Design type.'],
       ['Compare the Rising Signs', 'Tick what sounds like them. Then see which signs turn up in their family.'],
       ['Keep What You Learned', '<b>Save to Notes</b> keeps the window and the likely Rising. A birth time is only set if you press <b>Use</b> and save the chart.']
     ], next:['charts', 'compare']},
     {id:'hd', title:'Human Design and Numerology', about:'Their type, centers, gifts and numbers.', words:'human design type strategy authority profile gates gifts centers life path numbers numerology expression soul urge', steps:[
-      ['Human Design', 'Open the <b>Human Design</b> tab. It fills in when you calculate their chart. Some parts need a birth time.', {pic:['hd', 'The Human Design tab with the bodygraph']}],
+      ['Human Design', 'Open the <b>Human Design</b> tab. It fills in when their birth details are saved. Without a birth time, it\u2019s worked out for 12 noon and marked <b>Estimated</b>. The <b>Birth Time Finder</b> can help.', {pic:['hd', 'The Human Design tab with the bodygraph']}],
       ['Numerology', 'The <b>Numerology</b> tab shows their Life Path. For the full set, add their full names in <b>Edit Details</b> and tick <b>Calculate Full Numerology</b>.', {pic:['numbers', 'The Numerology tab']}],
-      ['Don\u2019t Use One of These?', 'An admin can turn it off under <b>Settings</b>, in <b>Practice</b>.']
+      ['Don\u2019t Use One of These?', 'An admin can turn it off under <b>Settings</b>, in <b>My Practice</b>.']
     ], next:['charts', 'present']},
     {id:'compare', title:'Compare Two Charts', about:'Any two people, side by side.', words:'compare synastry relationship couple side by side', steps:[
       ['Open Compare Charts', 'Press <b>Compare</b> at the top of anyone\u2019s page, and pick who to compare them with.', {pic:['compare', 'Two charts side by side'], show:[['compare', '[data-cmp="0"]']]}],
@@ -5841,13 +5931,15 @@ const HELP = [
       ['Start One', 'Press <b>New Session</b> on Home or Sessions, and choose who it was with.', {show:[['sessions', '[data-new]']]}],
       ['Add Your Notes', 'Write or paste your summary. There\u2019s room for the transcript, extra notes and a follow-up email too.', {pic:['session', 'A session page with the date, summary and notes']}],
       ['See their charts as you write', 'Press <b>Charts</b> at the edge of the page. Their chart, Human Design and numerology slide in beside your notes. Press the <b>X</b> to slide them back.'],
+      ['Add the Payment', 'Choose a <b>Payment</b> and type the <b>Amount</b>. Both start empty. The gray number is only a hint: the client\u2019s rate, or your default rate if they don\u2019t have one.'],
       ['Set a Follow-Up', 'Pick a date under <b>Follow Up On</b>. Home reminds you when it\u2019s close.'],
-      ['Find Old Notes', 'Search on the <b>Sessions</b> page. Tick <b>Include Transcripts</b> to search those too.', {show:[['sessions', '.search']]}]
+      ['Find Old Notes', 'Search on the <b>Sessions</b> page. Tick <b>Include Transcripts</b> to search those too.', {show:[['sessions', '.search']]}],
+      ['See More at Once', 'Choose <b>20</b>, <b>50</b> or <b>100</b> beside <b>Show</b>. The rest are on the pages below the list.', {show:[['sessions', '.sq-show']]}]
     ], next:['calendar']}
   ]],
   ['The App', [
     {id:'settings', admin:true, title:'Make It Yours', about:'Your practice name, colors, fonts and sizes.', words:'settings color palette font size practice name logo timezone turn off install app', steps:[
-      ['Your Practice', 'In <b>Settings</b>, add your practice name and your own name. Turn off anything you don\u2019t use.', {pic:['settings', 'The Look tab in Settings, with color palettes'], show:[['settings', '[data-stab=practice]']]}],
+      ['Your Practice', 'In <b>Settings</b>, open <b>My Practice</b> and add your practice name and your own name. Turn off anything you don\u2019t use.', {pic:['settings', 'The Look tab in Settings, with color palettes'], show:[['settings', '[data-stab=practice]']]}],
       ['Colors and Fonts', 'Open the <b>Look</b> tab. Changes save as you make them.', {show:[['settings', '[data-stab=look]']]}],
       ['Text Too Small or Large?', 'Open <b>Admin</b>, then <b>Size & Spacing</b>.', {admin:'Only an admin can change this.', show:[['admin', '#adt-size']]}],
       ['Pick a Sound', 'Open <b>Sound</b> and press play to hear each one. Your choice plays in Presentation Mode.', {show:[['settings', '[data-stab=sound]']]}],
@@ -6402,7 +6494,9 @@ const Notices = (() => {
     'listing-changes': ['Your listing is updated', () => 'Your changes were approved.', 'my-listing', 'See It'],
     'listing-back': ['Your listing needs a change', a => a || 'Change it and send it again.', 'my-listing', 'Edit Listing'],
     'listing-down': ['Your listing was taken down', a => a || 'It isn\u2019t published anymore.', 'my-listing', 'Edit Listing'],
-    'request-live': ['Your feature request was approved', a => `Everyone can vote on \u201c${a}\u201d now.`, 'help-requests', 'See It'] };
+    'request-live': ['Your feature request was approved', a => `Everyone can vote on \u201c${a}\u201d now.`, 'help-requests', 'See It'],
+    'legal-privacy': ['We updated the Privacy Policy', a => a || 'Take a look when you have a minute.', 'privacy', 'Read It'],
+    'legal-terms': ['We updated the Terms of Use', a => a || 'Take a look when you have a minute.', 'terms', 'Read It'] };
   const inner = () => items.filter(n => WORDS[n.kind]).map(n => { const [t, say, to, l] = WORDS[n.kind]; return `<li class="${/back|down/.test(n.kind) ? 'fix' : ''}">${icon(/back|down/.test(n.kind) ? 'edit' : 'spark')}<div><b>${t}</b><p>${esc(say(n.about))}</p></div><a class="btn ghost sm" href="#${to}" data-nt-go="${esc(n.id)}">${l}</a><button type="button" class="nt-x" data-nt-x="${esc(n.id)}" aria-label="Dismiss: ${t}" title="Dismiss">${icon('close')}</button></li>`; }).join('');
   const badge = () => navCount('data-nt-n', items.length, items.length === 1 ? 'new notice' : 'new notices');
   function draw(){ const b = document.querySelector('[data-nt-n]'), l = document.querySelector('[data-nt]'); if (b) b.outerHTML = badge(); if (l){ l.innerHTML = inner(); l.hidden = !items.length; } }
@@ -6469,6 +6563,143 @@ const ChartDock = (() => {
   };
 })();
 
+// Two tabs on the Admin page: Log (Login History, plus chart calculations and errors) and To-Do (an admin's private list).
+// The database keeps both (clidash-v1.17.sql). Without a database they stay in this browser.
+const adminMissing = e => /PGRST20[25]|42P01|42883/.test(e.code || '');
+
+// ---------- Log: chart calculations and errors ----------
+// Never put a name, birth detail, note or contact detail in a line. A person is only their id, and clean() takes anything quoted out of error messages.
+const Trace = (() => {
+  let rows = null, problem = '', only = '', all = false, sent = 0; const seen = new Map();
+  const HD = ['type','strategy','authority','profile','definition','cross','notSelf','signature','digestion','sense','environment'];
+  const app = {}, FEW = 15; // app.js fills in version and route
+
+  // ----- writing -----
+  function add(kind, ok, detail, person){
+    try {
+      if (!CLOUD) return LS.set('trace', [{id:Date.now(), at:new Date().toISOString(), kind, ok, version:app.version, detail, person_id:person || null}, ...LS.get('trace', [])].slice(0, 100));
+      if (DB.role) DB.sb.rpc('clidash_trace_add', {p_kind:kind, p_ok:ok, p_version:app.version, p_detail:detail, p_person:person || null}).then(() => {}, () => {}); // a log line that doesn't save is never worth a message
+    } catch {}
+  }
+  // One calculation. end: saved, cancelled, shown (on the import page) or no-place. R is what was worked out, next is what was saved
+  function chart(c, end, {input, R, next, est, typed, ms} = {}){
+    try {
+      const d = {end, time:input ? !!input.time : !!(c && c.birth && c.birth.time && !c.birth.timeUnknown)};
+      if (est) d.est = true; if (typed) d.typed = true; if (ms) d.ms = Math.round(ms);
+      if (R){
+        const hd = (next || R).hd || {}, has = v => v != null && v !== '', n = v => (v || []).length;
+        Object.assign(d, {placements:next ? n(next.placements) : Object.keys(R.placements).length, cusps:Object.keys((next || R).cusps || {}).length, gates:n(hd.gates), gifts:n(hd.gifts), channels:n(hd.channels), centers:n(hd.defined),
+          empty:HD.filter(k => !has(hd[k])), lost:next ? HD.filter(k => has(R.hd[k]) && !has(hd[k])) : []});
+      }
+      add('chart', end !== 'no-place' && !(d.lost || []).length, d, c && c.id ? personId(c) : null);
+    } catch (e) { console.error('log', e); }
+  }
+  // Error messages can repeat what someone typed, so quoted text goes, unless it's plainly a piece of code or one of our tables
+  const clean = t => String(t || '').replace(/[^\s@]+@[^\s@]+/g, '\u2026').replace(/"([^"]*)"?/g, (m, x) => /^clidash_\w+$/.test(x) ? m : '"\u2026"').replace(/'([^']*)'/g, (m, x) => /^[\w$.]{1,40}$/.test(x) ? m : "'\u2026'").replace(/[\u201c\u2018][^\u201d\u2019]*[\u201d\u2019]?/g, '\u2026').replace(/https?:\/\/\S+/g, '\u2026').replace(/\+?\d[\d\s().:\/-]{5,}\d/g, '\u2026').slice(0, 240);
+  // Where in the code: the first few "name:line:column", without addresses
+  const where = e => String((e && e.stack) || '').split('\n').map(l => { const m = l.match(/:(\d+:\d+)\)?$/), f = l.match(/^\s*at (?:async )?([\w$.]+) \(|^([\w$.]+)@/); return m ? `${f ? f[1] || f[2] : '?'}:${m[1]}` : ''; }).filter(Boolean).slice(0, 4);
+  // The same error is logged once every 10 minutes, and a page logs 20 at most, so one that repeats can't flood the database
+  function error(what, e){
+    try {
+      const msg = clean(e && (e.message || e)), key = what + '|' + msg, now = Date.now(); if (!msg || /ResizeObserver loop|^Script error/.test(msg)) return;
+      if (now - (seen.get(key) || 0) < 6e5 || sent >= 20) return; seen.set(key, now); sent++;
+      const at = where(e); add('error', false, {what, msg, page:app.route().v, ...(e && e.code && {code:String(e.code).slice(0, 20)}), ...(at.length && {at})});
+    } catch {}
+  }
+  addEventListener('error', e => { if (e.message) error('page', e.error || e); });
+  addEventListener('unhandledrejection', e => error('page', e.reason));
+
+  // ----- showing -----
+  const list = a => a.map(k => HD_LABEL[k][0]).join(', ');
+  const WHAT = {calculate:'A chart didn\u2019t calculate', 'birth time':'Birth Time Finder stopped', page:'Something broke on a page', c:'A person didn\u2019t save', s:'A session didn\u2019t save', settings:'Settings didn\u2019t save'};
+  function say(r){ // [result, what happened, small print]
+    const d = r.detail || {}; if (r.kind === 'error') return ['Error', WHAT[d.what] || 'Something didn\u2019t save', [d.msg, d.code && `code ${d.code}`, d.page && `on ${d.page}`, (d.at || []).join(' \u203a ')].filter(Boolean).join(' \u00b7 ')];
+    if (d.end === 'no-place') return ['Not Found', 'The birth place wasn\u2019t found, so nothing was calculated', ''];
+    const lost = d.lost || [], empty = (d.empty || []).filter(k => !lost.includes(k));
+    const why = [lost.length && `Worked out but not saved: ${list(lost)}.`, empty.length && `Human Design left empty: ${list(empty)}.${d.time ? '' : ' There\u2019s no birth time.'}`, !empty.length && !lost.length && !d.time && 'No birth time, so Human Design is worked out for 12 noon.'].filter(Boolean).join(' ');
+    return [lost.length ? 'Check This' : empty.length ? 'Partly Filled' : 'Complete', {saved:'Chart saved', cancelled:'Chart calculated, then cancelled', shown:'Chart calculated on Import & Export'}[d.end] + (why ? `. ${why}` : ''),
+      [`${d.placements} placements`, `${d.cusps} house cusps`, `${d.gates} gates`, `${d.gifts} gifts`, `${d.channels} channels`, `${d.centers} centers`, d.est && 'estimated time', d.typed && 'place typed in by hand', d.ms && `${(d.ms / 1000).toFixed(1)} seconds`].filter(Boolean).join(' \u00b7 ')];
+  }
+  const person = id => { for (const c of CLIENTS){ if (personId(c) === id) return [`client-${c.id}`, c]; const f = (c.family || []).find(f => personId(f) === id); if (f) return [`family-${c.id}~${f.id}`, f]; } };
+  const shown = () => (rows || []).filter(r => !only || (only === 'chart' ? r.kind === 'chart' : !r.ok));
+  function inner(){
+    if (problem) return `<p class="mute">${problem === 'missing' ? 'This log isn\u2019t set up in your database yet. Run <b>clidash-v1.17.sql</b> in the Supabase SQL editor, then refresh this page.' : 'Couldn\u2019t load the log. Check your internet connection and refresh the page.'}</p>`;
+    if (!rows) return '<p class="mute">Loading\u2026</p>'; const S = shown();
+    return `<div class="tr-bar"><div class="tr-pick" role="group" aria-label="Show">${[['', 'All'], ['chart', 'Charts'], ['bad', 'Problems']].map(([k, l]) => `<button type="button" data-tr-only="${k}" aria-pressed="${only === k}">${l}</button>`).join('')}</div>${S.length ? '<button type="button" class="btn ghost sm" data-tr-copy>Copy for Claude</button>' : ''}</div>
+     ${!S.length ? `<p class="mute">${only === 'bad' ? 'No problems.' : 'Nothing yet.'}</p>` : `<ul class="tr-list">${(all ? S : S.slice(0, FEW)).map(r => { const [tag, what, small] = say(r), p = r.person_id && person(r.person_id); return `<li><div class="tr-when">${logWhen(r.at)}<b class="tr-tag ${r.ok ? '' : 'bad'}">${tag}</b></div><div>${p ? `<a href="#${esc(p[0])}">${esc(displayName(p[1]))}</a>` : ''}<p>${esc(what)}</p>${small ? `<small>${esc(small)}</small>` : ''}</div></li>`; }).join('')}</ul>
+     ${S.length > FEW ? `<button type="button" class="btn ghost sm" data-tr-all>${all ? 'Show Fewer' : 'Show More'}</button>` : ''}`}`;
+  }
+  const html = () => `<section class="acard wide"><h2>Charts and Errors</h2><p>What each chart calculation filled in, and anything that went wrong. Lines clear themselves after 30 days.</p><div class="tr" data-tr>${inner()}</div></section>`;
+  const draw = () => { const p = document.querySelector('[data-tr]'); if (p) p.innerHTML = inner(); };
+  async function load(){
+    if (!CLOUD) rows = LS.get('trace', []);
+    else try { rows = await DB.must(DB.sb.rpc('clidash_trace_list')); problem = ''; } catch (e) { problem = adminMissing(e) ? 'missing' : 'offline'; }
+    draw();
+  }
+  // Names stay out of the copy: only ids, the same as in the database
+  const copyText = () => shown().map(r => [r.at, r.version, r.kind, say(r).filter(Boolean).join(' | '), r.person_id && `person ${r.person_id}`].filter(Boolean).join(' | ')).join('\n');
+  document.addEventListener('click', async e => {
+    let b; if (b = e.target.closest('[data-tr-only]')){ only = b.dataset.trOnly; all = false; draw(); document.querySelector(`[data-tr-only="${only}"]`).focus(); }
+    else if (e.target.closest('[data-tr-all]')){ all = !all; draw(); document.querySelector('[data-tr-all]')?.focus(); }
+    else if (b = e.target.closest('[data-tr-copy]')){ try { await navigator.clipboard.writeText(copyText()); b.textContent = 'Copied'; } catch { b.textContent = 'Couldn\u2019t Copy'; } setTimeout(() => { b.textContent = 'Copy for Claude'; }, 2000); }
+  });
+  return {app, chart, error, html, load, clean, copyText};
+})();
+
+// ---------- To-Do: private to the admin who is logged in ----------
+const Todo = (() => {
+  let items = null, problem = '', msg = '', draft = '', editing = '', showDone = false;
+  const table = () => DB.sb.from('clidash_todos'), keep = () => { if (!CLOUD) LS.set('todos', items); };
+  const byAge = (a, b) => Date.parse(a.created_at) - Date.parse(b.created_at), byDone = (a, b) => Date.parse(b.done_at) - Date.parse(a.done_at);
+  const btn = (k, i, l, ic) => `<button type="button" class="td-b" data-td-${k}="${esc(i.id)}" aria-label="${l}: ${esc(i.body)}" title="${l}">${icon(ic)}</button>`;
+  const row = i => editing === i.id ? `<li><form class="td-edit" data-td-save="${esc(i.id)}"><input name="body" maxlength="500" value="${esc(i.body)}" aria-label="Edit" required><button type="submit" class="btn sm">Save</button><button type="button" class="btn ghost sm" data-td-stop>Cancel</button></form></li>`
+    : `<li class="${i.done_at ? 'td-done' : ''}"><label><input type="checkbox" data-td-tick="${esc(i.id)}" ${i.done_at ? 'checked' : ''}><span>${esc(i.body)}</span></label>${btn('edit', i, 'Edit', 'edit')}${btn('del', i, 'Delete', 'close')}</li>`;
+  function inner(){
+    if (problem) return `<p class="mute">${problem === 'missing' ? 'To-Do isn\u2019t set up in your database yet. Run <b>clidash-v1.17.sql</b> in the Supabase SQL editor, then refresh this page.' : 'Couldn\u2019t load your list. Check your internet connection and refresh the page.'}</p>`;
+    if (!items) return '<p class="mute">Loading\u2026</p>';
+    const open = items.filter(i => !i.done_at).sort(byAge), done = items.filter(i => i.done_at).sort(byDone);
+    return `${open.length ? `<ul class="td-list">${open.map(row).join('')}</ul>` : `<p class="mute">${done.length ? 'All done.' : 'Nothing to do yet.'}</p>`}
+     <form class="addmem td-add" data-td-add><label>New To-Do<input name="body" maxlength="500" autocomplete="off" value="${esc(draft)}" required></label><button class="btn" type="submit">Add</button></form>${msg ? `<p class="gate-err" role="alert">${esc(msg)}</p>` : ''}
+     ${done.length ? `<button type="button" class="linkbtn td-more" data-td-done aria-expanded="${showDone}">${showDone ? 'Hide' : 'Show'} Done (${done.length})</button>${showDone ? `<ul class="td-list">${done.map(row).join('')}</ul>` : ''}` : ''}`;
+  }
+  const at = s => { const el = document.querySelector('[data-td] ' + s); if (el){ el.focus(); if (el.type === 'text') el.setSelectionRange(el.value.length, el.value.length); } return el; };
+  function html(){
+    // the Admin page is drawn again as its parts load, so whoever is typing here keeps their place
+    const f = document.activeElement, name = f?.closest('[data-td-add]') ? '[data-td-add] input' : f?.closest('[data-td-save]') ? '[data-td-save] input' : '', typed = name.includes('save') && f.name === 'body' ? f.value : null;
+    if (name) queueMicrotask(() => { const el = at(name); if (el && typed !== null) el.value = typed; });
+    return `<section class="acard wide"><h2>To-Do</h2><p>Your private notes. Only you can see them.</p><div class="td" data-td>${inner()}</div></section>`;
+  }
+  const draw = () => { const p = document.querySelector('[data-td]'); if (p) p.innerHTML = inner(); };
+  async function load(){
+    if (!CLOUD) items = LS.get('todos', []);
+    else try { items = await DB.must(table().select('id, body, done_at, created_at')); problem = ''; } catch (e) { problem = adminMissing(e) ? 'missing' : 'offline'; }
+    if (!editing && !document.activeElement?.closest('[data-td]')) draw();
+  }
+  // Shows the change right away, and puts it back if the database says no
+  async function change(next, save, done){
+    const was = items; items = next; msg = ''; draw();
+    try { if (CLOUD) await DB.must(save()); else keep(); if (done) savedNote(done); return true; }
+    catch (e) { items = was; msg = `That didn\u2019t save. ${e.message || ''}`; draw(); return false; }
+  }
+  const swap = (id, o) => items.map(i => i.id === id ? {...i, ...o} : i);
+  document.addEventListener('input', e => { if (e.target.closest('[data-td-add]')) draft = e.target.value; });
+  document.addEventListener('submit', async e => {
+    const f = e.target; if (!f.matches('[data-td-add],[data-td-save]')) return; e.preventDefault(); const body = f.body.value.trim(); if (!body) return;
+    if (f.matches('[data-td-add]')){ const i = {id:crypto.randomUUID(), body, done_at:null, created_at:new Date().toISOString()}; draft = ''; const p = change([...items, i], () => table().insert({id:i.id, body}), 'Added'); at('[data-td-add] input'); if (!await p){ draft = body; draw(); at('[data-td-add] input'); } }
+    else { const id = f.dataset.tdSave; editing = ''; const p = change(swap(id, {body}), () => table().update({body}).eq('id', id), 'Saved'); at(`[data-td-edit="${id}"]`); await p; }
+  });
+  document.addEventListener('change', e => { const id = e.target.dataset?.tdTick; if (!id) return; const done_at = e.target.checked ? new Date().toISOString() : null; change(swap(id, {done_at}), () => table().update({done_at}).eq('id', id), done_at ? 'Done' : 'Back on Your List'); (at(`[data-td-tick="${id}"]`) || at('[data-td-done]')); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && e.target.closest?.('[data-td-save]')){ const id = editing; editing = ''; draw(); at(`[data-td-edit="${id}"]`); } });
+  document.addEventListener('click', e => {
+    const q = s => e.target.closest(s); let b;
+    if (b = q('[data-td-edit]')){ editing = b.dataset.tdEdit; draw(); at('[data-td-save] input'); }
+    else if (q('[data-td-stop]')){ const id = editing; editing = ''; draw(); at(`[data-td-edit="${id}"]`); }
+    else if (q('[data-td-done]')){ showDone = !showDone; draw(); at('[data-td-done]'); }
+    else if (b = q('[data-td-del]')){ const i = items.find(x => x.id === b.dataset.tdDel); dialog(`<p><b>Delete this to-do?</b></p><p class="mute">${esc(i.body)}</p>`, [['Delete','yes','dangerbtn'],['Cancel','no','ghost']], v => { if (v === 'yes'){ change(items.filter(x => x.id !== i.id), () => table().delete().eq('id', i.id), 'Deleted'); at('[data-td-add] input'); } }, 'Delete this to-do?'); }
+  });
+  return {html, load};
+})();
+
 // In Session: the app shell, pages and editors
 Object.assign(ICON, {
   home:'<path d="M4 11 12 4l8 7"/><path d="M6 10v10h12V10"/><path d="M10 20v-5h4v5"/>',
@@ -6500,13 +6731,14 @@ Object.assign(ICON, {
 // Clients deleted in this browser stay deleted, sample ones included
 (() => { const gone = LS.get('deleted', []); if (!gone.length) return; for (let i = CLIENTS.length-1; i >= 0; i--) if (gone.includes(CLIENTS[i].id)) CLIENTS.splice(i,1); for (let i = SESSIONS.length-1; i >= 0; i--) if (gone.includes(SESSIONS[i].c)) SESSIONS.splice(i,1); })();
 const $ = id => document.getElementById(id);
-const V = { collapsed: LS.get('railCollapsed', false), tab:'Chart', body:'Sun', cq:{}, sq:'', view: LS.get('clientView','cards'), edit:null, y:TODAY.getFullYear(), m:TODAY.getMonth(), from:'#sessions' };
+const V = { collapsed: LS.get('railCollapsed', false), tab:'Chart', body:'Sun', cq:{}, sq:'', sqp:1, sqn: LS.get('sessionsShow', 20), view: LS.get('clientView','cards'), edit:null, y:TODAY.getFullYear(), m:TODAY.getMonth(), from:'#sessions' };
 const iso = d => `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
 const route = () => {
   const h = decodeURIComponent(location.hash.slice(1));
   if (h.startsWith('s-') && findSession(h.slice(2)) && !isAppt(findSession(h.slice(2)))) return {v:'session', k:h.slice(2)};
   if (h.startsWith('client-') && byId(h.slice(7))) return {v:'client', id:h.slice(7)};
   if (h.startsWith('family-')){ const [cid, fid] = h.slice(7).split('~'); if (fById(cid, fid)) return {v:'family', id:cid, fid}; }
+  if (h.startsWith('permissions-')){ const [cid, fid] = h.slice(12).split('~'), x = fid ? fById(cid, fid) : byId(cid); if (x && !x.isNew) return {v:'permissions', id:cid, fid}; }
   if (h.startsWith('birthtime-')){ const [cid, fid] = h.slice(10).split('~'), x = fid ? fById(cid, fid) : byId(cid); if (x && x.birth && x.birth.date) return {v:'birthtime', id:cid, fid}; }
   if (h === 'compare') return {v:'compare'};
   if (ADMIN_ONLY.includes(h) && !isAdmin()) return {v:'home'};
@@ -6544,11 +6776,11 @@ const timeFrom = (fd, nm='btime') => fd.get(nm+'-unknown') ? {time:'', timeUnkno
 const HD_FREE = ['digestion','sense','environment'];
 const ADMIN_ONLY = ['settings','admin','listings'];
 const isAdmin = () => !CLOUD || DB.role === 'admin';
-const NAV_SUB = ['my-listing','settings','admin','listings','import'];
+const NAV_SUB = ['settings','admin','listings','import'];
 // The smaller links at the bottom of the menu: [page, name, icon, whether it exists]
 const LOW_MENU = [['news','App News','news',() => true], ['changelog','Changelog','log',() => true], ['help','Help','help',() => typeof Help !== 'undefined']];
 function rail(r){
-  const cur = (r.v==='client'||r.v==='family'||r.v==='birthtime') ? pageOf(byId(r.id)) : r.v==='compare' ? cmpPage() : r.v==='session' ? (V.from.startsWith('#client-') ? pageOf(byId(findSession(r.k).c)) : V.from.slice(1)||'sessions') : ['privacy','terms'].includes(r.v) ? 'help' : r.v;
+  const cur = (r.v==='client'||r.v==='family'||r.v==='birthtime'||r.v==='permissions') ? pageOf(byId(r.id)) : r.v==='compare' ? cmpPage() : r.v==='session' ? (V.from.startsWith('#client-') ? pageOf(byId(findSession(r.k).c)) : V.from.slice(1)||'sessions') : ['privacy','terms'].includes(r.v) ? 'help' : r.v;
   $('rail').innerHTML = `${brandHTML()}
    <nav class="nav" aria-label="Main">${[['home','Home','home'],['clients',PAGE_NAME.clients,'users'],['friends',PAGE_NAME.friends,'heart'],['sessions','Sessions','note'],['calendar','Calendar','calendar'],...(listingOn() ? [['my-listing','My Listing','pin']] : []),['settings','Settings','gear'],['admin','Admin','shield'],...(listingOn() ? [['listings','Listings','cards']] : []),['import','Import & Export','swap']].filter(([h]) => (!ADMIN_ONLY.includes(h) || isAdmin()) && (h !== 'import' || SETTINGS.showImport !== false)).map(([h,l,ic],i,arr)=>`${NAV_SUB.includes(h) && !NAV_SUB.includes((arr[i-1]||[])[0]) ? '<hr class="nav-hr">' : ''}<a href="#${h}" class="${NAV_SUB.includes(h)?'nav-sub':''}" aria-current="${cur===h?'page':'false'}" title="${esc(l)}">${icon(ic)}<span>${esc(l)}</span>${h==='home' ? Notices.badge() : h==='listings' ? Listings.badge() : ''}</a>`).join('')}${CLOUD && DB.user ? `<button type="button" class="nav-out" data-g-signout title="Log Out ${esc(DB.user.email)}">${icon('logout')}<span>Log Out</span></button>` : ''}</nav>
    <div class="railend"><nav class="nav-low" aria-label="More">${LOW_MENU.filter(m => m[3]()).map(([h,l,ic]) => `<a href="#${h}" aria-current="${cur===h?'page':'false'}" title="${esc(l)}">${icon(ic)}<span>${esc(l)}</span>${h==='changelog' ? ` <small class="nav-ver">${APP_VERSION}</small>` : h==='help' ? Requests.badge() : ''}</a>`).join('')}</nav>
@@ -6556,6 +6788,13 @@ function rail(r){
   applyTheme(); document.querySelector('.app').classList.toggle('collapsed', !!V.collapsed);
   const tog = document.querySelector('[data-railtog]'), say = V.collapsed ? 'Expand Menu' : 'Collapse Menu'; tog.innerHTML = icon('panel'); tog.title = say; tog.setAttribute('aria-label', say); tog.setAttribute('aria-expanded', !V.collapsed);
 }
+
+// ---------- Full screen ----------
+// The whole page goes full screen, so everything the app opens later still shows. Hidden where the browser can't do it.
+const fullPaint = () => { const b = document.querySelector('[data-full]'), on = !!document.fullscreenElement, say = on ? 'Exit Full Screen' : 'Full Screen';
+  b.hidden = !document.documentElement.requestFullscreen; b.innerHTML = icon(on ? 'unfull' : 'full'); b.title = say; b.setAttribute('aria-label', say); };
+document.addEventListener('fullscreenchange', fullPaint); fullPaint();
+document.querySelector('[data-full]').addEventListener('click', () => { (document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen()).catch(() => {}); });
 
 // ---------- Changelog ----------
 // Planned features, shown above the newest changes: [key, name, description]. When one ships, take it out here and add it to CHANGELOG.
@@ -6607,6 +6846,20 @@ document.addEventListener('pointerdown', e => {
   addEventListener('pointermove', move); addEventListener('pointerup', end); addEventListener('pointercancel', end); raf = requestAnimationFrame(tick);
 });
 const CHANGELOG = [
+  {v:'v3.23', date:'2026-12-26', title:'Permissions, and Charts That Fill In by Themselves', items:[
+    'Permissions: a new button on every person\u2019s page. Choose which charts they see and whether they can log in.',
+    'Every page opens in Tropical, with Sidereal one press away.',
+    'Charts work themselves out when you save birth details, so there\u2019s no Calculate Chart button to press.',
+    'Without a birth time, Human Design is worked out for noon and marked Estimated.',
+    'Birth Time Finder also shows their Human Design type, and when it changes.',
+    'Full Screen: the icon at the top right opens the app in full screen.',
+    'Payment and Amount start empty on new sessions. Amount is in dollars, with the client\u2019s rate as a hint, or yours if they have none.',
+    'The Sessions page shows 20, 50 or 100 at a time.',
+    'My Listing sits under Calendar in the menu, and the Practice tab in Settings is now My Practice.',
+    'More room between the lines in Presentation Mode, and a steady glow on the login screen and screensaver.',
+    'When the Privacy Policy or Terms of Use change, a notice on Home says what\u2019s new.',
+    'The Privacy Policy and Terms spell out that we never sell your clients\u2019 emails or use them for marketing.'
+  ]},
   {v:'v3.22', date:'2026-12-25', title:'White Name on the Login Screen', items:[
     'The glowing Akasha Charts name is white again on the login screen and the screensaver.'
   ]},
@@ -6933,8 +7186,8 @@ function chartColumn(c){
   const v = Sidereal.show(c);
   return `${Sidereal.bar(c)}<div id="wheel">${wheelSVG(v,{size:440,selected:V.body})}</div>
    ${BirthTime.invite(c) || (!hasTime(c)&&c.birth.date?`<p class="notice">${icon('info')}<span>No birth time for ${esc(c.nick||displayName(c))}. Houses, degrees, the Ascendant and the MC stay blank until one is added. The wheel shows signs only.</span></p>`:'')}
-   ${!c.placements.length?`<p class="notice">${icon('info')}<span>No chart yet. Add the birth details, then press Calculate Chart on the Chart tab.</span></p>`:''}
-   ${readoutHTML(v)}${c.placements.length?notesHTML(v):''}`;
+   ${!c.placements.length?`<p class="notice">${icon('info')}<span>No chart yet. Add the birth details in Edit Details, and it fills in by itself.</span></p>`:''}
+   ${readoutHTML(v)}${v.placements.length?notesHTML(v):''}`;
 }
 function familyPane(c){
   const fam = c.family || [], who = esc(c.nick || displayName(c));
@@ -6973,7 +7226,7 @@ function familyPage(cid, fid){
 
 // ---------- The top of a person's page ----------
 // The top of a person's page, for clients, friends and family: who they are, one main button, and the smaller actions beside it.
-// Also what sits under the form on Edit details: their login, Duplicate and Delete.
+// Also what sits under the form on Edit details (Duplicate and Delete), and their Permissions page.
 Object.assign(ICON, {
   copy:'<rect x="8.5" y="8.5" width="11.5" height="11.5" rx="2.5"/><path d="M15.5 8.5V6.5A2.5 2.5 0 0 0 13 4H6.5A2.5 2.5 0 0 0 4 6.5V13a2.5 2.5 0 0 0 2.5 2.5h2"/>',
   compare:'<circle cx="8.8" cy="12" r="5.8"/><circle cx="15.2" cy="12" r="5.8"/>',
@@ -6983,6 +7236,7 @@ const keyOf = x => { const o = ownerOf(x); return o ? `f:${o.id}~${x.id}` : `c:$
 const callThem = x => x.nick || displayName(x) || x.name || 'them';
 // Log in as: admins only, and not for the owner's own card
 const canViewAs = x => (!!CLOUD || Logins.pretend) && isAdmin() && !(!ownerOf(x) && isOwner(x));
+const permsOf = x => { const o = ownerOf(x); return `permissions-${o ? `${o.id}~${x.id}` : x.id}`; };
 const editKind = x => ownerOf(x) ? 'fam' : 'profile';
 
 function personHead(x, lines){
@@ -6990,10 +7244,11 @@ function personHead(x, lines){
   return `<header class="phead"><div class="phead-in"><div class="c-id">${avatarHTML(x,'av xl')}<div><h1>${esc(displayName(x) || x.name || 'New Family Member')}</h1>${filled(lines).map(l => `<p>${esc(l)}</p>`).join('')}${bornLine(x)?`<p class="born">${bornLine(x)}</p>`:''}</div></div>
    ${x.isNew ? '' : `<div class="ptools"><div class="pacts" role="group" aria-label="More for ${esc(callThem(x))}">
      ${act(`data-edit="${editKind(x)}"`, 'edit', 'Edit Details', editing ? 'aria-current="true"' : '')}
+     ${act(`data-perms="${permsOf(x)}"`, 'shield', 'Permissions')}
+     ${canViewAs(x) ? act('data-logas', 'logas', 'Log In As') : ''}
      ${SETTINGS.modules.astrology ? act('data-cmpask', 'compare', 'Compare') : ''}
-     ${act(`data-copytext="${keyOf(x)}"`, 'copy', 'Copy as Text')}
-     ${canViewAs(x) ? act('data-logas', 'logas', 'Log In As') : ''}</div>
-    <button type="button" class="btn" data-present="${keyOf(x)}">${icon('spark')}Presentation Mode</button></div>`}</div></header>`;
+     ${act(`data-copytext="${keyOf(x)}"`, 'copy', 'Copy as Text')}</div>
+    <button type="button" class="btn present-go" style="--at:-${(performance.now()/1000%9).toFixed(2)}s" data-present="${keyOf(x)}">${icon('spark')}Presentation Mode</button></div>`}</div></header>`;
 }
 
 // Who to compare them with: their family first, then everyone else
@@ -7011,13 +7266,22 @@ function compareDialog(x){
 function editMore(x){
   if (x.isNew) return '';
   const o = ownerOf(x), who = esc(callThem(x));
-  // What they can see sits in the login box (portal.js). Without a login box it gets its own
-  return `${isAdmin() && !(!o && isOwner(x)) ? `<section id="login-box" class="login-box fsec" data-login="${esc(o ? `${o.id}~${x.id}` : x.id)}"></section>` : Sidereal.accessBox(x)}
-   <div class="ed-end"><div class="fbtns">${o ? '' : `<button type="button" class="btn ghost sm" data-dup>${icon('plus')}Duplicate</button>`}<button type="button" class="btn ghost sm danger" ${o ? 'data-famdel' : 'data-delopen aria-expanded="false" aria-controls="delbox"'}>${icon('trash')}Delete ${who}</button></div>
+  return `<div class="ed-end"><div class="fbtns">${o ? '' : `<button type="button" class="btn ghost sm" data-dup>${icon('plus')}Duplicate</button>`}<button type="button" class="btn ghost sm danger" ${o ? 'data-famdel' : 'data-delopen aria-expanded="false" aria-controls="delbox"'}>${icon('trash')}Delete ${who}</button></div>
    ${o ? '' : `<div id="delbox" hidden>${deleteHTML(x)}</div>`}</div>`;
 }
 
+// Permissions: what someone can see (sidereal.js) and whether they can log in (portal.js). Logins are for admins, and not for the owner's own card.
+function permissionsPage(x, back){
+  const o = ownerOf(x), key = o ? `${o.id}~${x.id}` : x.id, logins = isAdmin() && !(!o && isOwner(x));
+  return `<nav class="sp-crumbs"><a href="${esc(back)}">${icon('arrow','i sp-back')}${esc(displayName(x))}</a></nav>
+   <div class="pagehead"><div class="c-id">${avatarHTML(x,'av lg')}<div><h1>Permissions</h1><p>${esc(displayName(x))}</p></div></div>${canViewAs(x) ? `<button type="button" class="btn ghost" data-logas>${icon('logas')}Log In As ${esc(callThem(x))}</button>` : ''}</div>
+   <div class="perms">${Sidereal.accessBox(x)}
+   ${logins ? `<section class="login-box perm"><div class="lg-head"><h2>${o ? 'Login' : 'Client Login'}</h2><button type="button" class="linkbtn" data-help-open="logins">How This Works</button></div>
+    <label class="perm-mail">Their Email<input type="email" name="email" autocomplete="off" value="${esc(x.email||'')}"></label><div id="login-box" data-login="${esc(key)}"></div></section>` : ''}</div>`;
+}
+
 document.addEventListener('click', async e => {
+  const pb = e.target.closest('[data-perms]'); if (pb){ location.hash = pb.dataset.perms; return; }
   if (e.target.closest('[data-cmpask]')) return compareDialog(subj());
   if (e.target.closest('[data-delopen],[data-delclose]')){ const b = document.querySelector('[data-delopen]'), box = $('delbox'); box.hidden = !box.hidden; b.setAttribute('aria-expanded', !box.hidden); if (box.hidden) b.focus(); else box.scrollIntoView({block:'nearest'}); return; }
   const as = e.target.closest('[data-logas]'); if (!as || as.disabled) return;
@@ -7065,7 +7329,8 @@ function cmpNum(P){
 function comparePage(){
   if (!V.cmp || !V.cmp.every(personOf)){ const c = CLIENTS.find(x => (x.family||[]).length) || CLIENTS[0]; V.cmp = c ? [`c:${c.id}`, (c.family||[]).length ? `f:${c.id}~${c.family[0].id}` : `c:${(CLIENTS[1]||c).id}`] : [null, null]; }
   const opts = cur => CLIENTS.map(c => `<optgroup label="${esc(displayName(c))}"><option value="c:${c.id}" ${cur===`c:${c.id}`?'selected':''}>${esc(displayName(c))} (client)</option>${(c.family||[]).map(f => `<option value="f:${c.id}~${f.id}" ${cur===`f:${c.id}~${f.id}`?'selected':''}>${esc(f.name||'Unnamed')}${f.relation?` (${esc(f.relation)})`:''}</option>`).join('')}</optgroup>`).join('');
-  const P = V.cmp.map(personOf);
+  // Both charts in the same zodiac, or a shared sign would mean nothing
+  const zod = V.cmpZod || 'tropical', P = V.cmp.map(personOf).map(x => !x || zod === 'tropical' ? x : Sidereal.showAny(x));
   const sub = x => { if (!x) return ''; const o = ownerOf(x); return o ? `${esc(x.relation||'Family')} of ${esc(o.nick||displayName(o))}` : 'Client'; };
   const cv = V.cmpView || 'Astrology';
   const col = (x, i) => `<section class="cmp-col"><label class="flab">Chart ${i+1}<select data-cmp="${i}">${opts(V.cmp[i])}</select></label>
@@ -7076,8 +7341,9 @@ function comparePage(){
     return `<tr class="${same?'same':''}"><th scope="row">${esc(b)}</th><td>${posTxt(P[0],a)}</td><td>${ha?ORD(ha):dash}</td><td>${posTxt(P[1],z)}</td><td>${hz?ORD(hz):dash}</td><td>${same?'Same sign':''}</td></tr>`; }).join('') : '';
   const elems = x => { const n = {fire:0, earth:0, air:0, water:0}; PLANETS10.forEach(b => { const p = place(x,b); if (p && ELEMENT[p[1]]) n[ELEMENT[p[1]]]++; }); return n; };
   const el = P[0] && P[1] ? (() => { const a = elems(P[0]), z = elems(P[1]); return `<table class="table compact cmp-el"><thead><tr><th>Element (10 Planets)</th><th>${esc(displayName(P[0]))}</th><th>${esc(displayName(P[1]))}</th></tr></thead><tbody>${['fire','earth','air','water'].map(k=>`<tr><th scope="row">${k[0].toUpperCase()+k.slice(1)}</th><td>${a[k]}</td><td>${z[k]}</td></tr>`).join('')}</tbody></table>`; })() : '';
+  const zbar = cv !== 'Astrology' ? '' : `<div class="seg zod" role="group" aria-label="Zodiac">${[['tropical','Tropical'],['sidereal','Sidereal']].map(([k, t]) => `<button type="button" data-cmpzod="${k}" aria-pressed="${zod===k}">${t}</button>`).join('')}</div>`;
   return `<nav class="sp-crumbs"><a href="${V.cmpFrom||'#clients'}">${icon('arrow','i sp-back')}${esc(cmpBackLabel())}</a></nav><div class="pagehead"><div><h1>Compare Charts</h1><p>Two charts side by side. Either side can be anyone: a client or any family member, so you can compare two family members too.</p></div></div>
-   ${CLIENTS.length ? `<div class="cmp-bar"><div class="ctabs cmp-tabs" role="tablist">${['Astrology','Human Design','Numerology'].map(t=>`<button role="tab" aria-selected="${t===cv}" data-cmpview="${t}">${t}</button>`).join('')}</div><button type="button" class="btn ghost sm" data-cmpswap>Swap Sides</button></div><div class="cmp">${col(P[0],0)}${col(P[1],1)}</div>
+   ${CLIENTS.length ? `<div class="cmp-bar"><div class="ctabs cmp-tabs" role="tablist">${['Astrology','Human Design','Numerology'].map(t=>`<button role="tab" aria-selected="${t===cv}" data-cmpview="${t}">${t}</button>`).join('')}</div>${zbar}<button type="button" class="btn ghost sm" data-cmpswap>Swap Sides</button></div><div class="cmp">${col(P[0],0)}${col(P[1],1)}</div>
    ${cv==='Human Design' ? cmpHD(P) : cv==='Numerology' ? cmpNum(P) : rows?`<h2 class="cmp-h">Placements</h2><div class="tablewrap"><table class="table compact cmp-t"><thead><tr><th>Body</th><th>${esc(displayName(P[0]))}</th><th>House</th><th>${esc(displayName(P[1]))}</th><th>House</th><th></th></tr></thead><tbody>${rows}</tbody></table></div>${el}`:''}`
    : '<p class="mute">Add a client first.</p>'}`;
 }
@@ -7127,9 +7393,9 @@ function pane(c, tab = V.tab){
   return V.edit==='profile' ? profileForm(c) + editMore(c) : profileView(c);
 }
 function sessionCard(s){
-  const paidTxt = !SETTINGS.modules.payments ? '' : paidLike(s.payment) ? s.payment : `${s.payment||'Not paid'}${s.amount?' $'+s.amount:''}`;
+  const paidTxt = !SETTINGS.modules.payments ? '' : payText(s);
   const x = (s.notes||'').replace(/\s+/g,' ').trim();
-  return `<a class="scard ${s.upcoming?'up':''}" href="#s-${KEY(s)}"><span class="scard-b"><b>${fmtDate(s.date,{weekday:'long',month:'long',day:'numeric',year:'numeric'})}</b><span>${fmtTime(s.start)} \u00b7 ${s.upcoming?'Booked':'Session '+s.n} \u00b7 ${esc(s.type)} \u00b7 ${esc(s.medium)}${paidTxt?' \u00b7 '+paidTxt:''}</span>${x?`<span class="scard-x">${esc(x.slice(0,200))}${x.length>200?'\u2026':''}</span>`:''}</span>${icon('arrow','i scard-a')}</a>`;
+  return `<a class="scard ${s.upcoming?'up':''}" href="#s-${KEY(s)}"><span class="scard-b"><b>${fmtDate(s.date,{weekday:'long',month:'long',day:'numeric',year:'numeric'})}</b><span>${fmtTime(s.start)} \u00b7 ${s.upcoming?'Booked':'Session '+s.n} \u00b7 ${esc(s.type)} \u00b7 ${esc(s.medium)}${paidTxt?' \u00b7 '+esc(paidTxt):''}</span>${x?`<span class="scard-x">${esc(x.slice(0,200))}${x.length>200?'\u2026':''}</span>`:''}</span>${icon('arrow','i scard-a')}</a>`;
 }
 function chartView(o){
   const c = Sidereal.show(o), sid = !!c.sidereal;
@@ -7141,9 +7407,11 @@ function chartView(o){
 function hdView(c){
   const h = c.hd||{}, gifts = h.gifts||[];
   const giftsHTML = `<section class="gifts"><h3>Gifts</h3>${gifts.length?`<ul>${gifts.map(g=>{ const n = (String(g).match(/(?:gift|gate)?\s*(\d{1,2})\b/i)||[])[1]; const bare = String(g).match(/^gift\s+(\d{1,2})(\s*\(most important\))?$/i); const shown = bare && GATE[bare[1]] ? `Gift ${bare[1]}: ${GATE[bare[1]][0]}${bare[2]||''}` : g; return `<li>${GATE[n]?tip(esc(shown), gateTip(+n)):esc(shown)}</li>`; }).join('')}</ul>`:'<p class="mute">No gifts yet.</p>'}</section>`;
+  const est = !!h.type && !!(c.birth && c.birth.timeUnknown);
   if (!h.type) return `<div class="panehead"><p class="mute">No Human Design added yet.</p>${calcBtn(c)}</div>${gifts.length?giftsHTML:''}`;
   const row = (k, v) => filled([v]).length ? `<dt>${tip(esc(HD_LABEL[k][0]), HD_LABEL[k][0]+': '+HD_LABEL[k][1])}</dt><dd>${tip(esc(v), hdTip(k, v))}</dd>` : '';
-  return `<div class="panehead"><p class="mute">Hover or tap any word to see what it means.</p></div>
+  return `<div class="panehead"><p class="mute">Hover or tap any word to see what it means.</p>${est ? calcBtn(c) : ''}</div>
+  ${est ? `<p class="numnote">${icon('info')}<span>Estimated: birth time unknown, so this is worked out for 12 noon. Type, authority and profile can change with the time. <a href="#birthtime-${esc(ownerOf(c) ? ownerOf(c).id + '~' + c.id : c.id)}">Find the birth time</a></span></p>` : ''}
   <div class="hd">${bodygraphSVG(c)}<dl>${row('type',h.type)}${row('strategy',h.strategy)}${row('authority',h.authority)}${row('profile',h.profile)}${row('definition',h.definition)}${row('cross',h.cross)}${row('notSelf',h.notSelf)}${row('signature',h.signature)}${row('digestion',h.digestion)}${row('sense',h.sense)}${row('environment',h.environment)}
    ${(h.channels||[]).length?`<dt>${tip('Channels','Channels: Two gates that join up and connect two centers. A steady energy they always have.')}</dt><dd class="centers">${h.channels.map(ch=>tip(esc(String(ch)), channelTip(ch))).join('')}</dd>`:''}
    ${(h.gates||[]).length?`<dt>${tip('Gates','Gates: Traits they carry. The 64 gates come from the I Ching.')}</dt><dd class="centers">${h.gates.map(g=>{ const n=(String(g).match(/\d{1,2}/)||[])[0]; return tip(esc(String(g)), n?gateTip(+n):String(g)); }).join('')}</dd>`:''}
@@ -7246,12 +7514,22 @@ function saveForm(form, c, auto){
 }
 
 // ---------- Sessions ----------
+const SHOW_N = [20, 50, 100];
+// The page numbers to offer: the first, the last and those around the current one, with 0 for a gap
+const pageNums = (p, n) => [...Array(n)].map((_,i) => i+1).filter(i => n < 8 || i===1 || i===n || Math.abs(i-p) < 2).flatMap((i,k,l) => k && i-l[k-1] > 1 ? [0,i] : [i]);
+function sessionsPager(p, n){
+  const step = (to, l) => to < 1 || to > n ? '<span class="pg-step" aria-hidden="true"></span>' : `<button type="button" class="pg-step" data-sqp="${to}">${l}</button>`;
+  return n < 2 ? '' : `<nav class="pager" aria-label="Session Pages">${step(p-1,'Newer')}<span class="pg-nums">${pageNums(p, n).map(i => i ? `<button type="button" data-sqp="${i}" aria-label="Page ${i}"${i===p?' aria-current="page"':''}>${i}</button>` : '<span class="pg-gap" aria-hidden="true">\u2026</span>').join('')}</span><span class="pg-of">Page ${p} of ${n}</span>${step(p+1,'Older')}</nav>`;
+}
+// Draws the list again without touching the search box. A new search or filter starts at the first page.
+function sessionsAgain(page = 1){ V.sqp = page; const tmp = document.createElement('div'); tmp.innerHTML = sessions(); $('slist').replaceWith(tmp.querySelector('#slist')); }
 function sessions(){
   const q = V.sq.toLowerCase();
   const all = heldSessions().filter(s => !V.sqc || s.c === V.sqc).filter(s => !q || [displayName(byId(s.c)), s.notes, s.extra, s.type, s.medium, V.sqTx ? s.transcript : ''].join(' ').toLowerCase().includes(q)).sort((a,b)=>(b.date+b.start).localeCompare(a.date+a.start));
+  const per = SHOW_N.includes(V.sqn) ? V.sqn : SHOW_N[0], n = Math.max(1, Math.ceil(all.length/per)), p = V.sqp = Math.min(Math.max(V.sqp, 1), n), from = (p-1)*per, some = all.slice(from, from+per);
   return `<div class="pagehead"><div><h1>Sessions</h1><p>Click a session to open its full page.</p></div><button class="btn" data-new>${icon('plus')}New Session</button></div>
-  <div class="toolbar"><label class="search">${icon('search')}<input id="sq" type="search" placeholder="${V.sqc?'Search this client\u2019s summaries and notes':'Search clients, summaries and notes'}" aria-label="Search Sessions" value="${esc(V.sq)}"></label><label class="sq-client"><span class="sr-only">Client</span><select id="sqc" aria-label="Only this client"><option value="">Everyone</option>${[...CLIENTS].filter(c=>c.name && heldSessions().some(s=>s.c===c.id)).sort((a,b)=>displayName(a).localeCompare(displayName(b))).map(c=>`<option value="${esc(c.id)}" ${V.sqc===c.id?'selected':''}>${esc(displayName(c))}</option>`).join('')}</select></label><label class="txtog"><input type="checkbox" id="sqtx" ${V.sqTx?'checked':''}>Include Transcripts</label></div>
-  <div id="slist">${all.length?`<table class="table compact"><thead><tr><th>Date</th><th>Client</th><th>Summary</th><th>Medium</th>${SETTINGS.modules.payments?'<th>Payment</th>':''}</tr></thead><tbody>${all.map(s=>{const c=byId(s.c);return `<tr><td class="nowrap"><a href="#s-${KEY(s)}">${fmtDate(s.date,{weekday:'short',month:'short',day:'numeric'})}</a><span class="sub">${fmtTime(s.start)}</span></td><td class="nowrap"><a class="clink" href="#client-${esc(c.id)}">${esc(displayName(c))}</a></td><td><span class="sub ink">${esc((s.notes||'').replace(/\s+/g,' ').slice(0,150))}${(s.notes||'').length>150?'\u2026':''}</span></td><td class="nowrap">${mediumIcon(s.medium)} ${esc(s.medium)}</td>${SETTINGS.modules.payments?`<td class="nowrap">${paidLike(s.payment)?esc(s.payment):`<span class="warn">${esc(s.payment||'Not paid')}${s.amount?' $'+s.amount:''}</span>`}</td>`:''}</tr>`;}).join('')}</tbody></table>`:`<p class="mute">${q || V.sqc ? 'No sessions match.' : 'No sessions yet. After you meet with someone, add the session here.'}</p>`}</div>`;
+  <div class="toolbar"><label class="search">${icon('search')}<input id="sq" type="search" placeholder="${V.sqc?'Search this client\u2019s summaries and notes':'Search clients, summaries and notes'}" aria-label="Search Sessions" value="${esc(V.sq)}"></label><label class="sq-client"><span class="sr-only">Client</span><select id="sqc" aria-label="Only this client"><option value="">Everyone</option>${[...CLIENTS].filter(c=>c.name && heldSessions().some(s=>s.c===c.id)).sort((a,b)=>displayName(a).localeCompare(displayName(b))).map(c=>`<option value="${esc(c.id)}" ${V.sqc===c.id?'selected':''}>${esc(displayName(c))}</option>`).join('')}</select></label><label class="txtog"><input type="checkbox" id="sqtx" ${V.sqTx?'checked':''}>Include Transcripts</label><label class="sq-show">Show<select id="sqn" aria-label="Sessions per Page">${SHOW_N.map(k=>`<option ${k===per?'selected':''}>${k}</option>`).join('')}</select></label></div>
+  <div id="slist">${all.length?`<table class="table compact"><thead><tr><th>Date</th><th>Client</th><th>Summary</th><th>Medium</th>${SETTINGS.modules.payments?'<th>Payment</th>':''}</tr></thead><tbody>${some.map(s=>{const c=byId(s.c);return `<tr><td class="nowrap"><a href="#s-${KEY(s)}">${fmtDate(s.date,{weekday:'short',month:'short',day:'numeric'})}</a><span class="sub">${fmtTime(s.start)}</span></td><td class="nowrap"><a class="clink" href="#client-${esc(c.id)}">${esc(displayName(c))}</a></td><td><span class="sub ink">${esc((s.notes||'').replace(/\s+/g,' ').slice(0,150))}${(s.notes||'').length>150?'\u2026':''}</span></td><td class="nowrap">${mediumIcon(s.medium)} ${esc(s.medium)}</td>${SETTINGS.modules.payments?`<td class="nowrap">${paidLike(s.payment)||!s.payment?esc(payText(s))||dash:`<span class="warn">${esc(payText(s))}</span>`}</td>`:''}</tr>`;}).join('')}</tbody></table>${n > 1 ? `<p class="sq-count" role="status">${from+1} to ${from+some.length} of ${all.length} sessions</p>` : ''}${sessionsPager(p, n)}`:`<p class="mute">${q || V.sqc ? 'No sessions match.' : 'No sessions yet. After you meet with someone, add the session here.'}</p>`}</div>`;
 }
 
 // ---------- Appointments ----------
@@ -7480,18 +7758,12 @@ function calcCard(){
     <p class="small" data-calc-msg aria-live="polite"></p>
     <p class="small mute calc-about">${CALC_ABOUT}</p></form></section>`;
 }
-// The Calculate Chart button: off until there's something new to work out, then it glows
+// Recalculate Chart: admins only (Shaun, Dec 26). Charts are worked out by themselves when birth details are saved.
 const calcReady = c => { const b = (c && c.birth) || {}; return !!(b.date && b.place && (b.time || b.timeUnknown)); };
 const hasChart = c => (c.placements||[]).some(p => SIGNS.includes(p[1])) || !!(c.hd && c.hd.type);
 // What the chart was last worked out from. Names count only when full numerology is on.
 const calcFp = c => { const b = c.birth || {}; return JSON.stringify([b.date||'', b.timeUnknown ? '' : b.time||'', !!b.timeUnknown, (b.place||'').trim().toLowerCase(), c.numFull ? [c.name||'', c.marriedName||''] : '', !!c.numFull]); };
-function calcState(c){
-  if (!calcReady(c)) return {on:false, label:'Calculate Chart', why:'Add the birth date, the birth time (or tick Unknown) and the birth place in Details first.'};
-  if (!hasChart(c)) return {on:true, label:'Calculate Chart', why:'Work out the chart from the birth details.'};
-  if (c.calcFp && c.calcFp !== calcFp(c)) return {on:true, label:'Recalculate Chart', why:'The birth details or names changed since the chart was worked out.'};
-  return {on:false, label:'Calculate Chart', why:'The chart is up to date. This turns on when the birth details or names change.'};
-}
-const calcBtn = c => { const s = calcState(c); return `<span class="calc-wrap" title="${esc(s.why)}"><button type="button" class="btn sm ${s.on ? 'calc-go' : 'ghost'}" data-calc-for ${s.on ? '' : 'disabled'}>${icon('spark')}${s.label}</button></span>`; };
+const calcBtn = c => !isAdmin() || !calcReady(c) ? '' : `<span class="calc-wrap" title="Work the chart out again from the birth details."><button type="button" class="btn sm ghost" data-calc-for>${icon('spark')}Recalculate Chart</button></span>`;
 
 // ----- compare with what's saved -----
 const dm = p => p && p.deg != null ? p.deg * 60 + (p.min || 0) : null;
@@ -7501,9 +7773,10 @@ const varKey = v => { const t = String(v||'').toLowerCase(), m = t.match(/\(([^)
 const varSame = (a, b) => varKey(a) === varKey(b);
 function calcDiffs(R, base){
   const out = [], added = [], saved = Object.fromEntries((base.placements||[]).map(p => [p[0], {sign:p[1], deg:p[2], min:p[3], rx:!!p[4], house:p[5] ?? null}]));
-  let same = 0;
+  let same = 0; const sid = Sidereal.on(base), was = (base.birth && base.birth.date) || R.date;
   Object.entries(R.placements).forEach(([b, p]) => {
-    const s = saved[b]; if (!s){ if (b !== 'South Node') added.push(b); return; }
+    let s = saved[b]; if (!s){ if (b !== 'South Node') added.push(b); return; }
+    if (sid){ if (p.deg == null || s.deg == null){ if (s.sign === p.sign) same++; else out.push(`${b}: changes sign.`); return; } p = Sidereal.shift(R.date, p); s = Sidereal.shift(was, s); }
     const diff = [];
     if (s.sign !== p.sign) diff.push('sign');
     if (dm(p) != null && dm(s) != null && s.sign === p.sign && Math.abs(dm(p) - dm(s)) > 1) diff.push(`${Math.abs(dm(p) - dm(s))}\u2032 apart`);
@@ -7551,7 +7824,7 @@ function calcToReview(res, input, base){
     placements, cusps:res.cusps, hd, num, numFull:input.full, clear, checks:[], skipped:[], unused:[], dupes:[] };
   const off = res.offset, oh = Math.trunc(Math.abs(off) / 60), om = Math.abs(off) % 60;
   R.checks.push(`Calculated for ${input.place} (${fmtLat(input.lat)}, ${fmtLon(input.lon)}), ${input.zone}, UTC${off < 0 ? '\u2212' : '+'}${oh}${om ? ':' + String(om).padStart(2,'0') : ''} at the birth ${input.time ? 'time' : 'date'}.`);
-  res.notes.forEach(n => R.checks.push(n));
+  res.notes.filter(n => !(base && Sidereal.on(base) && / changes sign on this day/.test(n))).forEach(n => R.checks.push(n)); // those name tropical signs; the sidereal chart has its own note
   if (base){
     const {out, same} = calcDiffs(R, base);
     R.checks.push(out.length ? `Compared with what\u2019s saved: ${same} ${same === 1 ? 'placement matches' : 'placements match'}. Saving changes these:` : `Everything matches what\u2019s saved for ${base.name || 'them'}${same ? ` (${same} placements)` : ''}. Saving also adds the 12 house cusps.`);
@@ -7605,14 +7878,15 @@ async function calcRun(form){
   try {
     const pl = await calcLocate(form, input.place); if (!pl) return;
     msg.textContent = 'Calculating\u2026';
-    const res = await CALC.compute({...input, lat:pl.lat, lon:pl.lon, zone:pl.zone});
+    const t0 = performance.now(), res = await CALC.compute({...input, lat:pl.lat, lon:pl.lon, zone:pl.zone});
     V.imp = calcToReview(res, {...input, lat:pl.lat, lon:pl.lon, zone:pl.zone}, base);
+    Trace.chart(base, 'shown', {input, R:V.imp, ms:performance.now() - t0});
     if (base && calcEst() && calcEst().time === input.time){ V.imp.estNote = calcEst().note; V.imp.checks.unshift('The birth time is an estimate. Saving adds that to their notes.'); }
     if (!base) V.calcName = input.name;
     V.impNewId = 'c' + Date.now().toString(36); V.out = null; msg.textContent = '';
     $('imp-review').innerHTML = reviewHTML(); $('imp-review').scrollIntoView({behavior:'smooth', block:'start'});
   } catch (e) {
-    console.error('calculate', e);
+    console.error('calculate', e); Trace.error('calculate', e);
     msg.textContent = /place/.test(e && e.message) ? 'The place search isn\u2019t answering right now. Try again in a minute.' : 'Something went wrong while calculating. Check your connection and try again.';
   } finally { btn.disabled = false; }
 }
@@ -7641,38 +7915,40 @@ function calcAskPlace(text){
       done({label:text, lat, lon, zone});
     }, 'Birth Place'));
 }
-async function calcInPlace(c, est, btn){
+async function calcInPlace(c, est, btn, auto){
   if (!c || !calcReady({birth:{...c.birth, ...(est && {time:est.time})}})) return false;
   const b = c.birth, label = btn && btn.innerHTML; if (btn){ btn.disabled = true; btn.textContent = 'Calculating\u2026'; }
   const fail = t => { if (btn){ btn.disabled = false; btn.innerHTML = label; } dialog(`<p>${esc(t)}</p>`, [['OK','ok','']], () => {}, 'Calculate Chart'); return false; };
   try {
-    let pl = null;
-    try { const found = await CALC.findPlace(b.place); if (!found.length) return fail(`I couldn\u2019t find \u201c${b.place}\u201d. Change the birth place in Details to the city with its state or country, then try again.`);
+    let pl = null, typed = false;
+    try { const found = await CALC.findPlace(b.place); if (!found.length){ Trace.chart(c, 'no-place'); return fail(`I couldn\u2019t find \u201c${b.place}\u201d. Change the birth place in Details to the city with its state or country, then try again.`); }
       pl = {...found[0], zone: await CALC.zoneAt(found[0].lat, found[0].lon)}; }
-    catch { if (btn){ btn.disabled = false; btn.innerHTML = label; } pl = await calcAskPlace(b.place); if (!pl) return false; if (btn){ btn.disabled = true; btn.textContent = 'Calculating\u2026'; } }
+    catch { if (btn){ btn.disabled = false; btn.innerHTML = label; } pl = await calcAskPlace(b.place); if (!pl) return false; typed = true; if (btn){ btn.disabled = true; btn.textContent = 'Calculating\u2026'; } }
     const input = {date:b.date, time: est ? est.time : (b.timeUnknown ? '' : b.time || ''), place:b.place, name:c.name, full:!!c.numFull, married:c.marriedName || '', lat:pl.lat, lon:pl.lon, zone:pl.zone};
-    const res = await CALC.compute(input), R = calcToReview(res, input, c);
+    const t0 = performance.now(), res = await CALC.compute(input), R = calcToReview(res, input, c);
     if (est){ R.estNote = est.note; R.checks.unshift('The birth time is an estimate. Saving adds that to their notes.'); }
     V.impWho = calcWho(c); V.imp = R; V.out = null;
     const box = document.createElement('div'); box.hidden = true; box.innerHTML = reviewHTML(); document.body.appendChild(box);
     const next = reviewToClient(box.querySelector('[data-imp-form]')); box.remove(); V.imp = null; V.impWho = '';
     next.calcFp = calcFp(next);
-    const save = () => { const own = ownerOf(c);
+    const log = {input, R, next, est, typed, ms:performance.now() - t0};
+    const save = () => { Trace.chart(next, 'saved', log); const own = ownerOf(c);
       if (own){ const j = own.family.findIndex(x => x.id === c.id); own.family[j] = next; saveClient(own); }
       else { const i = CLIENTS.findIndex(x => x.id === c.id); CLIENTS[i] = next; saveClient(next); }
       render(); return true; };
     // A first chart just saves. Replacing one shows what changes first.
     const warn = R.checks.filter(t => !/^Calculated for /.test(t));
-    if (!hasChart(c)){ save(); if (!input.time) dialog(`<p><b>Chart worked out without a birth time</b></p><ul class="calc-warn">${warn.filter(t => /birth time|change during|left empty/i.test(t)).map(t => `<li>${esc(t)}</li>`).join('')}</ul>`, [['OK','ok','']], () => {}, 'Chart notes'); return true; }
+    if (!hasChart(c) || auto){ save(); if (input.time || !warn.some(t => /birth time|change during|left empty/i.test(t))){ calcFlash(`${c.nick || displayName(c)}\u2019s chart is updated.`); return true; } if (!input.time) dialog(`<p><b>Chart worked out without a birth time</b></p><ul class="calc-warn">${warn.filter(t => /birth time|change during|left empty/i.test(t)).map(t => `<li>${esc(t)}</li>`).join('')}</ul>`, [['OK','ok','']], () => {}, 'Chart notes'); return true; }
     if (btn){ btn.disabled = false; btn.innerHTML = label; }
     return await new Promise(done => dialog(`<p><b>Recalculate ${esc(c.nick || displayName(c))}\u2019s chart?</b></p><p class="small mute">${esc(R.checks.find(t => /^Calculated for /.test(t)) || '')}</p>${warn.filter(t => /:$/.test(t)).map(t => `<p class="small">${esc(t)}</p>`).join('')}<ul class="calc-warn">${warn.filter(t => !/:$/.test(t)).map(t => `<li>${esc(t)}</li>`).join('')}</ul>`,
-      [['Save Chart','save',''],['Cancel','no','ghost']], v => done(v === 'save' ? save() : false), 'Recalculate Chart'));
-  } catch (e) { console.error('calculate', e); return fail('Something went wrong while calculating. Check your connection and try again.'); }
+      [['Save Chart','save',''],['Cancel','no','ghost']], v => { if (v !== 'save') Trace.chart(c, 'cancelled', log); done(v === 'save' ? save() : false); }, 'Recalculate Chart'));
+  } catch (e) { console.error('calculate', e); Trace.error('calculate', e); return fail('Something went wrong while calculating. Check your connection and try again.'); }
 }
 // Admin > General > Menu
 document.addEventListener('change', e => { if (!e.target.matches('[data-a-showimport]')) return; SETTINGS.showImport = e.target.checked; LS.set('settings', SETTINGS); rail(route()); });
 function calcOpen(who, est){ V.calcEst = est ? {...est, who} : null; V.impWho = who; V.imp = null; V.out = null; V.calcPlace = null; V.calcAuto = true; location.hash = 'import'; }
 // Narrow down a birth time (birthtime.js): what it needs from here, and its clicks
+Object.assign(Trace.app, {route, version:CHANGELOG[0].v});
 Object.assign(ChartDock.app, {chartColumn, chartView, hdView, numView, hideTip});
 Object.assign(BirthTime.app, {V, calcLocate, calcWhere, render, callThem, bornLine, kindLabel, saveSubj, keyOf, calcOpen:(key, est) => { const p = calcPerson(key.startsWith('f:') ? 'fam:' + key.slice(2) : key.slice(2)); calcInPlace(p, est).then(done => { if (done) calcShowChart(p); }); }});
 Object.assign(Sidereal.app, {V, render, subj, saveSubj, isOwner});
@@ -7680,18 +7956,16 @@ document.addEventListener('submit', e => { const f = e.target.closest('[data-bt-
 document.addEventListener('click', e => { if (route().v === 'birthtime') BirthTime.click(e, subj()); });
 document.addEventListener('change', e => { if (route().v === 'birthtime') BirthTime.change(e); });
 document.addEventListener('input', e => { if (e.target.id === 'bt-at') BirthTime.move(subj(), +e.target.value); });
-// After the birth details or the name are edited and saved: offer to work the chart out again. Nothing is replaced until the review is saved.
+// After the birth details or the name are edited and saved: work the chart out again by itself.
 function calcOffer(c, before){
   const m = SETTINGS.modules; if (!m.astrology && !m.humanDesign && !m.numerology) return;
   const b = c.birth || {}, cut = before.lastIndexOf('|'), birthChanged = before.slice(0, cut) !== JSON.stringify([b.date, b.time, !!b.timeUnknown, b.place]), nameChanged = before.slice(cut + 1) !== JSON.stringify([c.name||'', c.marriedName||'', !!c.numFull]);
   if (!birthChanged && !(nameChanged && c.numFull)) return;
   if (!(b.date && b.place && (b.time || b.timeUnknown))) return;
-  const own = ownerOf(c), who = own ? `fam:${own.id}~${c.id}` : c.id;
-  const what = birthChanged && nameChanged ? 'the name and birth details' : birthChanged ? 'the birth details' : 'the name';
-  const redo = birthChanged ? 'placements, houses, Human Design and numerology' : 'numerology';
-  setTimeout(() => dialog(`<p><b>Update ${esc(c.nick || c.name || 'their')}\u2019s chart too?</b></p><p class="mute">You changed ${what}, so the ${redo} can change. You\u2019ll see what changes before it\u2019s saved.</p>`,
-    [['Recalculate Chart','yes',''],['Not Now','no','ghost']], v => { if (v === 'yes') calcInPlace(c); }), 0);
+  setTimeout(() => calcInPlace(c, null, null, true), 0);
 }
+// A short note at the bottom of the screen
+function calcFlash(t){ const n = document.createElement('p'); n.className = 'toast calc-toast'; n.setAttribute('role', 'status'); n.textContent = t; document.body.appendChild(n); setTimeout(() => n.remove(), 3500); }
 // Opened from a chart: once the page is drawn, calculate straight away if the birth details are complete. Called by render().
 function calcAfterRender(){
   if (!V.calcAuto) return; const f = document.querySelector('[data-calc-form]'); if (!f) return;
@@ -7731,7 +8005,7 @@ function render(){
   else if (r.v==='admin'){ m.innerHTML = adminPageHTML(); bindAdmin(m, () => { if (route().v==='admin') { m.innerHTML = adminPageHTML(); } }); }
   else if (r.v==='settings'){ m.innerHTML = settingsPageHTML(); bindSettings(m.firstElementChild); applyTheme(); }
   else if (r.v==='help') m.innerHTML = Help.page(r.page);
-  else m.innerHTML = r.v==='clients'||r.v==='friends'?clients(r.v):r.v==='client'?client(r.id):r.v==='sessions'?sessions():r.v==='calendar'?calendar():r.v==='import'?importPage():r.v==='changelog'?changelog(r.page):r.v==='news'?News.page():r.v==='my-listing'?Listing.page():r.v==='listings'?Listings.page():r.v==='privacy'||r.v==='terms'?Legal.page(r.v):r.v==='family'?familyPage(r.id, r.fid):r.v==='compare'?comparePage():r.v==='birthtime'?BirthTime.page(subj(), r.fid?`#family-${r.id}~${r.fid}`:`#client-${r.id}`):home();
+  else m.innerHTML = r.v==='clients'||r.v==='friends'?clients(r.v):r.v==='client'?client(r.id):r.v==='sessions'?sessions():r.v==='calendar'?calendar():r.v==='import'?importPage():r.v==='changelog'?changelog(r.page):r.v==='news'?News.page():r.v==='my-listing'?Listing.page():r.v==='listings'?Listings.page():r.v==='privacy'||r.v==='terms'?Legal.page(r.v):r.v==='family'?familyPage(r.id, r.fid):r.v==='compare'?comparePage():r.v==='permissions'?permissionsPage(subj(), r.fid?`#family-${r.id}~${r.fid}`:`#client-${r.id}`):r.v==='birthtime'?BirthTime.page(subj(), r.fid?`#family-${r.id}~${r.fid}`:`#client-${r.id}`):home();
   Logins.mount(); ChartDock.mount(r.v==='session' ? byId(findSession(r.k).c) : null); Help.mount(); Listing.mount(); Listings.mount(); Notices.check(6e4);
   if (r.v==='home' && V.on!=='home') Home.play(m); V.on = r.v;
   if (location.hash!==last){ scrollTo(0,0); last = location.hash; }
@@ -7841,7 +8115,8 @@ function leaveDialog(){
 addEventListener('hashchange', () => {
   if (location.hash !== last && SP_DIRTY){ leaveTo = location.hash; history.replaceState(null, '', last); leaveDialog(); return; }
   if (location.hash !== last && SP_NEW){ deleteSession(SP_NEW, false); SP_NEW = null; }
-  if (!['#clients','#friends'].includes(location.hash)) { V.deletedName = null; V.note = null; } V.edit = null; hideTip(); render(); });
+  if (!['#clients','#friends'].includes(location.hash)) { V.deletedName = null; V.note = null; } V.edit = null; hideTip(); render();
+  if (V.calcLater){ const {c, before} = V.calcLater; V.calcLater = null; calcOffer(c, before); } });
 document.addEventListener('click', e => {
   const ap = e.target.closest('[data-appt]'); if (ap){ const s = findSession(ap.dataset.appt); e.preventDefault(); if (s) apptDialog(s); return; }
   const an = e.target.closest('[data-apptnew]'); if (an){ apptDialog(null, {date:an.dataset.apptnew, c:an.dataset.with}); return; }
@@ -7855,6 +8130,7 @@ document.addEventListener('click', e => {
   }
   if (n){ const s = newSession(n.dataset.new || undefined); if (!s){ V.note = 'Add a client first, then you can add a session with them.'; if (location.hash === '#clients') render(); else location.hash = 'clients'; return; } location.hash = 's-'+KEY(s); return; }
   const nw = e.target.closest('[data-newclient]'); if (nw){ const c = newClient(nw.dataset.newclient); V.tab = 'Profile'; location.hash = 'client-'+c.id; setTimeout(()=>{ V.edit='profile'; render(); document.querySelector('[name=name]')?.focus(); }); return; }
+  const sp = e.target.closest('[data-sqp]'); if (sp){ sessionsAgain(+sp.dataset.sqp); scrollTo(0,0); document.querySelector('#slist .pager [aria-current]')?.focus({preventScroll:true}); return; }
   if (e.target.closest('[data-saver-menu]')){ Idle.rest(); return; }
   if (e.target.closest('[data-railtog]')){ V.collapsed = !V.collapsed; LS.set('railCollapsed', V.collapsed); rail(route()); document.querySelector('[data-railtog]').focus(); return; }
   if (e.target.closest('[data-backup-all]')){ V.out = {where:'wipe', ...exportFile('json')}; $('wipe-out').innerHTML = outHTML(V.out); return; }
@@ -7872,6 +8148,7 @@ document.addEventListener('click', e => {
     dialog(`<p><b>Delete ${esc(f.name||'this family member')}?</b></p><p class="mute">Their chart and details are removed for good. ${esc(displayName(o))} and their sessions stay.</p>`, [['Yes, Delete','yes','dangerbtn'],['Cancel','no','ghost']], v => { if (v!=='yes') return; o.family = (o.family||[]).filter(x => x.id !== r.fid); saveClient(o); V.tab = 'Family'; location.hash = 'client-'+o.id; }, 'Delete Family Member');
     return; }
   const cvb = e.target.closest('[data-cmpview]'); if (cvb){ V.cmpView = cvb.dataset.cmpview; render(); return; }
+  const cz = e.target.closest('[data-cmpzod]'); if (cz){ V.cmpZod = cz.dataset.cmpzod; render(); document.querySelector(`[data-cmpzod=${V.cmpZod}]`)?.focus(); return; }
   const pr = e.target.closest('[data-present]'); if (pr){ const x = personOf(pr.dataset.present); if (x){ hideTip(); const o = ownerOf(x) || x; Present.open(x, document.querySelector('.c-left .wheel') || pr, null, [o, ...(o.family||[]).filter(f => f===x || (!f.isNew && f.name))]); } return; }
   const ct = e.target.closest('[data-copytext]'); if (ct){ copyTextDialog(ct.dataset.copytext); return; }
   if (e.target.closest('[data-cmpswap]')){ V.cmp = [V.cmp[1], V.cmp[0]]; render(); return; }
@@ -7888,10 +8165,10 @@ document.addEventListener('click', e => {
   const b = e.target.closest('[data-body]') || e.target.closest('tr[data-b]'); if (b && !e.target.closest('.tip:not(.quiet)')){ V.body = b.dataset.body||b.dataset.b; render(); return; }
 });
 // Details saves as you go. The chart prompt waits for Done, so it doesn't pop up between the date and the place.
-document.addEventListener('change', e => { const f = e.target.closest('form[data-form=profile], form[data-form=fam]'); if (!f || e.target.type === 'file' || e.target.closest('[data-see], [data-lg-share], .login-box, .photo-row')) return;
-  const c = subj(); if (!c || c.isNew) return; saveForm(f, c, true); });
+document.addEventListener('change', e => { const f = e.target.closest('form[data-form=profile], form[data-form=fam]'); if (!f || e.target.type === 'file' || e.target.closest('[data-see], [data-lg-share], .photo-row')) return;
+  const c = subj(); if (!c || c.isNew) return; saveForm(f, c, true); if (f.dataset.before && !V.calcLater) V.calcLater = {c, before:f.dataset.before}; });
 document.addEventListener('click', e => { const b = e.target.closest('[data-edit-done]'); if (!b) return; const f = b.closest('form'), c = subj(), before = f && f.dataset.before;
-  if (f && c) saveForm(f, c, true); V.edit = null; render(); if (c && before) calcOffer(c, before); });
+  if (f && c) saveForm(f, c, true); V.edit = null; V.calcLater = null; render(); if (c && before) calcOffer(c, before); });
 document.addEventListener('submit', e => { const f = e.target.closest('[data-form]'); if (!f) return; e.preventDefault(); const c = subj(); saveForm(f, c); V.edit = null; render(); });
 document.addEventListener('change', e => {
   if (e.target.matches('[data-wipeok]')){ document.querySelector('[data-wipe]').disabled = ![...document.querySelectorAll('[data-wipeok]')].every(x => x.checked); return; }
@@ -7903,15 +8180,17 @@ document.addEventListener('change', e => {
       .catch(() => { note.textContent = 'Couldn\u2019t read that PDF. Check your internet connection, or open the PDF, copy its text and paste it below.'; });
     e.target.value = ''; return; }
   if (e.target.matches('[data-delok]')){ const all = [...document.querySelectorAll('[data-delok]')].every(x => x.checked); document.querySelector('[data-delete]').disabled = !all; return; }
-  if (e.target.id==='sqc'){ V.sqc = e.target.value; const tmp = document.createElement('div'); tmp.innerHTML = sessions(); $('slist').replaceWith(tmp.querySelector('#slist')); $('sq').placeholder = V.sqc ? 'Search this client\u2019s summaries and notes' : 'Search clients, summaries and notes'; return; }
-  if (e.target.id==='sqtx'){ V.sqTx = e.target.checked; const tmp = document.createElement('div'); tmp.innerHTML = sessions(); $('slist').replaceWith(tmp.querySelector('#slist')); return; }
+  if (e.target.id==='sqc'){ V.sqc = e.target.value; sessionsAgain(); $('sq').placeholder = V.sqc ? 'Search this client\u2019s summaries and notes' : 'Search clients, summaries and notes'; return; }
+  if (e.target.id==='sqtx'){ V.sqTx = e.target.checked; sessionsAgain(); return; }
+  if (e.target.id==='sqn'){ V.sqn = +e.target.value; LS.set('sessionsShow', V.sqn); sessionsAgain(); return; }
   if (e.target.name==='photo' && e.target.files[0]){ const file = e.target.files[0]; e.target.value = ''; cropPhoto(file, setPhoto); }
 });
 document.addEventListener('input', e => {
   if (e.target.matches('form input[name=bplace], form input[name=place]')) citySuggest(e.target);
   if (e.target.matches('[data-who-q]')){ document.querySelector('[data-who-list]').innerHTML = whoResults(e.target.value); return; }
   if (/-unknown$/.test(e.target.name||'') && e.target.type==='checkbox'){ const nm = e.target.name.replace(/-unknown$/,''), inp = e.target.form && e.target.form.querySelector(`[name="${nm}"]`); if (inp){ const unk = e.target.checked; inp.disabled = unk; if (unk) inp.value = ''; else inp.focus(); inp.dispatchEvent(new Event('input', {bubbles:true})); } return; }
-  if (e.target.id==='cq' || e.target.id==='sq'){ const id = e.target.id; const pg = route().v; if (id==='cq') V.cq[pg] = e.target.value; else V[id] = e.target.value; const html = id==='cq'?clients(pg):sessions(), tmp = document.createElement('div'); tmp.innerHTML = html; const box = id==='cq'?'clist':'slist'; $(box).replaceWith(tmp.querySelector('#'+box)); }
+  if (e.target.id==='sq'){ V.sq = e.target.value; sessionsAgain(); return; }
+  if (e.target.id==='cq'){ const pg = route().v; V.cq[pg] = e.target.value; const tmp = document.createElement('div'); tmp.innerHTML = clients(pg); $('clist').replaceWith(tmp.querySelector('#clist')); }
 });
 document.addEventListener('keydown', e => { if ((e.key==='Enter'||e.key===' ') && e.target.matches?.('[data-body],tr[data-b]')){ e.preventDefault(); e.target.dispatchEvent(new MouseEvent('click', {bubbles:true})); } if (e.key==='Escape') hideTip(); });
 
