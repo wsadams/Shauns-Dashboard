@@ -532,12 +532,12 @@ a.clink{color:var(--ink);text-decoration:underline;text-decoration-color:var(--l
 .op{z-index:95;display:block;background:radial-gradient(90% 80% at 38% 30%,#2c1118,#0c0708 72%);cursor:pointer}.op .pm-free{position:absolute;inset:4vh 4vw}
 .op .pm-title{opacity:0;background:radial-gradient(closest-side,#0c0708c4,#0c070880 55%,transparent)}.op.named .pm-title{opacity:1;transition:opacity .7s;animation:none}
 .op .op-name{margin:0 auto;max-width:12em;font:400 min(var(--open-size,56px),10vw)/1.04 Marcellus,Georgia,serif;color:var(--pi);text-wrap:balance}.op .op-by{margin:6px auto 0;font-size:16px;line-height:1.4;color:var(--pm)}.op .op-note{margin-top:10px;min-height:1.6em;font-size:16px}
-/* the name glows, and light passes over it as it does in the menu (brand-light and brand-star are in app.css) */
-.op .op-name{position:relative;background:linear-gradient(100deg,var(--pa) 42%,#fff 50%,var(--pa) 58%) 100% 0/260% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 5px #f0a9b680) drop-shadow(0 0 20px #f0a9b6a6);animation:brand-light 9s linear -4s infinite,op-glow 4.5s ease-in-out infinite}
+/* the name is white with a rose glow that breathes, and a star twinkles as it does in the menu (brand-star is in app.css) */
+.op .op-name{position:relative;color:#fff;filter:drop-shadow(0 0 5px #f0a9b680) drop-shadow(0 0 20px #f0a9b6a6);animation:op-glow 4.5s ease-in-out infinite}
 @keyframes op-glow{0%,100%{filter:drop-shadow(0 0 5px #f0a9b659) drop-shadow(0 0 16px #f0a9b659)}50%{filter:drop-shadow(0 0 5px #f0a9b6b3) drop-shadow(0 0 26px #f0a9b6f2)}}
 .op .op-name::after{content:'';position:absolute;right:-.36em;top:-.2em;width:.45em;height:.45em;background:#fff3ee;clip-path:polygon(50% 0,58% 42%,100% 50%,58% 58%,50% 100%,42% 58%,0 50%,42% 42%);opacity:0;animation:brand-star 9s ease-in-out -4s infinite}
 @media(prefers-reduced-motion:reduce){.op .op-name,.op .op-name::after{animation:none}}
-@media(forced-colors:active){.op .op-name{background:none;color:CanvasText;filter:none}}
+@media(forced-colors:active){.op .op-name{color:CanvasText;filter:none}}
 .op.leaving{pointer-events:none;opacity:0;transition:opacity .8s .1s}.op.leaving .pm-title{opacity:0;transform:scale(1.14);transition:opacity .5s,transform .9s}
 .op.gated{cursor:default}.op.gated .op-note{display:none}
 .op.gated .pm-title{display:block;overflow-y:auto;pointer-events:auto;padding:24px;background:radial-gradient(closest-side,#0c0708e0,#0c0708a6 60%,transparent)}
@@ -2444,7 +2444,7 @@ const wipeHTML = () => `<section class="acard wide st-danger"><h2>Delete All Dat
      <label class="st-check"><input type="checkbox" data-wipeok>I understand all ${CLIENTS.length} clients and ${SESSIONS.length} sessions will be permanently deleted.</label>
      <label class="st-check"><input type="checkbox" data-wipeok>I have a backup of my data.</label>
      <button type="button" class="btn dangerbtn" data-wipe disabled>Delete All Data</button></div></section>`;
-const APP_VERSION = 'v3.21';
+const APP_VERSION = 'v3.22';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; });
@@ -6607,6 +6607,9 @@ document.addEventListener('pointerdown', e => {
   addEventListener('pointermove', move); addEventListener('pointerup', end); addEventListener('pointercancel', end); raf = requestAnimationFrame(tick);
 });
 const CHANGELOG = [
+  {v:'v3.22', date:'2026-12-25', title:'White Name on the Login Screen', items:[
+    'The glowing Akasha Charts name is white again on the login screen and the screensaver.'
+  ]},
   {v:'v3.21', date:'2026-12-25', title:'Sidereal charts, Find an Astrologer, and charts beside your notes', items:[
     'Sidereal: switch any chart between Tropical and Sidereal (Lahiri, whole sign houses, nakshatras, Rahu and Ketu). Presentation Mode, the PDF and the games follow along, and Copy as Text lets you pick one.',
     'In the Client Login box, tick what each person can see: Tropical, Sidereal, Human Design and Numerology. It covers Presentation Mode, their login and Log In As.',
