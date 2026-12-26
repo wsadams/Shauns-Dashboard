@@ -2486,7 +2486,7 @@ const wipeHTML = () => `<section class="acard wide st-danger"><h2>Delete All Dat
      <label class="st-check"><input type="checkbox" data-wipeok>I understand all ${CLIENTS.length} clients and ${SESSIONS.length} sessions will be permanently deleted.</label>
      <label class="st-check"><input type="checkbox" data-wipeok>I have a backup of my data.</label>
      <button type="button" class="btn dangerbtn" data-wipe disabled>Delete All Data</button></div></section>`;
-const APP_VERSION = 'v3.24';
+const APP_VERSION = 'v3.25';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; });
@@ -6896,6 +6896,10 @@ document.addEventListener('pointerdown', e => {
   addEventListener('pointermove', move); addEventListener('pointerup', end); addEventListener('pointercancel', end); raf = requestAnimationFrame(tick);
 });
 const CHANGELOG = [
+  {v:'v3.25', date:'2026-12-26', title:'New People Get Their Chart Right Away', items:[
+    'A new person\u2019s chart fills in as soon as their birth details are saved. Ticking Calculate Full Numerology works it out too.',
+    'For admins, the button says Calculate Chart until there\u2019s a chart, then Recalculate Chart.'
+  ]},
   {v:'v3.24', date:'2026-12-26', title:'A New Look for My Listing', items:[
     'Human Design: Digestion, Strongest Sense and Environment need a birth time, so they no longer show without one.',
     'Birthdays on Home say "Your sister" for your own family.',
@@ -7233,7 +7237,7 @@ function familyPane(c){
 }
 function famDetails(c, f){
   if (V.edit === 'fam' || f.isNew){ const b = f.birth||{};
-    return `<form class="form" data-form="fam" data-before="${f.isNew ? '' : esc(calcKey(f))}">${photoRow(f)}<section class="fsec"><div class="fgrid">
+    return `<form class="form" data-form="fam">${photoRow(f)}<section class="fsec"><div class="fgrid">
      ${nameFields(f)}
      <label>Relationship To ${esc(c.nick||displayName(c))}<input name="relation" list="rel-list" value="${esc(f.relation)}" placeholder="Mother, son, partner\u2026"><datalist id="rel-list">${RELATIONS.map(r=>`<option value="${r}">`).join('')}</datalist></label>
      <label>Email<input type="email" name="email" value="${esc(f.email||'')}"></label>
@@ -7506,7 +7510,7 @@ const fieldsOf = fd => k => (fd.get(k)||'').toString().trim();
 const namesFrom = g => ({name:g('name'), marriedName:g('marriedName'), display:g('display'), nick:g('nick') || shortName(g('name')).split(' ')[0]});
 function profileForm(c){
   const b = c.birth||{}, f = (n,l,v,extra='') => `<label>${l}<input name="${n}" value="${esc(v||'')}" ${extra}></label>`;
-  return `<form class="form" data-form="profile" data-before="${c.isNew ? '' : esc(calcKey(c))}">
+  return `<form class="form" data-form="profile">
    ${photoRow(c)}
    <section class="fsec"><h3>About</h3><div class="fgrid">
     ${nameFields(c)}
@@ -7535,11 +7539,9 @@ function profileForm(c){
    ${formBtns(c)}</form>`;
 }
 // What the Save-time chart prompt compares: birth details and names
-const calcKey = c => JSON.stringify([c.birth && c.birth.date, c.birth && c.birth.time, !!(c.birth && c.birth.timeUnknown), c.birth && c.birth.place]) + '|' + JSON.stringify([c.name||'', c.marriedName||'', !!c.numFull]);
 function saveForm(form, c, auto){
   const fd = new FormData(form), g = fieldsOf(fd), kind = form.dataset.form;
   const fp0 = (kind==='profile' || kind==='fam') && !c.calcFp && hasChart(c) ? calcFp(c) : null;
-  const before = (kind==='profile' || kind==='fam') && !c.isNew ? calcKey(c) : null;
   if (kind==='profile'){
     if (isAdmin()){ if (g('kind')==='Owner') setOwner(c.id); else if (isOwner(c)) setOwner(''); }
     Object.assign(c, namesFrom(g), {numFull:fd.has('numFull'), kind:g('kind')==='Owner' ? (kindOf(c)==='Client' ? 'Family' : kindOf(c)) : g('kind')||'Client', status:g('status'), email:g('email'), phone:fmtPhone(g('phone')), contact:g('contact'), referral:g('referral'), start:g('start'), goals:g('goals'), notes:g('notes'), services:fd.getAll('services')});
@@ -7551,7 +7553,7 @@ function saveForm(form, c, auto){
   }
   if (fp0) c.calcFp = fp0; // a chart saved before this was tracked counts as worked out from the old details
   delete c.isNew; saveSubj(c);
-  if (before != null && !auto) calcOffer(c, before);
+  if (kind==='profile' || kind==='fam') calcSoon(c, !auto);
 }
 // Photo zoom and crop: drag to move, slider or scroll to zoom, saves a 320px square (shown as a circle)
 function cropPhoto(file, done){
@@ -7851,7 +7853,9 @@ const calcReady = c => { const b = (c && c.birth) || {}; return !!(b.date && b.p
 const hasChart = c => (c.placements||[]).some(p => SIGNS.includes(p[1])) || !!(c.hd && c.hd.type);
 // What the chart was last worked out from. Names count only when full numerology is on.
 const calcFp = c => { const b = c.birth || {}; return JSON.stringify([b.date||'', b.timeUnknown ? '' : b.time||'', !!b.timeUnknown, (b.place||'').trim().toLowerCase(), c.numFull ? [c.name||'', c.marriedName||''] : '', !!c.numFull]); };
-const calcBtn = c => !isAdmin() || !calcReady(c) ? '' : `<span class="calc-wrap" title="Work the chart out again from the birth details."><button type="button" class="btn sm ghost" data-calc-for>${icon('spark')}Recalculate Chart</button></span>`;
+const calcBtn = c => !isAdmin() || !calcReady(c) ? '' : `<span class="calc-wrap" title="Work the chart out from the birth details."><button type="button" class="btn sm ghost" data-calc-for>${icon('spark')}${hasChart(c) ? 'Recalculate' : 'Calculate'} Chart</button></span>`;
+// Needs working out: complete birth details, and no chart yet or one worked out from other details (or names, with full numerology)
+const calcDue = c => calcReady(c) && (!hasChart(c) || (!!c.calcFp && c.calcFp !== calcFp(c)));
 
 // ----- compare with what's saved -----
 const dm = p => p && p.deg != null ? p.deg * 60 + (p.min || 0) : null;
@@ -8032,13 +8036,16 @@ async function calcInPlace(c, est, btn, auto){
   } catch (e) { console.error('calculate', e); Trace.error('calculate', e); return fail('Something went wrong while calculating. Check your connection and try again.'); }
 }
 function calcOpen(who, est){ V.calcEst = est ? {...est, who} : null; V.impWho = who; V.imp = null; V.out = null; V.calcPlace = null; V.calcAuto = true; location.hash = 'import'; }
-// After the birth details or the name are edited and saved: work the chart out again by itself.
-function calcOffer(c, before){
-  const m = SETTINGS.modules; if (!m.astrology && !m.humanDesign && !m.numerology) return;
-  const b = c.birth || {}, cut = before.lastIndexOf('|'), birthChanged = before.slice(0, cut) !== JSON.stringify([b.date, b.time, !!b.timeUnknown, b.place]), nameChanged = before.slice(cut + 1) !== JSON.stringify([c.name||'', c.marriedName||'', !!c.numFull]);
-  if (!birthChanged && !(nameChanged && c.numFull)) return;
-  if (!calcReady(c)) return;
-  setTimeout(() => calcInPlace(c, null, null, true), 0);
+// After any save of Details (new people included): work the chart out by itself once it's due. It waits a moment, and while a field
+// in the form is still being typed in, so it doesn't run between the date and the place. Done, Save or leaving the page runs it at once.
+let calcTimer = 0;
+function calcSoon(c, now){ V.calcDue = c; clearTimeout(calcTimer); calcTimer = setTimeout(calcFlush, now ? 0 : 2500); }
+function calcFlush(){
+  clearTimeout(calcTimer); const was = V.calcDue; if (!was) return;
+  if (document.activeElement && document.activeElement.closest('form[data-form]')){ calcTimer = setTimeout(calcFlush, 1500); return; }
+  V.calcDue = null; const m = SETTINGS.modules; if (!m.astrology && !m.humanDesign && !m.numerology) return;
+  const own = ownerOf(was), c = (own ? (own.family || []).find(x => x.id === was.id) : CLIENTS.find(x => x.id === was.id)) || was;
+  if (calcDue(c)) calcInPlace(c, null, null, true);
 }
 // A short note at the bottom of the screen
 function calcFlash(t){ const n = document.createElement('p'); n.className = 'toast calc-toast'; n.setAttribute('role', 'status'); n.textContent = t; document.body.appendChild(n); setTimeout(() => n.remove(), 3500); }
@@ -8156,7 +8163,7 @@ addEventListener('hashchange', () => {
   if (location.hash !== last && SP_DIRTY){ leaveTo = location.hash; history.replaceState(null, '', last); leaveDialog(); return; }
   if (location.hash !== last && SP_NEW){ deleteSession(SP_NEW, false); SP_NEW = null; }
   if (!['#clients','#friends'].includes(location.hash)) { V.deletedName = null; V.note = null; } V.edit = null; hideTip(); render();
-  if (V.calcLater){ const {c, before} = V.calcLater; V.calcLater = null; calcOffer(c, before); } });
+  calcFlush(); });
 
 document.addEventListener('click', e => {
   const ap = e.target.closest('[data-appt]'); if (ap){ const s = findSession(ap.dataset.appt); e.preventDefault(); if (s) apptDialog(s); return; }
@@ -8205,12 +8212,12 @@ document.addEventListener('click', e => {
     document.querySelector('.photo-row '+key)?.focus(); return; }
   const b = e.target.closest('[data-body]') || e.target.closest('tr[data-b]'); if (b && !e.target.closest('.tip:not(.quiet)')){ V.body = b.dataset.body||b.dataset.b; render(); return; }
 });
-// Details saves as you go. The chart prompt waits for Done, so it doesn't pop up between the date and the place.
+// Details saves as you go. The chart is worked out shortly after (calcSoon), or at once on Done.
 document.addEventListener('change', e => { const f = e.target.closest('form[data-form=profile], form[data-form=fam]'); if (!f || e.target.type === 'file' || e.target.closest('[data-see], [data-lg-share], .photo-row')) return;
-  const c = subj(); if (!c || c.isNew) return; saveForm(f, c, true); if (f.dataset.before && !V.calcLater) V.calcLater = {c, before:f.dataset.before}; });
-document.addEventListener('click', e => { const b = e.target.closest('[data-edit-done]'); if (!b) return; const f = b.closest('form'), c = subj(), before = f && f.dataset.before;
-  if (f && c) saveForm(f, c, true); V.edit = null; V.calcLater = null; render(); if (c && before) calcOffer(c, before); });
-document.addEventListener('submit', e => { const f = e.target.closest('[data-form]'); if (!f) return; e.preventDefault(); const c = subj(); saveForm(f, c); V.edit = null; render(); });
+  const c = subj(); if (!c || c.isNew) return; saveForm(f, c, true); });
+document.addEventListener('click', e => { const b = e.target.closest('[data-edit-done]'); if (!b) return; const f = b.closest('form'), c = subj();
+  if (f && c) saveForm(f, c, true); V.edit = null; render(); calcFlush(); });
+document.addEventListener('submit', e => { const f = e.target.closest('[data-form]'); if (!f) return; e.preventDefault(); const c = subj(); saveForm(f, c); V.edit = null; render(); calcFlush(); });
 document.addEventListener('change', e => {
   if (e.target.matches('[data-wipeok]')){ document.querySelector('[data-wipe]').disabled = ![...document.querySelectorAll('[data-wipeok]')].every(x => x.checked); return; }
   if (e.target.matches('[data-kind]')){ V.kinds = LOVED.filter(k => document.querySelector(`[data-kind="${k}"]`).checked); V.kOpen = true; render(); return; }
