@@ -725,7 +725,16 @@ a.clink{color:var(--ink);text-decoration:underline;text-decoration-color:var(--l
 .legal mark{background:color-mix(in srgb,var(--warn) 22%,transparent);color:inherit;border-radius:4px;padding:1px 5px}
 .legal .lg-date{color:var(--mute);font-size:14px;margin-bottom:16px}
 .lg-short{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 20px}.lg-short h2{margin:0 0 6px}.lg-short ul{margin:0}
-.lg-other{margin-top:30px!important}
+/* the two pages themselves, in the same look as Help */
+.lg-cols{display:grid;grid-template-columns:minmax(0,1fr) 230px;gap:26px 40px;align-items:start}.lg-page{max-width:1120px}
+.lg-page .legal{max-width:none;display:grid;gap:18px}.lg-page .legal .lk{padding:20px 28px 18px;scroll-margin-top:18px;outline-offset:3px}.lg-page .legal h2{margin:0;font-size:21px;line-height:1.2}
+.lg-page .legal :is(p,ul){max-width:70ch}.lg-page .legal :is(p,ul):last-child{margin-bottom:4px}.lg-page .legal a{color:var(--ht)}.lg-page .legal li::marker{color:var(--hc)}
+.lg-page .legal .lg-top{display:flex;align-items:center;gap:30px;padding:28px 34px}.lg-top>.hp-art{width:132px;height:132px}.lg-page .legal .lg-top h2{font-size:28px;color:var(--ht)}
+.lg-top ul{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:9px}.lg-page .lg-top li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:12px;margin:0;font-size:17px;font-weight:600;line-height:1.45}.lg-top .i{width:22px;height:22px;margin-top:1px;color:var(--ht)}
+.lg-toc{position:sticky;top:24px}.lg-toc h2{margin:0 0 8px;font-size:16px}.lg-toc ol{list-style:none;margin:0;padding:0}.lg-toc button{width:100%;min-height:36px;padding:6px 0;border:0;background:none;color:color-mix(in oklab,var(--mute) 60%,var(--ink));font:inherit;font-size:14.5px;line-height:1.35;text-align:left;cursor:pointer}.lg-toc button:hover{color:var(--acc);text-decoration:underline;text-underline-offset:3px}
+@media(max-width:1080px){.lg-cols{grid-template-columns:minmax(0,1fr)}.lg-toc{display:none}}
+@media(max-width:820px){.lg-page .hp-scene{margin-top:4px}}
+@media(max-width:600px){.lg-page .legal .lg-top{display:block;padding:20px}.lg-top>.hp-art{width:84px;height:84px;margin-bottom:8px}.lg-page .legal .lk{padding:18px 18px 14px}}
 
 .op-gate .lg-ask h2{margin:0;font:400 26px/1.2 Marcellus,Georgia,serif;letter-spacing:0;color:var(--pi)}
 .lg-docs{display:grid;gap:10px}
@@ -1118,6 +1127,20 @@ a.clink{color:var(--ink);text-decoration:underline;text-decoration-color:var(--l
 .bk-load{padding:40px 0;text-align:center;font-weight:600}.bk footer .linkbtn{color:inherit;font-size:inherit;padding:8px 0}
 .bk-bar{position:sticky;z-index:5;top:var(--demo,0px);display:flex;justify-content:center;align-items:center;gap:8px 18px;flex-wrap:wrap;padding:8px 16px;background:var(--ink);color:var(--bg);font-size:14.5px;font-weight:600}.bk-bar button{min-height:38px;padding:0 18px;border:0;border-radius:99px;background:var(--bg);color:var(--ink);font:inherit;cursor:pointer}
 .bk-more{grid-column:1/-1}.bk-more summary{padding:6px 0;font-weight:650;cursor:pointer;color:var(--ht)}.bk-more .bk-ans{margin-top:8px;padding:18px 20px;border-radius:16px;background:var(--bg)}.bk-more p{margin:4px 0}
+/* Your Message: the words a link goes out in */
+.bk-ins{display:flex;flex-wrap:wrap;align-items:center;gap:8px}.bk-ins span{font-size:14.5px;font-weight:650}.bk-ins button:not(.linkbtn){min-height:40px;padding:0 15px;border:1px solid color-mix(in oklab,var(--hc) 48%,var(--bg));border-radius:99px;background:var(--bg);color:var(--ht);font:inherit;font-size:14.5px;font-weight:650;cursor:pointer}.bk-ins button:not(.linkbtn):hover{border-color:var(--ht)}.bk-ins .linkbtn{margin-left:auto;padding:10px 0;font-size:14.5px;color:var(--ht)}
+.ls-form section>textarea[name=fm-msg]{field-sizing:content;min-height:190px;line-height:1.5}
+.bk-chat{padding:26px 20px 30px;border-radius:26px;background:linear-gradient(170deg,color-mix(in oklab,var(--acc) 14%,var(--bg)),color-mix(in oklab,var(--acc) 34%,var(--bg)))}.bk-chat p{margin:0;padding:14px 18px;border-radius:22px 22px 22px 6px;background:var(--bg);font-size:15.5px;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere;box-shadow:0 8px 24px color-mix(in oklab,var(--ink) 12%,transparent)}.bk-chat u{color:var(--acc);font-weight:650;text-underline-offset:3px}.bk-chat-n{margin:12px 0 0;text-align:center;font-size:14.5px;font-weight:600;color:var(--mute)}
+.bk-every{margin:10px 0 0;font-size:14.5px}.bk-every .linkbtn{padding:6px 0;font-size:14.5px}
+/* Their birth details beside the record's */
+.bk-match{grid-column:1/-1;padding:18px 22px 20px;border-radius:18px;background:var(--bg)}.bk-match h4{margin:0 0 6px;font-size:17px;color:var(--ht)}
+.bk-match table{width:100%;border-collapse:collapse;font-size:15.5px;table-layout:fixed}.bk-match :is(th,td){padding:10px 14px 10px 0;text-align:left;vertical-align:top;border-top:1px solid color-mix(in oklab,var(--hc) 26%,var(--bg));overflow-wrap:anywhere}.bk-match thead :is(th,td){border:0;padding-bottom:4px;font-size:14px;color:color-mix(in oklab,var(--mute) 60%,var(--ink))}.bk-match th[scope=row]{font-weight:600}.bk-match small{display:block;font-size:13.5px;color:color-mix(in oklab,var(--mute) 60%,var(--ink))}
+.bk-match .gate-row{margin-top:14px!important}.bk-fp .bk-match{margin-bottom:4px}
+/* The cities that come up while typing a place */
+.cities{position:fixed;z-index:120;margin:0;padding:6px;overflow-y:auto;list-style:none;border:1px solid var(--line,#ecd9dc);border-radius:16px;background:var(--bg);color:var(--ink);box-shadow:0 14px 40px rgb(0 0 0/.2)}
+.cities li{display:flex;align-items:center;gap:11px;min-height:48px;padding:6px 12px;border-radius:11px;cursor:pointer}.cities li:hover,.cities li[aria-selected=true]{background:color-mix(in oklab,var(--acc) 15%,var(--bg))}.cities .i{flex:none;width:18px;height:18px;color:var(--acc)}
+.cities b,.cities small{display:block;line-height:1.3}.cities b{font-size:15.5px;font-weight:700}.cities small{font-size:13.5px;color:color-mix(in oklab,var(--mute) 60%,var(--ink))}
+body:has(#book:not([hidden])) .cities{--bg:#fffaf9;--ink:#33222a;--mute:#75606a;--line:#ecd9dc;--acc:#a8606f;color-scheme:light}
 /* Referrals: the link in the menu that stands out, and its page */
 .nav a.nav-gift{position:relative;overflow:hidden;margin:6px 0;border-radius:99px;font-weight:750;color:light-dark(#4a2028,#2b1418);background:linear-gradient(100deg,light-dark(#f7d9a0,#f0c987),light-dark(#f3b9b4,#e8a9b5));box-shadow:0 2px 12px color-mix(in srgb,light-dark(#e8b260,#f0c987) 38%,transparent)}
 .nav a.nav-gift span{font-weight:750}.nav a.nav-gift .i,.nav a.nav-gift[aria-current=page] .i{color:inherit;stroke-width:2}
@@ -1466,6 +1489,10 @@ a.clink{color:var(--ink);text-decoration:underline;text-decoration-color:var(--l
 .thms{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px}.thm{overflow:hidden;padding:0 0 12px;border:1px solid var(--line);border-radius:16px;background:var(--bg);color:var(--ink);font:inherit;text-align:left;cursor:pointer}.thm>:is(b,small){display:block;padding:0 14px}.thm>b{margin-top:10px;font-size:16px}.thm>small{font-size:13.5px}
 .thm-pic{position:relative;display:block;height:132px;background:linear-gradient(168deg,color-mix(in oklab,var(--hc) 12%,var(--bg)) 20%,color-mix(in oklab,var(--hc) 34%,var(--bg)))}.thm-pic .hp-scene{max-width:none}.thm:hover{border-color:var(--acc)}.thm[aria-checked=true]{border-color:var(--acc);box-shadow:0 0 0 2px var(--acc)}
 @container (max-width:640px){.st-look .st-item:not(.st-switch){grid-template-columns:minmax(0,1fr);gap:10px}.st-look .pals,.st-look .fonts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* Inactive people are dimmed until you point at them */
+[data-person][data-away]:not(:hover,:focus-visible)>*{opacity:.5;filter:grayscale(.85)}
+@media(prefers-reduced-motion:no-preference){[data-person][data-away]>*{transition:opacity .16s,filter .16s}}
 /* Session notes as a real open book: a cloth cover with a spine, the sheets showing at every edge, two curved pages and a ribbon. The text sits on the lines, so the line height is a fixed 32px. */
 .sp{container-type:inline-size}
 .book{--row:32px;--c1:light-dark(color-mix(in oklab,var(--acc) 52%,#fff),color-mix(in oklab,var(--acc) 40%,#2a2024));--c2:light-dark(color-mix(in oklab,var(--acc) 82%,#fff),color-mix(in oklab,var(--acc) 26%,#1d1618));--paper:light-dark(#fffdf8,color-mix(in oklab,var(--hc) 7%,#211c1b));--shade:light-dark(#7a5148,#000);--sheet:color-mix(in oklab,var(--shade) 26%,var(--paper));--rule:color-mix(in oklab,var(--hc) 26%,var(--paper));
@@ -1500,6 +1527,7 @@ a.clink{color:var(--ink);text-decoration:underline;text-decoration-color:var(--l
 .ptab tr.al-hl td,.ptab tr.al-hl:hover td{background:oklch(from var(--al-row) max(l,.84) min(c,.17) h)}/* always a light row with dark words, like a real highlighter */.ptab tr.al-hl{--ink:#2b1c20;--mute:#4f3d43;--acc:#97304d;color-scheme:light}.ptab tr.al-hl :is(td,small,.sym){color:var(--ink)}.ptab tr.al-hl .crit{color:#a80f22}.ptab tr.al-hl.on td{box-shadow:inset 0 2px var(--acc),inset 0 -2px var(--acc)}
 .ptab tr.al-ink td:nth-child(-n+2) :is(.tip,.sym){color:light-dark(oklch(from var(--al-ink) min(l,.48) c h),oklch(from var(--al-ink) max(l,.8) min(c,.14) h));font-weight:700}
 .ptab tr.al-hl.al-ink td:nth-child(-n+2) :is(.tip,.sym){color:oklch(from var(--al-ink) min(l,.45) c h)}
+.ptab tr.al-num td:nth-child(4) .tip{display:inline-grid;place-items:center;min-width:30px;height:28px;padding:0 8px;border-radius:99px;background:var(--al-num);color:oklch(from var(--al-num) clamp(.18,(.66 - l)*999,1) 0 0);font-weight:750;text-decoration:none}/* white or near-black, whichever reads on the color picked */
 .al-dot{align-self:center;width:15px;height:15px;border-radius:50%;border:3px solid color-mix(in oklab,var(--ink) 22%,transparent)}
 .al-paint{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px 26px}.al-paint span,.al-paint label{display:flex;align-items:center;gap:9px;min-height:44px;font-size:15px;cursor:pointer}.al-paint [type=checkbox]{flex:none;width:20px;height:20px;padding:0;accent-color:var(--acc)}.al-paint [type=color]{width:52px;height:36px;padding:3px;border:1px solid var(--line);border-radius:10px;background:none;cursor:pointer}.al-paint span:has(:not(:checked)[type=checkbox]) [type=color]{display:none}
 .al-m{display:inline-flex;margin-left:6px;vertical-align:-2px;color:var(--acc)}.al-m .i{width:15px;height:15px}
@@ -1516,12 +1544,17 @@ button.el{border:0;font:inherit;color:inherit;text-align:left;cursor:pointer}but
 /* Settings > Your Account */
 .st-look .st-sec>p a{color:var(--ht);font-weight:650}.st-look .st-note:empty{display:none}
 .ac-load{position:relative;cursor:pointer}.ac-load input{position:absolute;inset:0;opacity:0;cursor:pointer;font-size:0}.ac-load:has(:focus-visible){outline:2px solid var(--acc);outline-offset:2px}.st-sec .dangerbtn:disabled{background:color-mix(in oklab,var(--mute) 45%,var(--bg));color:var(--bg);opacity:1}
-/* A tip, sliding down from the top */
-.tipbar{position:fixed;z-index:58;top:var(--demo,0);left:50%;display:flex;align-items:center;gap:14px;width:min(860px,calc(100vw - 24px));padding:14px 14px 14px 22px;border-radius:0 0 22px 22px;background:var(--hp);background:color-mix(in oklab,var(--hc) 24%,var(--bg));color:var(--ink);box-shadow:0 12px 34px rgb(0 0 0/.18);translate:-50% -115%;visibility:hidden;transition:translate .5s cubic-bezier(.16,1,.3,1),visibility 0s .5s}
-.tipbar.on{translate:-50% 0;visibility:visible;transition:translate .5s cubic-bezier(.16,1,.3,1)}.tipbar>.i{flex:none;width:22px;height:22px;color:var(--ht)}.tipbar p{flex:1;min-width:0;margin:0;font-size:15.5px;line-height:1.45}.tipbar b{margin-right:6px;color:var(--ht)}
-.tipbar-b{flex:none;display:flex;align-items:center;gap:16px;font-size:14.5px;font-weight:650;white-space:nowrap}.tipbar-b :is(a,button){color:var(--ht);font-size:14.5px;font-weight:650}
-.tipbar-x{flex:none;display:grid;place-items:center;width:38px;height:38px;border:0;border-radius:50%;background:none;color:var(--ht);cursor:pointer}.tipbar-x:hover{background:var(--bg)}.tipbar-x .i{width:18px;height:18px}
-@media(max-width:760px){.tipbar{flex-wrap:wrap;gap:6px 12px;padding:14px 16px}.tipbar p{flex:1 1 60%}.tipbar-x{order:-1;margin-left:auto}.tipbar>.i{order:-2}.tipbar p{order:1;flex-basis:100%}.tipbar-b{order:2}}
+/* A tip, sliding down from the top: a sunrise by day, a starry sky by night */
+.tipbar{--t-ink:light-dark(#4a1830,#fdeef0);--t-go:light-dark(#8f2550,#ffd98f);--t-go-ink:light-dark(#fff,#33174a);position:fixed;z-index:58;top:var(--demo,0);left:50%;display:flex;align-items:center;gap:14px;overflow:hidden;width:min(900px,calc(100vw - 24px));min-height:76px;padding:14px 14px 14px 94px;border-radius:0 0 26px 26px;color:var(--t-ink);background:linear-gradient(100deg,light-dark(#ffd884,#43216b),light-dark(#ffb39c,#5b2460) 45%,light-dark(#f79bb8,#1f1b4d));box-shadow:0 14px 38px light-dark(rgb(150 50 80/.28),rgb(0 0 0/.55));translate:-50% -115%;visibility:hidden;transition:translate .5s cubic-bezier(.16,1,.3,1),visibility 0s .5s}
+.tipbar.on{translate:-50% 0;visibility:visible;transition:translate .5s cubic-bezier(.16,1,.3,1)}
+.tipbar>:not(.tipbar-sky){position:relative}.tipbar p{flex:1;min-width:0;margin:0;font-size:16px;font-weight:600;line-height:1.4;text-wrap:pretty}.tipbar b{margin-right:6px;font-weight:850;color:var(--t-go)}
+.tipbar-sky{position:absolute;left:0;top:0;width:100%;height:76px;overflow:visible;pointer-events:none}
+.tipbar .glow{fill:light-dark(rgb(255 244 200/.42),transparent)}.tipbar .sun{fill:light-dark(#fffbe8,transparent)}.tipbar .ray{fill:none;stroke:light-dark(#fffbe8,transparent);stroke-width:3;stroke-linecap:round}.tipbar .petal{fill:light-dark(rgb(255 246 244/.5),transparent)}
+.tipbar .halo{fill:light-dark(transparent,rgb(255 217 143/.13))}.tipbar .moon{fill:light-dark(transparent,#ffe3ab)}.tipbar .stars{fill:light-dark(transparent,rgb(255 227 171/.8))}
+.tipbar-b{flex:none;display:flex;align-items:center;gap:14px;white-space:nowrap}.tipbar-b :is(a,button){font-size:14.5px;font-weight:700}
+.tipbar-b a{display:grid;place-items:center;min-height:40px;padding:0 18px;border-radius:99px;background:var(--t-go);color:var(--t-go-ink);text-decoration:none}.tipbar-b a:hover{filter:brightness(1.08)}.tipbar-b button{min-height:40px;color:var(--t-ink)}
+.tipbar-x{flex:none;display:grid;place-items:center;width:40px;height:40px;border:0;border-radius:50%;background:none;color:var(--t-ink);cursor:pointer}.tipbar-x:hover{background:light-dark(rgb(255 255 255/.4),rgb(255 255 255/.14))}.tipbar-x .i{width:18px;height:18px}.tipbar :focus-visible{outline:2px solid var(--t-ink);outline-offset:2px}
+@media(max-width:760px){.tipbar{flex-wrap:wrap;gap:8px 12px;padding:18px 14px 16px 88px}.tipbar p{flex:1 1 100%;padding-right:34px}.tipbar>.tipbar-x{position:absolute;right:6px;top:8px}.tipbar-b{flex-basis:100%}}
 @media(prefers-reduced-motion:reduce){.tipbar{transition:none!important}}
 @media print{.tipbar{display:none}}
 /* Booking in Demo Mode. The form pages it shares are in forms.css */
@@ -3127,7 +3160,7 @@ const wipeHTML = () => `<section class="acard wide st-danger"><h2>Delete All Dat
      <label class="st-check"><input type="checkbox" data-wipeok>I understand all ${CLIENTS.length} clients and ${SESSIONS.length} sessions will be permanently deleted.</label>
      <label class="st-check"><input type="checkbox" data-wipeok>I have a backup of my data.</label>
      <button type="button" class="btn dangerbtn" data-wipe disabled>Delete All Data</button></div></section>`;
-const APP_VERSION = 'v3.28';
+const APP_VERSION = 'v3.29';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; });
@@ -4219,6 +4252,7 @@ document.addEventListener('change', e => { if (!Logins.box() || !e.target.matche
 // the changes nobody has been told about: a notice on Home for most updates, or a new agreement for very important ones.
 // Before the app goes public: add the business email as LEGAL.contact, and confirm LEGAL.state and LEGAL.by once the business is registered.
 const LEGAL = { by:'11:11 Tribe Software, LLC', contact:'', state:'Maryland', changes:[
+  {v:'2026-12-27.2', doc:'privacy', what:'City suggestions also work on the intake form. Only the typed place is sent.'},
   {v:'2026-12-27', doc:'privacy', what:'Added intake and permission forms: what they keep, and who can see it.'},
   {v:'2026-12-26.2', doc:'privacy', what:'Added the app log: chart calculations and errors.'},
   {v:'2026-12-26', doc:'privacy', what:'Spells out that we never sell your clients\u2019 emails or use them for marketing.'},
@@ -4268,7 +4302,7 @@ Object.assign(LEGAL, {
       <li><b>Supabase</b> stores the information and handles logins, in the United States. It\u2019s encrypted while stored and while it travels.</li>
       <li><b>GitHub</b> delivers the app to your browser.</li>
       <li><b>Google Fonts</b> and <b>jsDelivr</b> deliver lettering and code the app needs.</li>
-      <li><b>Photon</b>, by Komoot, suggests cities when you type a birthplace, and finds the birthplace on the map when you calculate a chart. It gets only the place you typed, never a name, date or time.</li></ul>
+      <li><b>Photon</b>, by Komoot, suggests cities when you type a birthplace, in the app or on a form, and finds the birthplace on the map when you calculate a chart. It gets only the place you typed, never a name, date or time.</li></ul>
       <p>Charts are calculated in your own browser. Birth dates and times aren\u2019t sent anywhere to do it.</p>
       <p>Like any website, these companies can see your device\u2019s internet address. Links to other sites, such as Astro-Seek, follow their own policies.</p>`],
     ['On Your Device', `<p>Your browser keeps you logged in and remembers a few settings. We don\u2019t use advertising cookies or follow you to other websites, so nothing changes if your browser sends a Do Not Track signal.</p>`],
@@ -4305,14 +4339,23 @@ Object.assign(LEGAL, {
     ['Contact Us', ask()]] }
 });
 }
+// The drawing beside each part, on the two pages
+const DRAWN = {'Who We Are':'people', 'What the App Keeps':'planet', 'How We Use It':'cup', 'Your Clients\u2019 Emails':'letter', 'Who Can See It':'moon', 'Companies That Help Run the App':'seed', 'On Your Device':'shell', 'Keeping It Safe':'lock', 'Changing or Deleting Information':'pen', 'Children':'cake', 'Changes to This Policy':'bell', 'Contact Us':'letter',
+  'The Agreement':'pen', 'Use It with Care':'gift', 'Respect the Work':'paint', 'Your Work Is Yours':'seed', 'The People You Add':'people', 'What Charts Are For':'planet', 'Your Login':'lock', 'The App Itself':'shell', 'Leaving':'place', 'Changes to These Terms':'bell', 'The Law That Applies':'bars'};
+const since = d => fmtDate(d.version.slice(0,10), {month:'long', day:'numeric', year:'numeric'});
+document.addEventListener('click', e => { const b = e.target.closest('[data-lg-go]'); if (!b) return; const s = document.getElementById(`lg-${b.dataset.lgGo}`); s.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth', block:'start'}); s.focus({preventScroll:true}); });
 const Legal = {
   DOCS:['privacy','terms'],
   body(k){ const d = LEGAL[k];
-    return `<p class="lg-date">Effective ${fmtDate(d.version.slice(0,10), {month:'long', day:'numeric', year:'numeric'})}</p>
+    return `<p class="lg-date">Effective ${since(d)}</p>
      <div class="lg-short"><h2>The Short Version</h2><ul>${d.short.map(s => `<li>${s}</li>`).join('')}</ul></div>
      ${d.parts().map(([h, t]) => `<section><h2>${h}</h2>${t}</section>`).join('')}`; },
   page(k){ const o = k === 'privacy' ? 'terms' : 'privacy';
-    return `<nav class="sp-crumbs"><a href="#help">${icon('arrow', 'i sp-back')}Help</a></nav><div class="pagehead"><div><h1>${LEGAL[k].title}</h1></div></div><article class="legal">${this.body(k)}<p class="lg-other"><a href="#${o}">Read the ${LEGAL[o].title}</a></p></article>`; },
+    const hue = ['h-a','h-g','h-b','h-c','h-h','h-e'], d = LEGAL[k], parts = d.parts();
+    return `<nav class="sp-crumbs"><a href="#help">${icon('arrow', 'i sp-back')}Help</a></nav><div class="lg-page">${Look.hero(k === 'privacy' ? 'h-c' : 'h-b', Look.scene.legal(k), `<h1>${d.title}</h1><p>Effective ${since(d)}</p><a class="btn ghost" href="#${o}">Read the ${LEGAL[o].title}</a>`)}
+     <div class="lg-cols"><article class="legal"><section class="lk lg-top h-a">${Look.draw(k === 'privacy' ? 'gift' : 'cup')}<div><h2>The Short Version</h2><ul>${d.short.map(s => `<li>${icon('check')}<span>${s}</span></li>`).join('')}</ul></div></section>
+     ${parts.map(([h, t], i) => `<section class="lk ${hue[i % 6]}" id="lg-${i}" tabindex="-1"><header>${Look.draw(DRAWN[h] || 'bloom')}<h2>${h}</h2></header>${t}</section>`).join('')}</article>
+     <aside class="lg-toc"><h2>On This Page</h2><ol>${parts.map(([h], i) => `<li><button type="button" data-lg-go="${i}">${h}</button></li>`).join('')}</ol></aside></div></div>`; },
 
   // Which documents this person has already accepted, as {privacy:[versions], terms:[versions]}
   async accepted(){
@@ -6614,7 +6657,7 @@ function hellos(){
   const out = [], days = d => Math.round((midnight(d) - TODAY)/DAY), when = n => n === 0 ? 'today' : n === 1 ? 'tomorrow' : n < 7 ? `in ${n} days` : '';
   const bday = (p, href, own) => { const b = p.birth && p.birth.date; if (!/^\d{4}-\d\d-\d\d$/.test(b || '')) return; const d = parseDate(b), y = TODAY.getFullYear(); let n = new Date(y, d.getMonth(), d.getDate()); if (n < TODAY) n = new Date(y+1, d.getMonth(), d.getDate());
     const k = days(n), turns = n.getFullYear() - d.getFullYear(); if (k <= AHEAD && turns > 0) out.push({k, p, href, tag:'Birthday', ic:'spark', text:`${own ? (own.id === SETTINGS.ownerId ? 'Your' : esc(firstOf(own)) + '\u2019s') + ' ' + esc((p.relation || 'family member').toLowerCase()) + ' turns' : 'Turns'} ${turns} ${when(k) || fmtDate(ymd(n),{weekday:'short', month:'short', day:'numeric'})}`}); };
-  CLIENTS.forEach(c => { bday(c, '#client-' + c.id); if (ownPeople(c)) (c.family || []).forEach(f => bday(f, `#family-${c.id}~${f.id}`, c));
+  CLIENTS.forEach(c => { if (c.status === 'Inactive') return; bday(c, '#client-' + c.id); if (ownPeople(c)) (c.family || []).forEach(f => bday(f, `#family-${c.id}~${f.id}`, c));
     if (!usesNotes()) return;
     const ss = SESSIONS.filter(s => s.c === c.id && s.date), past = ss.filter(held).sort((a,b) => b.date.localeCompare(a.date))[0], booked = ss.some(isAppt);
     // The follow-up date starts out as the session's own day, so only a later one was really chosen
@@ -6890,6 +6933,13 @@ const SCENES = {
   // Backup: a keepsake box with everyone's letters inside
   backup: () => band(`${disc(590, 82, 58)}${star(300,58,8)}${star(420,30,7)}${star(690,34,9)}${cloud(320,96,.8)}`, '',
     `<g transform="translate(410 74)"><path d="M14 58 30 6l66 18-12 44z" class="k0"/><path d="m36 14 20 30 34-16" class="ln"/><path d="M96 62 108-4l58 10-8 60z" class="k3"/><path d="M118 14l34 6M116 26l34 6M114 38l24 4" class="ln"/><rect y="52" width="176" height="78" rx="10" class="k1"/><path d="M0 62a10 10 0 0 1 10-10h156a10 10 0 0 1 10 10v14H0z" class="kh"/><path d="M88 96c-14-10-19-16-19-24a9 9 0 0 1 19-3 9 9 0 0 1 19 3c0 8-5 14-19 24z" class="kg"/></g>${flower(330,170,1.05,'k0')}${sprig(372,168,.85)}${flower(634,150,1.05,'k0')}${bud(676,152,.9)}`),
+  // Forms: a letter on its way between two people
+  forms: () => band(`${disc(500, 84, 64)}${star(300,58,8)}${star(390,26,6)}${star(634,34,10)}${star(692,88,6)}${cloud(620,112,.85)}${cloud(312,108,.75)}`,
+    `<g class="hp-who">${fig('bun',3,1,'k3',372,80,1.16)}${fig('locs',6,0,'k2',560,78,1.18)}</g>`,
+    `<g class="hp-who"><path d="M432 66q18-30 44-22M592 70q-10-24-34-24" class="ln" stroke-dasharray="1 9"/><g transform="translate(476 40) rotate(-8 40 40) scale(.82)">${HELP_ART.letter}</g></g>${flower(318,172,1,'k0')}${sprig(356,168,.8)}${flower(680,152,1.05,'k0')}`),
+  // Privacy Policy and Terms of Use: a lock, or an open letter, among the flowers
+  legal: k => band(`${disc(500, 100, 82)}${star(300,60,9)}${star(388,28,6)}${star(636,40,11)}${star(690,96,6)}${cloud(610,116,.9)}${cloud(316,112,.75)}`, '',
+    `<g class="hp-who" transform="translate(422 34) scale(1.62)">${HELP_ART[k === 'privacy' ? 'lock' : 'letter']}</g>${flower(330,168,1,'k0')}${sprig(370,164,.9)}${flower(406,170,.85,'k3')}${flower(610,150,1.15,'k0')}${bud(650,152,1)}${flower(690,146,.95,'k3')}`),
   // Settings: pots on a sill, each a different color
   settings: () => band(`${disc(560, 84, 58)}${star(320,54,8)}${star(440,30,6)}${star(676,44,9)}`, '',
     `<rect x="330" y="188" width="350" height="12" rx="6" class="kh"/>${[[376,'k1','k0',1.15],[466,'k3','k2',1.5],[552,'k2','k0',1.05],[636,'k0','k3',1.35]].map(([x,pot,bl,s], i) => `${i === 2 ? sprig(x,96,1) : flower(x, 156-56*s, s, bl)}<path d="M${x-26} 146h52l-7 42h-38z" class="${pot}"/><rect x="${x-30}" y="140" width="60" height="12" rx="4" class="${pot}"/>`).join('')}`),
@@ -7015,11 +7065,13 @@ const HELP = [
       ['Share Their Chart', 'Press <b>Share</b> at the top of their page. <b>PDF Report</b> has what you ticked in Permissions. <b>Copy as Text</b> is for pasting into a note.', {show:[['', '[data-share]'], ['clients', '[data-person]']]}],
       ['Delete Someone', 'Press <b>Edit Details</b>, then <b>Delete</b> at the bottom. It removes their sessions too, and can\u2019t be undone.']
     ], next:['forms', 'family', 'charts']},
-    {id:'forms', on:() => Forms.on(), title:'Send an Intake or Permission Form', about:'They fill it in, and it lands on their page.', words:'form forms intake permission consent agree agreement link questions birth info new client send onboarding', steps:[
+    {id:'forms', on:() => Forms.on(), title:'Send an Intake or Permission Form', about:'They fill it in, and it lands on their page.', words:'message template text email mismatch match different birth time keep mine use theirs form forms intake permission consent agree agreement link questions birth info new client send onboarding', steps:[
       ['Send One', 'Open <b>Forms</b> and press <b>Send a Form</b>. Pick a client, or type a name for someone new. Then copy the message and send it to them.', {pic:['forms', 'The Forms page with the Send a Form button marked'], show:[['forms', '[data-fm-send-to]']]}],
       ['What They Do', 'They open the link, with no login. They add their birth info, answer your questions and tap <b>I Agree</b>. It takes about 4 minutes.', {pic:['formview', 'The intake form as a client sees it']}],
       ['It Comes Back to You', 'Someone new joins <b>Clients</b> with their chart worked out. A client you already have keeps the birth info you saved.'],
       ['Find Their Answers', 'Open the <b>Forms</b> tab on their page. It shows the date they agreed, and the exact words they agreed to.'],
+      ['When Their Birth Details Don\u2019t Match', 'A form never replaces a birth date you already have. If theirs is different, you\u2019ll see both side by side in <b>Forms</b> and on their page. Press <b>Keep Mine</b> or <b>Use Theirs</b>. If you use theirs, their chart updates and you see what changed.', {show:[['forms', '[data-fm-ftab=sent]']]}],
+      ['Write Your Own Message', 'Open the <b>Your Message</b> tab in <b>Forms</b> and change the words your link goes out with. Press <b>Their Name</b>, <b>Link</b> or <b>My Name</b> to add one, and it\u2019s filled in when you send. To change it for one person, edit it in <b>Ready to Send</b>.', {admin:'Only an admin can change it for everyone.', show:[['forms', '[data-fm-ftab=message]']]}],
       ['Ask Your Own Questions', 'Open the <b>Intake Form</b> tab in <b>Forms</b>. Turn questions on or off, or add your own.', {admin:'Only an admin can change the forms.', show:[['forms', '[data-fm-ftab=intake]']]}],
       ['Change What They Agree To', 'Open the <b>Permission Form</b> tab. The wording is a starting point, so have a lawyer look it over.', {admin:'Only an admin can change the forms.', show:[['forms', '[data-fm-ftab=permit]']]}],
       ['One Link for Everyone', 'On the <b>Intake Form</b> tab, press <b>Make My Link</b> and put it in your bio. People who use it wait on <b>Forms</b> until you press <b>Add to Clients</b>.'],
@@ -7036,7 +7088,7 @@ const HELP = [
       ['Pick a Planet', 'Click any planet on the wheel or in the table. Its sign and house are explained under the wheel.', {pic:['chart', 'A client\u2019s chart, with the wheel and the placements table']}],
       ['Light Up a Sign', 'Click a sign on the wheel, or a stellium under it, and every matching row lights up. Click it again to clear it.', {show:[['', '.w-shit'], ['clients', '[data-person]']]}],
       ['Light Up an Element', 'Click <b>Fire</b>, <b>Earth</b>, <b>Air</b> or <b>Water</b> above the table to see which placements are in it.'],
-      ['Chart Alerts', 'What you always want pointed out, like the 8th house or Scorpio. They check every row in the table, Chiron and the Nodes included. You\u2019ll see them above the table, and clients never do. Each alert can highlight its row and color the placement. Pick any color you like.', {admin:'An admin picks them under <b>Settings</b>, in <b>Chart Alerts</b>.', show:[['settings', '[data-stab=alerts]']]}],
+      ['Chart Alerts', 'What you always want pointed out, like the 8th house or Scorpio. They check every row in the table, Chiron and the Nodes included. You\u2019ll see them above the table, and clients never do. Each alert can highlight its row. A house alert can color the house number, and the others can color the placement. Pick any color you like.', {admin:'An admin picks them under <b>Settings</b>, in <b>Chart Alerts</b>.', show:[['settings', '[data-stab=alerts]']]}],
       ['Critical Degrees', 'A degree in bold red is a critical one. Hover over it to see why.'],
       ['See the Aspects', 'They\u2019re under the placements, the Sun\u2019s first. Click another planet for its own, or press <b>All</b>. They\u2019re closest first, and drawn across the wheel. Blue lines flow and red lines pull. Want them to see aspects too? Tick <b>Aspects</b> in <b>Permissions</b>.', {show:[['', '.asps'], ['clients', '[data-person]']]}],
       ['See What a Word Means', 'Hover over a word, or tap it on a phone.'],
@@ -7441,6 +7493,39 @@ const Requests = (() => {
   };
 })();
 
+// Cities that come up while someone types a place: in Edit Details, on the chart pages, in My Listing and on the form a client fills in.
+// They come from Photon (photon.komoot.io, OpenStreetMap data), which gets only the typed text. Any other place can still be typed by hand.
+const Places = (() => {
+  const FIELDS = 'form [name=bplace],form [name=place],#book [name=place],form [name=city]', kept = {}; let box = null, inp = null, timer = 0, at = -1, list = [], picked = false;
+  async function find(q){
+    const r = await fetch(`https://photon.komoot.io/api/?q=${encodeURIComponent(q)}&limit=7&lang=en&layer=city&layer=locality&layer=district`, {referrerPolicy:'no-referrer', credentials:'omit'}); if (!r.ok) throw new Error('places');
+    return ((await r.json()).features || []).map(f => { const p = f.properties || {}; return [p.name, p.state && p.state !== p.name ? p.state : '', p.country].filter(Boolean).join(', '); });
+  }
+  function close(){ clearTimeout(timer); if (inp){ inp.setAttribute('aria-expanded', 'false'); inp.removeAttribute('aria-activedescendant'); } box?.remove(); box = null; at = -1; }
+  function mark(i){ at = i; [...box.children].forEach((o, j) => { o.setAttribute('aria-selected', j === i); if (j === i) o.scrollIntoView({block:'nearest'}); }); inp.setAttribute('aria-activedescendant', `city-${i}`); }
+  function pick(i){ const t = inp, v = list[i]; close(); picked = true; t.value = v; t.dispatchEvent(new Event('input', {bubbles:true})); t.dispatchEvent(new Event('change', {bubbles:true})); picked = false; }
+  function show(){
+    close(); if (!list.length || document.activeElement !== inp) return;
+    box = document.createElement('ul'); box.id = 'city-list'; box.className = 'cities'; box.setAttribute('role', 'listbox'); box.setAttribute('aria-label', 'Cities');
+    box.innerHTML = list.map((s, i) => { const [a, ...b] = s.split(', '); return `<li role="option" id="city-${i}" aria-selected="false">${icon('pin')}<span><b>${esc(a)}</b>${b.length ? `<small>${esc(b.join(', '))}</small>` : ''}</span></li>`; }).join('');
+    (inp.closest('dialog') || document.body).append(box); place(); inp.setAttribute('aria-expanded', 'true');
+    box.addEventListener('pointerdown', e => e.preventDefault()); box.addEventListener('click', e => { const o = e.target.closest('li'); if (o) pick([...box.children].indexOf(o)); });
+  }
+  // Under the box, or above it when there's no room, like when a phone's keyboard is open
+  function place(){ if (!box) return; const r = inp.getBoundingClientRect(), v = window.visualViewport, h = v ? v.height + v.offsetTop : innerHeight, under = h - r.bottom - 12, up = under < 170 && r.top > under; Object.assign(box.style, {left:`${r.left}px`, width:`${r.width}px`, top:up ? 'auto' : `${r.bottom + 6}px`, bottom:up ? `${innerHeight - r.top + 6}px` : 'auto', maxHeight:`${Math.max(120, Math.min(330, up ? r.top - 12 : under))}px`}); }
+  document.addEventListener('input', e => {
+    const t = e.target; if (picked || !t.matches?.(FIELDS)) return; close(); inp = t; const q = t.value.trim();
+    for (const [k, v] of [['role','combobox'], ['aria-autocomplete','list'], ['aria-controls','city-list'], ['aria-expanded','false'], ['autocomplete','off']]) t.setAttribute(k, v);
+    if (q.length < 3) return;
+    timer = setTimeout(async () => { const k = q.toLowerCase(); try { list = kept[k] ||= [...new Set(await Places.find(q))].filter(Boolean).slice(0, 7); } catch { return; } if (inp === t && t.isConnected && t.value.trim() === q && !(list.length === 1 && list[0] === q)) show(); }, 250);
+  });
+  document.addEventListener('keydown', e => { if (!box || e.target !== inp) return; const n = list.length;
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp'){ e.preventDefault(); mark(e.key === 'ArrowDown' ? (at + 1) % n : (at - 1 + n) % n); }
+    else if (e.key === 'Enter' && at >= 0){ e.preventDefault(); e.stopPropagation(); pick(at); } else if (e.key === 'Escape'){ e.stopPropagation(); close(); } else if (e.key === 'Tab') close(); }, true);
+  document.addEventListener('focusout', e => { if (e.target === inp) close(); }); addEventListener('scroll', e => { if (!box?.contains(e.target)) place(); }, true); addEventListener('resize', place);
+  return {find};
+})();
+
 // Find an Astrologer: the practitioner's own listing (#my-listing), the page where admins approve listings (#listings), and notices on Home.
 // The public page itself isn't part of the app. The database does the checking (clidash-v1.14.sql). This file only shows it.
 // A listing: {name, practice, city, how (person, online, both), skills, services, price (1 to 4), link, fact, photo, logo (the picture is a logo)}
@@ -7552,7 +7637,6 @@ const Listing = (() => {
     if (k === 'skill'){ d.skills = [...f.querySelectorAll('[name=skill]:checked')].map(i => i.value); f.querySelectorAll('[name=skill]').forEach(i => { i.disabled = !i.checked && full(); }); }
     else if (k === 'price') d.price = +e.target.value; else if (KEYS.includes(k)) d[k] = e.target.value;
     if (k === 'how') f.querySelector('[data-ls-city]').hidden = d.how === 'online';
-    if (k === 'city') citySuggest(e.target);
     msg = ''; save(); side();
   });
   document.addEventListener('change', e => {
@@ -7792,7 +7876,11 @@ const FormPage = (() => {
 })();
 
 // ==================== What the practitioner sees ====================
-const FORMS_DEFAULT = { with:true, noteOn:false, note:'Readings are for reflection. They don\u2019t replace medical, legal or financial advice.',
+const FORMS_DEFAULT = { messages:{
+    both:'Hi!\n\nHere are my intake and permission forms. They take about 4 minutes, and then I can get your chart ready.\n\n[Link]\n\n[My Name]',
+    intake:'Hi!\n\nHere\u2019s my intake form. It takes about 3 minutes, and then I can get your chart ready.\n\n[Link]\n\n[My Name]',
+    permit:'Hi!\n\nHere\u2019s my permission form. It says what I keep about you. If you\u2019re OK with it, tap I Agree.\n\n[Link]\n\n[My Name]'},
+  with:true, noteOn:false, note:'Readings are for reflection. They don\u2019t replace medical, legal or financial advice.',
   questions:[
     {id:'goal', q:'What brings you here?', kind:'long', on:true, must:true, to:'Goal'},
     {id:'now', q:'What\u2019s going on in your life right now?', kind:'long', on:true},
@@ -7800,23 +7888,42 @@ const FORMS_DEFAULT = { with:true, noteOn:false, note:'Readings are for reflecti
     {id:'heard', q:'How did you hear about me?', kind:'pick', opts:['A friend','Instagram','Google','Somewhere else'], on:true, to:'Referred By'},
     {id:'fullname', q:'What\u2019s your full name at birth?', kind:'short', on:false, to:'Numerology'},
     {id:'pronouns', q:'What are your pronouns?', kind:'short', on:false}],
-  points:['Keep my name, contact details and birth details.', 'Make my charts and use them in our sessions.', 'Keep notes about our sessions.', 'Store all of this online, in Akasha Charts.'] };
+  points:['Keep my name, contact details and birth details.', 'Make my charts and use them in our sessions.', 'Keep notes about our sessions.', 'Store this data securely online, in Akasha Charts.'] };
 const Forms = (() => {
   let rows = null, problem = '', tab = 'sent', busy = false, checked = 0, linkTimer = 0; const work = {}; // work: form id -> 'work', 'yes' or 'no', while a chart is being worked out
   const on = () => SETTINGS.modules.forms !== false, canEdit = () => helpAdmin() || inDemo(), firstWord = n => String(n || '').trim().split(/\s+/)[0] || 'them';
-  const cfg = () => { const s = SETTINGS.forms || {}; return {...structuredClone(FORMS_DEFAULT), ...structuredClone(s)}; }, setCfg = x => { SETTINGS.forms = x; LS.set('settings', SETTINGS); clearTimeout(linkTimer); linkTimer = setTimeout(freshLink, 1200); };
+  // Practices that saved their form before v3.29 have the first wording of the last line. It becomes the new one, unless they changed it
+  const FIRST = 'Store all of this online, in Akasha Charts.', cfg = () => { const s = SETTINGS.forms || {}, x = {...structuredClone(FORMS_DEFAULT), ...structuredClone(s)}; x.points = x.points.map(p => p === FIRST ? FORMS_DEFAULT.points.at(-1) : p); return x; }, setCfg = x => { SETTINGS.forms = x; LS.set('settings', SETTINGS); clearTimeout(linkTimer); linkTimer = setTimeout(freshLink, 1200); };
   // The words a form goes out with. A form that's been sent keeps the ones it was sent with
   const asks = forms => { const x = cfg(); return {by:{name:(SETTINGS.owner || '').trim(), practice:(SETTINGS.subtitle || '').trim()}, questions:forms.includes('intake') ? x.questions.filter(q => q.on && q.q.trim()).map(({id, q, kind, opts, must}) => ({id, q:q.trim(), kind, ...(kind === 'pick' && {opts}), ...(must && {must})})) : [], points:forms.includes('permit') ? x.points.map(p => p.trim()).filter(Boolean) : [], note:forms.includes('permit') && x.noteOn ? x.note.trim() : ''}; };
   const openForms = () => cfg().with ? ['intake','permit'] : ['intake'], openRow = () => (rows || []).find(r => r.open), linkOf = r => location.href.split('#')[0] + '#form-' + r.key;
   // The open link always asks what's in the editor now
   async function freshLink(){ const r = openRow(), a = asks(openForms()); if (!r || JSON.stringify([r.forms, r.asks]) === JSON.stringify([openForms(), a])) return; try { await FormStore.call('link', {p_forms:openForms(), p_asks:a}); await load(); } catch (e){ console.error('form link', e); } }
   const personOfRow = r => r.person_id && CLIENTS.find(c => personId(c) === r.person_id), sent = () => (rows || []).filter(r => !r.open && (!r.person_id || personOfRow(r))), waitingAdd = () => sent().filter(r => r.done_at && !r.person_id);
-  const isNew = r => r.done_at && r.done_at > LS.get('formsSeen', ''), badge = () => navCount('data-fm-n', on() ? sent().filter(r => r.done_at && (!r.person_id || isNew(r))).length : 0, 'forms came back');
+  const isNew = r => r.done_at && r.done_at > LS.get('formsSeen', ''), badge = () => navCount('data-fm-n', on() ? sent().filter(r => r.done_at && (!r.person_id || isNew(r) || differs(r))).length : 0, 'forms came back');
+
+  // ----- when what they typed doesn't match the record -----
+  // Only someone who was already here and whose newest intake form says something else. What the practitioner decided is kept, so nobody is asked twice.
+  const STATES = 'al alabama ak alaska az arizona ar arkansas ca california co colorado ct connecticut de delaware fl florida ga georgia hi hawaii id idaho il illinois in indiana ia iowa ks kansas ky kentucky la louisiana me maine md maryland ma massachusetts mi michigan mn minnesota ms mississippi mo missouri mt montana ne nebraska nv nevada nh new-hampshire nj new-jersey nm new-mexico ny new-york nc north-carolina nd north-dakota oh ohio ok oklahoma or oregon pa pennsylvania ri rhode-island sc south-carolina sd south-dakota tn tennessee tx texas ut utah vt vermont va virginia wa washington wv west-virginia wi wisconsin wy wyoming dc district-of-columbia'.split(' '), stateOf = w => { const i = STATES.indexOf(w); return i >= 0 && i % 2 === 0 ? STATES[i + 1].replace(/-/g, ' ') : w; };
+  const spot = t => { const l = String(t || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f.]/g, '').split(',').map(s => s.trim().replace(/\s+/g, ' ')).filter(s => s && !/^(us|usa|united states|united states of america)$/.test(s)); return l.map((w, i) => i ? stateOf(w) : w); };
+  const samePlace = (a, b) => { const x = spot(a), y = spot(b); return x[0] === y[0] && (x.length < 2 || y.length < 2 || x[1] === y[1] || x[x.length - 1] === y[y.length - 1]); };
+  const decided = () => [...(SETTINGS.formsOk || []), ...LS.get('formsOk', [])], decide = r => { if (canEdit()){ SETTINGS.formsOk = [...new Set([...(SETTINGS.formsOk || []).filter(byRow), r.id])]; LS.set('settings', SETTINGS); } else LS.set('formsOk', [...LS.get('formsOk', []).filter(byRow), r.id]); };
+  const newest = r => !rows.some(x => x.person_id === r.person_id && x.intake && x.done_at > r.done_at);
+  function differs(r){
+    const p = r.intake && r.settled_at && !r.name && personOfRow(r), i = r.intake; if (!p || !p.birth?.date || !newest(r) || decided().includes(r.id)) return null; const b = p.birth, out = [], day = d => fmtDate(d, {month:'long', day:'numeric', year:'numeric'});
+    if (i.date && i.date !== b.date) out.push(['date', 'Birth Date', day(b.date), day(i.date)]);
+    if (i.time && i.time !== b.time) out.push(['time', 'Birth Time', b.time ? fmtTime(b.time) : 'Unknown', fmtTime(i.time)]);
+    if (i.place && !samePlace(i.place, b.place)) out.push(['place', 'Birth Place', b.place || 'Empty', i.place]);
+    return out.length ? out : null;
+  }
+  const HOW = {certificate:'From their birth certificate', told:'Someone told them', guess:'A guess'};
+  const matchBox = (r, d) => { const p = personOfRow(r); return `<div class="bk-match h-h"><h4>Their birth details don\u2019t match yours.</h4><table><thead><tr><td></td><th scope="col">Yours</th><th scope="col">Theirs</th></tr></thead><tbody>${d.map(([k, l, a, b]) => `<tr><th scope="row">${l}</th><td>${esc(a)}</td><td><b>${esc(b)}</b>${k === 'time' && HOW[r.intake.sure] ? `<small>${HOW[r.intake.sure]}</small>` : ''}</td></tr>`).join('')}</tbody></table>
+     <div class="gate-row"><button type="button" class="btn ghost" data-fm-act="mine" data-id="${r.id}" aria-label="Keep Mine: ${esc(displayName(p))}">Keep Mine</button><button type="button" class="btn ghost" data-fm-act="theirs" data-id="${r.id}" aria-label="Use Theirs: ${esc(displayName(p))}">Use Theirs</button></div></div>`; };
 
   async function load(){
     busy = true; checked = Date.now();
     try { rows = await FormStore.call('list'); problem = ''; } catch (e){ rows = null; problem = /42P01|PGRST205/.test(e.code || '') ? 'missing' : 'offline'; if (problem === 'offline') console.error('forms', e); }
-    busy = false; document.querySelectorAll('[data-fm-n]').forEach(b => { b.outerHTML = badge(); }); await settleAll();
+    busy = false; document.querySelectorAll('[data-fm-n]').forEach(b => { b.outerHTML = badge(); }); if (canEdit() && openRow()?.asks.points?.includes(FIRST)) freshLink(); await settleAll();
   }
   const here = () => /^#(home|forms|clients|admin|client-.*)$/.test(location.hash || '#home') && !document.querySelector('form[data-form],.leave-dlg,dialog[open],[aria-modal=true],#book') && !Idle.presenting();
   const again = () => { if (location.hash === '#forms' || document.querySelector('[data-fm-pane]')) render(); };
@@ -7832,8 +7939,8 @@ const Forms = (() => {
     if (!p){
       p = newClient('Client'); delete p.isNew; Object.assign(p, {name:r.name || 'New Client', nick:firstWord(r.name || 'New'), status:'Active', email:r.email || '', cusps:{}, start:localDay()}); saveClient(p);
       if (CLOUD) await DB.flush(); await FormStore.call('person', {p_id:r.id, p_person:personId(p)}); r.person_id = personId(p); }
-    if (!i || known && p.birth?.date){ calcFlash(`${p.nick || displayName(p)} sent a form back.`); return again(); } // an existing birth date is never replaced
-    const a = i.answers || {}; if (a.goal && !p.goals) p.goals = a.goal; if (a.heard && !p.referral) p.referral = a.heard; if (a.fullname && !known) Object.assign(p, {display:displayName(p), name:a.fullname, numFull:true});
+    if (!i || known && p.birth?.date){ calcFlash(`${p.nick || displayName(p)} sent a form back.${differs(r) ? ' Their birth details don\u2019t match yours.' : ''}`); return again(); } // an existing birth date is never replaced
+    if (known) decide(r); const a = i.answers || {}; if (a.goal && !p.goals) p.goals = a.goal; if (a.heard && !p.referral) p.referral = a.heard; if (a.fullname && !known) Object.assign(p, {display:displayName(p), name:a.fullname, numFull:true});
     p.birth = {...p.birth, date:i.date, time:i.time, timeUnknown:!i.time, place:i.place}; saveClient(p);
     const m = SETTINGS.modules; if (!m.astrology && !m.humanDesign && !m.numerology) return again();
     work[r.id] = 'work'; again(); try { work[r.id] = await chartNow(p) ? 'yes' : 'no'; } catch (e){ console.error('form chart', e); work[r.id] = 'no'; } again();
@@ -7842,7 +7949,7 @@ const Forms = (() => {
   setInterval(() => check(4 * 6e4), 5 * 6e4);
 
   // ----- the page -----
-  const TABS = {sent:'Sent', intake:'Intake Form', permit:'Permission Form'};
+  const TABS = {sent:'Sent', intake:'Intake Form', permit:'Permission Form', message:'Your Message'};
   const ago = t => { const h = (Date.now() - new Date(t)) / 36e5; return h < 1 ? 'just now' : h < 24 ? `${Math.floor(h)} hour${h < 2 ? '' : 's'} ago` : `${Math.floor(h/24)} day${h < 48 ? '' : 's'} ago`; }, ended = r => !r.done_at && Date.now() - new Date(r.created_at) > 60 * 864e5;
   function answers(i, r){
     const row = (l, v) => v ? `<dt>${l}</dt><dd>${esc(v)}</dd>` : '', sure = {certificate:'from their birth certificate', told:'someone told them', guess:'a guess'}[i.sure];
@@ -7852,14 +7959,14 @@ const Forms = (() => {
   const state = (f, r) => { const d = f === 'intake' ? r.intake : r.agreed; return `<li class="${d ? 'ok' : ''}">${icon(d ? 'check' : 'clock')}<span><b>${FORM_NAME[f]}</b>${d ? `${f === 'intake' ? 'Filled in' : 'Agreed'} ${formDay(d.at)}` : 'Waiting'}</span></li>`; };
   function card(r){
     const p = personOfRow(r), nm = p ? displayName(p) : r.name || 'Someone New', w = work[r.id], b = (k, l, cls = 'ghost', ic = '') => `<button type="button" class="btn ${cls}" data-fm-act="${k}" data-id="${r.id}" aria-label="${l}: ${esc(nm)}">${ic && icon(ic)}${l}</button>`;
-    const line = r.done_at ? !p ? 'Used your open link' : w === 'work' ? 'Working out the chart\u2026' : w === 'yes' ? 'On their page, chart included' : w === 'no' ? 'On their page. The chart needs a look.' : 'On their page' : ended(r) ? 'The link has ended' : `Sent ${ago(r.created_at)}`;
+    const line = r.done_at ? !p ? 'Used your open link' : w === 'work' ? 'Working out the chart\u2026' : w === 'yes' ? 'On their page, chart included' : w === 'no' ? 'On their page. The chart needs a look.' : differs(r) ? 'Doesn\u2019t match your record' : 'On their page' : ended(r) ? 'The link has ended' : `Sent ${ago(r.created_at)}`;
     return `<li class="bk-sent h-${listingHue(nm)}">${p ? avatarHTML(p, 'av lg') : `<span class="av lg">${esc(initials(nm))}</span>`}<div class="bk-sn"><h3>${esc(nm)}</h3><p>${line}</p></div><ul class="bk-st">${r.forms.map(f => state(f, r)).join('')}</ul>
-      <div class="gate-row">${r.done_at ? p ? `<a class="btn ghost" href="#client-${esc(p.id)}" data-fm-tab>Open Their Page</a>` : b('add', 'Add to Clients', '') + b('remove', 'Delete') : (ended(r) ? '' : b('message', 'Copy Message', 'ghost', 'copy') + b('look', 'See What They See')) + b('remove', 'Remove')}</div>${r.done_at && !p && r.intake ? `<details class="bk-more"><summary>Read Their Answers</summary>${r.email ? `<p>${esc(r.email)}</p>` : ''}${answers(r.intake, r)}</details>` : ''}</li>`;
+      <div class="gate-row">${r.done_at ? p ? `<a class="btn ghost" href="#client-${esc(p.id)}" data-fm-tab>Open Their Page</a>` : b('add', 'Add to Clients', '') + b('remove', 'Delete') : (ended(r) ? '' : b('message', 'Copy Message', 'ghost', 'copy') + b('look', 'See What They See')) + b('remove', 'Remove')}</div>${r.done_at && !p && r.intake ? `<details class="bk-more"><summary>Read Their Answers</summary>${r.email ? `<p>${esc(r.email)}</p>` : ''}${answers(r.intake, r)}</details>` : ''}${differs(r) ? matchBox(r, differs(r)) : ''}</li>`;
   }
   const none = (t, p) => `<div class="bk-none h-a">${helpDraw('letter')}<p><b>${t}</b><br>${p}</p></div>`;
   function sentTab(){
-    const l = sent().slice().sort((a, b) => b.created_at.localeCompare(a.created_at)), add = l.filter(r => r.done_at && !r.person_id), w = l.filter(r => !r.done_at), d = l.filter(r => r.done_at && r.person_id).sort((a, b) => b.done_at.localeCompare(a.done_at)), part = (t, l) => l.length ? `<h2 class="ls-h">${t}</h2><ul class="bk-sents">${l.map(card).join('')}</ul>` : '';
-    return l.length ? part('New From Your Open Link', add) + part('Waiting', w) + part('Done', d) : none('Nothing sent yet.', 'Send a form to a client or to someone new.');
+    const l = sent().slice().sort((a, b) => b.created_at.localeCompare(a.created_at)), add = l.filter(r => r.done_at && !r.person_id), w = l.filter(r => !r.done_at), m = l.filter(differs), d = l.filter(r => r.done_at && r.person_id && !m.includes(r)).sort((a, b) => b.done_at.localeCompare(a.done_at)), part = (t, l) => l.length ? `<h2 class="ls-h">${t}</h2><ul class="bk-sents">${l.map(card).join('')}</ul>` : '';
+    return l.length ? part('Check These', m) + part('New From Your Open Link', add) + part('Waiting', w) + part('Done', d) : none('Nothing sent yet.', 'Send a form to a client or to someone new.');
   }
   const head = (t, art, p = '') => `<header>${helpDraw(art)}<div><h2>${t}</h2>${p ? `<p>${p}</p>` : ''}</div></header>`, sw = (attr, on, label) => `<label class="bk-sw"><input type="checkbox" role="switch" ${attr} ${on ? 'checked' : ''} aria-label="${label}"><i></i></label>`;
   const KINDS = {long:'Long Answer', short:'Short Answer', pick:'Pick One'};
@@ -7876,11 +7983,19 @@ const Forms = (() => {
      <section class="h-a">${head('What They Agree To', 'letter', `\u201cI give ${esc((SETTINGS.subtitle || '').trim() || SETTINGS.owner || 'my practitioner')} permission to:\u201d`)}<ul class="bk-svcs">${x.points.map(pRow).join('')}</ul><button type="button" class="addsess" data-fp-add>${icon('plus')}Add a Line</button></section>
      <section class="h-e">${head('A Note', 'wish')}<label class="bk-line">${sw('data-fp-note', x.noteOn, 'Show the note')}<span>Show a note under the list</span></label><label data-fp-notebox ${x.noteOn ? '' : 'hidden'}><span class="sr-only">Note</span><textarea name="fp-note" rows="2" maxlength="600">${esc(x.note)}</textarea></label></section>
      <section class="h-c">${head('Your Open Link', 'moon')}<label class="bk-line">${sw('data-fp-with', x.with, 'Ask on your open link too')}<span>Ask on your open link too</span></label></section></form><aside class="ls-side" data-fp-side>${permitSide()}</aside></div>`; };
+  // The message a link goes out in. [Words in Brackets] are filled in when it's sent
+  const BLANKS = {'Their Name':'Their first name', 'Link':'The link to the form', 'My Name':'Your first name'}, MSGS = {both:['Both Forms', 'letter', 'h-a'], intake:['Intake Form', 'planet', 'h-h'], permit:['Permission Form', 'moon', 'h-g']}; let seen = 'both';
+  const fill = (text, name, url) => { let t = text.replace(/[ \t]*\[Their Name\]/gi, s => name ? (/^\s/.test(s) ? ' ' : '') + name : '').replace(/[ \t]*\[My Name\]/gi, s => { const n = SETTINGS.owner ? firstWord(SETTINGS.owner) : ''; return n && (/^\s/.test(s) ? ' ' : '') + n; }); t = /\[Link\]/i.test(t) ? t.replace(/\[Link\]/gi, () => url) : `${t.trim()}\n\n${url}`; return t.replace(/\n{3,}/g, '\n\n').trim(); };
+  const peekMsg = () => { const url = '\u0000'; return `<h2 class="ls-h">What They Get</h2><div class="bk-chat" aria-live="off"><p>${esc(fill(cfg().messages[seen], 'Maya', url)).replaceAll(url, '<u>Your Link</u>')}</p></div><p class="bk-chat-n">${MSGS[seen][0]}</p>`; };
+  const messageTab = () => { const m = cfg().messages; return `<div class="ls-cols"><form class="ls-form" data-fm-form novalidate>${Object.entries(MSGS).map(([k, [t, art, hue]]) => `<section class="${hue}" data-ms="${k}">${head(t, art, {both:'When you send both together.', intake:'When you send only this one.', permit:'When you send only this one.'}[k])}<textarea name="fm-msg" data-k="${k}" rows="8" maxlength="1500" aria-label="Message for ${t}">${esc(m[k])}</textarea>
+     <div class="bk-ins"><span>Add</span>${Object.entries(BLANKS).map(([b, h]) => `<button type="button" data-ms-add="${b}" title="${h}">${b}</button>`).join('')}<button type="button" class="linkbtn" data-ms-reset ${m[k] === FORMS_DEFAULT.messages[k] ? 'hidden' : ''}>Use the Original</button></div></section>`).join('')}</form><aside class="ls-side" data-ms-side>${peekMsg()}</aside></div>`; };
+  const setMsg = t => { const x = cfg(), k = t.dataset.k; x.messages = {...x.messages, [k]:t.value}; setCfg(x); seen = k; document.querySelector('[data-ms-side]').innerHTML = peekMsg(); t.closest('section').querySelector('[data-ms-reset]').hidden = t.value === FORMS_DEFAULT.messages[k]; };
   function page(){
     if (!canEdit()) tab = 'sent'; if (rows) LS.set('formsSeen', new Date().toISOString());
-    const body = problem === 'missing' ? none('Forms aren\u2019t set up in your database yet.', 'Run <b>clidash-v1.19.sql</b> in the Supabase SQL editor, then refresh this page.') : problem ? none('Forms didn\u2019t load.', 'Check your internet connection and refresh the page.') : !rows ? '<p class="mute" role="status">Loading\u2026</p>' : {sent:sentTab, intake:intakeTab, permit:permitTab}[tab]();
-    return `<div class="ls bkp"><div class="pagehead"><div><h1>Forms</h1><p>Send a link. The answers land on their page.</p></div>${problem ? '' : `<button type="button" class="btn" data-fm-send-to>${icon('plus')}Send a Form</button>`}</div>
-     ${canEdit() ? `<div class="ctabs" role="tablist" aria-label="Forms">${Object.entries(TABS).map(([k, l]) => `<button role="tab" aria-selected="${k === tab}" data-fm-ftab="${k}">${l}${k === 'sent' && waitingAdd().length ? ` <b class="bk-c">${waitingAdd().length}</b>` : ''}</button>`).join('')}</div>` : ''}<div class="bkp-in">${body}</div></div>`;
+    const body = problem === 'missing' ? none('Forms aren\u2019t set up in your database yet.', 'Run <b>clidash-v1.19.sql</b> in the Supabase SQL editor, then refresh this page.') : problem ? none('Forms didn\u2019t load.', 'Check your internet connection and refresh the page.') : !rows ? '<p class="mute" role="status">Loading\u2026</p>' : {sent:sentTab, intake:intakeTab, permit:permitTab, message:messageTab}[tab]();
+    const todo = waitingAdd().length + sent().filter(differs).length;
+    return `<div class="ls bkp">${Look.hero('h-a', Look.scene.forms(), `<h1>Forms</h1><p>Send a link. The answers land on their page.</p>${problem ? '' : `<button type="button" class="btn" data-fm-send-to>${icon('plus')}Send a Form</button>`}`)}
+     ${canEdit() ? `<div class="ctabs" role="tablist" aria-label="Forms">${Object.entries(TABS).map(([k, l]) => `<button role="tab" aria-selected="${k === tab}" data-fm-ftab="${k}">${l}${k === 'sent' && todo ? ` <b class="bk-c">${todo}</b>` : ''}</button>`).join('')}</div>` : ''}<div class="bkp-in">${body}</div></div>`;
   }
   // The Forms tab on a client's page: when they agreed and to what, and what they told you
   function pane(p){
@@ -7888,12 +8003,13 @@ const Forms = (() => {
     const mine = rows.filter(r => r.person_id === personId(p)).sort((a, b) => a.created_at.localeCompare(b.created_at)), last = k => mine.filter(r => r[k]).pop(), n = esc(p.nick || displayName(p).split(' ')[0]), A = last('agreed'), I = last('intake');
     const ask = (f, t) => { const w = mine.filter(r => r.forms.includes(f) && !r.done_at && !ended(r)).pop(); return w ? `<p class="bk-wait">${icon('clock')}<span>Sent ${formDay(w.created_at)}. Waiting to hear back.</span></p><div class="gate-row"><button type="button" class="btn ghost" data-fm-act="message" data-id="${w.id}">${icon('copy')}Copy Message</button><button type="button" class="btn ghost" data-fm-act="look" data-id="${w.id}">See What They See</button></div>` : `<p>${t}</p><div class="gate-row"><button type="button" class="btn" data-fm-send-to data-who="${esc(p.id)}" data-f="${f}">Send ${FORM_NAME[f]}</button></div>`; };
     return `<div class="bkp bk-fp" data-fm-pane><section class="h-a"><header>${helpDraw('letter')}<div><h3>Permission Form</h3>${A ? `<p class="bk-agreed">${icon('check')}Agreed ${formDay(A.agreed.at)}</p>` : ''}</div></header>${A ? agreedTo(A.agreed) : ask('permit', `${n} hasn\u2019t been asked yet.`)}</section>
-     <section class="h-h"><header>${helpDraw('planet')}<div><h3>Intake Form</h3>${I ? `<p class="bk-agreed">${icon('check')}Filled in ${formDay(I.intake.at)}</p>` : ''}</div></header>${I ? answers(I.intake, I) : ask('intake', 'Not sent yet.')}</section></div>`;
+     <section class="h-h"><header>${helpDraw('planet')}<div><h3>Intake Form</h3>${I ? `<p class="bk-agreed">${icon('check')}Filled in ${formDay(I.intake.at)}</p>` : ''}</div></header>${I ? (differs(I) ? matchBox(I, differs(I)) : '') + answers(I.intake, I) : ask('intake', 'Not sent yet.')}</section></div>`;
   }
 
   // ----- sending -----
   const copy = t => navigator.clipboard.writeText(t).then(() => savedNote('Copied')), top = () => { const d = [...document.querySelectorAll('.leave-dlg')].pop(); d.classList.add('bk-dlg'); return d; };
-  const message = r => `Hi! ${r.forms.length > 1 ? 'Here are my intake and permission forms. They take about 4 minutes, and then I can get your chart ready.' : r.forms[0] === 'intake' ? 'Here\u2019s my intake form. It takes about 3 minutes, and then I can get your chart ready.' : 'Here\u2019s my permission form. It says what I keep about you. If you\u2019re OK with it, tap I Agree.'}\n\n${linkOf(r)}${SETTINGS.owner ? `\n\n${firstWord(SETTINGS.owner)}` : ''}`;
+  // A name typed for someone new stays private, so only a client's own first name can go in
+  const message = r => { const p = personOfRow(r); return fill(cfg().messages[r.forms.length > 1 ? 'both' : r.forms[0]], p ? firstWord(p.name || displayName(p)) : '', linkOf(r)); };
   const failed = (d, e) => { console.error('form', e); const m = d.querySelector('[data-sf-err]'); if (m) m.textContent = 'That didn\u2019t work. Check your internet connection and try again.'; };
   function sendForm(who = '', forms = ['intake','permit']){
     const people = CLIENTS.filter(x => x.id !== SETTINGS.ownerId && !x.isNew).sort((a, b) => displayName(a).localeCompare(displayName(b))); let going = false;
@@ -7907,18 +8023,22 @@ const Forms = (() => {
     const d = top(); d.querySelector('[data-sf-who]').addEventListener('change', e => { d.querySelector('[data-sf-new]').hidden = !!e.target.value; });
   }
   function ready(r){
-    const p = personOfRow(r); dialog(`<h2 class="bk-dh">Ready to Send</h2><p>Paste this into a text or an email to ${esc(p ? displayName(p) : r.name)}.</p><textarea class="bk-msg" readonly rows="8" aria-label="Message">${esc(message(r))}</textarea>`, [['Copy Message','copy',''],['Copy Link','link','ghost'],['Done','no','ghost']],
-      v => { if (v === 'no') return; copy(v === 'copy' ? message(r) : linkOf(r)).catch(() => { const t = document.querySelector('.bk-msg'); t.focus(); t.select(); }); return true; }, 'Ready to Send'); top();
+    const p = personOfRow(r); dialog(`<h2 class="bk-dh">Ready to Send</h2><p>Paste this into a text or an email to ${esc(p ? displayName(p) : r.name)}.</p><textarea class="bk-msg" rows="9" aria-label="Message">${esc(message(r))}</textarea>${canEdit() ? '<p class="bk-every">Changes here are for this one only. <button type="button" class="linkbtn" data-fm-every>Edit It for Everyone</button></p>' : ''}`, [['Copy Message','copy',''],['Copy Link','link','ghost'],['Done','no','ghost']],
+      v => { if (v === 'no') return; copy(v === 'copy' ? document.querySelector('.bk-msg').value : linkOf(r)).catch(() => { const t = document.querySelector('.bk-msg'); t.focus(); t.select(); }); return true; }, 'Ready to Send'); const d = top(); d.querySelector('[data-fm-every]')?.addEventListener('click', () => { d.remove(); tab = 'message'; seen = r.forms.length > 1 ? 'both' : r.forms[0]; if (location.hash === '#forms') render(); else location.hash = 'forms'; setTimeout(() => document.querySelector(`[name=fm-msg][data-k=${seen}]`)?.focus(), 80); });
   }
   const byRow = id => (rows || []).find(r => r.id === id), redraw = () => { const y = scrollY; render(); scrollTo(0, y); };
   const link = async fresh => { try { await FormStore.call('link', {p_forms:openForms(), p_asks:asks(openForms()), p_new:fresh}); await load(); redraw(); } catch (e){ console.error('form link', e); calcFlash('That didn\u2019t work. Check your internet connection and try again.'); } };
   const ACT = {
     message:ready, look:r => { const back = location.hash; FormPage.show(r, async () => { await load(); if (location.hash === back) render(); }); },
     async add(r){ if (settling) return; settling = true; try { await FormStore.call('settle', {p_id:r.id}); r.settled_at ||= new Date().toISOString(); await place(r); } catch (e){ console.error('forms', e); calcFlash('That didn\u2019t work. Check your internet connection and try again.'); } finally { settling = false; } again(); },
+    mine(r){ decide(r); redraw(); calcFlash('Kept yours. Theirs stays with the form.'); },
+    async theirs(r){ const p = personOfRow(r), d = differs(r); if (!d) return; const has = k => d.some(x => x[0] === k), i = r.intake, b = p.birth = {...p.birth};
+      if (has('date')) b.date = i.date; if (has('time')) Object.assign(b, {time:i.time, timeUnknown:false}); if (has('place')){ b.place = i.place; delete b.lat; delete b.lon; delete b.exact; }
+      decide(r); saveClient(p); redraw(); const m = SETTINGS.modules; if (m.astrology || m.humanDesign || m.numerology) await chartAgain(p); else calcFlash(`${p.nick || displayName(p)}\u2019s birth details are updated.`); },
     remove(r){ const p = personOfRow(r), nm = p ? displayName(p) : r.name; dialog(r.open ? '<p><b>Turn off your open link?</b></p><p class="mute">It stops working everywhere you\u2019ve put it.</p>' : r.done_at ? `<p><b>Delete ${esc(nm)}\u2019s answers?</b></p><p class="mute">This can\u2019t be undone.</p>` : `<p><b>Remove this form?</b></p><p class="mute">${esc(nm)}\u2019s link stops working.</p>`, [[r.open ? 'Turn It Off' : r.done_at ? 'Delete' : 'Remove','yes',''],['Cancel','no','ghost']], v => { if (v === 'yes') FormStore.remove(r.id).then(load).then(redraw).catch(e => { console.error('form', e); calcFlash('That didn\u2019t work. Check your internet connection and try again.'); }); }, 'Remove'); }
   };
   document.addEventListener('click', e => { const q = s => e.target.closest(s); let b; if (!q('.bkp')) return;
-    if (b = q('[data-fm-ftab]')){ tab = b.dataset.fmFtab; render(); document.querySelector(`[data-fm-ftab=${tab}]`).focus(); }
+    if (b = q('[data-fm-ftab]')){ tab = b.dataset.fmFtab; render(); const t = document.querySelector(`[data-fm-ftab=${tab}]`); t.focus(); t.scrollIntoView({block:'nearest', inline:'center'}); }
     else if (b = q('[data-fm-act]')){ const r = byRow(b.dataset.id); if (r) ACT[b.dataset.fmAct](r); }
     else if (b = q('[data-fm-send-to]')) sendForm(b.dataset.who, b.dataset.f?.split(','));
     else if (q('[data-fm-getlink]')) link(false);
@@ -7926,18 +8046,21 @@ const Forms = (() => {
     else if (q('[data-fm-newlink]')) dialog('<p><b>Make a new link?</b></p><p class="mute">The old one stops working everywhere you\u2019ve put it.</p>', [['Make a New Link','yes',''],['Cancel','no','ghost']], v => { if (v === 'yes') link(true); }, 'Make a New Link');
     else if (q('[data-fq-add]')){ const x = cfg(); x.questions.push({id:'q' + Date.now().toString(36), q:'', kind:'long', on:true}); setCfg(x); redraw(); [...document.querySelectorAll('[name=fq-q]')].pop().focus(); }
     else if (b = q('[data-fq-x]')){ const x = cfg(); x.questions.splice(+b.dataset.fqX, 1); setCfg(x); redraw(); }
+    else if (b = q('[data-ms-add]')){ const t = b.closest('section').querySelector('textarea'); t.setRangeText(`[${b.dataset.msAdd}]`, t.selectionStart, t.selectionEnd, 'end'); t.focus(); setMsg(t); }
+    else if (b = q('[data-ms-reset]')){ const t = b.closest('section').querySelector('textarea'); t.value = FORMS_DEFAULT.messages[t.dataset.k]; t.focus(); setMsg(t); }
     else if (q('[data-fp-add]')){ const x = cfg(); x.points.push(''); setCfg(x); redraw(); [...document.querySelectorAll('[name=fp]')].pop().focus(); }
     else if (b = q('[data-fp-x]')){ const x = cfg(); x.points.splice(+b.dataset.fpX, 1); setCfg(x); redraw(); } });
   document.addEventListener('submit', e => { if (e.target.matches('[data-fm-form]')) e.preventDefault(); });
-  document.addEventListener('input', e => { const t = e.target, d = t.dataset || {}; if (!t.closest?.('[data-fm-form]')) return; const x = cfg(), i = +d.i;
+  document.addEventListener('input', e => { const t = e.target, d = t.dataset || {}; if (!t.closest?.('[data-fm-form]')) return; if (t.name === 'fm-msg') return setMsg(t); const x = cfg(), i = +d.i;
     if (t.name === 'fp') x.points[i] = t.value; else if (t.name === 'fp-note') x.note = t.value; else if ('fpNote' in d){ x.noteOn = t.checked; document.querySelector('[data-fp-notebox]').hidden = !t.checked; } else if ('fpWith' in d) x.with = t.checked;
     else if ('fqOn' in d){ x.questions[+d.fqOn].on = t.checked; t.closest('li').classList.toggle('off', !t.checked); }
     else if (/^fq-/.test(t.name)){ const k = t.name.slice(3), z = x.questions[i]; if (k === 'must') z.must = t.checked; else if (k === 'opts') z.opts = t.value.split(',').map(s => s.trim()).filter(Boolean); else z[k] = t.value; if (k === 'kind' && t.value === 'pick') z.opts ||= ['Yes','No']; }
     else return; setCfg(x); if (t.name === 'fq-kind'){ redraw(); document.querySelector(`[name=fq-kind][data-i="${i}"]`).focus(); } const s = document.querySelector('[data-fp-side]'); if (s) s.innerHTML = permitSide(); });
+  document.addEventListener('focusin', e => { if (e.target.name === 'fm-msg' && seen !== e.target.dataset.k){ seen = e.target.dataset.k; document.querySelector('[data-ms-side]').innerHTML = peekMsg(); } });
   // Only what this version understands, for a settings file someone loads
   function tidy(o){
     if (!o || typeof o !== 'object') return structuredClone(FORMS_DEFAULT); const s = (v, n) => String(v ?? '').slice(0, n), D = FORMS_DEFAULT;
-    return {with:o.with !== false, noteOn:o.noteOn === true, note:s(o.note, 600), points:(Array.isArray(o.points) ? o.points : D.points).slice(0, 20).map(p => s(p, 300)),
+    return {messages:Object.fromEntries(Object.entries(D.messages).map(([k, v]) => [k, typeof o.messages?.[k] === 'string' ? s(o.messages[k], 1500) : v])), with:o.with !== false, noteOn:o.noteOn === true, note:s(o.note, 600), points:(Array.isArray(o.points) ? o.points : D.points).slice(0, 20).map(p => s(p, 300)),
       questions:(Array.isArray(o.questions) ? o.questions : D.questions).slice(0, 30).filter(q => q && /^\w{1,20}$/.test(q.id)).map(q => ({id:q.id, q:s(q.q, 200), kind:KINDS[q.kind] ? q.kind : 'long', on:q.on === true, ...(q.must === true && {must:true}), ...(q.kind === 'pick' && {opts:(Array.isArray(q.opts) ? q.opts : []).slice(0, 12).map(v => s(v, 60))}), ...(D.questions.find(x => x.id === q.id)?.to && {to:D.questions.find(x => x.id === q.id).to})}))};
   }
   // For the backup
@@ -8267,7 +8390,7 @@ const Alerts = (() => {
   const mine = () => { const a = SETTINGS.alerts || {}; return {houses:a.houses || [], signs:a.signs || [], aspects:a.aspects || [], moon:{...ALERTS_DEFAULT.moon, ...a.moon}}; };
 
   // ----- colors -----
-  // Each alert can highlight its rows and color the placement's name and sign. None saved means the canary highlight; '' means off
+  // Each alert can highlight its rows and color what it's about: the house number for a house, the placement's name and sign for the rest. None saved means the canary highlight; '' means off
   const CANARY = '#ffe95c', INK = '#d92b3a', isColor = x => /^#[0-9a-f]{6}$/i.test(x), rowOf = r => r.row === '' ? '' : isColor(r.row) ? r.row : CANARY, inkOf = r => isColor(r.ink) ? r.ink : '';
 
   // ----- eclipses -----
@@ -8294,8 +8417,8 @@ const Alerts = (() => {
   // Each hit: {title, who, why, z, lit}. lit lights up its rows, the way a stellium does
   function find(o){
     const a = Object.fromEntries(Object.entries(mine()).map(([k, l]) => [k, Array.isArray(l) ? l.map(r => ({...r, z:zOf(r)})) : l])), out = [], base = o.tropical || o, views = {}, view = z => views[z] ||= z !== 'sidereal' ? base : o.sidereal ? o : Sidereal.showAny(base), both = Sidereal.both() && [...a.houses, ...a.signs, ...a.aspects].some(r => r.z === 'sidereal');
-    const add = (title, who, r) => out.push({title, who, why:r.why || '', z:r.z || '', row:rowOf(r), ink:inkOf(r), lit:who.length ? 'bodies:' + who.join('+') : ''}), here = (v, f) => chartBodies(v).filter(p => SIGNS.includes(p[1]) && f(p)).map(p => p[0]); // every row of the chart
-    a.houses.forEach(r => { const v = view(r.z), l = hasTime(v) ? here(v, p => !['ASC','MC'].includes(p[0]) && houseOf(v, p) === +r.h) : []; if (l.length) add(`${ORD(+r.h)} House`, l, r); });
+    const add = (title, who, r, house) => out.push({title, who, why:r.why || '', z:r.z || '', row:rowOf(r), ink:inkOf(r), house, lit:who.length ? 'bodies:' + who.join('+') : ''}), here = (v, f) => chartBodies(v).filter(p => SIGNS.includes(p[1]) && f(p)).map(p => p[0]); // every row of the chart
+    a.houses.forEach(r => { const v = view(r.z), l = hasTime(v) ? here(v, p => !['ASC','MC'].includes(p[0]) && houseOf(v, p) === +r.h) : []; if (l.length) add(`${ORD(+r.h)} House`, l, r, true); });
     a.signs.forEach(r => { const v = view(r.z), l = here(v, p => p[1] === r.s && (hasTime(v) || !['ASC','MC'].includes(p[0]))); if (l.length) add(r.s, l, r); });
     if (a.aspects.length){ const all = Aspects.forPage(base); a.aspects.forEach(r => { if (all.some(x => x.n === r.k && [x.a, x.b].includes(r.a) && [x.a, x.b].includes(r.b) && r.a !== r.b)) add(`${r.a} ${ANGLES[r.k]} ${r.b}`, [r.a, r.b], r); }); }
     const ph = moonPhase(o).phase, ec = a.moon.eclipse && bornEclipse(o);
@@ -8312,7 +8435,7 @@ const Alerts = (() => {
   const marked = c => { const m = {}; find(c).hits.forEach(h => { if (!h.z || h.z === (c.sidereal ? 'sidereal' : 'tropical')) h.who.forEach(b => (m[b] ||= []).push(h.title)); }); return m; };
 
   // The colors for each marked row. When two alerts share a row, the first one with a color wins
-  const colors = c => { const m = {}; find(c).hits.forEach(h => { if (!h.z || h.z === (c.sidereal ? 'sidereal' : 'tropical')) h.who.forEach(b => { const x = m[b] ||= {row:'', ink:''}; x.row ||= h.row; x.ink ||= h.ink; }); }); return m; };
+  const colors = c => { const m = {}; find(c).hits.forEach(h => { if (!h.z || h.z === (c.sidereal ? 'sidereal' : 'tropical')) h.who.forEach(b => { const x = m[b] ||= {row:'', ink:'', num:''}, k = h.house ? 'num' : 'ink'; x.row ||= h.row; x[k] ||= h.ink; }); }); return m; };
 
   // ----- Settings -----
   const opts = (l, v) => l.map(x => { const [k, t] = Array.isArray(x) ? x : [x, x]; return `<option value="${esc(k)}" ${String(k) === String(v) ? 'selected' : ''}>${esc(t)}</option>`; }).join('');
@@ -8323,8 +8446,8 @@ const Alerts = (() => {
     signs:{title:'Signs', about:'When anything in the chart is in it, Chiron and the Rising included.', add:'Add a Sign', fresh:() => ({s:'Aries', z:'tropical', why:''}), pick:r => sel('s', SIGNS, r.s, 'Sign')},
     aspects:{title:'Aspects', about:'Like Moon Opposition Sun. They need a birth time.', add:'Add an Aspect', fresh:() => ({a:'Moon', k:'Opposition', b:'Sun', z:'tropical', why:''}), pick:r => sel('a', BODIES, r.a, 'Body') + sel('k', Object.keys(ANGLES), r.k, 'Aspect') + sel('b', BODIES, r.b, 'Body or Placement')}
   };
-  const paint = r => `<div class="al-paint">${[['row', 'Highlight the Row', rowOf(r), CANARY], ['ink', 'Color the Placement', inkOf(r), INK]].map(([k, t, v, start]) => `<span><label><input type="checkbox" data-al-on="${k}" ${v ? 'checked' : ''}>${t}</label><input type="color" data-al-color="${k}" value="${v || start}" aria-label="${t}: Pick a Color" title="Pick a Color"></span>`).join('')}</div>`;
-  const row = (kind, r, i) => `<li class="al-row al-${kind}" data-al-row="${kind}:${i}"><div class="al-pick">${KINDS[kind].pick(r)}${Sidereal.both() ? sel('z', Object.entries(ZODIACS), r.z, 'Zodiac') : ''}</div><input data-al-f="why" maxlength="120" value="${esc(r.why || '')}" placeholder="Why it matters to you" aria-label="Why"><button type="button" class="td-b" data-al-del aria-label="Remove" title="Remove">${icon('x')}</button>${paint(r)}</li>`;
+  const paint = (r, house) => `<div class="al-paint">${[['row', 'Highlight the Row', rowOf(r), CANARY], ['ink', house ? 'Color the House Number' : 'Color the Placement', inkOf(r), INK]].map(([k, t, v, start]) => `<span><label><input type="checkbox" data-al-on="${k}" ${v ? 'checked' : ''}>${t}</label><input type="color" data-al-color="${k}" value="${v || start}" aria-label="${t}: Pick a Color" title="Pick a Color"></span>`).join('')}</div>`;
+  const row = (kind, r, i) => `<li class="al-row al-${kind}" data-al-row="${kind}:${i}"><div class="al-pick">${KINDS[kind].pick(r)}${Sidereal.both() ? sel('z', Object.entries(ZODIACS), r.z, 'Zodiac') : ''}</div><input data-al-f="why" maxlength="120" value="${esc(r.why || '')}" placeholder="Why it matters to you" aria-label="Why"><button type="button" class="td-b" data-al-del aria-label="Remove" title="Remove">${icon('x')}</button>${paint(r, kind === 'houses')}</li>`;
   function inner(){
     const a = mine(), sw = (k, l, h) => `<label class="st-item st-switch"><span class="st-txt"><b>${l}</b><small>${h}</small></span><input type="checkbox" role="switch" data-al-moon="${k}" ${a.moon[k] ? 'checked' : ''}></label>`;
     return `<div class="st-sec"><h2>Chart Alerts</h2><p>What you always want pointed out in someone\u2019s chart. Only you see these. Clients never do.</p></div>
@@ -8518,10 +8641,14 @@ const TipBar = (() => {
     const l = TIPS.map((t, i) => i).filter(i => TIPS[i][3]()), seen = LS.get('tipsSeen', []); let left = l.filter(i => !seen.includes(i)); const again = !left.length; if (again) left = l;
     const i = left[Math.floor(Math.random() * left.length)]; LS.set('tipsSeen', again ? [i] : [...seen, i]); return TIPS[i];
   }
+  // A sunrise in light mode and a starry night in dark mode. Both are drawn, and tipbar.css shows the one that fits
+  const spark = (x, y, r) => `<path d="M${x} ${y-r}q${r*.14} ${r*.86} ${r} ${r}q${-r*.86} ${r*.14} ${-r} ${r}q${-r*.14} ${-r*.86} ${-r} ${-r}q${r*.86} ${-r*.14} ${r} ${-r}z"/>`, petal = (x, y, a) => `<path transform="translate(${x} ${y}) rotate(${a})" d="M0-9c7 3 8 12 0 18-8-6-7-15 0-18z"/>`;
+  const SKY = `<svg class="tipbar-sky" viewBox="0 0 860 76" preserveAspectRatio="xMinYMid slice" aria-hidden="true"><g class="day"><circle cx="46" cy="38" r="76" class="glow"/><circle cx="46" cy="38" r="50" class="glow"/><circle cx="46" cy="38" r="17" class="sun"/>${Array.from({length:12}, (_, i) => `<path class="ray" transform="rotate(${i*30} 46 38)" d="M46 ${i%2 ? 15 : 13}v-${i%2 ? 4 : 7}"/>`).join('')}<g class="petal">${petal(560,14,40)}${petal(640,60,-30)}${petal(716,12,-60)}${petal(420,66,70)}${petal(812,62,20)}</g></g>
+    <g class="night"><circle cx="46" cy="38" r="60" class="halo"/><path class="moon" d="M54 18a21 21 0 1 0 14 31 17 17 0 0 1-14-31z"/><g class="stars">${spark(100,14,5)}${spark(300,64,4)}${spark(470,11,6)}${spark(590,64,5)}${spark(700,12,4)}${spark(806,66,7)}${spark(14,12,4)}</g></g></svg>`;
   function show(){
     try { sessionStorage.setItem('ins.tip', '1'); } catch {} const [words, href, label] = pick(); hide();
     bar = document.createElement('aside'); bar.className = 'tipbar h-d'; bar.setAttribute('role', 'status'); bar.setAttribute('aria-label', 'Tip');
-    bar.innerHTML = `${icon('spark')}<p><b>Tip</b> ${esc(words)}</p><span class="tipbar-b"><a href="${href}">${esc(label)}</a><button type="button" class="linkbtn" data-tip-off>Turn Off Tips</button></span><button type="button" class="tipbar-x" data-tip-x aria-label="Close" title="Close">${icon('x')}</button>`;
+    bar.innerHTML = `${SKY}<p><b>Tip</b> ${esc(words)}</p><span class="tipbar-b"><a href="${href}">${esc(label)}</a><button type="button" class="linkbtn" data-tip-off>Turn Off Tips</button></span><button type="button" class="tipbar-x" data-tip-x aria-label="Close" title="Close">${icon('x')}</button>`;
     document.body.append(bar); void bar.offsetWidth; bar.classList.add('on');
     bar.addEventListener('click', e => { if (e.target.closest('[data-tip-off]')){ if (canSet()){ SETTINGS.tips = false; LS.set('settings', SETTINGS); const s = document.querySelector('[data-on=tips]'); if (s) s.checked = false; } else LS.set('tipsOff', true); savedNote('Tips Are Off'); hide(); } else if (e.target.closest('a,[data-tip-x]')) hide(); });
   }
@@ -8570,9 +8697,10 @@ const Setup = (() => {
 // Made-up forms: one waiting, one done, one from the open link. Also used by the preview
 { const at = h => new Date(Date.now() - h * 36e5).toISOString(), D = FORMS_DEFAULT, by = {name:SETTINGS.owner, practice:SETTINGS.subtitle}, points = D.points, questions = D.questions.filter(q => q.on), pid = id => { const c = CLIENTS.find(c => c.id === id); return c ? personId(c) : null; };
   const row = (id, n, o) => ({id, key:String(n).repeat(32), person_id:null, name:'', email:'', forms:['intake','permit'], asks:{by, questions, points, note:''}, open:false, came:false, intake:null, agreed:null, done_at:null, settled_at:null, ...o}), yes = h => ({at:at(h), by, points, note:''});
+  const theirs = id => { const b = CLIENTS.find(c => c.id === id)?.birth || {}; return {date:b.date, time:'07:50', place:b.place}; }; // June's birth certificate says something else
   LS.set('forms', [
     row('demo-open', 1, {open:true, created_at:at(400)}),
-    row('demo-june', 2, {person_id:pid('june'), forms:['permit'], created_at:at(220), agreed:yes(216), done_at:at(216), settled_at:at(215)}),
+    row('demo-june', 2, {person_id:pid('june'), created_at:at(220), agreed:yes(216), done_at:at(216), settled_at:at(215), intake:{at:at(216), ...theirs('june'), sure:'certificate', answers:{goal:'I want to know if this is the year to move.', before:'Many times'}}}),
     row('demo-tess', 3, {person_id:pid('tess'), forms:['permit'], created_at:at(26)}),
     row('demo-new', 4, {name:'Client 12', created_at:at(5)}),
     row('demo-wren', 5, {came:true, name:'Wren Castillo', email:'wren@example.com', created_at:at(2), done_at:at(2), agreed:yes(2), intake:{at:at(2), date:'1992-10-19', time:'16:42', sure:'certificate', place:'Chicago, Illinois', answers:{goal:'I left a ten-year job in the fall and I keep second-guessing it. I want to know what kind of work suits me.', now:'My mother moved in with us in November.', before:'First time', heard:'A friend'}}})
@@ -8914,10 +9042,12 @@ const lastOf = c => SESSIONS.filter(x=>x.c===c.id && !isAppt(x)).sort((a,b)=>b.d
 // Sun, Rising and Moon as pictures, for the cards: what it is, then the sign
 const BIG3 = [['Sun','sun','Sun'],['ASC','rising','Rising'],['Moon','moon','Moon']];
 const big3icons = c => { c = Sidereal.usual(c); const l = BIG3.map(([b, ic, t]) => [place(c, b), ic, t]).filter(x => x[0]); return !SETTINGS.modules.astrology ? '' : l.length ? `<p class="b3">${l.map(([p, ic, t]) => `<span role="img" aria-label="${t} in ${esc(p[1])}" title="${t} in ${esc(p[1])}">${icon(ic)}<span class="sym">${SIGN_GLYPH[p[1]]}${VS}</span></span>`).join('')}</p>` : '<p class="b3 mute">Chart not added</p>'; };
+// Anyone marked Inactive is dimmed in List and Cards, and Home leaves them out of its reminders
+const away = c => c.status === 'Inactive' ? ' data-away' : '';
 // Family & Friends as portraits: everyone together, you first, with a tag for who is which
 function kinHTML(list){
   const face = c => `<span class="kin-f">${Look.wreath}${avatarHTML(c)}</span>`;
-  return `<div class="kin-g">${list.map(c => { const [cls, word, ic] = KIND_LOOK[kindLabel(c)] || []; return `<a class="${cls}" data-person href="#client-${c.id}">${face(c)}<h3>${esc(displayName(c))}</h3>${big3icons(c)}<span class="pr-tag">${ic ? icon(ic) : ''}${word}</span></a>`; }).join('')}</div>`;
+  return `<div class="kin-g">${list.map(c => { const [cls, word, ic] = KIND_LOOK[kindLabel(c)] || []; return `<a class="${cls}" data-person href="#client-${c.id}"${away(c)}>${face(c)}<h3>${esc(displayName(c))}</h3>${big3icons(c)}<span class="pr-tag">${ic ? icon(ic) : ''}${word}${away(c) ? ', Inactive' : ''}</span></a>`; }).join('')}</div>`;
 }
 // List or Cards on Clients and Fam & Friends. It's kept with the login, so it's the same after logging out and on another computer.
 const peopleView = () => (CLOUD ? DB.user?.user_metadata?.people_view : LS.get('peopleView')) === 'cards' ? 'cards' : 'list';
@@ -8942,7 +9072,7 @@ function peopleRows(list, fr){
   const cur = peopleSort(fr), th = (k, l) => `<button type="button" data-sort="${k}" aria-pressed="${cur === k}" title="Sort by ${l}">${l}${cur === k ? icon('down') : ''}</button>`;
   const head = `<div class="pr-row pr-head" role="group" aria-label="Sort By"><span></span>${th(cur === 'first' ? 'first' : 'last', 'Name')}${fr ? th('kind', 'Type') : th('status', 'Status')}${astro ? `<span class="pr-b3">${th('sun', 'Sun')}${th('rising', 'Rising')}${th('moon', 'Moon')}</span>` : ''}${!usesNotes() ? '<span></span>'.repeat(fr ? 1 : 2) : fr ? th('next', 'Session') : th('next', 'Next Session') + th('seen', 'Last Session')}<span></span></div>`;
   return `<div class="pr-box"><div class="lk h-e pr${fr ? ' pr-fam' : ''}${astro ? '' : ' pr-plain'}">${head}${list.map(c => { const [cls, word, ic] = KIND_LOOK[kindLabel(c)] || [], nx = nextOf(c), ls = lastOf(c), sub = filled(c.services).join(', ');
-    return `<a class="pr-row ${fr ? cls : astro ? Look.lookOf(c) : 'h-b'}" data-person href="#client-${c.id}">${avatarHTML(c)}<span class="pr-who"><b>${esc(displayName(c))}</b>${!fr && sub ? `<small>${esc(sub)}</small>` : ''}</span>${fr ? `<span class="pr-tag">${ic ? icon(ic) : ''}${word}</span>` : c.status ? `<span class="pr-tag">${esc(c.status)}</span>` : '<span></span>'}${signs(c)}${fr ? when(nx ? 'Next Session' : 'Last Session', nx || ls) : when('Next Session', nx) + when('Last Session', ls)}${icon('arrow')}</a>`; }).join('')}</div></div>`;
+    return `<a class="pr-row ${fr ? cls : astro ? Look.lookOf(c) : 'h-b'}" data-person href="#client-${c.id}"${away(c)}>${avatarHTML(c)}<span class="pr-who"><b>${esc(displayName(c))}</b>${!fr && sub ? `<small>${esc(sub)}</small>` : ''}${fr && away(c) ? '<small>Inactive</small>' : ''}</span>${fr ? `<span class="pr-tag">${ic ? icon(ic) : ''}${word}</span>` : c.status ? `<span class="pr-tag">${esc(c.status)}</span>` : '<span></span>'}${signs(c)}${fr ? when(nx ? 'Next Session' : 'Last Session', nx || ls) : when('Next Session', nx) + when('Last Session', ls)}${icon('arrow')}</a>`; }).join('')}</div></div>`;
 }
 function clients(page = 'clients'){
   const fr = page==='friends', all = CLIENTS.filter(c => pageOf(c)===page), astro = SETTINGS.modules.astrology, view = peopleView();
@@ -8951,7 +9081,7 @@ function clients(page = 'clients'){
   const svc = c => filled(c.services).join(', ');
   const status = c => !fr && c.status ? `<span class="tag">${esc(c.status)}</span>` : '', tag = c => fr ? kindTag(c) : '';
   const body = !list.length ? `<p class="mute">${all.length ? 'No one matches.' : fr ? 'No family or friends yet.' : 'No clients yet.'}</p>` : view==='list' ? peopleRows(list, fr)
-   : fr ? kinHTML(list) : `<div class="pc">${list.map(c=>{const sub=svc(c);return `<a class="${astro?Look.lookOf(c):'h-b'}" data-person href="#client-${c.id}"><span class="pc-sky">${astro?Look.stars(Look.sunOf(c)):''}</span>${avatarHTML(c)}${status(c)}<h3>${esc(displayName(c))}</h3>${big3icons(c)}${sub?`<p class="soft">${esc(sub)}</p>`:''}</a>`;}).join('')}</div>`;
+   : fr ? kinHTML(list) : `<div class="pc">${list.map(c=>{const sub=svc(c);return `<a class="${astro?Look.lookOf(c):'h-b'}" data-person href="#client-${c.id}"${away(c)}><span class="pc-sky">${astro?Look.stars(Look.sunOf(c)):''}</span>${avatarHTML(c)}${status(c)}<h3>${esc(displayName(c))}</h3>${big3icons(c)}${sub?`<p class="soft">${esc(sub)}</p>`:''}</a>`;}).join('')}</div>`;
   const find = fr ? 'Search family and friends' : 'Search clients';
   return `${V.note?`<p class="toast" role="status">${esc(V.note)}</p>`:''}${V.deletedName?`<p class="toast" role="status">${esc(V.deletedName)} and their sessions were deleted.</p>`:''}${Look.hero(fr?'h-b':'h-c', fr?Look.scene.home2():Look.scene.clients(), `<h1>${esc(PAGE_TITLE[page])}</h1>${fr?'<p>Use this page to store the charts of your loved ones.</p>':''}<p>${all.length===1?'1 person':all.length+' people'}${fr&&all.some(c => !isOwner(c) && !V.kinds.includes(kindOf(c)))?`, showing ${list.length}`:''}</p><button class="btn" data-newclient="${fr?'Friend':'Client'}">${icon('plus')}${fr?'Add Person':'New Client'}</button>`)}
    <div class="toolbar lk-bar"><label class="search">${icon('search')}<input id="cq" type="search" placeholder="${find}" aria-label="${find}" value="${esc(V.cq[page]||'')}"></label>
@@ -8974,6 +9104,16 @@ function removeClient(c){
 
 // ---------- Changelog ----------
 const CHANGELOG = [
+  {v:'v3.29', date:'2026-12-27', title:'Your Words on Your Forms', items:[
+    'Forms has a new look and a Your Message tab. Write the message your link goes out with, and the app fills in their name, the link and your name.',
+    'When someone\u2019s birth details on a form don\u2019t match yours, you see both. Keep Mine or Use Theirs.',
+    'Ready to Send can be edited before you copy it.',
+    'Cities pop up as you type a birth place, in the app and on the form your clients fill in.',
+    'Inactive people are dimmed on Clients and Family & Friends, and Home leaves them out of birthdays and other reminders.',
+    'A house alert colors the house number in the chart. Sign alerts still color the placement.',
+    'Tips come with a sunrise in light mode and a night sky in dark mode.',
+    'The Privacy Policy and Terms of Use match the rest of the app, with a list of what\u2019s on the page.'
+  ]},
   {v:'v3.28', date:'2026-12-27', title:'Clearer Charts', items:[
     'Forms are new. Send an intake form or a permission form with a link. The answers land on their page, and their chart works itself out.',
     'The PDF report has their gifts, their love life, their year and a contents page. It ends with an invitation to book with you.',
@@ -9585,11 +9725,11 @@ function chartView(o){
   // The Ascendant reads right after the Sun
   const rows = chartBodies(c), ai = rows.findIndex(p => p[0]==='ASC'), asc = ai < 0 ? [] : rows.splice(ai, 1); rows.splice(rows.findIndex(p => p[0]==='Sun') + 1, 0, ...asc);
   const lit = rows.filter(p => isLit(c, p, V.lit)), [litKind, litOf] = (V.lit || '').split(':'), litName = V.lit && ({sign:litOf, element:litOf, bodies:'Chart Alert'}[litKind] || ORD(+litOf) + ' house');
-  const marks = Alerts.marked(c), tint = Alerts.colors(c), paint = n => { const x = tint[n]; return x && (x.row || x.ink) ? ` style="${x.row ? `--al-row:${x.row};` : ''}${x.ink ? `--al-ink:${x.ink}` : ''}"` : ''; };
+  const marks = Alerts.marked(c), tint = Alerts.colors(c), paint = n => { const x = tint[n]; return x && (x.row || x.ink || x.num) ? ` style="${x.row ? `--al-row:${x.row};` : ''}${x.ink ? `--al-ink:${x.ink};` : ''}${x.num ? `--al-num:${x.num}` : ''}"` : ''; };
   const deg = p => { const d = `${p[2]}\u00b0 ${String(p[3]||0).padStart(2,'0')}\u2032`, k = criticalDegree(c, p); return k ? tip(d, k, 'tip crit') : d; };
   return `<div class="panehead"><p class="mute">${sid?`Lahiri ayanamsa${t?', whole sign houses':''}. ${esc(Sidereal.note(c))}`:t?(cuspLons(c)?'Houses from the saved cusps.':'Equal houses from the Ascendant.'):'Signs only until a birth time is added.'} Click a row or a planet on the wheel.${t?' Hover over a house number to see what it means for them.':''}</p><span class="fbtns">${calcBtn(c)}</span></div>
    <div class="els">${Object.entries(e).map(([k,v])=>`<button type="button" class="el el-${k}" data-lit="element:${k}" aria-pressed="${V.lit===`element:${k}`}" data-tip="${esc(ELEMENT_MEANING[k[0].toUpperCase()+k.slice(1)]||k)}"><span>${icon(k)}${k}</span><b>${v}</b></button>`).join('')}</div>
-   ${c.placements.length?`${V.lit ? `<p class="litbar" role="status"><span><b>${esc(litName[0].toUpperCase() + litName.slice(1))}:</b> ${lit.length ? esc(lit.map(p => p[0]).join(', ')) : 'nothing here in this chart'}</span><button type="button" class="linkbtn" data-lit="">Clear</button></p>` : ''}${Alerts.card(c)}<table class="ptab${sid?' sid':''}"><thead><tr><th>Body</th><th>Sign</th><th>Degree</th><th>House</th>${sid&&t?'<th>Nakshatra</th>':''}</tr></thead><tbody>${rows.map(p=>`<tr data-b="${esc(p[0])}" tabindex="0" class="${marks[p[0]]?'al ':''}${tint[p[0]]?.row?'al-hl ':''}${tint[p[0]]?.ink?'al-ink ':''}${lit.includes(p)?'lit':!V.lit&&p[0]===V.body?'on':''}"${paint(p[0])}><td>${tip(esc(p[0]), (BODY_MEANING[p[0]]?p[0]+': '+BODY_MEANING[p[0]]:p[0])+(p[0]==='South Node'?' The app fills this in for you, opposite the North Node.':''), 'tip quiet')}${p[4]?' <span class="rx" title="Retrograde">\u211e</span>':''}${marks[p[0]]?`<span class="al-m" tabindex="0" role="img" aria-label="Chart Alert" data-tip="${esc('Chart Alert\n\n'+marks[p[0]].join('\n'))}">${icon('spark')}</span>`:''}${sid&&Sidereal.VEDIC_NAME[p[0]]?`<small>${Sidereal.VEDIC_NAME[p[0]]}</small>`:''}</td><td>${tip(`<span class="sym">${SIGN_GLYPH[p[1]]}${VS}</span> ${esc(p[1])}`, p[1]+': '+(SIGN_MEANING[p[1]]||''), 'tip quiet')}${sid?`<small>${esc((chartBodies(o).find(x=>x[0]===p[0])||[])[1]||'')} in tropical</small>`:''}</td><td>${t&&hasDeg(p)?deg(p):dash}</td><td>${houseOf(c,p)?tip(String(houseOf(c,p)), houseClientTip(c, houseOf(c,p)), 'tip quiet'):dash}</td>${sid&&t?`<td>${(k => k?tip(`${k.name} ${k.pada}`, Sidereal.nakTip(k), 'tip quiet'):dash)(Sidereal.nakshatra(p))}</td>`:''}</tr>`).join('')}</tbody></table>`:'<p class="mute">No placements yet.</p>'}${Aspects.list(c, V.body, !V.aspAll)}`;
+   ${c.placements.length?`${V.lit ? `<p class="litbar" role="status"><span><b>${esc(litName[0].toUpperCase() + litName.slice(1))}:</b> ${lit.length ? esc(lit.map(p => p[0]).join(', ')) : 'nothing here in this chart'}</span><button type="button" class="linkbtn" data-lit="">Clear</button></p>` : ''}${Alerts.card(c)}<table class="ptab${sid?' sid':''}"><thead><tr><th>Body</th><th>Sign</th><th>Degree</th><th>House</th>${sid&&t?'<th>Nakshatra</th>':''}</tr></thead><tbody>${rows.map(p=>`<tr data-b="${esc(p[0])}" tabindex="0" class="${marks[p[0]]?'al ':''}${tint[p[0]]?.row?'al-hl ':''}${tint[p[0]]?.ink?'al-ink ':''}${tint[p[0]]?.num?'al-num ':''}${lit.includes(p)?'lit':!V.lit&&p[0]===V.body?'on':''}"${paint(p[0])}><td>${tip(esc(p[0]), (BODY_MEANING[p[0]]?p[0]+': '+BODY_MEANING[p[0]]:p[0])+(p[0]==='South Node'?' The app fills this in for you, opposite the North Node.':''), 'tip quiet')}${p[4]?' <span class="rx" title="Retrograde">\u211e</span>':''}${marks[p[0]]?`<span class="al-m" tabindex="0" role="img" aria-label="Chart Alert" data-tip="${esc('Chart Alert\n\n'+marks[p[0]].join('\n'))}">${icon('spark')}</span>`:''}${sid&&Sidereal.VEDIC_NAME[p[0]]?`<small>${Sidereal.VEDIC_NAME[p[0]]}</small>`:''}</td><td>${tip(`<span class="sym">${SIGN_GLYPH[p[1]]}${VS}</span> ${esc(p[1])}`, p[1]+': '+(SIGN_MEANING[p[1]]||''), 'tip quiet')}${sid?`<small>${esc((chartBodies(o).find(x=>x[0]===p[0])||[])[1]||'')} in tropical</small>`:''}</td><td>${t&&hasDeg(p)?deg(p):dash}</td><td>${houseOf(c,p)?tip(String(houseOf(c,p)), houseClientTip(c, houseOf(c,p)), 'tip quiet'):dash}</td>${sid&&t?`<td>${(k => k?tip(`${k.name} ${k.pada}`, Sidereal.nakTip(k), 'tip quiet'):dash)(Sidereal.nakshatra(p))}</td>`:''}</tr>`).join('')}</tbody></table>`:'<p class="mute">No placements yet.</p>'}${Aspects.list(c, V.body, !V.aspAll)}`;
 }
 function hdView(c){
   const h = c.hd||{}, gifts = h.gifts||[];
@@ -9771,20 +9911,6 @@ function cropPhoto(file, done){
   };
   img.onerror = () => { URL.revokeObjectURL(url); dialog('<p><b>That file isn\u2019t a photo this browser can open.</b></p><p class="mute">Try a JPG or PNG.</p>', [['OK','ok','']], () => {}); };
   img.src = url;
-}
-// Birth city suggestions from Photon (photon.komoot.io, OpenStreetMap data). Only the typed text is sent.
-let cityT = null; const cityCache = {};
-function citySuggest(inp){
-  let dl = document.getElementById('city-list'); if (!dl){ dl = document.createElement('datalist'); dl.id = 'city-list'; document.body.appendChild(dl); }
-  inp.setAttribute('list', 'city-list'); inp.setAttribute('autocomplete', 'off');
-  const q = inp.value.trim(); clearTimeout(cityT); if (q.length < 3 || /,\s*\S+.*,/.test(q)) return;
-  cityT = setTimeout(async () => {
-    try {
-      const key = q.toLowerCase(); const list = cityCache[key] || (cityCache[key] = await fetch(`https://photon.komoot.io/api/?q=${encodeURIComponent(q)}&limit=7&lang=en&layer=city&layer=locality&layer=district`, {referrerPolicy:'no-referrer', credentials:'omit'}).then(r => r.ok ? r.json() : {features:[]}).then(j => [...new Set((j.features||[]).map(f => { const p = f.properties||{}; return [p.name, p.state && p.state !== p.name ? p.state : '', p.country].filter(Boolean).join(', '); }).filter(Boolean))]));
-      if (inp.value.trim() !== q) return;
-      dl.innerHTML = list.map(s => `<option value="${esc(s)}">`).join('');
-    } catch {}
-  }, 300);
 }
 
 // ---------- Sessions ----------
@@ -10200,6 +10326,7 @@ function calcAskPlace(text){
     }, 'Birth Place'));
 }
 function chartNow(c){ return calcInPlace(c, null, null, true, true); } // for a form that just came in: only a short note, since they may be in the middle of something else
+function chartAgain(c){ return calcInPlace(c, null, null, true); } // after new birth details were chosen: shows what moved
 async function calcInPlace(c, est, btn, auto, quiet){
   if (!c || !calcReady({birth:{...c.birth, ...(est && {time:est.time})}})) return false;
   const b = c.birth, label = btn && btn.innerHTML; if (btn){ btn.disabled = true; btn.textContent = 'Calculating\u2026'; }
@@ -10485,7 +10612,6 @@ document.addEventListener('change', e => {
   if (e.target.name==='photo' && e.target.files[0]){ const file = e.target.files[0]; e.target.value = ''; cropPhoto(file, setPhoto); }
 });
 document.addEventListener('input', e => {
-  if (e.target.matches('form input[name=bplace], form input[name=place]')) citySuggest(e.target);
   if (e.target.matches('[data-who-q]')){ document.querySelector('[data-who-list]').innerHTML = whoResults(e.target.value); return; }
   if (/-unknown$/.test(e.target.name||'') && e.target.type==='checkbox'){ const nm = e.target.name.replace(/-unknown$/,''), inp = e.target.form && e.target.form.querySelector(`[name="${nm}"]`); if (inp){ const unk = e.target.checked; inp.disabled = unk; if (unk) inp.value = ''; else inp.focus(); inp.dispatchEvent(new Event('input', {bubbles:true})); } return; }
   if (e.target.id==='sq'){ V.sq = e.target.value; sessionsAgain(); return; }
