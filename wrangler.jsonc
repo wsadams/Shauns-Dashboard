@@ -1,0 +1,11 @@
+// The staging site: acstaging.akashacharts.com. Cloudflare reads this; GitHub Pages and the live app don't use it.
+{
+  "name": "akasha-staging",
+  "compatibility_date": "2026-12-17",
+  "build": { "command": "sh staging/build.sh" },
+  "assets": { "directory": "./staging/site" },
+  "routes": [{ "pattern": "acstaging.akashacharts.com", "custom_domain": true }],
+  // no other address, so the login page in front can't be walked around
+  "workers_dev": false,
+  "preview_urls": false
+}
