@@ -552,6 +552,8 @@ a.clink{color:var(--ink);text-decoration:underline;text-decoration-color:var(--l
 .sv-on body>:not(.sv){visibility:hidden!important}
 .sv{z-index:100;cursor:none;outline:0;animation:pmfade .8s}.sv .pm-title{transition:none}.sv.leaving{transition:opacity .3s}
 .sv .op-gate{text-align:center}
+/* like the login page: a bit smaller and a little above the middle */
+@media(min-width:821px){.sv .op-in{zoom:.86;box-sizing:border-box;padding-bottom:9vh}}
 #idlenote{position:fixed;left:50%;top:18px;translate:-50% 0;z-index:99;width:max-content;max-width:calc(100vw - 32px);margin:0;padding:12px 20px;border-radius:12px;background:#2c171c;color:#fff3ee;border:1px solid #f3cfc466;font:600 16px/1.45 Manrope,system-ui,sans-serif;text-align:center}
 /* the practice name big, with the app's name small under it (ownBranding in session.js) */
 .pm-under{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 14px;margin-top:3px}.pm-under .pm-by{margin:0;font:400 13.5px/1.35 Marcellus,Georgia,serif;letter-spacing:.02em}.pm-name.long{font-size:22px}.pm-name:has(+.pm-under){text-wrap:balance;overflow-wrap:anywhere}
@@ -8731,7 +8733,7 @@ const CHANGELOG = [
     'Press Chart Alerts to close or open them. The app remembers it for each person.',
     'The note above the chart is gone.',
     'Recalculate Chart is in Edit Details now, under Birth.',
-    'The logo and the menu sit a little higher, and the login page is a little smaller.'
+    'The logo and the menu sit a little higher, and the login page and the screensaver are a little smaller.'
   ]},
   {v:'v3.31', date:'2026-12-28', title:'A Centered Logo', items:[
     'The lotus is centered above the name in the menu.'
