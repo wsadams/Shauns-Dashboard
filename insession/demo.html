@@ -441,6 +441,8 @@ a.clink{color:var(--ink);text-decoration:underline;text-decoration-color:var(--l
 @media(prefers-reduced-motion:reduce){#savednote{transform:none;transition:none}}
 /* the lotus: above the name, alone when the menu is collapsed, and beside the name on a phone */
 .brand-logo{display:block;width:56px;height:auto;margin-bottom:5px;color:var(--acc)}
+/* centered over the name; 13px is half the room the name keeps for its star */
+@media(min-width:821px){.app:not(.collapsed) .rail .brand{width:fit-content}.app:not(.collapsed) .brand-logo{margin-inline:auto;translate:-13px}}
 @media(min-width:821px){.app.collapsed .rail .brand{padding:0}.app.collapsed .brand-logo{width:40px;margin-bottom:-6px}}
 @media(max-width:820px){.rail .brand{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:12px;row-gap:2px}.brand-logo{grid-row:1/3;align-self:center;width:48px;margin:0}}
 /* on a shorter screen the lotus is smaller and sits higher, so the whole menu still fits */
@@ -3187,7 +3189,7 @@ const wipeHTML = () => `<section class="acard wide st-danger h-f"><h2>Delete All
      <label class="st-check"><input type="checkbox" data-wipeok>I understand all ${CLIENTS.length} clients and ${SESSIONS.length} sessions will be permanently deleted.</label>
      <label class="st-check"><input type="checkbox" data-wipeok>I have a backup of my data.</label>
      <button type="button" class="btn dangerbtn" data-wipe disabled>Delete All Data</button></div></section>`;
-const APP_VERSION = 'v3.30';
+const APP_VERSION = 'v3.31';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; });
@@ -9140,6 +9142,9 @@ function removeClient(c){
 
 // ---------- Changelog ----------
 const CHANGELOG = [
+  {v:'v3.31', date:'2026-12-28', title:'A Centered Logo', items:[
+    'The lotus is centered above the name in the menu.'
+  ]},
   {v:'v3.30', date:'2026-12-28', title:'A New Logo and a Simpler Client Page', items:[
     'A gold lotus sits above the Akasha Charts name on the login screen, the screensaver and the menu, and beside it in Presentation Mode.',
     'The app has a new icon, in browser tabs, in bookmarks and when it\u2019s installed.',
