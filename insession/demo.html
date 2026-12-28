@@ -7,6 +7,7 @@
 <meta name="robots" content="noindex">
 <meta http-equiv="Content-Security-Policy" content="connect-src 'self' data: blob: https://photon.komoot.io https://cdn.jsdelivr.net https://cdnjs.cloudflare.com https://fonts.googleapis.com https://fonts.gstatic.com">
 <meta name="theme-color" content="#a8606f">
+<link rel="icon" href="favicon.ico" sizes="any">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Akasha Charts">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -120,10 +121,6 @@ dt{color:var(--mute)}dd{margin:0;font-weight:600}
 .gate-err{color:#a3362b;font-weight:600;margin:0}
 .linkbtn{background:none;border:0;padding:0;font:inherit;color:var(--acc);font-weight:600;cursor:pointer;text-decoration:underline;justify-self:start}
 .btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
-.ad-tabs{max-width:1000px;margin-bottom:18px}
-.admin[hidden]{display:none}.admin{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:18px;max-width:1000px}
-.acard{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px 22px;display:grid;gap:12px;align-content:start}.acard.wide{grid-column:1/-1}.acard h2{margin:0;font-size:18px}.acard p{margin:0}
-.acard .steps{margin:0;padding-left:20px;display:grid;gap:6px}
 .kv{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;margin:0}.kv dt{color:var(--mute)}.kv dd{margin:0;font-weight:600;overflow-wrap:anywhere}
 .qr{width:180px;height:180px;background:#fff;border-radius:10px;padding:8px}
 .addmem{display:flex;gap:10px;flex-wrap:wrap;align-items:end}.addmem label{display:grid;gap:6px;font-weight:600;font-size:14px}
@@ -347,9 +344,9 @@ details{font-size:14px}details summary{cursor:pointer;color:var(--mute);font-wei
 .app{transition:grid-template-columns .2s ease}
 .app.collapsed{grid-template-columns:68px minmax(0,1fr)}
 .app.collapsed .rail{padding:20px 10px 18px;align-items:center}
-.app.collapsed .brand,.app.collapsed .nav :is(a,.nav-out) span,.app.collapsed .themesw{display:none}
+.app.collapsed .brand>span,.app.collapsed .nav :is(a,.nav-out) span,.app.collapsed .themesw{display:none}
 .app.collapsed .nav :is(a,.nav-out){width:44px;padding:0;justify-content:center}
-@media(max-width:820px){.railtog,.fullbtn{display:none}#main{grid-area:auto}.app.collapsed{grid-template-columns:minmax(0,1fr)}.app.collapsed .brand{display:flex}.app.collapsed .nav :is(a,.nav-out) span{display:inline}}
+@media(max-width:820px){.railtog,.fullbtn{display:none}#main{grid-area:auto}.app.collapsed{grid-template-columns:minmax(0,1fr)}.app.collapsed .brand>span{display:block}.app.collapsed .nav :is(a,.nav-out) span{display:inline}}
 /* fonts and palettes */
 body{font-family:var(--font-body,Manrope),system-ui,sans-serif}
 h1,h2,.brand b,.sp-title,.tile b,.num b,.greet,.iecard h2{font-family:var(--font-head,Manrope);font-weight:var(--head-w,800);letter-spacing:var(--head-ls,-.02em)}
@@ -438,11 +435,16 @@ a.clink{color:var(--ink);text-decoration:underline;text-decoration-color:var(--l
 .lg-link{display:grid;gap:12px;padding:16px;border-radius:12px;background:var(--panel)}.lg-link input{width:100%;height:42px;border:1px solid var(--line);border-radius:9px;background:var(--bg);color:var(--ink);padding:0 10px;font:inherit;font-size:14px;text-overflow:ellipsis}
 .lg-fam{border:0;padding:0;margin:6px 0 0;display:grid;gap:8px}.lg-fam legend{padding:0;margin-bottom:8px;font-weight:700}
 .log-scroll{overflow-x:auto}.loglist td{white-space:nowrap}.loglist td small{display:block;color:var(--mute);font-size:13px}
-.acard.st-danger{padding-top:20px}
 /* the small note after a save, in the same corner as a failed save */
 #savednote{position:fixed;right:18px;bottom:18px;z-index:61;display:flex;align-items:center;gap:7px;margin:0;padding:8px 15px 8px 12px;border-radius:99px;background:var(--ink);color:var(--bg);font-size:13.5px;font-weight:650;line-height:1.4;pointer-events:none;visibility:hidden;opacity:0;transform:translateY(6px);transition:opacity .25s,transform .25s,visibility 0s .25s}
 #savednote.on{visibility:visible;opacity:1;transform:none;transition:opacity .2s,transform .2s}#savednote .i{width:15px;height:15px;stroke-width:2.6}
 @media(prefers-reduced-motion:reduce){#savednote{transform:none;transition:none}}
+/* the lotus: above the name, alone when the menu is collapsed, and beside the name on a phone */
+.brand-logo{display:block;width:56px;height:auto;margin-bottom:5px;color:var(--acc)}
+@media(min-width:821px){.app.collapsed .rail .brand{padding:0}.app.collapsed .brand-logo{width:40px;margin-bottom:-6px}}
+@media(max-width:820px){.rail .brand{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:12px;row-gap:2px}.brand-logo{grid-row:1/3;align-self:center;width:48px;margin:0}}
+/* on a shorter screen the lotus is smaller and sits higher, so the whole menu still fits */
+@media(min-width:821px) and (max-height:799px){.rail{padding-top:max(8px,calc(var(--menu-top,36px) - 28px))}.app:not(.collapsed) .brand-logo{width:38px;margin-bottom:2px}}
 /* Presentation Mode */
 .pm-open{overflow:hidden}
 .pm{--pi:#fff3ee;--pm:#d9b9b1;--pa:#f0a9b6;position:fixed;inset:0;z-index:90;background:#0c0708;color:var(--pi);color-scheme:dark;display:grid;grid-template:auto minmax(0,1fr) auto/minmax(268px,19vw) minmax(0,1fr) minmax(290px,27vw);grid-template-areas:"top top top" "list free read" "bar bar bar";font:17px/1.55 Manrope,system-ui,sans-serif;overflow:hidden}
@@ -499,6 +501,8 @@ a.clink{color:var(--ink);text-decoration:underline;text-decoration-color:var(--l
 .op .op-name::after{content:'';position:absolute;right:-.36em;top:-.2em;width:.45em;height:.45em;background:#fff3ee;clip-path:polygon(50% 0,58% 42%,100% 50%,58% 58%,50% 100%,42% 58%,0 50%,42% 42%);opacity:0;animation:brand-star 9s ease-in-out -4s infinite}
 @media(prefers-reduced-motion:reduce){.op .op-name::after{animation:none}}
 @media(forced-colors:active){.op .op-name{color:CanvasText;filter:none}}
+/* the logo above the name: smaller on short windows, and on the agreement, which needs the room */
+.op-logo{display:block;flex:none;width:min(220px,46vw,27vh);height:auto;margin:0 auto 14px}.sv .op-logo{width:min(300px,56vw,40vh)}.op.gated:has(.lg-ask) .op-logo{width:min(120px,30vw,18vh);margin-bottom:8px}
 .op.leaving{pointer-events:none;opacity:0;transition:opacity .8s .1s}.op.leaving .pm-title{opacity:0;transform:scale(1.14);transition:opacity .5s,transform .9s}
 .op.gated{cursor:default}.op.gated .op-note{display:none}
 .op.gated .pm-title{display:block;overflow-y:auto;pointer-events:auto;padding:24px;background:radial-gradient(closest-side,#0c0708e0,#0c0708a6 60%,transparent)}
@@ -530,6 +534,11 @@ a.clink{color:var(--ink);text-decoration:underline;text-decoration-color:var(--l
 .pm-ready .pm-title.again{animation-duration:2s}
 :is(.pm-portal,.pm-many).pm-fail .pm-who{visibility:visible}
 @media(max-width:940px){:is(.pm-portal,.pm-many) .pm-top{grid-template-columns:minmax(0,1fr) auto}.pm-pick select{font-size:17px;max-width:46vw}:is(.pm-portal,.pm-many) .pm-x{margin-top:0}}
+/* the lotus beside the name. It sits 6px above true center: its weight is low, and the big line is the upper one, so true center looks too low.
+   Narrow phones have no room for it beside the name */
+.pm-lotus{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:9px;align-content:start}.pm-logo{grid-row:1/3;align-self:center;width:58px;height:auto;color:#f2cf96;translate:0 -6px}.pm-lotus>p{grid-column:2}
+@media(max-width:940px){.pm-lotus{column-gap:7px}.pm-logo{width:44px;translate:0 -4px}}
+@media(max-width:480px){.pm-lotus{display:block}.pm-logo{display:none}}
 /* a practitioner viewing as a client: the bar at the top says whose view it is */
 .pm-as{padding-top:48px}.pm-asbar{position:absolute;inset:0 0 auto;z-index:4;height:48px;display:flex;align-items:center;justify-content:center;gap:16px;padding:0 16px;background:var(--pa);color:#2b1418;font-size:15px}.pm-asbar span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.pm .pm-asbar button{flex:none;height:32px;padding:0 16px;border-radius:99px;background:#2b1418;color:#fff3ee;font-weight:700}.pm .pm-asbar :focus-visible{outline-color:#2b1418}
 /* the screensaver, and the note before an auto logout */
@@ -682,7 +691,7 @@ a.clink{color:var(--ink);text-decoration:underline;text-decoration-color:var(--l
 .pal:hover,.fontopt:hover{border-color:var(--acc)}
 .pal[aria-checked=true],.fontopt[aria-checked=true]{border-color:var(--acc);box-shadow:0 0 0 2px var(--acc)}
 .inst{display:flex;gap:18px;align-items:center;padding:16px 0}
-.inst .st-txt{flex:1}.inst .btn,.inst-icon{flex:none}.inst-icon svg{display:block;width:60px;height:60px}
+.inst .st-txt{flex:1}.inst .btn,.inst-icon{flex:none}
 .st-note{margin:0;font-size:14px;background:var(--panel);border-radius:10px;padding:12px 14px;max-width:72ch}
 .st-danger{border-top:1px solid var(--line);padding-top:8px}
 .st-danger h2{color:var(--warn)}
@@ -778,7 +787,6 @@ a.clink{color:var(--ink);text-decoration:underline;text-decoration-color:var(--l
 .nw-x{position:absolute;top:18px;right:18px;display:grid;place-items:center;width:40px;height:40px;border:0;border-radius:10px;background:none;color:var(--mute);cursor:pointer}.nw-x:hover{color:var(--ink);background:var(--panel)}
 @keyframes nw-in{from{opacity:0}}@media(prefers-reduced-motion:reduce){.nw-pop{animation:none}}
 /* Admin > App News */
-.nw-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
 .nw-rows{list-style:none;margin:0;padding:0}.nw-rows li{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:14px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
 .nw-rows b,.nw-rows small{display:block}.nw-rows small{color:var(--mute);font-size:13px}.nw-tags,.nw-acts{display:flex;gap:8px}.nw-tags .tag{margin:0}
 @media(max-width:620px){.nw-rows li{grid-template-columns:minmax(0,1fr) auto}.nw-tags{grid-row:2}}
@@ -1255,7 +1263,13 @@ body:has(#book:not([hidden])) .cities{--bg:#fffaf9;--ink:#33222a;--mute:#75606a;
 .tip.crit{color:light-dark(#9c1420,#ff8c8c);font-weight:800;border-bottom-color:currentColor}
 .el span{display:flex;align-items:center;gap:6px}.el span .i{width:17px;height:17px;color:var(--ink)}
 .age{display:flex;align-items:center;gap:7px}.age .mute{font-weight:500}.age-i{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:color-mix(in srgb,var(--acc) 15%,var(--bg));color:var(--acc)}.age-i .i{width:20px;height:20px}
-.c-right .ctabs{gap:0}.c-right .ctabs button{padding:12px 8.5px;font-size:15.5px}
+.c-right .ptabs{gap:4px}.c-right .ptabs button{padding:12px 14px;font-size:16px}
+/* The healing systems under Charts. They wrap, so none of them hides off the edge. */
+.systems{display:flex;flex-wrap:wrap;gap:8px;padding-top:16px}
+.systems button{height:44px;padding:0 17px;border:1px solid var(--line);border-radius:99px;background:none;color:var(--mute);font:inherit;font-size:15px;font-weight:650;cursor:pointer}
+.systems button:hover{color:var(--ink);border-color:var(--acc)}.systems button[aria-pressed=true]{background:color-mix(in srgb,var(--acc) 16%,var(--bg));border-color:transparent;color:var(--ink)}
+.d-forms{margin-top:34px;padding-top:26px;border-top:1px solid var(--line);scroll-margin-top:14px}.d-forms>h3{margin-top:0}
+@media(max-width:560px){.c-right .ptabs{gap:0;justify-content:space-between}.c-right .ptabs button{padding:12px 8px;font-size:15.5px}.systems button{padding:0 14px;font-size:14.5px}}
 /* Narrow down a birth time (birthtime.js) */
 .bt-invite p{margin:0}.bt-invite .btn{margin-top:10px}.bt-invite{background:color-mix(in srgb,var(--acc) 9%,var(--bg));border-color:color-mix(in srgb,var(--acc) 28%,var(--bg));padding:14px 16px}.bt-invite>.i{color:var(--acc)}
 .bt-link{color:var(--acc);font-weight:650;white-space:nowrap}
@@ -1371,12 +1385,11 @@ body:has(#book:not([hidden])) .cities{--bg:#fffaf9;--ink:#33222a;--mute:#75606a;
 @media(max-width:600px){.tr-list li{grid-template-columns:1fr}.tr-when{display:flex;justify-content:space-between;gap:10px}.tr-tag{margin:0}}
 
 /* The To-Do board: Doing and Up Next, then To-Do by how much it matters */
-.td-card{max-width:none}.td-add{margin:0 0 22px}.td-add .td-to{flex:none;min-width:0}
+.td-add{margin:0 0 22px}.td-add .td-to{flex:none;min-width:0}
 .td-board{display:grid;gap:18px}.td-two,.td-three{display:grid;gap:18px;align-items:stretch}.td-two{grid-template-columns:repeat(2,minmax(0,1fr))}.td-three{grid-template-columns:repeat(3,minmax(0,1fr))}
-.td-sec{--tone:var(--mute);display:flex;flex-direction:column;padding:14px 14px 16px;border-radius:18px;background:color-mix(in oklab,var(--tone) 11%,var(--bg))}
-.td-doing{--tone:var(--acc)}.td-next{--tone:light-dark(#c58a2a,#e4b45f)}.td-high{--tone:light-dark(#c14a63,#f0859b)}.td-medium{--tone:light-dark(#8464b4,#b99ae6)}.td-low{--tone:light-dark(#4d8a7a,#86c6b5)}
-.td-sec :is(h3,h4){display:flex;align-items:center;gap:8px;margin:0 4px 10px;font-size:16px}.td-h{margin:8px 0 -8px;font-size:18px}
-.td-n{min-width:22px;padding:1px 7px;border-radius:99px;background:color-mix(in oklab,var(--tone) 24%,var(--bg));font-size:12.5px;font-weight:700;text-align:center}
+.td-sec{--tone:var(--hc);display:flex;flex-direction:column;padding:14px 14px 16px;border-radius:20px;background:color-mix(in oklab,var(--tone) 24%,var(--bg))}
+.td-sec :is(h3,h4){display:flex;align-items:center;gap:8px;margin:0 4px 10px;font-size:16px}.td-h{margin:8px 0 -8px;color:var(--ht);font-size:20px}
+.td-n{min-width:22px;padding:1px 7px;border-radius:99px;background:var(--bg);font-size:12.5px;font-weight:700;text-align:center}
 .td-board .td-list{flex:1;display:grid;align-content:start;gap:8px;min-height:64px;border-radius:12px}.td-board .td-list.over{outline:2px dashed color-mix(in oklab,var(--tone) 60%,transparent);outline-offset:3px}
 .td-board .td-list:empty::after{content:attr(data-empty);align-self:center;justify-self:center;padding:18px 8px;color:color-mix(in oklab,var(--mute) 55%,var(--ink));font-size:14px;text-align:center}
 .td-board .td-list li{position:relative;padding:0 4px 0 0;border:1px solid color-mix(in oklab,var(--tone) 26%,var(--bg));border-radius:12px;background:var(--bg)}
@@ -1385,10 +1398,8 @@ body:has(#book:not([hidden])) .cities{--bg:#fffaf9;--ink:#33222a;--mute:#75606a;
 .td-grip{flex:none;display:grid;place-items:center;align-self:stretch;width:28px;min-height:44px;border:0;border-radius:12px 0 0 12px;background:none;color:var(--mute);cursor:grab;touch-action:none}.td-grip:hover{color:var(--ink)}.td-grip .i{width:18px;height:18px}
 .td-acts{flex:none;display:flex;padding-top:2px}.td-acts .td-b{width:34px}.td-edit select{padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit;font-size:14px}.td-board .td-edit{padding:8px 4px 10px 10px}
 .td-say{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip-path:inset(50%)}
-[data-waiting] .nt{margin:0}[data-waiting] .nt li{background:color-mix(in srgb,var(--acc) 11%,var(--bg))}[data-waiting]>p{margin:0}
 @media(max-width:1180px){.td-three{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:760px){.td-two{grid-template-columns:minmax(0,1fr)}.td-sec{padding:12px 10px}}
-.ad-top{max-width:1000px}
 /* The everyday pages in the same look as Help: a scene on top, then one color and drawing per section */
 .lk-hero{min-height:220px;margin-bottom:26px}
 .lk-hero .hp-hi{width:min(540px,56%);padding:28px 0 28px 34px}.lk-hero .hp-hi p{margin:8px 0 0}.lk-hero .headbtns{margin-top:18px}.lk-hero .hp-hi>.btn{margin-top:18px}
@@ -1493,6 +1504,29 @@ body:has(#book:not([hidden])) .cities{--bg:#fffaf9;--ink:#33222a;--mute:#75606a;
 /* Inactive people are dimmed until you point at them */
 [data-person][data-away]:not(:hover,:focus-visible)>*{opacity:.5;filter:grayscale(.85)}
 @media(prefers-reduced-motion:no-preference){[data-person][data-away]>*{transition:opacity .16s,filter .16s}}
+/* Admin in the same look as the other pages: the greenhouse on top, a tile for each tab, one color and drawing per card */
+.ad-look{max-width:1128px}
+.hp-scene .glass{fill:color-mix(in oklab,var(--kg) 26%,light-dark(#fff,var(--bg)))}
+.ad-look .ctabs{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:8px;margin:0 0 24px;border:0;overflow:visible}
+.ad-look .ctabs button{position:relative;display:grid;justify-items:center;align-content:start;gap:4px;height:auto;min-width:0;margin:0;padding:12px 6px;border:0;border-radius:20px;background:none;color:var(--ink);font-size:14.5px;font-weight:650;line-height:1.25;text-align:center;white-space:normal}
+.ad-look .ctabs .hp-art{width:48px;height:48px}
+.ad-look .ctabs button:hover{background:color-mix(in oklab,var(--hp) 60%,var(--bg))}.ad-look .ctabs button[aria-selected=true]{background:color-mix(in oklab,var(--hc) 24%,var(--bg));color:var(--ht)}
+.ad-look .lg-count{position:absolute;top:8px;left:calc(50% + 14px);margin:0;background:var(--ht);color:var(--bg)}
+.admin{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:22px}.admin[hidden]{display:none}
+/* a card */
+.acard{--soft:color-mix(in oklab,var(--mute) 45%,var(--ink));--edge:color-mix(in oklab,var(--hc) 34%,var(--bg));display:grid;gap:12px;align-content:start;min-width:0;padding:20px 26px 24px;border-radius:22px;background:var(--hp)}.acard>*{--mute:var(--soft);--line:var(--edge)}
+.acard :is(.ad-link,.linkbtn,.lg-since b){color:var(--ht)}.acard input[type=range]{accent-color:var(--ht)}
+.acard.wide{grid-column:1/-1}.acard p{margin:0;max-width:72ch}.acard .steps{margin:0;padding-left:20px;display:grid;gap:6px}
+.acard h2{margin:0;color:var(--ht);font-size:21px;line-height:1.2}.ad-h{display:flex;align-items:center;gap:14px}.ad-h h2{flex:1}.ad-h .hp-art{flex:none;width:56px;height:56px}
+.acard .btn{border-radius:99px}.acard>.btn,.acard .gate-form>.btn{justify-self:start}.acard .btn:not(.ghost,.dangerbtn){background:var(--ht);color:var(--bg)}.acard .btn.ghost{background:var(--bg);border-color:color-mix(in oklab,var(--hc) 40%,var(--bg))}
+.acard :is(input:not([type=checkbox],[type=range]),textarea,select){border-color:var(--edge);border-radius:14px}.acard input[type=checkbox]{accent-color:var(--ht)}
+.acard.st-danger{border:0}.acard.st-danger h2{color:var(--warn)}
+.acard.st{max-width:none}.acard .st-sec>:last-child{border-bottom:0;padding-bottom:0}
+/* the To-Do board: each section is a card of its own */
+.td-card{background:color-mix(in oklab,var(--hp) 55%,var(--bg))}.td-board{margin-inline:-10px}.td-sec :is(h3,h4){color:var(--ht);font-size:17px}.td-sec .hp-art{width:38px;height:38px}
+/* what's waiting */
+.acard .nt{margin:0}.acard .nt li{background:var(--bg)}
+@media(max-width:820px){.ad-look .ctabs{display:flex;gap:4px;margin-inline:-4px;overflow-x:auto;scrollbar-width:none}.ad-look .ctabs button{flex:0 0 92px}.acard{padding:18px 18px 20px}.td-board{margin-inline:-6px}}
 /* Session notes as a real open book: a cloth cover with a spine, the sheets showing at every edge, two curved pages and a ribbon. The text sits on the lines, so the line height is a fixed 32px. */
 .sp{container-type:inline-size}
 .book{--row:32px;--c1:light-dark(color-mix(in oklab,var(--acc) 52%,#fff),color-mix(in oklab,var(--acc) 40%,#2a2024));--c2:light-dark(color-mix(in oklab,var(--acc) 82%,#fff),color-mix(in oklab,var(--acc) 26%,#1d1618));--paper:light-dark(#fffdf8,color-mix(in oklab,var(--hc) 7%,#211c1b));--shade:light-dark(#7a5148,#000);--sheet:color-mix(in oklab,var(--shade) 26%,var(--paper));--rule:color-mix(in oklab,var(--hc) 26%,var(--paper));
@@ -1678,7 +1712,7 @@ body.demo{--demo:46px;padding-top:var(--demo)}
 </style>
 </head>
 <body>
-<div class="pm op" id="opening"><canvas class="pm-cv" aria-hidden="true"></canvas><div class="pm-free"></div><div class="pm-tag" hidden></div><div class="pm-title"><div class="op-in"><p class="op-name">Akasha Charts</p><p class="op-by">by 11:11 Tribe Software, LLC</p><p class="op-note" role="status"></p><div class="op-gate" hidden></div></div></div></div>
+<div class="pm op" id="opening"><canvas class="pm-cv" aria-hidden="true"></canvas><div class="pm-free"></div><div class="pm-tag" hidden></div><div class="pm-title"><div class="op-in"><img class="op-logo" src="logo.svg" alt="" width="512" height="294"><p class="op-name">Akasha Charts</p><p class="op-by">by 11:11 Tribe Software, LLC</p><p class="op-note" role="status"></p><div class="op-gate" hidden></div></div></div></div>
 <div class="app">
  <aside class="rail" id="rail"></aside>
  <button type="button" class="railtog" data-railtog></button>
@@ -3127,16 +3161,6 @@ function applyAccent(){
   PAL_VARS.forEach((v,i) => r.setProperty(v, `light-dark(${P.l[i]},${P.d[i]})`));
   if (SETTINGS.accent) { r.setProperty('--acc', SETTINGS.accent); r.setProperty('--acc-ink', '#ffffff'); }
   r.setProperty('--title-size', (+SETTINGS.titleSize||24)+'px'); r.setProperty('--tag-size', (+SETTINGS.taglineSize||13)+'px'); r.setProperty('--open-size', (+SETTINGS.openSize||56)+'px'); r.setProperty('--greet-size', (+SETTINGS.greetingSize||28)+'px'); r.setProperty('--menu-size', (+SETTINGS.menuSize||14)+'px'); r.setProperty('--menu-gap', (SETTINGS.menuGap ?? 12)+'px'); r.setProperty('--menu-top', (SETTINGS.menuTop ?? 36)+'px'); r.setProperty('--page-top', (SETTINGS.pageTop ?? 44)+'px');
-  setFavicon();
-}
-// The app icon: two overlapping circles, two people meeting, in the accent color
-function iconSVG(size=512, accent){
-  const P = PALETTES[SETTINGS.palette] || PALETTES.rose, a = accent || SETTINGS.accent || P.l[6];
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="${size}" height="${size}"><rect width="512" height="512" rx="112" fill="${a}"/><circle cx="206" cy="256" r="112" fill="none" stroke="#fff" stroke-width="30"/><circle cx="306" cy="256" r="112" fill="none" stroke="#fff" stroke-width="30" stroke-opacity=".72"/><path d="M256 162a112 112 0 0 1 0 188a112 112 0 0 1 0-188z" fill="#fff" fill-opacity=".9"/></svg>`;
-}
-function setFavicon(){
-  let l = document.querySelector('link[rel=icon]'); if (!l){ l = document.createElement('link'); l.rel='icon'; document.head.appendChild(l); }
-  l.href = 'data:image/svg+xml,' + encodeURIComponent(iconSVG(64));
 }
 // What clients see at the top of Presentation Mode, Play, Learn and the PDF: the practice name big, with the app's name small under it.
 // Without a practice name, or on a plan that doesn't include it, the app's name is the big one and nothing sits under it.
@@ -3144,7 +3168,10 @@ function setFavicon(){
 const ownBranding = () => false;
 const clientBrand = () => { const app = SETTINGS.appName, name = ownBranding() ? (SETTINGS.subtitle||'').trim() : ''; return name && name !== app ? {big:name, small:app} : {big:app, small:''}; };
 const clientBrandHTML = (after = '') => { const {big, small} = clientBrand(); return `<p class="pm-name${big.length > 24 ? ' long' : ''}">${esc(big)}</p>${small || after ? `<div class="pm-under">${small ? `<p class="pm-by">${esc(small)}</p>` : ''}${after}</div>` : ''}`; };
-function brandHTML(cls='brand'){ return `<a class="${cls}" href="#home" title="Home"><span class="brand-title" style="--at:-${Math.round(performance.now()%BRAND_LOOP)}ms"><b data-brand="appName">${esc(SETTINGS.appName)}</b></span><span class="brand-tag">${TAGLINE}</span></a>`; }
+// The lotus, in the text color around it. The same drawing as web/logo.svg. Each copy needs its own mask name.
+let lotuses = 0;
+const lotusSVG = cls => { const id = 'lotus' + ++lotuses; return `<svg class="${cls}" viewBox="42 177 428 283" aria-hidden="true"><mask id="${id}" maskUnits="userSpaceOnUse" x="42" y="177" width="428" height="283"><g fill="#fff" stroke="#000" stroke-width="13" stroke-linejoin="round" paint-order="stroke"><path transform="translate(256 446) rotate(-72) translate(0 -112)" d="M0 -112C13.3 -69.4 38 -33.6 38 13.4C38 56 19 89.6 0 112C-19 89.6 -38 56 -38 13.4C-38 -33.6 -13.3 -69.4 0 -112Z"/><path transform="translate(256 446) rotate(72) translate(0 -112)" d="M0 -112C13.3 -69.4 38 -33.6 38 13.4C38 56 19 89.6 0 112C-19 89.6 -38 56 -38 13.4C-38 -33.6 -13.3 -69.4 0 -112Z"/><path transform="translate(256 446) rotate(-38) translate(0 -122)" d="M0 -122C16.1 -75.6 46 -36.6 46 14.6C46 61 23 97.6 0 122C-23 97.6 -46 61 -46 14.6C-46 -36.6 -16.1 -75.6 0 -122Z"/><path transform="translate(256 446) rotate(38) translate(0 -122)" d="M0 -122C16.1 -75.6 46 -36.6 46 14.6C46 61 23 97.6 0 122C-23 97.6 -46 61 -46 14.6C-46 -36.6 -16.1 -75.6 0 -122Z"/><path transform="translate(256 446) rotate(0) translate(0 -134)" d="M0 -134C18.9 -83.1 54 -40.2 54 16.1C54 67 27 107.2 0 134C-27 107.2 -54 67 -54 16.1C-54 -40.2 -18.9 -83.1 0 -134Z"/><path transform="translate(256 326)" d="M0 -54A99.1 99.1 0 0 1 0 54A99.1 99.1 0 0 1 0 -54Z" fill="#000" stroke="none"/></g></mask><path d="M42 177h428v283H42z" fill="currentColor" mask="url(#${id})"/></svg>`; };
+function brandHTML(cls='brand'){ return `<a class="${cls}" href="#home" title="Home">${lotusSVG('brand-logo')}<span class="brand-title" style="--at:-${Math.round(performance.now()%BRAND_LOOP)}ms"><b data-brand="appName">${esc(SETTINGS.appName)}</b></span><span class="brand-tag">${TAGLINE}</span></a>`; }
 // The light that crosses the name keeps its place in the loop when the menu is redrawn
 const BRAND_LOOP = 9000;
 // The practice at the bottom of the menu, with the owner's photo. It opens the owner's profile, or Settings when no one is marked as owner.
@@ -3153,14 +3180,14 @@ function practiceHTML(o){
   return `<a class="acct" href="${o ? '#client-'+o.id : '#settings'}" title="${esc(name)}">${avatarHTML(o || {name:SETTINGS.owner || name}, 'av')}<span class="acct-t"><b data-brand="subtitle">${esc(name)}</b></span></a>`;
 }
 // On the Admin page
-const wipeHTML = () => `<section class="acard wide st-danger"><h2>Delete All Data</h2>
+const wipeHTML = () => `<section class="acard wide st-danger h-f"><h2>Delete All Data</h2>
      <p>Permanently deletes every client, chart, Human Design and numerology entry, and every session with its notes and transcript. Your settings stay. ${CLOUD?"This deletes them from your Supabase database, for everyone who signs in. ":""}This can\u2019t be undone.</p>
      <div class="st-danger-b"><button type="button" class="btn ghost sm" data-backup-all>Download a Full Backup First</button>
      <div id="wipe-out"></div>
      <label class="st-check"><input type="checkbox" data-wipeok>I understand all ${CLIENTS.length} clients and ${SESSIONS.length} sessions will be permanently deleted.</label>
      <label class="st-check"><input type="checkbox" data-wipeok>I have a backup of my data.</label>
      <button type="button" class="btn dangerbtn" data-wipe disabled>Delete All Data</button></div></section>`;
-const APP_VERSION = 'v3.29';
+const APP_VERSION = 'v3.30';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; });
@@ -3207,8 +3234,8 @@ function settingsPageHTML(){
     <div class="st-sec"><h2>What the App Shows</h2><p>Turn off anything you don\u2019t use in your practice.</p>
      ${m('astrology','Astrology','Charts and the zodiac wheel.')}
      ${zodiacPick()}
-     ${m('humanDesign','Human Design','The Human Design tab on each client.')}
-     ${m('numerology','Numerology','The Numerology tab on each client.')}
+     ${m('humanDesign','Human Design','Human Design, under Charts on each client.')}
+     ${m('numerology','Numerology','Numerology, under Charts on each client.')}
      ${m('notes','Session Notes','Your notes and the Calendar. Turned off, they leave the menu and your clients\u2019 pages. Nothing is deleted.')}
      ${m('forms','Forms','The intake form and permission form.')}
      ${m('payments','Payments and Rates','Payment on sessions, rate and billing on clients.')}
@@ -3260,7 +3287,7 @@ function settingsPageHTML(){
      ${mins('logoutMins','Log Out After','Presentation Mode follows this too. Client, friend and family logins always end after 1 hour.',[5,10,15,20,30,45,60,90,120,240])}
     </div>`)}
    ${panel('app', `<div class="st-sec"><h2>Install as an App</h2>
-     <div class="inst"><span class="inst-icon" data-icon>${iconSVG(60)}</span><div class="st-txt"><b>${esc(SETTINGS.appName)}</b><small>Opens in its own window from your Dock or taskbar, like a regular app.</small></div><button type="button" class="btn" data-install>Install in Chrome</button></div>
+     <div class="inst"><img class="inst-icon" src="icon-192.png" alt="" width="60" height="60"><div class="st-txt"><b>${esc(SETTINGS.appName)}</b><small>Opens in its own window from your Dock or taskbar, like a regular app.</small></div><button type="button" class="btn" data-install>Install in Chrome</button></div>
      <p class="st-note" data-install-note aria-live="polite" hidden></p>
     </div>`)}
   </div></div></section>`;
@@ -3268,7 +3295,7 @@ function settingsPageHTML(){
 // Size & Spacing: a tab on the Admin page, so only an admin sees or changes it
 function sizesHTML(){
   const size = (k, l, h, min, max, step) => { const v = SETTINGS[k] ?? SETTINGS_DEFAULT[k]; return `<div class="st-item"><div class="st-txt"><label for="set-${k}">${l}</label>${h?`<small id="set-${k}-h">${h}</small>`:''}</div><div class="st-ctl"><input type="range" id="set-${k}" data-size="${k}"${h?` aria-describedby="set-${k}-h"`:''} min="${min}" max="${max}" step="${step}" value="${v}"><output for="set-${k}">${v}px</output></div></div>`; };
-  return `<section class="st"><div class="st-sec">
+  return `<section class="acard wide st">${Look.head('paint', 'Size & Spacing')}<div class="st-sec">
      ${size('titleSize','App Name','At the top of the menu.',16,40,1)}
      ${size('taglineSize','Tagline','Under the app name in the menu.',10,22,1)}
      ${size('menuSize','Menu Text','Home, Clients, Sessions and the rest of the menu.',12,20,1)}
@@ -3285,7 +3312,6 @@ function bindSettings(root, onChange){
     document.querySelectorAll('[data-brand]').forEach(el => el.textContent = SETTINGS[el.dataset.brand]);
     root.querySelector('.inst b').textContent = SETTINGS.appName; root.querySelectorAll('.fontopt b').forEach(b => b.textContent = SETTINGS.appName);
     root.querySelectorAll('[data-pal]').forEach(b => b.setAttribute('aria-checked', SETTINGS.palette===b.dataset.pal && !SETTINGS.accent));
-    const ic = root.querySelector('[data-icon]'); if (ic) ic.innerHTML = iconSVG(60);
     root.querySelectorAll('[data-out]').forEach(o => o.textContent = SETTINGS[o.dataset.out] + (o.dataset.unit || 'px'));
     document.title = SETTINGS.appName; applyAccent();
   };
@@ -3922,18 +3948,20 @@ function localData(){
   return {clients, sessions};
 }
 // Admin > General: the name of the app, for everyone
-const nameCardHTML = () => `<section class="acard"><h2>App Name</h2><div class="gate-form"><label>Shown at the top of the menu<input data-a-appname maxlength="60" value="${esc(SETTINGS.appName)}" autocomplete="off"></label></div></section>`;
+const nameCardHTML = () => `<section class="acard h-b">${Look.head('bloom', 'App Name')}<div class="gate-form"><label>Shown at the top of the menu<input data-a-appname maxlength="60" value="${esc(SETTINGS.appName)}" autocomplete="off"></label></div></section>`;
 document.addEventListener('input', e => { if (!e.target.matches('[data-a-appname]')) return; SETTINGS.appName = e.target.value; LS.set('settings', SETTINGS); document.querySelectorAll('[data-brand=appName]').forEach(el => { el.textContent = SETTINGS.appName; }); document.title = SETTINGS.appName; });
 // Admin > General: show or hide Import & Export and the Referral page in the menu. Hidden, they still work at #import and #refer.
-const menuCardHTML = () => `<section class="acard"><h2>Menu</h2><label class="st-check ad-check"><input type="checkbox" data-a-showimport ${SETTINGS.showImport !== false ? 'checked' : ''}>Show Import & Export in the menu</label>
+const menuCardHTML = () => `<section class="acard h-c">${Look.head('place', 'Menu')}<label class="st-check ad-check"><input type="checkbox" data-a-showimport ${SETTINGS.showImport !== false ? 'checked' : ''}>Show Import & Export in the menu</label>
   <p class="small mute">Charts are calculated on each person now, so you may not need it. Hiding it deletes nothing: backups and spreadsheets are still there at <a class="ad-link" href="#import">Import & Export</a>.</p>
   <label class="st-check ad-check"><input type="checkbox" data-a-showrefer ${SETTINGS.showRefer === true ? 'checked' : ''}>Show ${REFER.name} in the menu</label>
   <p class="small mute">The <a class="ad-link" href="#refer">Referral page</a>. ${referOpen() ? 'Every practitioner sees it.' : 'Only admins see it until plans and payments are ready.'}</p></section>`;
+// Admin's tabs: the name, the color and the drawing of each
+const AD_TABS = {today:['Today','h-a','bell'], todo:['To-Do','h-d','pen'], general:['General','h-b','shell'], news:['App News','h-c','letter'], legal:['Privacy & Terms','h-g','lock'], skills:['Specialties','h-e','moon'], size:['Size & Spacing','h-h','paint'], log:['Log','h-f','bars']};
 function adminPageHTML(){
-  const head = `<div class="pagehead ad-top"><div><h1>Admin</h1><p>What needs you, your list, and everything that runs ${esc(SETTINGS.appName)}.</p></div><a class="btn ghost" href="demo.html" title="The whole app with made-up people">${icon('users')}Demo Mode</a></div>`;
-  const cur = (V_ADMIN.tab === 'skills' && !Specialties.on()) ? 'general' : V_ADMIN.tab, panel = k => `<div class="admin" role="tabpanel" id="adp-${k}" aria-labelledby="adt-${k}" ${k===cur?'':'hidden'}>`;
-  const tabs = `<div class="ctabs ad-tabs" role="tablist" aria-label="Admin">${[['today','Today'],['todo','To-Do'],['general','General'],['news','App News'],['legal','Privacy & Terms'],['skills','Specialties'],['size','Size & Spacing'],['log','Log']].filter(([k]) => k !== 'skills' || Specialties.on()).map(([k,l]) => `<button type="button" role="tab" id="adt-${k}" data-adtab="${k}" aria-controls="adp-${k}" aria-selected="${k===cur}" tabindex="${k===cur?0:-1}">${k === 'legal' ? l + Legal.tabCount() : l}</button>`).join('')}</div>`;
-  if (!CLOUD) return `${head}${tabs}
+  const head = Look.hero('h-a ad-top', Look.scene.admin(), `<h1>Admin</h1><p>What needs you, your list, and everything that runs ${esc(SETTINGS.appName)}.</p><a class="btn ghost" href="demo.html" title="The whole app with made-up people">${icon('users')}Demo Mode</a>`);
+  const cur = (V_ADMIN.tab === 'skills' && !Specialties.on()) ? 'general' : V_ADMIN.tab, panel = k => `<div class="admin ${AD_TABS[k][1]}" role="tabpanel" id="adp-${k}" aria-labelledby="adt-${k}" ${k===cur?'':'hidden'}>`;
+  const tabs = `<div class="ctabs ad-tabs" role="tablist" aria-label="Admin">${Object.entries(AD_TABS).filter(([k]) => k !== 'skills' || Specialties.on()).map(([k,[l,look,art]]) => `<button type="button" class="${look}" role="tab" id="adt-${k}" data-adtab="${k}" aria-controls="adp-${k}" aria-selected="${k===cur}" tabindex="${k===cur?0:-1}">${Look.draw(art)}<span>${k === 'legal' ? l + Legal.tabCount() : l}</span></button>`).join('')}</div>`;
+  if (!CLOUD) return `<div class="ad-look">${head}${tabs}
   ${panel('news')}${News.adminHTML()}</div>
   ${panel('legal')}${Legal.adminHTML()}</div>
   ${Specialties.on() ? `${panel('skills')}${Specialties.html()}</div>` : ''}
@@ -3943,11 +3971,11 @@ function adminPageHTML(){
   ${panel('log')}${historyHTML()}${Trace.html()}</div>
   ${panel('general')}
     ${nameCardHTML()}${menuCardHTML()}
-    <section class="acard"><h2>Connect to Supabase</h2><p>Right now everything is saved in this browser only. Connect to keep your clients in your Supabase database, behind a sign-in.</p>
+    <section class="acard wide h-g">${Look.head('planet', 'Connect to Supabase')}<p>Right now everything is saved in this browser only. Connect to keep your clients in your Supabase database, behind a sign-in.</p>
      <ol class="steps"><li>In Supabase, open the SQL editor and run <b>clidash-schema.sql</b> (put your email in it first).</li><li>Under Authentication, Users, choose Add user and create your login with a strong password.</li><li>Paste your project URL and publishable key below.</li></ol>
-     ${connectForm(V_ADMIN.connMsg)}</section>${wipeHTML()}</div>`;
+     ${connectForm(V_ADMIN.connMsg)}</section>${wipeHTML()}</div></div>`;
   const L = localData(), isAdmin = DB.role === 'admin', f = V_ADMIN.mfa;
-  return `${head}${tabs}
+  return `<div class="ad-look">${head}${tabs}
   ${panel('news')}${News.adminHTML()}</div>
   ${panel('legal')}${Legal.adminHTML()}</div>
   ${Specialties.on() ? `${panel('skills')}${Specialties.html()}</div>` : ''}
@@ -3957,37 +3985,37 @@ function adminPageHTML(){
   ${panel('log')}${historyHTML()}${Trace.html()}</div>
   ${panel('general')}
    ${nameCardHTML()}${menuCardHTML()}
-   <section class="acard"><h2>Your Account</h2>
+   <section class="acard h-a">${Look.head('people', 'Your Account')}
     <dl class="kv"><dt>Signed In As</dt><dd>${esc(DB.user?.email||'')}</dd><dt>Role</dt><dd>${esc(DB.role||'')}</dd><dt>Database</dt><dd>${esc(CLOUD.url.replace(/^https:\/\//,''))}</dd></dl>
     <div class="gate-row"><button class="btn ghost" data-g-signout>Log Out</button></div></section>
-   <section class="acard"><h2>Change Password</h2>
+   <section class="acard h-d">${Look.head('lock', 'Change Password')}
     <form class="gate-form" data-a-pw><label>New Password<input type="password" name="pw" autocomplete="new-password" minlength="10" required></label><label>Type It Again<input type="password" name="pw2" autocomplete="new-password" minlength="10" required></label>
      ${V_ADMIN.pwMsg?`<p class="small" role="status">${esc(V_ADMIN.pwMsg)}</p>`:''}<button class="btn" type="submit">Change Password</button></form></section>
-   <section class="acard"><h2>Two-Step Sign-In</h2>
+   <section class="acard wide h-e">${Look.head('bell', 'Two-Step Sign-In')}
     ${f===null?'<p class="mute">Checking\u2026</p>': f.on ? `<p>On. You\u2019ll be asked for a 6-digit code from your authenticator app each time you sign in.</p><button class="btn ghost" data-a-mfaoff>Turn Off</button>`
      : f.qr ? `<p>Scan this with Google Authenticator, 1Password, or another authenticator app. Then type the 6-digit code it shows.</p><img class="qr" src="${esc(f.qr)}" alt="QR code for your authenticator app"><p class="small mute">Can\u2019t scan? Enter this key: <code>${esc(f.secret)}</code></p>
         <form class="gate-form" data-a-mfacode><label>6-digit code<input name="code" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" autocomplete="one-time-code" required></label><button class="btn" type="submit">Turn On</button></form>`
      : `<p>Off. Turn it on so a stolen password isn\u2019t enough to see your clients.</p><button class="btn" data-a-mfaon>Set Up Two-Step Sign-In</button>`}
     ${V_ADMIN.mfaMsg?`<p class="small" role="status">${esc(V_ADMIN.mfaMsg)}</p>`:''}</section>
-   <section class="acard wide"><h2>People Who Can Sign In</h2>
+   <section class="acard wide h-h">${Look.head('people', 'People Who Can Sign In')}
     ${V_ADMIN.members===null?'<p class="mute">Loading\u2026</p>':`<table class="table compact"><thead><tr><th>Email</th><th>Role</th><th></th></tr></thead><tbody>${V_ADMIN.members.map(m=>`<tr><td>${esc(m.email)}</td><td>${esc(m.role)}</td><td>${isAdmin && m.email !== (DB.user?.email||'').toLowerCase() ? `<button class="linkbtn" data-a-rm="${esc(m.email)}">Remove</button>`:''}</td></tr>`).join('')}</tbody></table>`}
     ${isAdmin?`<form class="addmem" data-a-add><label>Email<input type="email" name="email" required></label><label>Role<select name="role"><option value="member">Member</option><option value="admin">Admin</option></select></label><button class="btn" type="submit">Add</button></form>
      <p class="small mute">Adding an email lets that person see everything once they sign in. They also need a login: in Supabase go to Authentication, Users, then Add user or Invite. The app can\u2019t create logins itself, because that takes the secret key, which must never be in this file.</p>`:'<p class="small mute">Only an admin can change this list.</p>'}
     ${V_ADMIN.memMsg?`<p class="small" role="status">${esc(V_ADMIN.memMsg)}</p>`:''}</section>
-   <section class="acard wide"><h2>Move This Browser\u2019s Data to Supabase</h2>
+   <section class="acard wide h-c">${Look.head('gift', 'Move This Browser\u2019s Data to Supabase')}
     ${L.clients.length ? `<p>This browser still has <b>${L.clients.length} client${L.clients.length>1?'s':''}</b> and <b>${L.sessions.length} session${L.sessions.length===1?'':'s'}</b> saved from before you connected. Copy them up so they\u2019re in your database. Anything with the same client is updated, not doubled.</p><button class="btn" data-a-move>Copy to Supabase</button>`
       : '<p class="mute">Nothing saved in this browser to move.</p>'}
     ${V_ADMIN.moveMsg?`<p class="small" role="status">${esc(V_ADMIN.moveMsg)}</p>`:''}</section>
-   <section class="acard wide"><h2>Connection</h2><p class="small mute">Change the project, or stop using Supabase on this browser. Disconnecting doesn\u2019t delete anything in the database.</p>${connectForm(V_ADMIN.connMsg)}</section>
+   <section class="acard wide h-g">${Look.head('planet', 'Connection')}<p class="small mute">Change the project, or stop using Supabase on this browser. Disconnecting doesn\u2019t delete anything in the database.</p>${connectForm(V_ADMIN.connMsg)}</section>
    ${wipeHTML()}
-  </div>`;
+  </div></div>`;
 }
 // Who logged in, and when. Newest first.
 const logWhen = d => { const x = new Date(d); return `${fmtDate(iso10(x), {month:'short', day:'numeric', year:'numeric'})}, ${x.toLocaleTimeString([], {hour:'numeric', minute:'2-digit'})}`; };
 function historyHTML(){
   if (!CLOUD && !V_ADMIN.log) return '';
   const L = V_ADMIN.log, few = 15, who = r => { const f = r.person_id && CLIENTS.flatMap(c => c.family||[]).find(f => personId(f) === r.person_id), c = f || (r.client_id && CLIENTS.find(c => clientRowId(c) === r.client_id)); return c ? `<a href="#${f ? `family-${esc(ownerOf(f).id)}~` : 'client-'}${esc(c.id)}">${esc(displayName(c))}</a><small>${esc(r.email)}</small>` : esc(r.email); };
-  return `<section class="acard wide"><h2>Login History</h2>${V_ADMIN.logMsg ? `<p class="mute">${esc(V_ADMIN.logMsg)}</p>` : L === null ? '<p class="mute">Loading\u2026</p>' : !L.length ? '<p class="mute">No logins yet.</p>'
+  return `<section class="acard wide">${Look.head('people', 'Login History')}${V_ADMIN.logMsg ? `<p class="mute">${esc(V_ADMIN.logMsg)}</p>` : L === null ? '<p class="mute">Loading\u2026</p>' : !L.length ? '<p class="mute">No logins yet.</p>'
     : `<div class="log-scroll"><table class="table compact loglist"><thead><tr><th>Who</th><th>Role</th><th>Logged In</th><th>Last Seen</th></tr></thead><tbody>${(V_ADMIN.logAll ? L : L.slice(0, few)).map(r => `<tr><td>${who(r)}</td><td>${esc(r.role[0].toUpperCase() + r.role.slice(1))}</td><td>${logWhen(r.logged_in_at)}</td><td>${logWhen(r.last_seen_at)}</td></tr>`).join('')}</tbody></table></div>${L.length > few ? `<button type="button" class="btn ghost sm" data-a-logall>${V_ADMIN.logAll ? 'Show Fewer' : 'Show More'}</button>` : ''}`}</section>`;
 }
 async function loadHistory(){
@@ -4404,7 +4432,7 @@ const Legal = {
   untold(){ return this.waiting().filter(c => c.v > (this.pushed[c.doc]?.told || '')); },
   tabCount(){ const n = this.noPush ? 0 : this.untold().length; return n ? ` <span class="lg-count" aria-label="${n} ${n === 1 ? 'change' : 'changes'} people haven\u2019t been told about">${n}</span>` : ''; },
   adminHTML(){
-    const wrap = s => `<section class="acard wide lg-admin"><h2>Privacy & Terms</h2>${s}</section>`, day = d => fmtDate(iso10(new Date(d)), {month:'long', day:'numeric', year:'numeric'});
+    const wrap = s => `<section class="acard wide lg-admin">${Look.head('lock', 'Privacy & Terms')}${s}</section>`, day = d => fmtDate(iso10(new Date(d)), {month:'long', day:'numeric', year:'numeric'});
     if (this.noPush) return wrap('<p>This isn\u2019t set up in your database yet. Run <b>clidash-v1.15.sql</b> in the Supabase SQL editor, then refresh this page.</p>');
     if (!this.pushed) return wrap('<p class="mute">Loading\u2026</p>');
     const W = this.untold(), n = W.length, all = this.waiting().length, newest = f => Object.values(this.pushed).flatMap(f).filter(Boolean).sort().pop(), asked = newest(p => p.at), last = newest(p => [p.at, p.toldAt]);
@@ -4418,7 +4446,7 @@ const Legal = {
       <div><h3>For Very Important Ones</h3><p>No one can use the app until they agree. ${all} ${all === 1 ? 'change' : 'changes'} since everyone was last asked${asked ? `, ${day(asked)}` : ''}.</p>
        <button type="button" class="btn ghost" data-lg-push ${all ? '' : 'disabled'}>Ask Everyone to Agree Again</button></div></div>`);
   },
-  redraw(){ const p = document.getElementById('adp-legal'), t = document.getElementById('adt-legal'); if (p) p.innerHTML = this.adminHTML(); if (t) t.innerHTML = 'Privacy & Terms' + this.tabCount(); Waiting.draw(); },
+  redraw(){ const p = document.getElementById('adp-legal'), t = document.querySelector('#adt-legal>span'); if (p) p.innerHTML = this.adminHTML(); if (t) t.innerHTML = 'Privacy & Terms' + this.tabCount(); Waiting.draw(); },
   // The notice on Home, for everyone with the full app except the admin who sends it
   async tell(){
     const W = this.untold(), docs = Object.fromEntries(this.DOCS.filter(k => W.some(c => c.doc === k)).map(k => [k, {v:LEGAL[k].version, what:W.filter(c => c.doc === k).map(c => c.what).join(' ')}])); this.pushMsg = '';
@@ -5920,7 +5948,7 @@ function shell(){
   const tabs = tabsOf(c);
   const d = document.createElement('div'); d.className = 'pm'; d.setAttribute('role','dialog'); d.setAttribute('aria-modal','true'); d.setAttribute('aria-label', dialogName());
   d.innerHTML = `<canvas class="pm-cv" aria-hidden="true"></canvas><div class="pm-shade"></div><div class="pm-tag" hidden></div>
-   <header class="pm-top"><div class="pm-brand">${ownBranding() ? clientBrandHTML() : `<p class="pm-name">${esc(SETTINGS.appName)}</p>${SETTINGS.subtitle ? `<p class="pm-by">Presented by ${esc(SETTINGS.subtitle)}</p>` : ''}`}</div><div class="pm-tabs" role="tablist">${tabsHTML(tabs)}</div><div class="pm-right"><div class="pm-who">${people.length > 1 ? `<label class="pm-pick"><select aria-label="Whose Chart">${people.map((p, i) => `<option value="${i}" ${p===base?'selected':''}>${esc(displayName(p))}</option>`).join('')}</select>${ic('<path d="m7 10 5 5 5-5"/>')}</label>` : `<p>${esc(displayName(c))}</p>`}<div class="pm-born">${bornHTML()}</div></div><button type="button" class="pm-x" data-pm="close" aria-label="${portal ? 'Log Out' : 'Leave Presentation Mode'}">${ic(portal ? ICON.logout : '<path d="M6 6l12 12M18 6 6 18"/>')}<span>${portal ? 'Log Out' : 'Leave'}</span></button></div></header>
+   <header class="pm-top"><div class="pm-brand${ownBranding() ? '' : ' pm-lotus'}">${ownBranding() ? clientBrandHTML() : `${lotusSVG('pm-logo')}<p class="pm-name">${esc(SETTINGS.appName)}</p>${SETTINGS.subtitle ? `<p class="pm-by">Presented by ${esc(SETTINGS.subtitle)}</p>` : ''}`}</div><div class="pm-tabs" role="tablist">${tabsHTML(tabs)}</div><div class="pm-right"><div class="pm-who">${people.length > 1 ? `<label class="pm-pick"><select aria-label="Whose Chart">${people.map((p, i) => `<option value="${i}" ${p===base?'selected':''}>${esc(displayName(p))}</option>`).join('')}</select>${ic('<path d="m7 10 5 5 5-5"/>')}</label>` : `<p>${esc(displayName(c))}</p>`}<div class="pm-born">${bornHTML()}</div></div><button type="button" class="pm-x" data-pm="close" aria-label="${portal ? 'Log Out' : 'Leave Presentation Mode'}">${ic(portal ? ICON.logout : '<path d="M6 6l12 12M18 6 6 18"/>')}<span>${portal ? 'Log Out' : 'Leave'}</span></button></div></header>
    <div class="pm-side"><div class="pm-zod" role="group" aria-label="Zodiac" hidden><button type="button" data-zodiac="tropical">Tropical</button><button type="button" data-zodiac="sidereal">Sidereal</button></div><div class="pm-groups" role="group" aria-label="What to List"></div><nav class="pm-list" aria-label="Details to Explore"></nav></div><div class="pm-free"></div><section class="pm-read" aria-live="polite"></section>
    <footer class="pm-bar"><p class="pm-hint"></p><div><div class="pm-ways" ${tabs.includes('chart') ? '' : 'hidden'}><button type="button" class="pm-play" data-pm="play">${ic('<circle cx="12" cy="12" r="4.5"/><path d="M4.6 15.6c-1.7 1.7-2.4 3.1-1.8 3.7 1.2 1.2 6.3-1.9 11.3-6.9s8.1-10.1 6.9-11.3c-.6-.6-2 .1-3.7 1.8"/>')}<span>Play</span></button><button type="button" class="pm-play pm-study" data-pm="learn" >${ic('<path d="M12 6.5C10 5 7 4.5 3.5 4.8v13c3.5-.3 6.5.2 8.5 1.7 2-1.5 5-2 8.5-1.7v-13C17 4.5 14 5 12 6.5zM12 6.5v13"/>')}<span>Learn</span></button></div><button type="button" data-pm="prev" aria-label="Previous">${ic('<path d="M15 5l-7 7 7 7"/>')}</button><button type="button" data-pm="next" aria-label="Next">${ic('<path d="M9 5l7 7-7 7"/>')}</button><button type="button" data-pm="pause" aria-pressed="false">${ic('')}<span></span></button><button type="button" data-pm="flat" aria-pressed="false">${ic('<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="3"/>')}<span>Face On</span></button><button type="button" data-pm="mute" ${Sound.off ? 'hidden' : ''}>${ic('')}<span></span></button><button type="button" data-pm="full" aria-label="Full Screen" ${document.fullscreenEnabled ? '' : 'hidden'}>${ic('<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>')}<span>Full Screen</span></button><button type="button" data-pm="pdf" aria-label="Download a PDF Report" ${tabs.length && !see.includes('nopdf') ? '' : 'hidden'}>${ic('<path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 19.5h14"/>')}<span>PDF Report</span></button></div></footer>
    <div class="pm-title">${titleHTML()}</div>`;
@@ -5985,7 +6013,7 @@ const saver = (() => {
     show(onWake){
       wake = onWake; if (d) return; opening.stop(); focus = document.activeElement;
       d = document.createElement('div'); d.className = 'pm op named sv'; d.tabIndex = -1; d.setAttribute('role', 'dialog'); d.setAttribute('aria-label', 'Screensaver. Click or press a key to go back.');
-      d.innerHTML = `<canvas class="pm-cv" aria-hidden="true"></canvas><div class="pm-free"></div><div class="pm-tag" hidden></div><div class="pm-title"><div class="op-in"><p class="op-name">${esc(SETTINGS.appName)}</p><p class="op-by">by 11:11 Tribe Software, LLC</p><div class="op-gate" hidden></div></div></div>`;
+      d.innerHTML = `<canvas class="pm-cv" aria-hidden="true"></canvas><div class="pm-free"></div><div class="pm-tag" hidden></div><div class="pm-title"><div class="op-in"><img class="op-logo" src="logo.svg" alt="" width="512" height="294"><p class="op-name">${esc(SETTINGS.appName)}</p><p class="op-by">by 11:11 Tribe Software, LLC</p><div class="op-gate" hidden></div></div></div>`;
       document.body.appendChild(d); document.documentElement.classList.add('sv-on'); d.focus({preventScroll:true}); d.addEventListener('click', e => { e.stopPropagation(); wake?.(); }); addEventListener('keydown', key, true);
       const me = d; skyStage(me, () => d===me).then(s => { st = s; }).catch(e => console.warn('Screensaver without 3D:', e.message));
     },
@@ -6774,18 +6802,18 @@ const News = (() => {
   // ----- Admin tab -----
   const blank = () => ({id:crypto.randomUUID(), title:'', body:'', published_at:null, popup:false, welcome:false, button_label:'', button_link:''});
   function adminHTML(){
-    if (items === null) return '<section class="acard wide"><h2>App News</h2><p class="mute">Loading\u2026</p></section>';
-    if (problem) return `<section class="acard wide"><h2>App News</h2><p>${problem === 'missing' ? 'News isn\u2019t set up in your database yet. Run <b>clidash-v1.7.sql</b> in the Supabase SQL editor, then refresh this page.' : 'Couldn\u2019t load the news. Check your internet connection and refresh the page.'}</p></section>`;
+    if (items === null) return `<section class="acard wide">${Look.head('letter', 'App News')}<p class="mute">Loading\u2026</p></section>`;
+    if (problem) return `<section class="acard wide">${Look.head('letter', 'App News')}<p>${problem === 'missing' ? 'News isn\u2019t set up in your database yet. Run <b>clidash-v1.7.sql</b> in the Supabase SQL editor, then refresh this page.' : 'Couldn\u2019t load the news. Check your internet connection and refresh the page.'}</p></section>`;
     if (edit) return formHTML();
     const L = [...items].sort(byNewest), tag = t => `<span class="tag">${t}</span>`;
-    return `<section class="acard wide"><div class="nw-top"><h2>App News</h2><button type="button" class="btn sm" data-nw-new>${icon('plus')}New Item</button></div>${msg ? `<p class="small" role="status">${esc(msg)}</p>` : ''}
+    return `<section class="acard wide">${Look.head('letter', 'App News', `<button type="button" class="btn sm" data-nw-new>${icon('plus')}New Item</button>`)}${msg ? `<p class="small" role="status">${esc(msg)}</p>` : ''}
      ${L.length ? `<ul class="nw-rows">${L.map(i => `<li><div><b>${esc(i.title || 'Untitled')}</b><small>${i.published_at ? day(i) : 'Not Published'}</small></div><span class="nw-tags">${i.published_at ? '' : tag('Draft')}${i.popup ? tag(i.welcome ? 'Welcome Pop-Up' : 'Pop-Up') : ''}</span><span class="nw-acts"><button type="button" class="btn ghost sm" data-nw-edit="${esc(i.id)}" aria-label="Edit ${esc(i.title)}">Edit</button><button type="button" class="btn ghost sm" data-nw-del="${esc(i.id)}" aria-label="Delete ${esc(i.title)}">${icon('trash')}</button></span></li>`).join('')}</ul>` : '<p class="mute">No news yet.</p>'}</section>`;
   }
   function formHTML(){
     const i = edit, web = !!i.button_link && i.button_link[0] !== '#', kind = web ? 'web' : i.button_link;
     const known = NEWS_LINKS.filter(([k]) => ['', 'web'].includes(k) || k.slice(1).split('-')[0] === 'changelog' || typeof Help !== 'undefined');
     if (kind && !known.some(([k]) => k === kind)) known.push(NEWS_LINKS.find(([k]) => k === kind) || [kind, kind]);
-    return `<form class="acard wide nw-form" data-nw-form novalidate><h2>${items.includes(i._of) ? 'Edit News Item' : 'New News Item'}</h2>
+    return `<form class="acard wide nw-form" data-nw-form novalidate>${Look.head('letter', items.includes(i._of) ? 'Edit News Item' : 'New News Item')}
      <label>Title<input name="title" maxlength="120" value="${esc(i.title)}"></label>
      <label>Message<textarea name="body" rows="7">${esc(i.body)}</textarea></label>
      <div class="nw-two"><label>Button<select name="kind">${known.map(([k, l]) => `<option value="${esc(k)}" ${k === kind ? 'selected' : ''}>${esc(l)}</option>`).join('')}</select></label>
@@ -6940,6 +6968,12 @@ const SCENES = {
   // Privacy Policy and Terms of Use: a lock, or an open letter, among the flowers
   legal: k => band(`${disc(500, 100, 82)}${star(300,60,9)}${star(388,28,6)}${star(636,40,11)}${star(690,96,6)}${cloud(610,116,.9)}${cloud(316,112,.75)}`, '',
     `<g class="hp-who" transform="translate(422 34) scale(1.62)">${HELP_ART[k === 'privacy' ? 'lock' : 'letter']}</g>${flower(330,168,1,'k0')}${sprig(370,164,.9)}${flower(406,170,.85,'k3')}${flower(610,150,1.15,'k0')}${bud(650,152,1)}${flower(690,146,.95,'k3')}`),
+  // Admin: the greenhouse, where everything is looked after
+  admin: () => band(`${disc(642, 70, 48)}${star(300,54,8)}${star(352,104,5)}${star(560,26,6)}${star(698,136,6)}${cloud(286,120,.75)}`,
+    `<g><path d="M368 200V92c0-46 40-70 84-70s84 24 84 70v108z" class="glass"/><path d="M368 200V92c0-46 40-70 84-70s84 24 84 70v108M452 22v72M368 94h168M410 32v62M494 32v62" class="ln"/><rect x="360" y="190" width="184" height="14" rx="5" class="kh"/></g>
+    <g>${[[398,'k1','k0',.95],[452,'k3','k2',1.2],[506,'k2','k3',.9]].map(([x,pot,bl,s]) => `${flower(x, 158-46*s, s, bl)}<path d="M${x-19} 160h38l-5 30h-28z" class="${pot}"/><rect x="${x-22}" y="154" width="44" height="9" rx="3" class="${pot}"/>`).join('')}</g>
+    <g class="hp-who">${fig('bun',4,1,'kh',566,72,1.2)}</g>`,
+    `<g class="hp-who" transform="translate(542 156)"><path d="M0 10h40v32a5 5 0 0 1-5 5H5a5 5 0 0 1-5-5z" class="k1"/><path d="M2 30-20 10l5-5L2 18z" class="k1"/><path d="M-24 14l12-13" class="ln t"/><path d="M40 16c18-4 18 24 0 20M6 10C8-6 32-6 34 10" class="ln"/><path d="M8 20h18" class="hi"/></g>${flower(322,176,1,'k0')}${sprig(352,176,.75)}${flower(664,156,1,'k0')}${bud(696,152,.85)}`),
   // Settings: pots on a sill, each a different color
   settings: () => band(`${disc(560, 84, 58)}${star(320,54,8)}${star(440,30,6)}${star(676,44,9)}`, '',
     `<rect x="330" y="188" width="350" height="12" rx="6" class="kh"/>${[[376,'k1','k0',1.15],[466,'k3','k2',1.5],[552,'k2','k0',1.05],[636,'k0','k3',1.35]].map(([x,pot,bl,s], i) => `${i === 2 ? sprig(x,96,1) : flower(x, 156-56*s, s, bl)}<path d="M${x-26} 146h52l-7 42h-38z" class="${pot}"/><rect x="${x-30}" y="140" width="60" height="12" rx="4" class="${pot}"/>`).join('')}`),
@@ -6962,6 +6996,8 @@ const draw = k => `<svg class="hp-art" viewBox="0 0 96 96" aria-hidden="true">${
 const hero = (cls, scene, inner) => `<div class="hp-hero lk-hero ${cls}">${scene}<div class="hp-hi">${inner}</div></div>`;
 // A tinted section: its drawing, its title, and what's inside
 const panel = (cls, k, title, inner, side = '') => `<section class="lk ${cls}"><header>${draw(k)}<h2>${title}</h2>${side}</header>${inner}</section>`;
+// The top of a card on the Admin page: its drawing, its title, and a button if it has one
+const head = (k, title, side = '') => `<header class="ad-h">${draw(k)}<h2>${title}</h2>${side}</header>`;
 const EL_LOOK = {fire:'h-a', earth:'h-d', air:'h-c', water:'h-g'};
 const sunOf = c => (big3(c)[0] || [])[1];
 const lookOf = c => EL_LOOK[ELEMENT[sunOf(c)]] || 'h-b';
@@ -6975,7 +7011,7 @@ const wreath = `<svg class="lk-wreath" viewBox="-80 -80 160 160" aria-hidden="tr
 // The corner of the notes journal
 const sprigs = `${sprig(30,46,.95)}${flower(66,36,1.25,'k3')}${flower(100,62,.9,'k0')}${bud(48,72,.7)}`;
 const bloomDot = k => `<svg class="lk-bloom" viewBox="-22 -22 44 44" aria-hidden="true">${petals(k)}</svg>`;
-return {hero, panel, draw, scene:SCENES, stars, sunOf, lookOf, wreath, sprigs, bloomDot, EL_LOOK};
+return {hero, panel, head, draw, scene:SCENES, stars, sunOf, lookOf, wreath, sprigs, bloomDot, EL_LOOK};
 })();
 
 // Help: the docs at #help, a small panel that keeps one open while you work, and the guided tour at the first login.
@@ -6990,7 +7026,7 @@ const HELP = [
       ['Add Yourself', 'Open <b>Fam & Friends</b> and press <b>Add Person</b>. Your own chart lives here, beside the people you love.', {pic:['friends', 'The Fam & Friends page with the Add person button marked'], show:[['friends', '[data-newclient]']]}],
       ['Say It\u2019s You', 'Type your name. Under <b>This Person Is</b>, choose <b>Owner</b>. Your photo then shows at the bottom of the menu.', {admin:'Only an admin can choose Owner. If you don\u2019t see it, pick Friend for now.', pic:['owner', 'The profile form with This person is set to Owner'], show:[['', '[data-form=profile] label:has([name=kind])'], ['friends', '[data-newclient]']]}],
       ['Enter Your Birth Info', 'Scroll down to <b>Birth</b> and add your date, time and place. Tick <b>Unknown</b> if you don\u2019t have the time. Then press <b>Save</b>.', {pic:['birth', 'The Birth part of the form, with date, time and place filled in'], show:[['', '[data-form=profile] .fsec:has([name=bdate])'], [() => myCard() || 'friends', '[data-tab=Profile],[data-newclient]']]}],
-      ['See Your Chart', 'Once your birth details are saved, the app works out your chart. Open the <b>Chart</b> tab to see it. Human Design and Numerology are there too, if you turned them on.', {show:[['', '[data-tab=Chart]'], [() => myCard() || 'friends', '[data-tab=Chart],[data-newclient]']]}],
+      ['See Your Chart', 'Once your birth details are saved, the app works out your chart. Open <b>Charts</b> to see it. Human Design and Numerology are there too, if you turned them on.', {show:[['', '[data-charts]'], [() => myCard() || 'friends', '[data-charts],[data-newclient]']]}],
       ['See It in 3D', 'Press <b>Presentation Mode</b> on your page. Click a planet to read about it.', {pic:['present', 'A chart in Presentation Mode'], show:[['', '[data-present]'], [() => myCard() || 'friends', '[data-present],[data-newclient]']]}],
       ['Add Your First Client', 'Open <b>Clients</b>, press <b>New Client</b>, and fill in their page the same way. Or send them a form from <b>Forms</b>, and it fills itself in.', {show:[['clients', '[data-newclient]']]}],
       ['Change Your Business Details', 'You added your business, what you offer and your zodiac when you first logged in. Change them any time in <b>Settings</b>.', {admin:'Only an admin can change these.', show:[['settings', '[data-stab=practice]']]}]
@@ -7069,7 +7105,7 @@ const HELP = [
       ['Send One', 'Open <b>Forms</b> and press <b>Send a Form</b>. Pick a client, or type a name for someone new. Then copy the message and send it to them.', {pic:['forms', 'The Forms page with the Send a Form button marked'], show:[['forms', '[data-fm-send-to]']]}],
       ['What They Do', 'They open the link, with no login. They add their birth info, answer your questions and tap <b>I Agree</b>. It takes about 4 minutes.', {pic:['formview', 'The intake form as a client sees it']}],
       ['It Comes Back to You', 'Someone new joins <b>Clients</b> with their chart worked out. A client you already have keeps the birth info you saved.'],
-      ['Find Their Answers', 'Open the <b>Forms</b> tab on their page. It shows the date they agreed, and the exact words they agreed to.'],
+      ['Find Their Answers', 'Open <b>Details</b> on their page and scroll down to <b>Forms</b>. It shows the date they agreed, and the exact words they agreed to.'],
       ['When Their Birth Details Don\u2019t Match', 'A form never replaces a birth date you already have. If theirs is different, you\u2019ll see both side by side in <b>Forms</b> and on their page. Press <b>Keep Mine</b> or <b>Use Theirs</b>. If you use theirs, their chart updates and you see what changed.', {show:[['forms', '[data-fm-ftab=sent]']]}],
       ['Write Your Own Message', 'Open the <b>Your Message</b> tab in <b>Forms</b> and change the words your link goes out with. Press <b>Their Name</b>, <b>Link</b> or <b>My Name</b> to add one, and it\u2019s filled in when you send. To change it for one person, edit it in <b>Ready to Send</b>.', {admin:'Only an admin can change it for everyone.', show:[['forms', '[data-fm-ftab=message]']]}],
       ['Ask Your Own Questions', 'Open the <b>Intake Form</b> tab in <b>Forms</b>. Turn questions on or off, or add your own.', {admin:'Only an admin can change the forms.', show:[['forms', '[data-fm-ftab=intake]']]}],
@@ -7092,12 +7128,12 @@ const HELP = [
       ['Critical Degrees', 'A degree in bold red is a critical one. Hover over it to see why.'],
       ['See the Aspects', 'They\u2019re under the placements, the Sun\u2019s first. Click another planet for its own, or press <b>All</b>. They\u2019re closest first, and drawn across the wheel. Blue lines flow and red lines pull. Want them to see aspects too? Tick <b>Aspects</b> in <b>Permissions</b>.', {show:[['', '.asps'], ['clients', '[data-person]']]}],
       ['See What a Word Means', 'Hover over a word, or tap it on a phone.'],
-      ['Something Looks Off?', 'Check their birth date, time and place in <b>Edit Details</b>. When you change them, the chart is worked out again and you see what moved.', {admin:'Admins also have a <b>Recalculate Chart</b> button on the Chart tab.'}],
+      ['Something Looks Off?', 'Check their birth date, time and place in <b>Edit Details</b>. When you change them, the chart is worked out again and you see what moved.', {admin:'Admins also have a <b>Recalculate Chart</b> button under <b>Charts</b>, <b>Astrology</b>.'}],
       ['No Birth Time?', 'Tick <b>Unknown</b>. The chart still shows the signs, without houses, degrees or a Rising sign. The Birth Time Finder can help you narrow it down.']
     ], next:['sidereal', 'birthtime', 'hd', 'compare', 'present']},
     {id:'sidereal', title:'Sidereal Charts', about:'The same chart, by the stars.', words:'sidereal vedic jyotish tropical lahiri nakshatra zodiac whole sign rahu ketu', steps:[
       ['Turn It On', 'In <b>Settings</b>, under <b>My Practice</b>, tick <b>Tropical</b>, <b>Sidereal</b> or both. The whole app follows it, the PDF included.', {admin:'Only an admin can change this.', show:[['settings', '[data-zuses]']]}],
-      ['Switch Zodiacs', 'With both ticked, every page opens in tropical. On the <b>Chart</b> tab, press <b>Sidereal</b> above the wheel. Press <b>Tropical</b> to go back.', {show:[['', '[data-zod]'], ['clients', '[data-person]']]}],
+      ['Switch Zodiacs', 'With both ticked, every page opens in tropical. Under <b>Charts</b>, <b>Astrology</b>, press <b>Sidereal</b> above the wheel. Press <b>Tropical</b> to go back.', {show:[['', '[data-zod]'], ['clients', '[data-person]']]}],
       ['What Changes', 'Lahiri, whole sign houses, the nakshatra for each planet, and Rahu and Ketu. Nothing new is saved: it’s worked out from the chart you have.'],
       ['Everywhere Else', '<b>Share</b> and <b>Compare</b> let you pick one. The games follow the zodiac showing in <b>Presentation Mode</b>.'],
       ['Show It to Them', 'If you use both, press <b>Permissions</b> on their page and tick <b>Sidereal Chart</b>. Then it’s in Presentation Mode and their login.', {show:[['', '[data-see]'], ['', '[data-perms]'], ['clients', '[data-person]']]}]
@@ -7110,8 +7146,8 @@ const HELP = [
       ['Keep What You Learned', '<b>Save to Notes</b> keeps the window and the likely Rising. A birth time is only set if you press <b>Use</b> and save the chart.']
     ], next:['charts', 'compare']},
     {id:'hd', title:'Human Design and Numerology', about:'Their type, centers, gifts and numbers.', words:'human design type strategy authority profile gates gifts centers life path numbers numerology expression soul urge', steps:[
-      ['Human Design', 'Open the <b>Human Design</b> tab. It fills in when their birth details are saved. Without a birth time, it\u2019s worked out for 12 noon and marked <b>Estimated</b>. The <b>Birth Time Finder</b> can help.', {pic:['hd', 'The Human Design tab with the bodygraph']}],
-      ['Numerology', 'The <b>Numerology</b> tab shows their Life Path. For the full set, add their full names in <b>Edit Details</b> and tick <b>Calculate Full Numerology</b>.', {pic:['numbers', 'The Numerology tab']}],
+      ['Human Design', 'On their page, press <b>Charts</b>, then <b>Human Design</b>. It fills in when their birth details are saved. Without a birth time, it\u2019s worked out for 12 noon and marked <b>Estimated</b>. The <b>Birth Time Finder</b> can help.', {pic:['hd', 'The Human Design page with the bodygraph']}],
+      ['Numerology', 'Press <b>Charts</b>, then <b>Numerology</b>, to see their Life Path. For the full set, add their full names in <b>Edit Details</b> and tick <b>Calculate Full Numerology</b>.', {pic:['numbers', 'The Numerology page']}],
       ['Don\u2019t See These Tabs?', 'An admin can turn each one on or off under <b>Settings</b>, in <b>My Practice</b>.']
     ], next:['charts', 'present']},
     {id:'compare', title:'Compare Two Charts', about:'Any two people, side by side.', words:'compare synastry relationship couple side by side', steps:[
@@ -7665,7 +7701,7 @@ const Specialties = (() => {
   const inner = () => problem ? listingTrouble(problem) : !list ? '<p class="mute">Loading\u2026</p>' : `<ul class="sp-list">${list.map((s, i) => `<li>${esc(s)}<button type="button" data-sp-x="${i}" aria-label="Remove ${esc(s)}" title="Remove">${icon('close')}</button></li>`).join('')}</ul>
     <form class="addmem" data-sp-add><label>New Specialty<input name="skill" maxlength="40" autocomplete="off" required></label><button class="btn" type="submit">Add</button></form>${msg ? `<p class="gate-err" role="alert">${esc(msg)}</p>` : ''}
     <p class="small mute">Removing one doesn\u2019t change listings that already use it.</p>`;
-  const html = () => `<section class="acard wide"><h2>Specialties</h2><p>Practitioners choose from these in My Listing.</p><div data-sp>${inner()}</div></section>`;
+  const html = () => `<section class="acard wide">${Look.head('moon', 'Specialties')}<p>Practitioners choose from these in My Listing.</p><div data-sp>${inner()}</div></section>`;
   function draw(){ const p = document.querySelector('[data-sp]'); if (p) p.innerHTML = inner(); }
   async function load(){ if (!on() || busy) return; try { list = (await listingCall('listing_mine')).skills; problem = ''; } catch (e) { problem = listingProblem(e); } draw(); }
   async function save(next, done){
@@ -8248,7 +8284,7 @@ const Trace = (() => {
      ${!S.length ? `<p class="mute">${only === 'bad' ? 'No problems.' : 'Nothing yet.'}</p>` : `<ul class="tr-list">${(all ? S : S.slice(0, FEW)).map(r => { const [tag, what, small] = say(r), p = r.person_id && person(r.person_id); return `<li><div class="tr-when">${logWhen(r.at)}<b class="tr-tag ${r.ok ? '' : 'bad'}">${tag}</b></div><div>${p ? `<a href="#${esc(p[0])}">${esc(displayName(p[1]))}</a>` : ''}<p>${esc(what)}</p>${small ? `<small>${esc(small)}</small>` : ''}</div></li>`; }).join('')}</ul>
      ${S.length > FEW ? `<button type="button" class="btn ghost sm" data-tr-all>${all ? 'Show Fewer' : 'Show More'}</button>` : ''}`}`;
   }
-  const html = () => `<section class="acard wide"><h2>Charts and Errors</h2><p>What each chart calculation filled in, and anything that went wrong. Lines clear themselves after 30 days.</p><div class="tr" data-tr>${inner()}</div></section>`;
+  const html = () => `<section class="acard wide h-c">${Look.head('bars', 'Charts and Errors')}<p>What each chart calculation filled in, and anything that went wrong. Lines clear themselves after 30 days.</p><div class="tr" data-tr>${inner()}</div></section>`;
   const draw = () => { const p = document.querySelector('[data-tr]'); if (p) p.innerHTML = inner(); };
   async function load(){
     if (!CLOUD) rows = LS.get('trace', []);
@@ -8268,7 +8304,7 @@ const Trace = (() => {
 // ---------- To-Do: private to the admin who is logged in ----------
 const Todo = (() => {
   // The sections, top to bottom. To-Do holds the last three. Each item keeps its section and its place in it (clidash-v1.19.sql).
-  const SECTIONS = [['doing','Doing'],['next','Up Next'],['high','High Priority'],['medium','Medium Priority'],['low','Low Priority']], NAME = Object.fromEntries(SECTIONS);
+  const SECTIONS = [['doing','Doing'],['next','Up Next'],['high','High Priority'],['medium','Medium Priority'],['low','Low Priority']], NAME = Object.fromEntries(SECTIONS), LOOK = {doing:['h-a','bloom'], next:['h-h','cal'], high:['h-f','wish'], medium:['h-e','cup'], low:['h-c','seed']}; // LOOK: each section's color and drawing
   let items = null, problem = '', msg = '', draft = '', to = 'medium', editing = '', showDone = false, fixed = false; // fixed: the database has no sections yet
   const table = () => DB.sb.from('clidash_todos'), keep = () => { if (!CLOUD) LS.set('todos', items); };
   const tidy = i => ({...i, section:NAME[i.section] ? i.section : 'medium', place:i.place ?? Date.parse(i.created_at) / 1000});
@@ -8280,7 +8316,7 @@ const Todo = (() => {
   const pick = (name, now) => `<select name="${name}" aria-label="Section">${SECTIONS.map(([k, l]) => `<option value="${k}" ${k === now ? 'selected' : ''}>${l}</option>`).join('')}</select>`;
   const row = i => editing === i.id ? `<li data-td-item="${esc(i.id)}"><form class="td-edit" data-td-save="${esc(i.id)}"><textarea name="body" maxlength="500" rows="${Math.min(6, i.body.split('\n').length + 1)}" aria-label="Edit" required>${esc(i.body)}</textarea>${fixed || i.done_at ? '' : pick('section', i.section)}<button type="submit" class="btn sm">Save</button><button type="button" class="btn ghost sm" data-td-stop>Cancel</button></form></li>`
     : `<li class="${i.done_at ? 'td-done' : ''}" data-td-item="${esc(i.id)}">${fixed || i.done_at ? '' : `<button type="button" class="td-grip" data-td-grip aria-label="Move ${esc(title(i))}. Drag it, or press the up and down arrow keys." title="Drag to Move">${icon('grip')}</button>`}<label><input type="checkbox" data-td-tick="${esc(i.id)}" ${i.done_at ? 'checked' : ''}><span>${esc(title(i))}${more(i) ? `<small>${esc(more(i))}</small>` : ''}</span></label><span class="td-acts">${btn('edit', i, 'Edit', 'edit')}${btn('del', i, 'Delete', 'close')}</span></li>`;
-  const zone = ([k, l], tag = 'h3') => { const l_ = open(k); return `<section class="td-sec td-${k}"><${tag}>${l} <span class="td-n">${l_.length}</span></${tag}><ul class="td-list" data-td-zone="${k}" data-empty="${k === 'doing' ? 'Drag what you\u2019re working on here' : 'Nothing here'}">${l_.map(row).join('')}</ul></section>`; };
+  const zone = ([k, l], tag = 'h3') => { const l_ = open(k); return `<section class="td-sec td-${k} ${LOOK[k][0]}"><${tag}>${Look.draw(LOOK[k][1])}${l} <span class="td-n">${l_.length}</span></${tag}><ul class="td-list" data-td-zone="${k}" data-empty="${k === 'doing' ? 'Drag what you\u2019re working on here' : 'Nothing here'}">${l_.map(row).join('')}</ul></section>`; };
   function inner(){
     if (problem) return `<p class="mute">${problem === 'missing' ? 'To-Do isn\u2019t set up in your database yet. Run <b>clidash-v1.17.sql</b> in the Supabase SQL editor, then refresh this page.' : 'Couldn\u2019t load your list. Check your internet connection and refresh the page.'}</p>`;
     if (!items) return '<p class="mute">Loading\u2026</p>';
@@ -8295,7 +8331,7 @@ const Todo = (() => {
     // the Admin page is drawn again as its parts load, so whoever is typing here keeps their place
     const f = document.activeElement, name = f?.closest('[data-td-add]') ? '[data-td-add] input' : f?.closest('[data-td-save]') ? '[data-td-save] textarea' : '', typed = name.includes('save') && f.name === 'body' ? f.value : null;
     if (name) queueMicrotask(() => { const el = at(name); if (el && typed !== null) el.value = typed; });
-    return `<section class="acard wide td-card"><h2>To-Do Board</h2><p class="mute">Only you can see this. Drag to move things.</p><div class="td" data-td>${inner()}</div></section>`;
+    return `<section class="acard wide td-card">${Look.head('pen', 'To-Do Board')}<p class="mute">Only you can see this. Drag to move things.</p><div class="td" data-td>${inner()}</div></section>`;
   }
   const draw = () => { const p = document.querySelector('[data-td]'); if (p) p.innerHTML = inner(); };
   async function load(){
@@ -8378,7 +8414,7 @@ const Waiting = (() => {
   }
   const draw = () => { const p = document.querySelector('[data-waiting]'); if (p) p.innerHTML = inner(); };
   document.addEventListener('click', e => { const b = e.target.closest('[data-w-tab]'); if (b){ const t = document.getElementById('adt-' + b.dataset.wTab); t.click(); t.focus(); } });
-  return {draw, html:() => `${Notices.html()}<section class="acard wide"><h2>Waiting for You</h2><div data-waiting>${inner()}</div></section>`};
+  return {draw, html:() => `${Notices.html()}<section class="acard wide">${Look.head('bell', 'Waiting for You')}<div data-waiting>${inner()}</div></section>`};
 })();
 
 // Chart Alerts: what the practitioner always wants pointed out in a chart. Picked in Settings, kept in SETTINGS.alerts, and shown above the
@@ -9104,6 +9140,12 @@ function removeClient(c){
 
 // ---------- Changelog ----------
 const CHANGELOG = [
+  {v:'v3.30', date:'2026-12-28', title:'A New Logo and a Simpler Client Page', items:[
+    'A gold lotus sits above the Akasha Charts name on the login screen, the screensaver and the menu, and beside it in Presentation Mode.',
+    'The app has a new icon, in browser tabs, in bookmarks and when it\u2019s installed.',
+    'Everyone\u2019s page has a shorter menu: Charts, Session Notes, Family and Details. Astrology, Human Design and Numerology are together under Charts, and it opens on the one you used last. Forms are in Details.',
+    'The Admin page has the same look as the rest of the app, with a color and a drawing for each tab.'
+  ]},
   {v:'v3.29', date:'2026-12-27', title:'Your Words on Your Forms', items:[
     'Forms has a new look and a Your Message tab. Write the message your link goes out with, and the app fills in their name, the link and your name.',
     'When someone\u2019s birth details on a form don\u2019t match yours, you see both. Keep Mine or Use Theirs.',
@@ -9483,6 +9525,15 @@ const RELATIONS = ['Mother','Father','Partner','Spouse','Son','Daughter','Child'
 // The chart tabs that are switched on, then the page's own
 const chartTabs = (...more) => { const m = SETTINGS.modules; return [m.astrology&&'Chart', m.humanDesign&&'Human Design', m.numerology&&'Numerology', ...more].filter(Boolean); };
 function familyTabs(){ return chartTabs('Details'); }
+// The menu on a person's page. Charts holds every healing system that's switched on, in a second row, so a new system never adds a tab up here. It opens on the one used last.
+const SYSTEMS = ['Chart', 'Human Design', 'Numerology'], SYSTEM_NAME = {Chart:'Astrology'}, TAB_NAME = {Profile:'Details'};
+const lastSystem = tabs => { const l = tabs.filter(t => SYSTEMS.includes(t)), k = LS.get('system', ''); return l.includes(k) ? k : l[0]; };
+function personTabs(tabs, now, attr){
+  const sys = tabs.filter(t => SYSTEMS.includes(t)), inCharts = sys.includes(now), rest = tabs.filter(t => !sys.includes(t)), open = !V.perms;
+  if (inCharts && open && LS.get('system', '') !== now) LS.set('system', now);
+  const tab = (t, l, on) => `<button role="tab" aria-selected="${on && open}" ${attr}="${t}"${l === 'Charts' ? ' data-charts' : ''}>${l}</button>`;
+  return `<div class="ctabs ptabs" role="tablist">${sys.length ? tab(inCharts ? now : lastSystem(tabs), 'Charts', inCharts) : ''}${rest.map(t => tab(t, TAB_NAME[t] || t, t === now)).join('')}</div>${inCharts && open && sys.length > 1 ? `<div class="systems" role="group" aria-label="Charts">${sys.map(t => `<button type="button" aria-pressed="${t === now}" ${attr}="${t}">${SYSTEM_NAME[t] || t}</button>`).join('')}</div>` : ''}`;
+}
 function chartColumn(c){
   const v = Sidereal.show(c);
   return `${Sidereal.bar(c)}<div id="wheel">${wheelSVG(v,{size:440,selected:V.body,lit:V.lit,pick:true,aspects:true})}</div>${coordsLine(c)}
@@ -9510,15 +9561,15 @@ function famDetails(c, f){
 const noteField = x => `<section class="fsec"><label class="wide">Notes<textarea name="notes" rows="4">${esc(x.notes||'')}</textarea><small>Clients never see these.</small></label></section>`;
 const noteView = x => filled([x.notes]).length ? `<h3>Notes</h3><p class="pnote">${esc(x.notes)}</p>` : '';
 function familyPage(cid, fid){
-  const c = byId(cid), f = fById(cid, fid), tabs = familyTabs(); if (!tabs.includes(V.ftab)) V.ftab = tabs[0];
+  const c = byId(cid), f = fById(cid, fid), tabs = familyTabs(); if (!tabs.includes(V.ftab)) V.ftab = lastSystem(tabs) || tabs[0];
   if (f.isNew) V.ftab = 'Details';
   const astro = SETTINGS.modules.astrology;
   return `<nav class="sp-crumbs"><a href="#client-${c.id}" data-famback>${icon('arrow','i sp-back')}${esc(displayName(c))}\u2019s family</a></nav>
   ${personHead(f, [filled([`${f.relation||'Family'} of ${c.nick||displayName(c)}`, youngLine(f)]).join(' \u00b7 ')])}
-  <div class="client ${astro?'':'noastro'}"><section class="c-left">
+  <div class="client ${astro?'':'noastro'}" data-tab-on="${V.perms ? 'Permissions' : V.ftab}"><section class="c-left">
    ${astro?chartColumn(f):''}
   </section>
-  <section class="c-right"><div class="ctabs" role="tablist">${tabs.map(t=>`<button role="tab" aria-selected="${t===V.ftab && !V.perms}" data-ftab="${t}">${t}</button>`).join('')}</div>
+  <section class="c-right">${personTabs(tabs, V.ftab, 'data-ftab')}
    <div class="cpane">${V.perms ? permissionsPane(f) : V.ftab==='Details' ? famDetails(c, f) + (V.edit==='fam' ? editMore(f) : '') : pane(f, V.ftab)}</div>
   </section></div>`;
 }
@@ -9665,7 +9716,7 @@ function comparePage(){
 }
 
 // ---------- Client page ----------
-function clientTabs(c){ return chartTabs(usesNotes() && 'Session Notes', 'Family', Forms.on() && c && !isOwner(c) && 'Forms', 'Profile'); }
+function clientTabs(c){ return chartTabs(usesNotes() && 'Session Notes', 'Family', 'Profile'); }
 // Profiles leave out anything that hasn't been filled in, label included. The edit forms still show every field.
 const filled = a => (a||[]).filter(v => v != null && String(v).trim());
 const ddRow = (l, v, cls='') => filled([v]).length ? `<dt>${l}</dt><dd${cls?` class="${cls}"`:''}>${esc(v)}</dd>` : '';
@@ -9687,14 +9738,14 @@ function notesHTML(c){
   return `<ul class="cnotes">${chartNotes(c).map(n=>`<li class="${n.strong?'strong':''} ${n.muted?'muted':''}"><span class="cn-k">${n.g?`<span class="sym">${n.g}${VS}</span> `:''}${esc(n.k)}</span>${n.lit ? `<button type="button" class="cn-lit" data-lit="${n.lit}" aria-pressed="${V.lit===n.lit}" data-tip="${esc(n.tip)}">${esc(n.v)}</button>` : n.tip?tip(esc(n.v), n.tip):`<span>${esc(n.v)}</span>`}</li>`).join('')}</ul>`;
 }
 function client(id){
-  const c = byId(id), tabs = clientTabs(c); if (!tabs.includes(V.tab)) V.tab = tabs[0];
+  const c = byId(id), tabs = clientTabs(c); if (V.tab === 'Forms'){ V.tab = 'Profile'; setTimeout(() => document.querySelector('.d-forms')?.scrollIntoView({block:'start'})); } if (!tabs.includes(V.tab)) V.tab = lastSystem(tabs) || tabs[0];
   const astro = SETTINGS.modules.astrology;
   return `<nav class="sp-crumbs"><a href="#${pageOf(c)}">${icon('arrow','i sp-back')}${esc(PAGE_TITLE[pageOf(c)])}</a></nav>
   ${personHead(c, [filled([c.status, filled(c.services).join(', '), youngLine(c)]).join(' \u00b7 ')])}
-  <div class="client ${astro||!anyChart()?'':'noastro'}"><section class="c-left">
+  <div class="client ${astro||!anyChart()?'':'noastro'}" data-tab-on="${V.perms ? 'Permissions' : V.tab}"><section class="c-left">
    ${astro?chartColumn(c):anyChart()?'':glance(c)}
   </section>
-  <section class="c-right"><div class="ctabs" role="tablist">${tabs.map(t=>`<button role="tab" aria-selected="${t===V.tab && !V.perms}" data-tab="${t}">${t==='Profile'?'Details':t}</button>`).join('')}</div><div class="cpane">${V.perms ? permissionsPane(c) : pane(c)}</div></section></div>`;
+  <section class="c-right">${personTabs(tabs, V.tab, 'data-tab')}<div class="cpane">${V.perms ? permissionsPane(c) : pane(c)}</div></section></div>`;
 }
 // In the wheel's place when all three charts are off: their picture, their goal, and where things stand
 function glance(c){
@@ -9706,13 +9757,12 @@ const formBtns = x => x && !x.isNew ? `<div class="fbtns autosave"><button type=
 const optList = (arr, v, blank, off) => (blank?`<option value="">${blank}</option>`:'') + arr.map(x=>`<option ${x===v?'selected':''} ${x===off?'disabled':''}>${esc(x)}</option>`).join('');
 function pane(c, tab = V.tab){
   if (tab==='Family') return familyPane(c);
-  if (tab==='Forms') return Forms.pane(c);
   if (tab==='Session Notes'){ const ss = sessionsFor(c.id), ap = SESSIONS.filter(s => s.c===c.id && isAppt(s)).sort(byStart); return `${ap.length?`<h3 class="ap-h">Appointments</h3><div class="slist">${ap.map(s=>`<a class="scard up" ${apptLink(s)}><span class="scard-b"><b>${fmtDate(s.date,{weekday:'long',month:'long',day:'numeric',year:'numeric'})}</b><span>${fmtTime(s.start)} \u00b7 ${esc(s.medium)}${s.upcoming?'':' \u00b7 ready to write up'}</span></span></a>`).join('')}</div><h3 class="ap-h">Sessions</h3>`:''}<div class="slist">${ss.map(s=>sessionCard(s)).join('') || '<p class="mute">No sessions yet.</p>'}<button class="addsess" data-new="${c.id}">${icon('plus')}New Session With ${esc(c.nick||displayName(c))}</button><button class="addsess" data-apptnew data-with="${c.id}">${icon('calendar')}New Appointment With ${esc(c.nick||displayName(c))}</button></div>`; }
   if (tab==='Chart') return chartView(c);
   if (tab==='Human Design') return hdView(c);
   if (tab==='Numerology') return numView(c);
 
-  return V.edit==='profile' ? profileForm(c) + editMore(c) : profileView(c);
+  return V.edit==='profile' ? profileForm(c) + editMore(c) : profileView(c) + (Forms.on() && !isOwner(c) ? `<section class="d-forms"><h3>Forms</h3>${Forms.pane(c)}</section>` : '');
 }
 function sessionCard(s){
   const paidTxt = !SETTINGS.modules.payments ? '' : payText(s);
@@ -10577,7 +10627,7 @@ document.addEventListener('click', e => {
   const sh = e.target.closest('[data-share]'); if (sh){ shareDialog(sh.dataset.share); return; }
   if (e.target.closest('[data-cmpswap]')){ V.cmp = [V.cmp[1], V.cmp[0]]; render(); return; }
   const cp = e.target.closest('[data-compare]'); if (cp){ V.cmp = cp.dataset.compare.split('|'); if (location.hash !== '#compare') V.cmpFrom = location.hash; if (location.hash === '#compare') render(); else location.hash = 'compare'; return; }
-  const t = e.target.closest('[data-tab]'); if (t){ V.perms = false; V.tab = t.dataset.tab; V.edit = null; render(); document.querySelector(`[data-tab="${V.tab}"]`)?.focus(); return; }
+  const t = e.target.closest('[data-tab]'); if (t){ V.perms = false; V.tab = t.dataset.tab; V.edit = null; render(); [...document.querySelectorAll(`[data-tab="${V.tab}"]`)].pop()?.focus(); return; }
   const ed = e.target.closest('[data-edit]'); if (ed){ if (V.edit===ed.dataset.edit && document.querySelector('.form')){ document.querySelector('.form').scrollIntoView({block:'nearest'}); return; } V.perms = false; V.edit = ed.dataset.edit; if (V.edit==='profile') V.tab = 'Profile'; if (V.edit==='fam') V.ftab = 'Details'; render(); document.querySelector('.form input:not([type=file]),.form select')?.focus(); return; }
   if (e.target.closest('[data-cancel]')){ const r = route(), c = subj(); if (r.v==='family' && c && c.isNew && !c.name){ const o = byId(r.id); o.family = o.family.filter(x => x !== c); V.tab = 'Family'; V.edit = null; location.hash = 'client-'+o.id; return; } if (c && c.isNew && !c.name){ CLIENTS.splice(CLIENTS.indexOf(c),1); } V.edit = null; render(); return; }
   if (e.target.closest('[data-rmphoto]')){ setPhoto(''); document.querySelector('.av-pick summary')?.focus(); return; }
