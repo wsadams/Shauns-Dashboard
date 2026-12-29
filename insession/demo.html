@@ -2324,30 +2324,59 @@ function chartNotes(c){
   return n;
 }
 
+// ---------- Chart calculators ----------
+// What CALC (calc.js) asks for the positions. Each one here gives: name, about, and load(), which returns
+//   calc_ut(jd, body)    [longitude, latitude, distance, speed] in degrees. The body numbers are Swiss Ephemeris's own: 0-9 Sun to Pluto, 10 mean node, 11 true node, 12 mean Lilith, 15 Chiron
+//   houses(jd, lat, lon) Placidus: {cusps:[-, 1 to 12], ascmc:[Rising, Midheaven]}
+//   eclipse(jd)          the solar or lunar eclipse closest to a moment: {solar, jd}
+// Ephemera is the one the app uses. engine-swiss.js adds Swiss Ephemeris, which an admin can switch to. build.py --no-swiss makes the app without it.
+const ENGINES = {
+  // Ephemera 1.3.0 (MIT, (c) 2026 Intellecat) with NASA JPL DE440 tables for 1900 to 2100, in web/ephemera/. Other years use its smaller built-in table.
+  ephemera:{name:'Ephemera', about:'The app\u2019s own calculator. Free to use in a private app.', async load(){
+    const here = p => new URL('ephemera/' + p, document.baseURI).href, bytes = async p => { const r = await fetch(here(p)); if (!r.ok) throw new Error('ephemera'); return new Uint8Array(await r.arrayBuffer()); };
+    const [mod, wasm, ...tables] = await Promise.all([import(here('ephemera.js')), ...['ephemera.wasm', 'de440-1900.bin', 'de440-2000.bin'].map(bytes)]);
+    const e = await mod.fromWasm(wasm), B = mod.Body; tables.forEach(t => { if (!e.loadData(t)) throw new Error('ephemera'); });
+    const BODY = {0:B.Sun, 1:B.Moon, 2:B.Mercury, 3:B.Venus, 4:B.Mars, 5:B.Jupiter, 6:B.Saturn, 7:B.Uranus, 8:B.Neptune, 9:B.Pluto, 10:B.MeanNode, 11:B.TrueNode, 12:B.MeanLilith, 15:B.Chiron};
+    return {
+      calc_ut:(jd, id) => { const p = e.position(BODY[id], jd); return [p.longitude, p.latitude, p.distance, p.longitudeSpeed]; },
+      houses:(jd, lat, lon) => { const a = e.houseAngles(jd, lon, lat); return {cusps:[0, ...e.houses(jd, lon, lat, mod.HouseSystem.Placidus)], ascmc:[a.ascendant, a.mc]}; },
+      eclipse:jd => nearestEclipse(jd, j => e.solarEclipseUT(j).maximum, j => e.lunarEclipseUT(j).maximum)
+    };
+  }}
+};
+// solar and lunar give the first eclipse after a moment. Starting 20 days early, the closest one within 20 days is always among them
+function nearestEclipse(jd, solar, lunar){ return [{solar:true, jd:solar(jd - 20)}, {solar:false, jd:lunar(jd - 20)}].sort((a, b) => Math.abs(a.jd - jd) - Math.abs(b.jd - jd))[0]; }
+// The one in use. A choice that isn't in this build falls back to Ephemera
+const engineKey = () => Object.hasOwn(ENGINES, SETTINGS.calculator) ? SETTINGS.calculator : 'ephemera';
+
+// Swiss Ephemeris 2.10.03 compiled to WebAssembly (swisseph-wasm 1.1.0, AGPL-3.0), in web/swisseph/. An admin can switch to it.
+// Its license covers the whole app while these files are in it, in use or not: build.py --no-swiss leaves out this file and web/swisseph/.
+ENGINES.swiss = {name:'Swiss Ephemeris', about:'The backup. Its free license needs our code to be public, with a link to it in the app.',
+  source:'<a href="https://github.com/wsadams/Shauns-Dashboard" target="_blank" rel="noopener noreferrer">Source Code</a> (free under the AGPL license).',
+  async load(){
+    const mod = await import(new URL('swisseph/src/swisseph.js', document.baseURI).href), s = new mod.default(); await s.initSwissEph();
+    return {calc_ut:(jd, id) => s.calc_ut(jd, id, 2|256), houses:(jd, lat, lon) => s.houses(jd, lat, lon, 'P'), // SEFLG_SWIEPH | SEFLG_SPEED
+      eclipse:jd => nearestEclipse(jd, j => s.sol_eclipse_when_glob(j, 2, 0, 0).tret[0], j => s.lun_eclipse_when(j, 2, 0, 0).tret[0])};
+  }};
+
 // ---------- Chart calculation ----------
 // Birth date, time and place in; astrology placements, house cusps, Human Design and numerology out.
-// One piece with one job, so a paid chart API can replace it later: keep CALC.compute's input and output the same.
-//
-// Engine: Swiss Ephemeris 2.10.03 compiled to WebAssembly (swisseph-wasm 1.1.0, AGPL-3.0), loaded from web/swisseph/
-// only when a chart is calculated. Time zones: tz-lookup 6.1.25 (CC0), loaded from web/tz-lookup.js.
+// The positions come from the calculator an admin picked (engine.js), loaded only when a chart is calculated. Time zones: tz-lookup 6.1.25 (CC0), loaded from web/tz-lookup.js.
 // Settings match Astro-Seek: tropical, Placidus, mean node, mean Lilith, minutes cut off (not rounded).
 // Human Design uses the true node, as Shaun's Human Design source does. Tested against Shaun's family charts (Dec 25, 2026).
 const CALC = (() => {
   const SIGN12 = ['Aries','Taurus','Gemini','Cancer','Leo','Virgo','Libra','Scorpio','Sagittarius','Capricorn','Aquarius','Pisces'];
   const norm = x => ((x % 360) + 360) % 360;
   const PLANETS = [['Sun',0],['Moon',1],['Mercury',2],['Venus',3],['Mars',4],['Jupiter',5],['Saturn',6],['Uranus',7],['Neptune',8],['Pluto',9]];
-  const SE = { MEAN_NODE:10, TRUE_NODE:11, MEAN_APOG:12, CHIRON:15, FLAGS:2|256 }; // SEFLG_SWIEPH | SEFLG_SPEED
+  const SE = { MEAN_NODE:10, TRUE_NODE:11, MEAN_APOG:12, CHIRON:15 };
 
   // ----- loading -----
-  let engine = null, tzReady = null;
+  let engine = null, engineIs = '', tzReady = null;
   const here = p => new URL(p, document.baseURI).href;
   async function swe(){
-    if (engine) return engine;
-    engine = (async () => {
-      const mod = await import(CALC.engineURL || here('swisseph/src/swisseph.js'));
-      const s = new mod.default(); await s.initSwissEph(); return s;
-    })().catch(e => { engine = null; throw e; });
-    return engine;
+    const k = engineKey(); if (engine && engineIs === k) return engine;
+    engineIs = k; const mine = engine = ENGINES[k].load().catch(e => { if (engine === mine) engine = null; throw e; });
+    return mine;
   }
   function tzLib(){
     if (typeof tzlookup === 'function') return Promise.resolve();
@@ -2378,8 +2407,8 @@ const CALC = (() => {
   }
 
   // ----- astrology -----
-  const julian = (s, ms) => { const t = new Date(ms); return s.julday(t.getUTCFullYear(), t.getUTCMonth()+1, t.getUTCDate(), t.getUTCHours() + t.getUTCMinutes()/60 + t.getUTCSeconds()/3600); };
-  const at = (s, jd, id) => { const x = s.calc_ut(jd, id, SE.FLAGS); return {lon:norm(x[0]), rx:x[3] < 0}; };
+  const julian = ms => ms / 864e5 + 2440587.5;
+  const at = (s, jd, id) => { const x = s.calc_ut(jd, id); return {lon:norm(x[0]), rx:x[3] < 0}; };
   const split = lon => { const l = norm(lon), deg = Math.floor(l % 30), min = Math.floor(((l % 30) - deg) * 60 + 1e-9); return {sign:SIGN12[Math.floor(l / 30)], deg, min}; };
   function houseIn(lon, cusps){ for (let h = 0; h < 12; h++){ const a = cusps[h], b = cusps[(h+1) % 12]; if (norm(lon - a) < norm(b - a)) return h + 1; } return null; }
   function bodiesAt(s, jd){
@@ -2455,7 +2484,7 @@ const CALC = (() => {
     const s = await swe(), seen = new Map(), back = input.sidereal ? ayanamsa(input.date) : 0, at = L => split(norm(L - back)), whole = (L, asc) => (Math.floor(norm(L - back) / 30) - Math.floor(norm(asc - back) / 30) + 12) % 12 + 1;
     const look = m => {
       if (seen.has(m)) return seen.get(m);
-      const jd = julian(s, toUTC(input.date, clock(m), input.zone).ms), B = bodiesAt(s, jd), h = s.houses(jd, input.lat, input.lon, 'P'), cusps = Array.from(h.cusps).slice(1, 13);
+      const jd = julian(toUTC(input.date, clock(m), input.zone).ms), B = bodiesAt(s, jd), h = s.houses(jd, input.lat, input.lon), cusps = Array.from(h.cusps).slice(1, 13);
       const asc = at(h.ascmc[0]), mc = at(h.ascmc[1]), inHouse = L => back ? whole(L, h.ascmc[0]) : houseIn(L, cusps), v = {rising:asc.sign, mc:mc.sign, 'house Sun':inHouse(B.Sun.lon), 'house Moon':inHouse(B.Moon.lon), phase:phaseAt(B), type:humanDesign(s, jd).type};
       Object.entries(B).forEach(([n, b]) => v['sign ' + n] = at(b.lon).sign);
       const x = {v, asc, mc, key:JSON.stringify(v)}; seen.set(m, x); return x; };
@@ -2497,11 +2526,11 @@ const CALC = (() => {
   // Without a time, it works at noon and returns signs only, plus notes on anything that changes during the day.
   async function compute(input){
     const s = await swe(), known = !!input.time, notes = [];
-    const {ms, offset} = toUTC(input.date, known ? input.time : '12:00', input.zone), jd = julian(s, ms);
+    const {ms, offset} = toUTC(input.date, known ? input.time : '12:00', input.zone), jd = julian(ms);
     const B = bodiesAt(s, jd), out = {placements:{}, cusps:{}, notes, utc:new Date(ms).toISOString(), offset};
     let cusps = null;
     if (known){
-      const h = s.houses(jd, input.lat, input.lon, 'P'); cusps = Array.from(h.cusps).slice(1, 13);
+      const h = s.houses(jd, input.lat, input.lon); cusps = Array.from(h.cusps).slice(1, 13);
       const asc = norm(h.ascmc[0]), mc = norm(h.ascmc[1]), sun = B.Sun.lon, moon = B.Moon.lon, day = norm(sun - asc) > 180;
       B.ASC = {lon:asc, rx:false}; B.MC = {lon:mc, rx:false};
       B['Lot of Fortune'] = {lon:norm(day ? asc + moon - sun : asc + sun - moon), rx:false};
@@ -2518,7 +2547,7 @@ const CALC = (() => {
       const first = toUTC(input.date, '00:00', input.zone).ms, hdKey = h => [h.type, h.authority, h.profile, h.definition, h.cross, h.gates.join()].join('|'), noonKey = hdKey(out.hd);
       const signShift = {}, hdShift = new Set(); let phaseShift = false;
       for (let k = 0; k <= 48; k++){
-        const j = julian(s, first + k * 30 * 60000 - (k === 48 ? 60000 : 0)), b = bodiesAt(s, j);
+        const j = julian(first + k * 30 * 60000 - (k === 48 ? 60000 : 0)), b = bodiesAt(s, j);
         Object.entries(b).forEach(([n, x]) => { const sg = split(x.lon).sign; if (sg !== out.placements[n].sign) (signShift[n] ||= new Set()).add(sg); });
         const h = humanDesign(s, j);
         if (phaseAt(b) !== out.phase) phaseShift = true;
@@ -2545,10 +2574,15 @@ const CALC = (() => {
   // Signs that hold for the whole birth date anywhere on Earth, for someone with no birth time. A body that changes sign in that stretch is left out.
   async function siderealSigns(date){
     const s = await swe(), [y, m, d] = date.split('-').map(Number), start = Date.UTC(y, m-1, d), a = ayanamsa(date), out = {};
-    for (let h = -14; h <= 36; h += 2) Object.entries(bodiesAt(s, julian(s, start + h * 36e5))).forEach(([n, b]) => { const g = split(b.lon - a).sign; out[n] = n in out && out[n] !== g ? null : g; });
+    for (let h = -14; h <= 36; h += 2) Object.entries(bodiesAt(s, julian(start + h * 36e5))).forEach(([n, b]) => { const g = split(b.lon - a).sign; out[n] = n in out && out[n] !== g ? null : g; });
     return out;
   }
-  return { compute, ayanamsa, siderealSigns, span, clock, personalYear, findPlace, zoneAt, toUTC, offsetAt, gateOf, fromName, fromDate, engineURL:'', tzURL:'' };
+  // The eclipse closest to a birth: {solar, days: how far away it was}. Without a time, from noon
+  async function eclipse(date, time, lat, lon){
+    const [s, zone] = await Promise.all([swe(), zoneAt(lat, lon)]), jd = julian(toUTC(date, time, zone).ms), x = s.eclipse(jd);
+    return {solar:x.solar, days:Math.abs(x.jd - jd)};
+  }
+  return { compute, ayanamsa, siderealSigns, span, clock, personalYear, findPlace, zoneAt, toUTC, offsetAt, gateOf, fromName, fromDate, eclipse, tzURL:'' };
 })();
 
 // Descriptions for hovers, written to the practitioner about the client ("they"). The readers are healers and astrologers: open with the meaning itself ("Curious and quick."), never "This is" or "It shows", and keep the words plain. Say "tends to" or "may" where a chart suggests something, never a verdict.
@@ -3195,7 +3229,7 @@ const SETTINGS = Object.assign({}, SETTINGS_DEFAULT, olderSettings(LS.get('setti
 const TAGLINE = 'Your Healing Practice, All in One Space';
 const tagline = () => (SETTINGS.tagline||'').trim() || TAGLINE; // Admin can change it: the menu, the login page and the screensaver
 // The settings that belong to the whole app, not to one practice. Admins change them; they're kept in clidash_app (clidash-v2.0.sql)
-const APP_KEYS = ['appName', 'tagline', 'showImport', 'showRefer', 'titleSize', 'taglineSize', 'openSize', 'menuSize', 'menuGap', 'greetingSize', 'logoTop', 'menuUnder', 'pageTop'];
+const APP_KEYS = ['appName', 'tagline', 'showImport', 'showRefer', 'titleSize', 'taglineSize', 'openSize', 'menuSize', 'menuGap', 'greetingSize', 'logoTop', 'menuUnder', 'pageTop', 'calculator'];
 // Puts one practice's settings in place of whatever was there, so nothing is left over from another login on this computer
 function useSettings(own, app){
   Object.keys(SETTINGS).forEach(k => { delete SETTINGS[k]; }); Object.assign(SETTINGS, structuredClone(SETTINGS_DEFAULT), olderSettings(own), app);
@@ -3241,7 +3275,7 @@ const wipeHTML = () => `<section class="acard wide st-danger h-f"><h2>Delete All
      <label class="st-check"><input type="checkbox" data-wipeok>I understand all ${CLIENTS.length} clients and ${SESSIONS.length} sessions will be permanently deleted.</label>
      <label class="st-check"><input type="checkbox" data-wipeok>I have a backup of my data.</label>
      <button type="button" class="btn dangerbtn" data-wipe disabled>Delete All Data</button></div></section>`;
-const APP_VERSION = 'v4.01';
+const APP_VERSION = 'v4.02';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; });
@@ -4020,6 +4054,9 @@ const menuCardHTML = () => `<section class="acard h-c">${Look.head('place', 'Men
   <p class="small mute">Charts are calculated on each person now, so you may not need it. Hiding it deletes nothing: backups and spreadsheets are still there at <a class="adm-link" href="#import">Import & Export</a>.</p>
   <label class="st-check adm-check"><input type="checkbox" data-a-showrefer ${SETTINGS.showRefer === true ? 'checked' : ''}>Show ${REFER.name} in the menu</label>
   <p class="small mute">The <a class="adm-link" href="#refer">Referral page</a>. ${referOpen() ? 'Every practitioner sees it.' : 'Only admins see it until plans and payments are ready.'}</p></section>`;
+// Admin > General: which calculator works out the charts, for everyone (engine.js). With only one in the app, there's nothing to pick
+const calculatorCardHTML = () => Object.keys(ENGINES).length < 2 ? '' : `<section class="acard wide h-h" id="calculator-card">${Look.head('planet', 'Chart Calculator')}<p>What works out the planets and houses, for every practitioner. Saved charts don\u2019t change when you switch.</p>
+  <div role="radiogroup" aria-label="Chart Calculator">${Object.entries(ENGINES).map(([k, x]) => `<label class="st-check adm-check"><input type="radio" name="calculator" value="${k}" data-a-calculator ${k === engineKey() ? 'checked' : ''}>${x.name}<small>${x.about}</small></label>`).join('')}</div></section>`;
 // Admin's tabs: the name, the color and the drawing of each
 const AD_TABS = {today:['Today','h-a','bell'], people:['Practitioners','h-e','people'], todo:['To-Do','h-d','pen'], general:['General','h-b','shell'], news:['App News','h-c','letter'], legal:['Privacy & Terms','h-g','lock'], skills:['Specialties','h-e','moon'], size:['Size & Spacing','h-h','paint'], log:['Log','h-f','bars']};
 function adminPageHTML(){
@@ -4035,7 +4072,7 @@ function adminPageHTML(){
   ${panel('todo')}${Todo.html()}</div>
   ${panel('log')}${historyHTML()}${Trace.html()}</div>
   ${panel('general')}
-    ${nameCardHTML()}${menuCardHTML()}
+    ${nameCardHTML()}${menuCardHTML()}${calculatorCardHTML()}
     <section class="acard wide h-g">${Look.head('planet', 'Connect to Supabase')}<p>Right now everything is saved in this browser only. Connect to keep your clients in your Supabase database, behind a sign-in.</p>
      <ol class="steps"><li>In Supabase, open the SQL editor and run <b>clidash-schema.sql</b> (put your email in it first).</li><li>Under Authentication, Users, choose Add user and create your login with a strong password.</li><li>Paste your project URL and publishable key below.</li></ol>
      ${connectForm(V_ADMIN.connMsg)}</section>${wipeHTML()}</div></div>`;
@@ -4050,7 +4087,7 @@ function adminPageHTML(){
   ${panel('people')}${Practitioners.html()}</div>
   ${panel('log')}${historyHTML()}${Trace.html()}</div>
   ${panel('general')}
-   ${nameCardHTML()}${menuCardHTML()}
+   ${nameCardHTML()}${menuCardHTML()}${calculatorCardHTML()}
    <section class="acard h-a">${Look.head('people', 'Your Account')}
     <dl class="kv"><dt>Signed In As</dt><dd>${esc(DB.user?.email||'')}</dd><dt>Database</dt><dd>${esc(CLOUD.url.replace(/^https:\/\//,''))}</dd></dl>
     <div class="gate-row"><button class="btn ghost" data-g-signout>Log Out</button></div></section>
@@ -4196,8 +4233,9 @@ async function loginCall(body){
   return j;
 }
 
+const SPAM = 'If they don\u2019t see it, ask them to check their spam or junk folder.';
 // What to say once the app has tried to email a link. who: their name, ready for the page
-const mailed = (L, who) => `<p><b>${L.sent ? `Email sent to ${esc(L.email)}.` : L.madeUp ? 'That\u2019s a made-up address, so no email was sent.' : L.emailFailed ? 'The email didn\u2019t go out.' : `Send this link to ${who}.`}</b> ${L.sent ? 'You can also share the link yourself.' : L.emailFailed ? `Send this link to ${who} yourself.` : ''} It\u2019s private, works once, and lasts 7 days.</p>`;
+const mailed = (L, who) => `<p><b>${L.sent ? `Email sent to ${esc(L.email)}.` : L.madeUp ? 'That\u2019s a made-up address, so no email was sent.' : L.emailFailed ? 'The email didn\u2019t go out.' : `Send this link to ${who}.`}</b> ${L.sent ? `${SPAM} You can also share the link yourself.` : L.emailFailed ? `Send this link to ${who} yourself.` : ''} It\u2019s private, works once, and lasts 7 days.</p>`;
 
 // ---------- Forgot Password ----------
 const Forgot = {
@@ -4206,7 +4244,7 @@ const Forgot = {
       ${msg ? `<p class="gate-err" role="alert">${esc(msg)}</p>` : ''}<button class="btn" type="submit">Email Me a Link</button></form><button class="linkbtn" type="button" data-w-login>Back to Log In</button>`);
     document.querySelector('.op-gate [name=email]')?.focus({preventScroll:true});
   },
-  sent(email){ gate(`<p role="status">If <b>${esc(email)}</b> has a login, a link is on its way. It works once, for 1 hour. Check your spam folder too.</p><button class="linkbtn" type="button" data-w-login>Back to Log In</button>`); },
+  sent(email){ gate(`<p role="status">If <b>${esc(email)}</b> has a login, a link is on its way. It works once, for 1 hour. Check your spam or junk folder too.</p><button class="linkbtn" type="button" data-w-login>Back to Log In</button>`); },
   choose(msg = ''){
     gate(`<form class="gate-form" data-w-reset><p>Choose a new password.</p><label>New Password<input type="password" name="password" autocomplete="new-password" minlength="10" required><span class="small">At least 10 characters</span></label>
       ${msg ? `<p class="gate-err" role="alert">${esc(msg)}</p>` : ''}<button class="btn" type="submit">Save and Log In</button></form><button class="linkbtn" type="button" data-w-login>Go to Log In</button>`);
@@ -5738,7 +5776,7 @@ const Sidereal = (() => {
     if (!can(v.tropical)) return 'Sidereal needs a birth date.';
     return v.need.length ? `${list(v.need)} ${v.need.length > 1 ? 'need' : 'needs'} a birth time.` : '';
   }
-  return { app, DATES, can, uses, both, usual, mayPDF, sees, zodiacs, accessBox, setSee, ready, on, show, shift, showAny:view, NAMES:NAK.map(x => x[0]), bar, note, nakshatra, nakTip, VEDIC_NAME };
+  return { app, redraw, DATES, can, uses, both, usual, mayPDF, sees, zodiacs, accessBox, setSee, ready, on, show, shift, showAny:view, NAMES:NAK.map(x => x[0]), bar, note, nakshatra, nakTip, VEDIC_NAME };
 })();
 document.addEventListener('change', e => {
   const t = e.target.closest('[data-see]'); if (!t) return; const x = Sidereal.app.subj(); Sidereal.setSee(x, t.dataset.see, t.checked); Sidereal.app.saveSubj(x);
@@ -8350,7 +8388,7 @@ const Forms = (() => {
     const p = personOfRow(r), mail = !!CLOUD && canEdit(); let going = false;
     const email = async d => { const i = d.querySelector('[data-rs-email]'), to = i.value.trim(), say = m => { d.querySelector('[data-rs-err]').textContent = m; }; say('');
       if (!to || !i.checkValidity()){ say('Add their email first.'); return i.focus(); } if (going) return; going = true; const b = d.querySelector('[data-dv=email]'); b.disabled = true; b.textContent = 'Sending\u2026';
-      try { await loginCall({action:'send_form', id:r.id, email:to, message:d.querySelector('.bk-msg').value, app:location.origin + location.pathname}); if (p && !p.email){ p.email = to; saveClient(p); } d.remove(); savedNote(`Sent to ${to}`); }
+      try { await loginCall({action:'send_form', id:r.id, email:to, message:d.querySelector('.bk-msg').value, app:location.origin + location.pathname}); if (p && !p.email){ p.email = to; saveClient(p); } d.remove(); dialog(`<h2 class="bk-dh">Email Sent</h2><p>It went to <b>${esc(to)}</b>. ${SPAM}</p>`, [['Done','no','']], () => {}, 'Email Sent'); top(); }
       catch (e){ say(e.message); going = false; b.disabled = false; b.textContent = 'Email It'; } };
     dialog(`<h2 class="bk-dh">Ready to Send</h2><p>${mail ? `Email it to ${esc(p ? displayName(p) : r.name)}, or copy the message into a text.` : `Paste this into a text or an email to ${esc(p ? displayName(p) : r.name)}.`}</p>${mail ? `<label class="dlg-f">Their Email<input type="email" data-rs-email maxlength="200" autocomplete="off" value="${esc(p?.email || '')}"><small>Replies go to your own email.</small></label>` : ''}<textarea class="bk-msg" rows="9" aria-label="Message">${esc(message(r))}</textarea>${canEdit() ? '<p class="bk-every">Changes here are for this one only. <button type="button" class="linkbtn" data-fm-every>Edit It for Everyone</button></p>' : ''}${mail ? '<p class="gate-err" role="alert" data-rs-err></p>' : ''}`, [...(mail ? [['Email It','email','']] : []),['Copy Message','copy',mail ? 'ghost' : ''],['Copy Link','link','ghost'],['Done','no','ghost']],
       (v, d) => { if (v === 'no') return; if (v === 'email'){ email(d); return true; } copy(v === 'copy' ? document.querySelector('.bk-msg').value : linkOf(r)).catch(() => { const t = document.querySelector('.bk-msg'); t.focus(); t.select(); }); return true; }, 'Ready to Send'); const d = top(); d.querySelector('[data-fm-every]')?.addEventListener('click', () => { d.remove(); tab = 'message'; seen = r.forms.length > 1 ? 'both' : r.forms[0]; if (location.hash === '#forms') render(); else location.hash = 'forms'; setTimeout(() => document.querySelector(`[name=fm-msg][data-k=${seen}]`)?.focus(), 80); });
@@ -8533,7 +8571,7 @@ const Trace = (() => {
   function chart(c, end, {input, R, next, est, typed, ms} = {}){
     try {
       const d = {end, time:input ? !!input.time : !!(c && c.birth && c.birth.time && !c.birth.timeUnknown)};
-      if (est) d.est = true; if (typed) d.typed = true; if (ms) d.ms = Math.round(ms);
+      if (R) d.calc = ENGINES[engineKey()].name; if (est) d.est = true; if (typed) d.typed = true; if (ms) d.ms = Math.round(ms);
       if (R){
         const hd = (next || R).hd || {}, has = v => v != null && v !== '', n = v => (v || []).length;
         Object.assign(d, {placements:next ? n(next.placements) : Object.keys(R.placements).length, cusps:Object.keys((next || R).cusps || {}).length, gates:n(hd.gates), gifts:n(hd.gifts), channels:n(hd.channels), centers:n(hd.defined),
@@ -8566,7 +8604,7 @@ const Trace = (() => {
     const lost = d.lost || [], empty = (d.empty || []).filter(k => !lost.includes(k));
     const why = [lost.length && `Worked out but not saved: ${list(lost)}.`, empty.length && `Human Design left empty: ${list(empty)}.${d.time ? '' : ' There\u2019s no birth time.'}`, !empty.length && !lost.length && !d.time && 'No birth time, so Human Design is worked out for 12 noon.'].filter(Boolean).join(' ');
     return [lost.length ? 'Check This' : empty.length ? 'Partly Filled' : 'Complete', {saved:'Chart saved', cancelled:'Chart calculated, then cancelled', shown:'Chart calculated on Import & Export'}[d.end] + (why ? `. ${why}` : ''),
-      [`${d.placements} placements`, `${d.cusps} house cusps`, `${d.gates} gates`, `${d.gifts} gifts`, `${d.channels} channels`, `${d.centers} centers`, d.est && 'estimated time', d.typed && 'place typed in by hand', d.ms && `${(d.ms / 1000).toFixed(1)} seconds`].filter(Boolean).join(' \u00b7 ')];
+      [`${d.placements} placements`, `${d.cusps} house cusps`, `${d.gates} gates`, `${d.gifts} gifts`, `${d.channels} channels`, `${d.centers} centers`, d.est && 'estimated time', d.typed && 'place typed in by hand', d.calc && `worked out with ${d.calc}`, d.ms && `${(d.ms / 1000).toFixed(1)} seconds`].filter(Boolean).join(' \u00b7 ')];
   }
   const person = id => { for (const c of CLIENTS){ if (personId(c) === id) return [`client-${c.id}`, c]; const f = (c.family || []).find(f => personId(f) === id); if (f) return [`family-${c.id}~${f.id}`, f]; } };
   const shown = () => (rows || []).filter(r => !only || (only === 'chart' ? r.kind === 'chart' : !r.ok));
@@ -8733,10 +8771,19 @@ const Alerts = (() => {
     const W = Math.abs(C(F1)), g = Math.abs((p*C(F1) + q*S(F1)) * (1 - .0048*W)), u = .0059 + .0046*E*C(M) - .0182*C(P) + .0004*C(2*P) - .0005*C(M + P);
     return g < (solar ? 1.5433 : 1.5573) + u ? {solar, days:Math.abs(jd - at)} : null;
   }
-  // Within a day of the birth. The clock where they were born is close enough to the Sun's, so the longitude stands in for the time zone.
+  // Within a day of the birth. In the formula, the longitude stands in for the time zone.
   function bornEclipse(c){
     const b = c.birth || {}; if (!/^\d{4}-\d\d-\d\d$/.test(b.date || '')) return null;
-    const x = eclipse(Date.parse(`${b.date}T${b.time || '12:00'}Z`) - (b.lon || 0)/15*36e5); return x && x.days <= 1 ? x : null;
+    const ms = Date.parse(`${b.date}T${b.time || '12:00'}Z`) - (b.lon || 0)/15*36e5, x = near(b, ms) || eclipse(ms); return x && x.days <= 1 ? x : null;
+  }
+  // The calculator's own answer, in the birth place's time zone. Until it's in, or without the coordinates, the formula above stands.
+  // Only asked within 3 days of a New or Full Moon, on average: an eclipse is always at one.
+  const known = {};
+  function near(b, ms){
+    const half = (ms/864e5 + 2440587.5 - 2451550.09766) / 14.7652944; if (b.lat == null || b.lon == null || Math.abs(half - Math.round(half)) * 14.77 > 3) return null;
+    const key = [engineKey(), b.date, b.time, b.lat, b.lon].join('|');
+    if (!(key in known)){ known[key] = null; CALC.eclipse(b.date, b.time, b.lat, b.lon).then(x => { const was = eclipse(ms), hit = y => y && y.days <= 1 ? y.solar : null; known[key] = x; if (hit(was) !== hit(x)) Sidereal.redraw(); }, () => {}); }
+    return known[key];
   }
 
   // With one zodiac in use, every alert reads that one
@@ -9439,6 +9486,11 @@ function removeClient(c){
 
 // ---------- Changelog ----------
 const CHANGELOG = [
+  {v:'v4.02', date:'2026-12-29', title:'A New Chart Calculator', items:[
+    'Charts are worked out with Ephemera. In our tests, its signs and houses matched Swiss Ephemeris every time. Your saved charts don\u2019t change.',
+    'Chart Alerts use it for eclipses too, in the birth place\u2019s own time zone.',
+    'An admin can switch between the two in Admin, under General.'
+  ]},
   {v:'v4.01', date:'2026-12-28', title:'Email from the App', items:[
     'Compare shows only the family listed on someone\u2019s page. Without family, the button is hidden.',
     'Invitations and forms go out by email, right from the app. Replies to your forms come to your own email.',
@@ -10506,8 +10558,7 @@ document.addEventListener('submit', e => {
 
 // ---------- Calculate a chart: the card on the Import page and the button on each chart ----------
 // Uses CALC (calc.js) and hands the result to the same review screen as a paste, so nothing is saved until Save is pressed.
-const SOURCE_URL = 'https://github.com/wsadams/Shauns-Dashboard';
-const CALC_ABOUT = `Worked out with Swiss Ephemeris and set to match Astro-Seek: Placidus houses, mean node, mean Lilith. Human Design uses the true node. Numerology is Pythagorean. <a href="${SOURCE_URL}" target="_blank" rel="noopener noreferrer">Source Code</a> (free under the AGPL license).`;
+const calcAbout = () => `Worked out with ${ENGINES[engineKey()].name} and set to match Astro-Seek: Placidus houses, mean node, mean Lilith. Human Design uses the true node. Numerology is Pythagorean.${ENGINES.swiss ? ' ' + ENGINES.swiss.source : ''}`;
 // Who the Import page is working on (or the one given): null for someone new
 const calcPerson = w => { w = w ?? V.impWho ?? ''; if (w.startsWith('fam:')) return famAt(w.slice(4)); if (!w || w.startsWith('newfam:')) return null; return byId(w); };
 const calcPlace = () => V.calcPlace || null;
@@ -10544,7 +10595,7 @@ function calcCard(){
     <datalist id="calc-zones">${(Intl.supportedValuesOf ? Intl.supportedValuesOf('timeZone') : []).map(z => `<option value="${z}">`).join('')}</datalist>
     <div class="fbtns"><button type="submit" class="btn">${icon('spark')}Calculate</button></div>
     <p class="small" data-calc-msg aria-live="polite"></p>
-    <p class="small mute calc-about">${CALC_ABOUT}</p></form></section>`;
+    <p class="small mute calc-about">${calcAbout()}</p></form></section>`;
 }
 // Recalculate Chart: admins only (Shaun, Dec 26). Charts are worked out by themselves when birth details are saved.
 const calcReady = c => { const b = (c && c.birth) || {}; return !!(b.date && (b.place || b.exact) && (b.time || b.timeUnknown)); };
@@ -10807,6 +10858,12 @@ document.addEventListener('change', e => {
   else if (e.target.matches('[data-a-showrefer]')) SETTINGS.showRefer = e.target.checked;
   else return;
   LS.set('settings', SETTINGS); rail(route());
+});
+// Admin > General > Chart Calculator: asks first, and nothing changes until Switch
+document.addEventListener('change', e => {
+  if (!e.target.matches('[data-a-calculator]')) return; const to = e.target.value, show = () => { document.getElementById('calculator-card').outerHTML = calculatorCardHTML(); document.querySelector('[data-a-calculator]:checked').focus(); }; show();
+  dialog(`<p><b>Switch to ${ENGINES[to].name}?</b></p><p>Every practitioner\u2019s new and recalculated charts will use it. Saved charts stay as they are.</p>${to === 'swiss' ? '<p>Before you use it in the live app, make the code public and put the Source Code link under your logo, or buy the license.</p>' : ''}`,
+    [[`Switch to ${ENGINES[to].name}`, 'yes'], ['Cancel', 'no', 'ghost']], v => { if (v !== 'yes') return; SETTINGS.calculator = to; LS.set('settings', SETTINGS); show(); savedNote(`Now using ${ENGINES[to].name}`); }, 'Switch the chart calculator?');
 });
 // Narrow down a birth time (birthtime.js): what it needs from here, and its clicks
 Object.assign(Trace.app, {route, version:CHANGELOG[0].v});
