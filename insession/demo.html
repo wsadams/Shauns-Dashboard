@@ -1602,6 +1602,33 @@ button.el{border:0;font:inherit;color:inherit;text-align:left;cursor:pointer}but
 @media(max-width:760px){.tipbar{flex-wrap:wrap;gap:8px 12px;padding:18px 14px 16px 88px}.tipbar p{flex:1 1 100%;padding-right:34px}.tipbar>.tipbar-x{position:absolute;right:6px;top:8px}.tipbar-b{flex-basis:100%}}
 @media(prefers-reduced-motion:reduce){.tipbar{transition:none!important}}
 @media print{.tipbar{display:none}}
+/* The bar at the top, the My Practice / My Chart switch, Google, and Admin > Practitioners */
+.work{grid-area:1/2;min-width:0}
+#acctbar{position:sticky;top:0;z-index:2;display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;padding:10px 64px 10px 40px;background:color-mix(in oklab,var(--acc) 16%,var(--bg));border-bottom:1px solid color-mix(in oklab,var(--acc) 34%,var(--bg));color:var(--ink);font-size:14.5px;line-height:1.45}
+#acctbar[hidden]{display:none}#acctbar p{margin:0;flex:1 1 280px}#acctbar .btn{flex:none}
+.doors{display:grid;grid-template-columns:1fr 1fr;gap:3px;padding:3px;border-radius:99px;background:color-mix(in oklab,var(--ink) 8%,var(--rail));margin:0 4px 14px}
+.doors button{min-height:36px;padding:0 8px;border:0;border-radius:99px;background:none;color:var(--mute);font-family:inherit;font-size:13px;font-weight:650;line-height:1.2;cursor:pointer;white-space:nowrap}
+.doors button:hover{color:var(--ink)}.doors button[aria-pressed=true]{background:var(--bg);color:var(--ink);box-shadow:0 1px 4px rgb(0 0 0/.14);cursor:default}
+.app.collapsed .doors{grid-template-columns:1fr;border-radius:14px;margin:0 0 10px}.app.collapsed .doors button{font-size:10px;padding:0 2px;white-space:normal;border-radius:11px}
+.pm-right .doors{margin:0;background:#1b0f12b3;border:1px solid #f3cfc433;align-self:flex-start}.pm-right .doors button{color:var(--pm);padding:0 14px}.pm-right .doors button:hover{color:var(--pi)}.pm-right .doors button[aria-pressed=true]{background:var(--pa);color:#2b1418}
+.pm-right .doors-by{align-self:flex-start}.pm-right .doors-by select{max-width:210px}
+/* Google's own colors: white button, dark words */
+.pm .op-gate .gg{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;height:48px;border:1px solid #dadce0;border-radius:99px;background:#fff;color:#1f1f1f;font-size:16px;font-weight:600;cursor:pointer}.pm .op-gate .gg:hover{background:#f6f6f6}.pm .op-gate .gg:disabled{opacity:.7}
+.op-gate .gg-or{display:flex;align-items:center;gap:12px;margin:0 0 14px!important;font-size:14px!important}.gg-or::before,.gg-or::after{content:"";flex:1;height:1px;background:#f3cfc440}
+.pt-new{display:grid;grid-template-columns:1fr 1.3fr auto;gap:12px;align-items:end}.pt-new label{display:grid;gap:6px;font-weight:600;font-size:14px}.pt-new input{font:inherit;font-weight:400;min-height:44px;padding:0 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);min-width:0}
+.pts{list-style:none;margin:8px 0 0;padding:0}.pt{display:grid;grid-template-columns:minmax(0,1.4fr) 104px minmax(0,1.6fr);gap:10px 20px;align-items:center;padding:18px 0;border-top:1px solid var(--line)}
+.pt-who{display:grid;gap:2px;min-width:0}.pt-who b{font-size:16.5px}.pt-who span{font-size:14px;color:var(--mute);overflow-wrap:anywhere}
+.pt-st{justify-self:start;padding:4px 12px;border-radius:99px;font-size:13px;font-weight:700;background:var(--panel);color:var(--ink)}.pt-on{background:color-mix(in oklab,#4f9d69 24%,var(--bg))}.pt-wait{background:color-mix(in oklab,#d8a13a 28%,var(--bg))}.pt-off{background:color-mix(in oklab,#c0564a 24%,var(--bg))}
+.pt dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0}.pt dt{font-size:12.5px;color:var(--mute)}.pt dd{margin:2px 0 0;font-weight:600;font-size:14.5px}
+.pt .fbtns,.pt-help{grid-column:1/-1;margin:0}.pt .fbtns{flex-wrap:wrap}.pt .fbtns .btn{flex:none}.pt-help{font-size:14px;font-weight:600}
+.ha-ask{display:grid;gap:10px;max-width:480px;margin-top:10px}.ha-ask>label{font-weight:600;font-size:14px}.ha-ask textarea{font:inherit;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}.ha-ask .btn{justify-self:start}
+[data-help-access] h3{margin:26px 0 6px;font-size:16px}.ha-log{list-style:none;margin:0;padding:0;max-width:720px}.ha-log li{display:grid;grid-template-columns:150px minmax(0,1fr);gap:14px;padding:9px 0;border-top:1px solid var(--line);font-size:14.5px}.ha-log time{color:var(--mute)}
+/* A look-only account: the buttons that add or change something are put away. Anything left still can't save. */
+.look-only :is([data-new],[data-newclient],[data-apptnew],[data-apptdone],[data-apptoff],[data-edit],[data-addfam],[data-dup],[data-delopen],[data-famdel],[data-rmphoto],[data-calc-for],[data-cancel-account]){display:none!important}
+.visiting :is([data-a-pw],[data-login-cards]){display:none!important}
+@media(max-width:820px){.work{grid-area:auto}#acctbar{padding:10px 16px}.doors{max-width:300px}.pt-new{grid-template-columns:1fr}.pt{grid-template-columns:minmax(0,1fr) auto}.pt dl{grid-column:1/-1}.ha-log li{grid-template-columns:1fr;gap:2px}}
+.st-look [data-login-cards]{margin-top:22px}.st-look [data-login-cards]+.st-sec{margin-top:22px}
+#acctbar .btn.ghost,[data-login-cards] .btn.ghost,[data-help-access] .btn.ghost{background:var(--bg);border-color:color-mix(in oklab,var(--ink) 26%,var(--bg))}
 /* Booking in Demo Mode. The form pages it shares are in forms.css */
 #bookpage[hidden]{display:none!important}
 .look-night{--bg:#2a2140;--ink:#f3eefb;--mute:#b9afd0;--line:#45396a;--acc:#cdb4f2;--acc-ink:#241a3a;--s1:#140f26;--s2:#33245a;--far:#3d2c68;--near:#2a1d4d;--stem:#8a74bd;--petal:#efe6ff;--moon:#f8e7c4;color-scheme:dark}
@@ -1728,7 +1755,7 @@ body.demo{--demo:46px;padding-top:var(--demo)}
  <aside class="rail" id="rail"></aside>
  <button type="button" class="railtog" data-railtog></button>
  <button type="button" class="fullbtn" data-full hidden></button>
- <main id="main"></main>
+ <div class="work"><div id="acctbar" role="status" hidden></div><main id="main"></main></div>
 </div>
 <script>
 // If the app fails before its opening screen shows, say so instead of leaving a blank page
@@ -1858,6 +1885,8 @@ const SESSIONS = [];
 } catch {} })();
 
 const TODAY = (d => { d.setHours(0,0,0,0); return d; })(new Date());
+// Ids for new people. The random part keeps two practitioners who add someone at the same moment apart
+const newId = k => k + Date.now().toString(36) + Array.from(crypto.getRandomValues(new Uint8Array(6)), b => (b % 36).toString(36)).join('');
 const byId = id => CLIENTS.find(c => c.id === id);
 // A family member by their client's id and their own, and the client a family member belongs to
 const fById = (cid, fid) => { const c = byId(cid); return c && (c.family||[]).find(f => f.id === fid); };
@@ -2027,7 +2056,7 @@ function avatarPicker(x, open){
 function saveClient(c){ if (CLOUD) return DB.pushClient(c); let saved = {}; try { saved = JSON.parse(localStorage.getItem('ins.clients') || '{}'); } catch {} saved[c.id] = c; try { localStorage.setItem('ins.clients', JSON.stringify(saved)); savedNote(); } catch { alertSaveFull(); } }
 function alertSaveFull(){ const s = document.querySelector('.sp-status,[data-status]'); if (s) s.textContent = 'Could not save: browser storage is full. Try a smaller photo.'; }
 function newClient(kind = 'Client'){
-  const c = { id:'c' + Date.now().toString(36), name:'', nick:'', kind, status: kind==='Client' ? 'Prospect' : 'Active', services:[], contact:'', email:'', phone:'', start:'', referral:'', rate:'', billing:'', num:{},
+  const c = { id:newId('c'), name:'', nick:'', kind, status: kind==='Client' ? 'Prospect' : 'Active', services:[], contact:'', email:'', phone:'', start:'', referral:'', rate:'', billing:'', num:{},
     birth:{date:'', time:'', place:'', phase:''}, goals:'', placements:[], hd:{type:'', strategy:'', authority:'', profile:'', definition:'', cross:'', defined:[], gifts:[]}, wins:[], isNew:true };
   CLIENTS.push(c); saveClient(c); return c;
 }
@@ -3159,6 +3188,13 @@ const SETTINGS = Object.assign({}, SETTINGS_DEFAULT, olderSettings(LS.get('setti
 // v2.65: the app is now called Akasha Charts. A title still on an old default is renamed; a custom one is kept.
 const TAGLINE = 'Your Healing Practice, All in One Space';
 const tagline = () => (SETTINGS.tagline||'').trim() || TAGLINE; // Admin can change it: the menu, the login page and the screensaver
+// The settings that belong to the whole app, not to one practice. Admins change them; they're kept in clidash_app (clidash-v2.0.sql)
+const APP_KEYS = ['appName', 'tagline', 'showImport', 'showRefer', 'titleSize', 'taglineSize', 'openSize', 'menuSize', 'menuGap', 'greetingSize', 'logoTop', 'menuUnder', 'pageTop'];
+// Puts one practice's settings in place of whatever was there, so nothing is left over from another login on this computer
+function useSettings(own, app){
+  Object.keys(SETTINGS).forEach(k => { delete SETTINGS[k]; }); Object.assign(SETTINGS, structuredClone(SETTINGS_DEFAULT), olderSettings(own), app);
+  renameOldTitle(); applyZone(); TYPES.splice(0, TYPES.length, ...lines(SETTINGS.services)); MEDIUMS.splice(0, MEDIUMS.length, ...lines(SETTINGS.mediums));
+}
 const renameOldTitle = () => { if (!SETTINGS.appName || ['In Session','My Practice','My Healing Practice'].includes(SETTINGS.appName)){ SETTINGS.appName = 'Akasha Charts'; return true; } return false; };
 renameOldTitle(); // not saved from here: this runs before DB exists, and LS.set needs DB once the app is connected
 SETTINGS.modules = Object.assign({}, SETTINGS_DEFAULT.modules, SETTINGS.modules);
@@ -3193,13 +3229,13 @@ function practiceHTML(o){
 }
 // On the Admin page
 const wipeHTML = () => `<section class="acard wide st-danger h-f"><h2>Delete All Data</h2>
-     <p>Permanently deletes every client, chart, Human Design and numerology entry, and every session with its notes and transcript. Your settings stay. ${CLOUD?"This deletes them from your Supabase database, for everyone who signs in. ":""}This can\u2019t be undone.</p>
+     <p>Permanently deletes every client, chart, Human Design and numerology entry, and every session with its notes and transcript. Your settings stay. ${CLOUD?"This deletes them from the database. Other practitioners\u2019 people aren\u2019t touched. ":""}This can\u2019t be undone.</p>
      <div class="st-danger-b"><button type="button" class="btn ghost sm" data-backup-all>Download a Full Backup First</button>
      <div id="wipe-out"></div>
      <label class="st-check"><input type="checkbox" data-wipeok>I understand all ${CLIENTS.length} clients and ${SESSIONS.length} sessions will be permanently deleted.</label>
      <label class="st-check"><input type="checkbox" data-wipeok>I have a backup of my data.</label>
      <button type="button" class="btn dangerbtn" data-wipe disabled>Delete All Data</button></div></section>`;
-const APP_VERSION = 'v3.34';
+const APP_VERSION = 'v4.0';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; });
@@ -3297,7 +3333,7 @@ function settingsPageHTML(){
     <div class="st-sec"><h2>Auto Logout</h2><p>Locks the app when you\u2019re gone longer. You need your password to get back in.</p>
      ${sw('logoutOn','Log Out Automatically',CLOUD ? 'Session notes and profile changes are saved first.' : 'Starts once your database is connected on the Admin page.')}
      ${mins('logoutMins','Log Out After','Presentation Mode follows this too. Client, friend and family logins always end after 1 hour.',[5,10,15,20,30,45,60,90,120,240])}
-    </div>`)}
+    </div>${loginCardsHTML()}${HelpAccess.html()}`)}
    ${panel('app', `<div class="st-sec"><h2>Install as an App</h2>
      <div class="inst"><img class="inst-icon" src="icon-192.png" alt="" width="60" height="60"><div class="st-txt"><b>${esc(SETTINGS.appName)}</b><small>Opens in its own window from your Dock or taskbar, like a regular app.</small></div><button type="button" class="btn" data-install>Install in Chrome</button></div>
      <p class="st-note" data-install-note aria-live="polite" hidden></p>
@@ -3321,6 +3357,7 @@ function sizesHTML(){
 }
 document.addEventListener('input', e => { const k = e.target.dataset?.size; if (!k) return; SETTINGS[k] = e.target.value; e.target.nextElementSibling.textContent = SETTINGS[k] + 'px'; LS.set('settings', SETTINGS); applyAccent(); });
 function bindSettings(root, onChange){
+  LoginCards.load(); HelpAccess.load();
   const refresh = () => {
     document.querySelectorAll('[data-brand]').forEach(el => el.textContent = SETTINGS[el.dataset.brand]);
     root.querySelector('.inst b').textContent = SETTINGS.appName; root.querySelectorAll('.fontopt b').forEach(b => b.textContent = SETTINGS.appName);
@@ -3700,7 +3737,7 @@ async function pdfToText(file){
 // The secret key and the database password are never used here and must never be pasted in.
 const SB_SRC = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.js';
 const SB_SRI = 'sha384-8iyj9fdzaHyaEbnrpV+/XO7DfQDpyCLUCXjvf8ZUSCdo2V6Tl2aFEkgp+PKsaN+p';
-const T = { members:'clidash_members', people:'clidash_people', clients:'clidash_clients', placements:'clidash_placements', cusps:'clidash_house_cusps', eso:'clidash_esoteric_profiles', sessions:'clidash_sessions', settings:'clidash_settings', family:'clidash_family' };
+const T = { people:'clidash_people', clients:'clidash_clients', placements:'clidash_placements', cusps:'clidash_house_cusps', eso:'clidash_esoteric_profiles', sessions:'clidash_sessions', settings:'clidash_settings', family:'clidash_family' };
 const nn = v => v === '' || v === undefined ? null : v;
 // Turns database rows into the app's own shape for one person's chart. Used for family members and for client logins.
 function chartsFrom(people, placements, cusps, eso){
@@ -3714,7 +3751,8 @@ function chartsFrom(people, placements, cusps, eso){
         num:Object.fromEntries(Object.entries({lifePath:e.life_path, expression:e.expression, soulUrge:e.soul_urge, personality:e.personality, birthDay:e.birth_day, personalYear:e.personal_year, expressionMarried:e.expression_married, soulUrgeMarried:e.soul_urge_married, personalityMarried:e.personality_married}).filter(([,v]) => v != null))}; };
 }
 const DB = {
-  sb:null, user:null, role:null, status:'', timers:{}, queue:Promise.resolve(),
+  // locked: '' or why nothing can be changed, 'paused' or 'visit'. visit: another practitioner's account, while an admin is looking at it (accounts.js)
+  sb:null, user:null, role:null, locked:'', visit:null, status:'', timers:{}, queue:Promise.resolve(),
   // ----- the publishable key check: refuse anything that looks secret -----
   keyProblem(key){
     const k = (key||'').trim();
@@ -3734,9 +3772,12 @@ const DB = {
   // key: what is being written. A write that failed is kept under it until a newer one for the same thing goes through.
   unsaved:new Map(),
   run(label, fn, key=label){
+    if (this.locked) return this.refuse();
     this.queue = this.queue.then(fn).then(() => { this.unsaved.delete(key); this.saved(label); }, e => { this.unsaved.set(key, [label, fn]); this.failed(label, e); Trace.error(key[1] === ':' ? key[0] : key, e); });
     return this.queue;
   },
+  // A look-only account: nothing is sent, and the page goes back to what's saved
+  refuse(){ syncNote(this.locked === 'visit' ? LOOKING : PAUSED, true); this.later('undo', 50, async () => { try { await this.load(); this.render(); } catch (e){ console.error('undo', e); } }); return this.queue; },
   // Saves anything waiting, and with retry anything that failed. True once nothing is left.
   async settle(retry){
     if (retry) [...this.unsaved].forEach(([key, [label, fn]]) => this.run(label, fn, key));
@@ -3758,7 +3799,7 @@ const DB = {
   },
   // Logging in always starts on Home, whatever page was open before. An admin starts on Admin (afterSignIn).
   goHome(){ this.landing = true; history.replaceState(null, '', '#home'); },
-  toLogin(){ try { localStorage.removeItem('ins.auth'); localStorage.removeItem('ins.active'); } catch {} this.goHome(); location.reload(); },
+  toLogin(){ try { sessionStorage.removeItem('ins.visit'); localStorage.removeItem('ins.auth'); localStorage.removeItem('ins.active'); } catch {} this.goHome(); location.reload(); },
   // ----- rows from app objects -----
   rowsFor(c){
     const pid = personId(c), cid = clientRowId(c), b = c.birth||{}, h = c.hd||{}, N = numStored(c);
@@ -3778,7 +3819,7 @@ const DB = {
   },
   // ----- writes -----
   // Only where the birth place is, for someone whose chart was saved before it was kept (calc-page.js)
-  saveCoords(c){ if (this.coords) this.later('where:'+c.id, 300, () => this.must(this.sb.from(T.people).update({birth_lat:c.birth.lat, birth_lon:c.birth.lon}).eq('id', personId(c))).catch(e => console.error('coordinates', e))); },
+  saveCoords(c){ if (this.coords && !this.locked) this.later('where:'+c.id, 300, () => this.must(this.sb.from(T.people).update({birth_lat:c.birth.lat, birth_lon:c.birth.lon}).eq('id', personId(c))).catch(e => console.error('coordinates', e))); },
   async writeClient(c){
     const r = this.rowsFor(c), sb = this.sb, pid = r.person.id;
     await this.must(sb.from(T.people).upsert(r.person));
@@ -3806,7 +3847,9 @@ const DB = {
   },
   pushClient(c){ const snap = JSON.parse(JSON.stringify(c)); this.later('c:'+c.id, 300, () => this.run(displayName(c) || 'the client', () => this.writeClient(snap), 'c:'+c.id)); },
   pushSession(s, appt){ const snap = {...s}, k = 's:'+KEY(s); if (appt) (this.fromAppt ||= {})[k] = appt; this.later(k, 300, () => this.run(isAppt(snap) ? 'the appointment' : 'the session', async () => { await this.must(this.sb.from(T.sessions).upsert(this.sessionRow(snap))); const a = (this.fromAppt||{})[k]; if (a){ await this.must(this.sb.from(T.sessions).delete().eq('id', sessionRowId(a))); delete this.fromAppt[k]; } }, k)); },
-  pushSettings(){ this.later('settings', 600, () => this.run('settings', () => this.must(this.sb.from(T.settings).upsert({id:'default', data:SETTINGS})))); },
+  // A practice's own settings go in its own row. What belongs to the whole app is an admin's to change, and goes in clidash_app.
+  pushSettings(){ this.later('settings', 600, () => { const own = structuredClone(SETTINGS), app = {}; APP_KEYS.forEach(k => { app[k] = own[k]; delete own[k]; });
+    this.run('settings', async () => { await this.must(this.sb.from(T.settings).upsert({data:own})); if (this.role === 'admin') await this.must(this.sb.from('clidash_app').update({data:app}).eq('one', true)); }); }); },
   deleteSession(s){ return this.run('the deletion', () => this.must(this.sb.from(T.sessions).delete().eq('id', sessionRowId(s))), 's:'+KEY(s)); },
   deleteClient(c){ return this.run('the deletion', () => this.must(this.sb.from(T.people).delete().eq('id', personId(c))), 'c:'+c.id); },
   wipe(){ this.unsaved.clear(); return this.run('the deletion', async () => { const r = await this.sb.from('clidash_forms').delete().not('id', 'is', null); if (r.error && !/42P01|PGRST205/.test(r.error.code)) throw r.error; await this.must(this.sb.from(T.people).delete().not('id', 'is', null)); }); },
@@ -3815,9 +3858,9 @@ const DB = {
     const out = []; for (let from = 0; ; from += 1000){ const rows = await this.must(this.sb.from(table).select('*').range(from, from + 999)); out.push(...rows); if (rows.length < 1000) return out; }
   },
   async load(){
-    const [people, clients, placements, cusps, eso, sessions, settings, family] = await Promise.all([T.people, T.clients, T.placements, T.cusps, T.eso, T.sessions, T.settings, T.family].map(t => this.all(t)));
-    // clidash-v1.19.sql adds where the birth place is. Until it's there, saving leaves it out.
-    this.coords = people.length ? 'birth_lat' in people[0] : !(await this.sb.from(T.people).select('birth_lat').limit(1)).error;
+    const v = this.visit, app = v ? v.app : ((await this.must(this.sb.from('clidash_app').select('data')))[0]||{}).data;
+    const [people, clients, placements, cusps, eso, sessions, settings, family] = v ? [v.people, v.clients, v.placements, v.cusps, v.eso, v.sessions, [{data:v.settings}], v.family] : await Promise.all([T.people, T.clients, T.placements, T.cusps, T.eso, T.sessions, T.settings, T.family].map(t => this.all(t)));
+    this.coords = true;
     const byPerson = k => { const m = {}; k.forEach(r => (m[r.person_id] ||= []).push(r)); return m; };
     const P = byPerson(placements), C = byPerson(cusps), E = Object.fromEntries(eso.map(r => [r.person_id, r])), H = Object.fromEntries(people.map(r => [r.id, r]));
     const t5 = v => v ? String(v).slice(0,5) : '';
@@ -3844,9 +3887,7 @@ const DB = {
       notes:r.summary||'', summary:(r.summary||'').split('\n')[0], headline:(r.summary||'').split(/\.\s|\n/)[0], transcript:r.transcript||'', extra:r.additional_notes||'', email:r.follow_up_email||'',
       follow:r.follow_up_on||'', payment:r.payment_status||'', paid:!!r.paid, amount:r.amount==null?'':+r.amount, breakthrough:'', theirs:'', mine:'', upcoming:false, _u:!!r.session_date && r.session_date >= today}));
     CLIENTS.splice(0, CLIENTS.length, ...list); SESSIONS.splice(0, SESSIONS.length, ...ss); refreshUpcoming();
-    const st = settings.find(r => r.id === 'default');
-    if (st && st.data && Object.keys(st.data).length){ Object.assign(SETTINGS, olderSettings(st.data)); if (renameOldTitle() && DB.role === 'admin') DB.pushSettings(); applyZone(); localSet('settings', SETTINGS); }
-    else this.pushSettings();
+    useSettings((settings[0]||{}).data, app); if (!v) localSet('settings', SETTINGS);
   },
   // ----- sign-in flow -----
   async boot(render){
@@ -3854,13 +3895,14 @@ const DB = {
     gate('', 'Connecting\u2026');
     try { await this.lib(); }
     catch { return gate(`<p>Couldn\u2019t load the sign-in library. Check your internet connection and try again.</p><div class="gate-row"><button class="btn" data-g-retry>Try Again</button></div>`); }
-    this.sb = window.supabase.createClient(CLOUD.url, CLOUD.key, {auth:{persistSession:true, autoRefreshToken:true, storageKey:'ins.auth'}});
+    const back = Google.back();
+    this.sb = window.supabase.createClient(CLOUD.url, CLOUD.key, {auth:{flowType:'pkce', persistSession:true, autoRefreshToken:true, storageKey:'ins.auth'}});
     this.sb.auth.onAuthStateChange(ev => { if (ev === 'SIGNED_OUT' && !this.leaving){ if (this.user) this.toLogin(); else this.signInForm(); } });
     const { data } = await this.sb.auth.getSession();
     if (WELCOME) return Portal.welcome(data && data.session);
     if (data && data.session && Idle.ranOut()) return Idle.logOut();
     if (data && data.session) return this.afterSignIn(data.session.user);
-    this.signInForm();
+    this.signInForm(back);
   },
   // badConnection: only when the database itself can't be reached, offer a way to correct the saved URL and key
   signInForm(msg='', badConnection=false){
@@ -3870,25 +3912,27 @@ const DB = {
       <label>Password<input type="password" name="password" autocomplete="current-password" required></label>
       ${msg?`<p class="gate-err" role="alert">${esc(msg)}</p>`:''}
       <button class="btn" type="submit">Log In</button>
-      <p class="small mute">Forgot your password? Ask your practitioner for a new link.</p>
-     </form>${badConnection?'<button class="linkbtn" data-g-config>Fix the Connection</button>':''}`);
+      <p class="small mute">Forgot your password? Ask your practitioner for a new link. Practitioners, ask Akasha Charts.</p>
+     </form><div data-google></div>${badConnection?'<button class="linkbtn" data-g-config>Fix the Connection</button>':''}`); Google.show();
   },
   async afterSignIn(user){
     this.user = user; localSet('active', {t:Date.now(), mins:0});
     const aal = await this.sb.auth.mfa.getAuthenticatorAssuranceLevel();
     if (aal.data && aal.data.nextLevel === 'aal2' && aal.data.currentLevel !== 'aal2') return this.codeForm();
-    const { data:role, error } = await this.sb.rpc('clidash_my_role');
-    if (error) return gate(`<p class="gate-err">Signed in, but the database answered: ${esc(error.message)}</p><p class="small">If the tables aren\u2019t set up yet, run clidash-schema.sql in the Supabase SQL editor.</p><div class="gate-row"><button class="btn" data-g-retry>Try Again</button><button class="btn ghost" data-g-signout>Log Out</button></div>`);
-    // not a practitioner: a client login goes straight to Presentation Mode
-    if (!role){ gate('', 'Opening your chart\u2026'); let d = null; try { d = await Portal.fetch(); } catch (e){ if (e.code !== 'PGRST202') return gate(`<p class="gate-err">Couldn\u2019t load your chart. Check your internet connection and try again.</p><div class="gate-row"><button class="btn" data-g-retry>Try Again</button><button class="btn ghost" data-g-signout>Log Out</button></div>`); } if (d) return Portal.open(d); }
-    if (!role) return gate(`<p><b>${esc(user.email)}</b> doesn\u2019t have access right now. Ask your practitioner to turn it on.</p><div class="gate-row"><button class="btn ghost" data-g-signout>Log Out</button></div>`);
-    this.role = role; this.sb.rpc('clidash_seen').then(() => {}); // for the login history
+    const again = `<div class="gate-row"><button class="btn" data-g-retry>Try Again</button><button class="btn ghost" data-g-signout>Log Out</button></div>`;
+    let door; try { door = await Doors.open(); } catch (e){ return gate(`<p class="gate-err">Couldn\u2019t open your account: ${esc(e.message || e)}</p>${again}`); }
+    // a client login, or a practitioner looking at their own chart: straight to Presentation Mode
+    if (door && door !== 'practice'){ gate('', 'Opening your chart\u2026'); let d; try { d = await Portal.fetch(door); } catch { return gate(`<p class="gate-err">Couldn\u2019t load your chart. Check your internet connection and try again.</p>${again}`); } if (d) return Portal.open(d, door); }
+    const mine = Doors.list.practice;
+    if (door !== 'practice') return gate(`<p>${Doors.list.waiting ? `An invitation is waiting for <b>${esc(user.email)}</b>. Log out, then log in with Google to open it.` : mine ? `The account for <b>${esc(user.email)}</b> is turned off. Contact Akasha Charts to turn it back on.` : `<b>${esc(user.email)}</b> doesn\u2019t have access right now. Ask your practitioner to turn it on.`}</p><div class="gate-row"><button class="btn ghost" data-g-signout>Log Out</button></div>`);
+    this.role = mine.role; this.locked = mine.status === 'paused' ? 'paused' : ''; this.sb.rpc('clidash_seen').then(() => {}); // for the login history
     this.first = await Legal.check(); // nobody's information loads until both documents are accepted
-    gate('', 'Loading your clients\u2026');
+    if (this.role === 'admin') await Visit.start();
+    gate('', this.visit ? 'Opening their account\u2026' : 'Loading your clients\u2026');
     try { await this.load(); }
     catch (e) { return gate(`<p class="gate-err">Couldn\u2019t load your data: ${esc(e.message||e)}</p><div class="gate-row"><button class="btn" data-g-retry>Try Again</button><button class="btn ghost" data-g-signout>Log Out</button></div>`); }
-    if (this.landing && role === 'admin' && !this.first && location.hash === '#home') history.replaceState(null, '', '#admin');
-    ungate(); applyAccent(); document.title = SETTINGS.appName; this.render(); Idle.start('staff'); News.afterLogin(this.first);
+    if (this.landing && this.role === 'admin' && !this.first && location.hash === '#home') history.replaceState(null, '', '#admin');
+    ungate(); applyAccent(); document.title = SETTINGS.appName; this.render(); Idle.start('staff'); if (!this.visit){ News.afterLogin(this.first); HelpAccess.load(); }
   },
   codeForm(msg=''){
     gate(`<form class="gate-form" data-g-code><label>6-digit Code from Your Authenticator App<input name="code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" required></label>
@@ -3950,7 +3994,7 @@ document.addEventListener('click', async e => {
 });
 
 // ---------- Admin page ----------
-const V_ADMIN = { tab:'today', connMsg:'', pwMsg:'', mfa:null, mfaMsg:'', members:null, log:null, logAll:false, logMsg:'', memMsg:'', moveMsg:'' };
+const V_ADMIN = { tab:'today', connMsg:'', pwMsg:'', mfa:null, mfaMsg:'', log:null, logAll:false, logMsg:'', moveMsg:'' };
 let adminRerender = () => {};
 function localData(){
   let saved = {}; try { saved = JSON.parse(localStorage.getItem('ins.clients') || '{}'); } catch {}
@@ -3970,11 +4014,11 @@ const menuCardHTML = () => `<section class="acard h-c">${Look.head('place', 'Men
   <label class="st-check ad-check"><input type="checkbox" data-a-showrefer ${SETTINGS.showRefer === true ? 'checked' : ''}>Show ${REFER.name} in the menu</label>
   <p class="small mute">The <a class="ad-link" href="#refer">Referral page</a>. ${referOpen() ? 'Every practitioner sees it.' : 'Only admins see it until plans and payments are ready.'}</p></section>`;
 // Admin's tabs: the name, the color and the drawing of each
-const AD_TABS = {today:['Today','h-a','bell'], todo:['To-Do','h-d','pen'], general:['General','h-b','shell'], news:['App News','h-c','letter'], legal:['Privacy & Terms','h-g','lock'], skills:['Specialties','h-e','moon'], size:['Size & Spacing','h-h','paint'], log:['Log','h-f','bars']};
+const AD_TABS = {today:['Today','h-a','bell'], todo:['To-Do','h-d','pen'], people:['Practitioners','h-e','people'], general:['General','h-b','shell'], news:['App News','h-c','letter'], legal:['Privacy & Terms','h-g','lock'], skills:['Specialties','h-e','moon'], size:['Size & Spacing','h-h','paint'], log:['Log','h-f','bars']};
 function adminPageHTML(){
   const head = Look.hero('h-a ad-top', Look.scene.admin(), `<h1>Admin</h1><p>What needs you, your list, and everything that runs ${esc(SETTINGS.appName)}.</p><a class="btn ghost" href="demo.html" title="The whole app with made-up people">${icon('users')}Demo Mode</a>`);
   const cur = (V_ADMIN.tab === 'skills' && !Specialties.on()) ? 'general' : V_ADMIN.tab, panel = k => `<div class="admin ${AD_TABS[k][1]}" role="tabpanel" id="adp-${k}" aria-labelledby="adt-${k}" ${k===cur?'':'hidden'}>`;
-  const tabs = `<div class="ctabs ad-tabs" role="tablist" aria-label="Admin">${Object.entries(AD_TABS).filter(([k]) => k !== 'skills' || Specialties.on()).map(([k,[l,look,art]]) => `<button type="button" class="${look}" role="tab" id="adt-${k}" data-adtab="${k}" aria-controls="adp-${k}" aria-selected="${k===cur}" tabindex="${k===cur?0:-1}">${Look.draw(art)}<span>${k === 'legal' ? l + Legal.tabCount() : l}</span></button>`).join('')}</div>`;
+  const tabs = `<div class="ctabs ad-tabs" role="tablist" aria-label="Admin">${Object.entries(AD_TABS).filter(([k]) => (k !== 'skills' || Specialties.on()) && (k !== 'people' || CLOUD)).map(([k,[l,look,art]]) => `<button type="button" class="${look}" role="tab" id="adt-${k}" data-adtab="${k}" aria-controls="adp-${k}" aria-selected="${k===cur}" tabindex="${k===cur?0:-1}">${Look.draw(art)}<span>${k === 'legal' ? l + Legal.tabCount() : l}</span></button>`).join('')}</div>`;
   if (!CLOUD) return `<div class="ad-look">${head}${tabs}
   ${panel('news')}${News.adminHTML()}</div>
   ${panel('legal')}${Legal.adminHTML()}</div>
@@ -3988,7 +4032,7 @@ function adminPageHTML(){
     <section class="acard wide h-g">${Look.head('planet', 'Connect to Supabase')}<p>Right now everything is saved in this browser only. Connect to keep your clients in your Supabase database, behind a sign-in.</p>
      <ol class="steps"><li>In Supabase, open the SQL editor and run <b>clidash-schema.sql</b> (put your email in it first).</li><li>Under Authentication, Users, choose Add user and create your login with a strong password.</li><li>Paste your project URL and publishable key below.</li></ol>
      ${connectForm(V_ADMIN.connMsg)}</section>${wipeHTML()}</div></div>`;
-  const L = localData(), isAdmin = DB.role === 'admin', f = V_ADMIN.mfa;
+  const L = localData();
   return `<div class="ad-look">${head}${tabs}
   ${panel('news')}${News.adminHTML()}</div>
   ${panel('legal')}${Legal.adminHTML()}</div>
@@ -3996,26 +4040,13 @@ function adminPageHTML(){
   ${panel('size')}${sizesHTML()}</div>
   ${panel('today')}${Waiting.html()}</div>
   ${panel('todo')}${Todo.html()}</div>
+  ${panel('people')}${Practitioners.html()}</div>
   ${panel('log')}${historyHTML()}${Trace.html()}</div>
   ${panel('general')}
    ${nameCardHTML()}${menuCardHTML()}
    <section class="acard h-a">${Look.head('people', 'Your Account')}
-    <dl class="kv"><dt>Signed In As</dt><dd>${esc(DB.user?.email||'')}</dd><dt>Role</dt><dd>${esc(DB.role||'')}</dd><dt>Database</dt><dd>${esc(CLOUD.url.replace(/^https:\/\//,''))}</dd></dl>
+    <dl class="kv"><dt>Signed In As</dt><dd>${esc(DB.user?.email||'')}</dd><dt>Database</dt><dd>${esc(CLOUD.url.replace(/^https:\/\//,''))}</dd></dl>
     <div class="gate-row"><button class="btn ghost" data-g-signout>Log Out</button></div></section>
-   <section class="acard h-d">${Look.head('lock', 'Change Password')}
-    <form class="gate-form" data-a-pw><label>New Password<input type="password" name="pw" autocomplete="new-password" minlength="10" required></label><label>Type It Again<input type="password" name="pw2" autocomplete="new-password" minlength="10" required></label>
-     ${V_ADMIN.pwMsg?`<p class="small" role="status">${esc(V_ADMIN.pwMsg)}</p>`:''}<button class="btn" type="submit">Change Password</button></form></section>
-   <section class="acard wide h-e">${Look.head('bell', 'Two-Step Sign-In')}
-    ${f===null?'<p class="mute">Checking\u2026</p>': f.on ? `<p>On. You\u2019ll be asked for a 6-digit code from your authenticator app each time you sign in.</p><button class="btn ghost" data-a-mfaoff>Turn Off</button>`
-     : f.qr ? `<p>Scan this with Google Authenticator, 1Password, or another authenticator app. Then type the 6-digit code it shows.</p><img class="qr" src="${esc(f.qr)}" alt="QR code for your authenticator app"><p class="small mute">Can\u2019t scan? Enter this key: <code>${esc(f.secret)}</code></p>
-        <form class="gate-form" data-a-mfacode><label>6-digit code<input name="code" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" autocomplete="one-time-code" required></label><button class="btn" type="submit">Turn On</button></form>`
-     : `<p>Off. Turn it on so a stolen password isn\u2019t enough to see your clients.</p><button class="btn" data-a-mfaon>Set Up Two-Step Sign-In</button>`}
-    ${V_ADMIN.mfaMsg?`<p class="small" role="status">${esc(V_ADMIN.mfaMsg)}</p>`:''}</section>
-   <section class="acard wide h-h">${Look.head('people', 'People Who Can Sign In')}
-    ${V_ADMIN.members===null?'<p class="mute">Loading\u2026</p>':`<table class="table compact"><thead><tr><th>Email</th><th>Role</th><th></th></tr></thead><tbody>${V_ADMIN.members.map(m=>`<tr><td>${esc(m.email)}</td><td>${esc(m.role)}</td><td>${isAdmin && m.email !== (DB.user?.email||'').toLowerCase() ? `<button class="linkbtn" data-a-rm="${esc(m.email)}">Remove</button>`:''}</td></tr>`).join('')}</tbody></table>`}
-    ${isAdmin?`<form class="addmem" data-a-add><label>Email<input type="email" name="email" required></label><label>Role<select name="role"><option value="member">Member</option><option value="admin">Admin</option></select></label><button class="btn" type="submit">Add</button></form>
-     <p class="small mute">Adding an email lets that person see everything once they sign in. They also need a login: in Supabase go to Authentication, Users, then Add user or Invite. The app can\u2019t create logins itself, because that takes the secret key, which must never be in this file.</p>`:'<p class="small mute">Only an admin can change this list.</p>'}
-    ${V_ADMIN.memMsg?`<p class="small" role="status">${esc(V_ADMIN.memMsg)}</p>`:''}</section>
    <section class="acard wide h-c">${Look.head('gift', 'Move This Browser\u2019s Data to Supabase')}
     ${L.clients.length ? `<p>This browser still has <b>${L.clients.length} client${L.clients.length>1?'s':''}</b> and <b>${L.sessions.length} session${L.sessions.length===1?'':'s'}</b> saved from before you connected. Copy them up so they\u2019re in your database. Anything with the same client is updated, not doubled.</p><button class="btn" data-a-move>Copy to Supabase</button>`
       : '<p class="mute">Nothing saved in this browser to move.</p>'}
@@ -4047,37 +4078,9 @@ async function bindAdmin(root, rerender){
   if (root) Specialties.load();
   if (root){ Todo.load(); Trace.load(); }
   if (!CLOUD || !DB.sb) return;
-  if (V_ADMIN.mfa === null){ const r = await DB.sb.auth.mfa.listFactors(); V_ADMIN.mfa = {on: !!(r.data && r.data.totp && r.data.totp.length)}; rerender(); }
-  if (root){ await loadHistory(); rerender(); } // fresh each time the page opens
-  if (V_ADMIN.members === null){ const r = await DB.sb.from(T.members).select('*').order('email'); V_ADMIN.members = r.data || []; if (r.error) V_ADMIN.memMsg = r.error.message; rerender(); }
+  if (root){ await Promise.all([loadHistory(), Practitioners.load()]); rerender(); } // fresh each time the page opens
 }
-document.addEventListener('submit', async e => {
-  const f = e.target;
-  if (f.matches('[data-a-pw]')){ e.preventDefault();
-    if (f.pw.value !== f.pw2.value){ V_ADMIN.pwMsg = 'The two passwords don\u2019t match.'; return adminRerender(); }
-    const r = await DB.sb.auth.updateUser({password:f.pw.value}); V_ADMIN.pwMsg = r.error ? r.error.message : 'Password changed.'; adminRerender(); }
-  if (f.matches('[data-a-mfacode]')){ e.preventDefault();
-    const r = await DB.sb.auth.mfa.challengeAndVerify({factorId:V_ADMIN.mfa.id, code:f.code.value.trim()});
-    if (r.error){ V_ADMIN.mfaMsg = 'That code didn\u2019t work. Try the newest one.'; return adminRerender(); }
-    V_ADMIN.mfa = {on:true}; V_ADMIN.mfaMsg = 'Two-step sign-in is on.'; adminRerender(); }
-  if (f.matches('[data-a-add]')){ e.preventDefault();
-    const email = f.email.value.trim().toLowerCase(), role = f.role.value;
-    const r = await DB.sb.from(T.members).upsert({email, role}); if (r.error){ V_ADMIN.memMsg = r.error.message; return adminRerender(); }
-    V_ADMIN.memMsg = `${email} can now sign in once they have a login.`; V_ADMIN.members = null; bindAdmin(null, adminRerender); }
-});
 document.addEventListener('click', async e => {
-  if (e.target.closest('[data-a-mfaon]')){
-    const old = await DB.sb.auth.mfa.listFactors();
-    for (const x of (old.data && old.data.all || []).filter(x => x.status !== 'verified')) await DB.sb.auth.mfa.unenroll({factorId:x.id});
-    const r = await DB.sb.auth.mfa.enroll({factorType:'totp', friendlyName:SETTINGS.appName});
-    if (r.error){ V_ADMIN.mfaMsg = r.error.message; return adminRerender(); }
-    V_ADMIN.mfa = {on:false, id:r.data.id, qr:r.data.totp.qr_code, secret:r.data.totp.secret}; V_ADMIN.mfaMsg = ''; adminRerender(); }
-  if (e.target.closest('[data-a-mfaoff]')){
-    const r = await DB.sb.auth.mfa.listFactors();
-    for (const x of (r.data && r.data.totp || [])){ const u = await DB.sb.auth.mfa.unenroll({factorId:x.id}); if (u.error){ V_ADMIN.mfaMsg = u.error.message; return adminRerender(); } }
-    V_ADMIN.mfa = {on:false}; V_ADMIN.mfaMsg = 'Two-step sign-in is off.'; adminRerender(); }
-  const rm = e.target.closest('[data-a-rm]');
-  if (rm){ const r = await DB.sb.from(T.members).delete().eq('email', rm.dataset.aRm); V_ADMIN.memMsg = r.error ? r.error.message : `${rm.dataset.aRm} removed.`; V_ADMIN.members = null; bindAdmin(null, adminRerender); }
   if (e.target.closest('[data-a-move]')){
     const L = localData(); V_ADMIN.moveMsg = 'Copying\u2026'; adminRerender();
     try {
@@ -4176,6 +4179,7 @@ async function useBuiltIn(){
 }
 
 async function loginCall(body){
+  if (DB.visit) throw new Error(LOOKING);
   const s = (await DB.sb.auth.getSession()).data.session; let r;
   try { r = await fetch(CLOUD.url + '/functions/v1/clidash-client-login', {method:'POST', headers:{apikey:CLOUD.key, 'Content-Type':'application/json', ...(s ? {Authorization:'Bearer ' + s.access_token} : {})}, body:JSON.stringify(body)}); }
   catch { throw new Error('Couldn\u2019t reach your database. Check your internet connection and try again.'); }
@@ -4188,17 +4192,18 @@ async function loginCall(body){
 const Portal = {
   // a private link: choose a password, then go straight in
   async welcome(session){
-    let email; try { ({email} = await loginCall({action:'check', token:WELCOME})); }
+    let email; try { Object.assign(this, await loginCall({action:'check', token:WELCOME})); email = this.email; }
     catch (e){ return gate(`<p class="gate-err" role="alert">${esc(e.message)}</p><button class="btn ghost" type="button" data-w-login>Go to Log In</button>`); }
-    this.email = email;
     if (session) return gate(`<p>You\u2019re logged in as <b>${esc(session.user.email)}</b>. This link is for <b>${esc(email)}</b>.</p><button class="btn" type="button" data-w-switch>Log Out and Continue</button><button class="linkbtn" type="button" data-w-login>Stay Logged In</button>`);
     this.form();
   },
   form(msg = ''){
-    gate(`<form class="gate-form" data-w-form><p>Choose a password to see your chart.</p>
+    // an email that already opens something else: only its owner can add to it, by logging in with Google
+    if (this.google){ gate(`<p><b>${esc(this.email)}</b> already has a login. Log in with Google to ${this.practitioner ? 'open your practice' : 'see this chart'} with it too.</p>${msg ? `<p class="gate-err" role="alert">${esc(msg)}</p>` : ''}<div data-google></div><button class="linkbtn" type="button" data-w-login>Go to Log In</button>`); return Google.show('Logging in with Google isn\u2019t ready yet. Let the person who sent this link know.'); }
+    gate(`<form class="gate-form" data-w-form><p>${this.practitioner ? 'Welcome. Choose a password for your account.' : 'Choose a password to see your chart.'}</p>
       <label>Email<input type="email" name="email" autocomplete="username" value="${esc(this.email)}" readonly></label>
       <label>Password<input type="password" name="password" autocomplete="new-password" minlength="10" required><span class="small">At least 10 characters</span></label>
-      ${msg ? `<p class="gate-err" role="alert">${esc(msg)}</p>` : ''}<button class="btn" type="submit">See My Chart</button></form>`);
+      ${msg ? `<p class="gate-err" role="alert">${esc(msg)}</p>` : ''}<button class="btn" type="submit">${this.practitioner ? 'Create My Account' : 'See My Chart'}</button></form><div data-google></div>`); Google.show();
     document.querySelector('.op-gate [name=password]')?.focus({preventScroll:true});
   },
   // The practitioner's look at what a client sees. The database builds it with the same function the client gets.
@@ -4207,14 +4212,14 @@ const Portal = {
     Present.open(people[0], from, {as:displayName(w.x), logOut:() => Present.close()}, people);
   },
   people(d){ const chartOf = chartsFrom(d.people, d.placements, d.cusps, d.eso); return d.people.map(p => ({id:p.id, ...chartOf(p.id)})); },
-  async fetch(){ const {data, error} = await DB.sb.rpc('clidash_my_charts'); if (error) throw error; return data; },
+  async fetch(id){ const {data, error} = await DB.sb.rpc('clidash_my_charts', {p_login:id || null}); if (error) throw error; return data; },
   // Opens Presentation Mode. Nothing is kept in the browser, and the rest of the app stays hidden.
-  open(d){
-    Object.assign(SETTINGS, olderSettings(d.settings)); applyAccent(); document.title = clientBrand().big;
+  open(d, id){
+    useSettings(d.settings); applyAccent(); document.title = clientBrand().big;
     const people = this.people(d);
-    Present.open(people[0], null, {logOut:() => DB.logOut()}, people); Idle.start('client');
+    Present.open(people[0], null, {logOut:() => DB.logOut(), doors:Doors.html('chart', id)}, people); Idle.start('client');
     // if the login is switched off while the chart is open, close it
-    const check = async () => { if (document.hidden) return; try { if (!await this.fetch()) DB.logOut(); } catch {} };
+    const check = async () => { if (document.hidden) return; try { if (!await this.fetch(id)) DB.logOut(); } catch {} };
     document.addEventListener('visibilitychange', check); setInterval(check, 300000);
   }
 };
@@ -4287,6 +4292,201 @@ document.addEventListener('click', async e => {
 document.addEventListener('input', e => { if (Logins.box() && e.target.matches('.perm-mail [name=email]')) Logins.paint(); });
 document.addEventListener('change', e => { if (!Logins.box() || !e.target.matches('.perm-mail [name=email]') || !e.target.reportValidity()) return; const x = loginOf(Logins.box().dataset.login).x, t = e.target.value.trim(); if (t !== (x.email||'')){ x.email = t; saveClient(ownerOf(x) || x); } });
 
+// Practitioner accounts: which door a login opens, Google, an admin's look at someone's account, and the bar at the top that says so.
+// The database keeps every practice apart (clidash-v2.0.sql). Nothing here is what protects anyone's data.
+const PAUSED = 'Your account is paused, so nothing was changed.', LOOKING = 'You\u2019re only looking, so nothing was changed.';
+const accWhen = t => new Date(t).toLocaleString('en-US', {month:'short', day:'numeric', hour:'numeric', minute:'2-digit', hour12:!clock24(), ...(SETTINGS.timezone && SETTINGS.timezone !== 'auto' && {timeZone:SETTINGS.timezone})});
+
+// ---------- My Practice and My Chart ----------
+// One login can have a practice, charts at other practitioners, or both. This browser remembers which was open last.
+const Doors = {
+  list:{practice:null, charts:[], waiting:false},
+  async ask(){ this.list = await DB.must(DB.sb.rpc('clidash_my_doors')); },
+  // 'practice', the id of a chart, or '' for nothing to open
+  async open(){
+    await this.ask();
+    // Only a Google login can accept what's waiting. Any other login is told no, and that's fine.
+    if (this.list.waiting && (await loginCall({action:'claim'}).catch(() => ({}))).added) await this.ask();
+    const {practice, charts} = this.list, last = LS.get('door', '');
+    return charts.some(c => c.id === last) ? last : practice && practice.status !== 'blocked' ? 'practice' : charts[0] ? charts[0].id : '';
+  },
+  // The switch, in the menu and in Presentation Mode. on: 'practice' or 'chart'; id: the chart that's open
+  html(on, id){
+    const {practice, charts} = this.list, both = practice && practice.status !== 'blocked' && charts.length && !DB.visit;
+    const sw = both ? `<div class="doors" role="group" aria-label="What to Open">${[['practice', 'My Practice', 'practice'], ['chart', 'My Chart', charts.some(c => c.id === LS.get('chart', '')) ? LS.get('chart', '') : charts[0].id]].map(([k, l, to]) => `<button type="button" data-door="${esc(to)}" aria-pressed="${k === on}">${l}</button>`).join('')}</div>` : '';
+    const pick = on === 'chart' && charts.length > 1 ? `<label class="pm-pick doors-by"><select data-door-by aria-label="Which Practitioner">${charts.map(c => `<option value="${esc(c.id)}" ${c.id === id ? 'selected' : ''}>${esc(c.by)}</option>`).join('')}</select></label>` : '';
+    return sw + pick;
+  },
+  async go(to){
+    if (SP_DIRTY){ SP_DIRTY.save(); SP_DIRTY = null; }
+    if (DB.role && !await DB.settle(true)) return syncNote('Your last changes are still saving. Try again in a moment.', true);
+    localSet('door', to); if (to !== 'practice') localSet('chart', to); DB.goHome(); location.reload();
+  }
+};
+// Listens first, because Presentation Mode keeps its clicks to itself
+document.addEventListener('click', e => { const b = e.target.closest?.('[data-door]'); if (b && b.getAttribute('aria-pressed') !== 'true') Doors.go(b.dataset.door); }, true);
+document.addEventListener('change', e => { if (e.target.matches?.('[data-door-by]')) Doors.go(e.target.value); }, true);
+
+// ---------- Continue with Google ----------
+const Google = {
+  on:null,
+  async ready(){ if (this.on === null) try { const r = await fetch(CLOUD.url + '/auth/v1/settings', {headers:{apikey:CLOUD.key}}); this.on = !!(await r.json()).external.google; } catch { return false; } return this.on; },
+  // Fills the empty [data-google] on a login page once the database says Google is set up. otherwise: what to say if it isn't
+  async show(otherwise = ''){
+    const on = await this.ready(), d = document.querySelector('.op-gate [data-google]'); if (!d) return;
+    if (on) d.innerHTML = `${document.querySelector('.op-gate form') ? '<p class="gg-or"><span>or</span></p>' : ''}<button type="button" class="gg" data-gg><svg viewBox="0 0 48 48" width="20" height="20" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg><span>Continue with Google</span></button>`;
+    else if (otherwise) d.innerHTML = `<p class="small">${esc(otherwise)}</p>`;
+  },
+  async go(){
+    localSet('active', {t:Date.now(), mins:0}); // a login left here long ago mustn't end the new one
+    const r = await DB.sb.auth.signInWithOAuth({provider:'google', options:{redirectTo:location.origin + location.pathname, queryParams:{prompt:'select_account'}}});
+    if (r.error) DB.signInForm('Couldn\u2019t open Google. Try again in a moment.');
+  },
+  // Coming back from Google: what went wrong, if anything. The address is tidied either way (the login library takes the code off itself).
+  back(){
+    const p = new URLSearchParams(location.search), q = p.has('error') ? p : new URLSearchParams(location.hash.slice(1));
+    if (p.has('code')) DB.landing = true;
+    if (!q.has('error')) return '';
+    history.replaceState(null, '', location.pathname + '#home'); const why = q.get('error_description') || '';
+    return /invit/i.test(why) ? 'That Google email hasn\u2019t been invited. Use the email your invitation went to.' : q.get('error') === 'access_denied' ? 'The Google login was canceled.' : 'Google couldn\u2019t log you in. Try again.';
+  }
+};
+document.addEventListener('click', e => { const b = e.target.closest?.('[data-gg]'); if (b){ b.disabled = true; Google.go(); } });
+
+// ---------- Log In As, for a practitioner's account ----------
+// Look only: the database sends the account as it is, with names, notes, birth details and amounts left out unless the practitioner turned on help.
+const Visit = {
+  open(id){ try { sessionStorage.setItem('ins.visit', id); } catch {} DB.goHome(); DB.landing = false; location.reload(); },
+  leave(){ try { sessionStorage.removeItem('ins.visit'); } catch {} DB.goHome(); location.hash = '#admin'; location.reload(); },
+  async start(){
+    let id = ''; try { id = sessionStorage.getItem('ins.visit'); } catch {} if (!id) return;
+    try {
+      const [v, app] = await Promise.all([DB.must(DB.sb.rpc('clidash_visit', {p_id:id})), DB.must(DB.sb.from('clidash_app').select('data'))]);
+      Object.assign(DB, {visit:{...v, app:app[0]?.data}, locked:'visit', role:'member', landing:false, sb:this.guard(DB.sb)}); LS.set = () => {}; DB.first = false;
+    } catch (e){ try { sessionStorage.removeItem('ins.visit'); } catch {} syncNote(`Couldn\u2019t open that account: ${e.message || e}`, true); }
+  },
+  // While looking, this login may only read App News and log out. Anything else would land in the admin's own account.
+  guard(sb){
+    const no = {data:null, error:{message:LOOKING}}, none = new Proxy(() => {}, {get:(_, k) => k === 'then' ? (ok, bad) => Promise.resolve(no).then(ok, bad) : () => none});
+    return {rpc:() => none, from:t => t === 'clidash_news' ? {select:x => sb.from(t).select(x), upsert:() => none, delete:() => none} : none, auth:new Proxy(sb.auth, {get:(a, k) => k === 'updateUser' ? async () => no : typeof a[k] === 'function' ? a[k].bind(a) : a[k]})};
+  }
+};
+
+// ---------- The bar at the top ----------
+const AccountBar = {
+  html(){
+    if (DB.visit) return `<p><b>You\u2019re looking at ${esc(DB.visit.name)}\u2019s account.</b> ${DB.visit.open ? 'They turned on help, so names and notes show.' : 'Names and notes are hidden.'} Nothing can be changed.</p><button type="button" class="btn sm" data-ab-leave>Leave</button>`;
+    if (DB.locked) return '<p><b>Your account is paused.</b> You can see and download everything, but not change it. Contact Akasha Charts to turn it back on.</p>';
+    if (HelpAccess.until) return `<p><b>Akasha Charts can see your account</b> until ${esc(accWhen(HelpAccess.until))}.</p><button type="button" class="btn ghost sm" data-ha-off>Turn Off</button>`;
+    if (DB.role && Doors.list.waiting) return '<p><b>A practitioner shared a chart with you.</b> Log out, then log in with Google to open it.</p>';
+    return '';
+  },
+  paint(){ const b = document.getElementById('acctbar'), h = this.html(); if (!b) return; b.innerHTML = h; b.hidden = !h; document.documentElement.classList.toggle('look-only', !!DB.locked); document.documentElement.classList.toggle('visiting', !!DB.visit); }
+};
+document.addEventListener('click', e => { if (e.target.closest('[data-ab-leave]')) Visit.leave(); });
+
+// ---------- Settings > Security: let Akasha Charts see the account ----------
+const HelpAccess = {
+  data:null, msg:'', busy:false,
+  get until(){ const u = this.data && this.data.until; return u && new Date(u) > new Date() ? u : null; },
+  async load(){ if (!CLOUD || !DB.role || DB.visit) return; try { this.data = await DB.must(DB.sb.rpc('clidash_help_mine')); this.msg = ''; } catch (e){ this.msg = e.message || String(e); } this.paint(); },
+  html:() => !CLOUD || inDemo() || DB.visit || DB.role === 'admin' ? '' : `<div class="st-sec" data-help-access>${HelpAccess.body()}</div>`,
+  body(){
+    const on = this.until, line = x => x.kind === 'visit' ? `Akasha Charts opened your account. Names and notes were ${x.shown ? 'showing' : 'hidden'}.` : `You turned this on: \u201c${esc(x.note)}\u201d`;
+    return `<h2>Let Akasha Charts Help</h2><p>If something isn\u2019t working, we can look at your account. We can\u2019t change anything, and we don\u2019t see your clients\u2019 names or notes unless you turn this on. It turns off by itself after 24 hours.</p>
+     ${on ? `<p class="ha-on"><b>On until ${esc(accWhen(on))}.</b></p><p class="st-reset"><button type="button" class="btn ghost" data-ha-off ${this.busy ? 'disabled' : ''}>Turn Off</button></p>`
+      : `<form class="ha-ask" data-ha-form><label for="ha-note">What Should We Look At?</label><textarea id="ha-note" name="note" rows="2" maxlength="500" required ${DB.locked ? 'disabled' : ''}></textarea><button class="btn" type="submit" ${this.busy || DB.locked ? 'disabled' : ''}>Turn On for 24 Hours</button></form>`}
+     ${this.msg ? `<p class="gate-err" role="alert">${esc(this.msg)}</p>` : ''}
+     <h3>Who Looked, and When</h3>${this.data === null ? '<p class="mute">Loading\u2026</p>' : !this.data.log.length ? '<p class="mute">Nobody has opened your account.</p>' : `<ul class="ha-log">${this.data.log.map(x => `<li><time datetime="${esc(x.at)}">${esc(accWhen(x.at))}</time><span>${line(x)}</span></li>`).join('')}</ul>`}`;
+  },
+  paint(){ AccountBar.paint(); const d = document.querySelector('[data-help-access]'); if (d && !d.querySelector('textarea')?.value) d.innerHTML = this.body(); },
+  async set(on, note){ if (this.busy) return; this.busy = true; let bad = ''; try { await DB.must(DB.sb.rpc('clidash_help_set', {p_on:on, p_note:note || null})); } catch (e){ bad = e.message || String(e); } this.busy = false; const t = document.getElementById('ha-note'); if (t && !bad) t.value = ''; await this.load(); if (bad){ this.msg = bad; this.paint(); } }
+};
+document.addEventListener('submit', e => { if (!e.target.matches('[data-ha-form]')) return; e.preventDefault(); HelpAccess.set(true, e.target.elements.note.value.trim()); });
+document.addEventListener('click', e => { if (e.target.closest('[data-ha-off]')) HelpAccess.set(false); });
+setInterval(() => { if (HelpAccess.data && HelpAccess.data.until && !HelpAccess.until) { HelpAccess.data.until = null; HelpAccess.paint(); } }, 60000);
+
+// ---------- Settings > Security: password and two-step ----------
+const loginCardsHTML = () => !CLOUD || inDemo() || DB.visit ? '' : `<div data-login-cards>${LoginCards.html()}</div>`;
+const LoginCards = {
+  html(){
+    const f = V_ADMIN.mfa, note = t => t ? `<p class="st-note" role="status">${esc(t)}</p>` : '';
+    return `<div class="st-sec"><h2>Change Password</h2><form class="gate-form ha-ask" data-a-pw><label>New Password<input type="password" name="pw" autocomplete="new-password" minlength="10" required></label><label>Type It Again<input type="password" name="pw2" autocomplete="new-password" minlength="10" required></label>${note(V_ADMIN.pwMsg)}<button class="btn" type="submit">Change Password</button></form></div>
+    <div class="st-sec"><h2>Two-Step Sign-In</h2>${f === null ? '<p class="mute">Checking\u2026</p>' : f.on ? '<p>On. You\u2019ll be asked for a 6-digit code from your authenticator app each time you log in.</p><p class="st-reset"><button type="button" class="btn ghost" data-a-mfaoff>Turn Off</button></p>'
+     : f.qr ? `<p>Scan this with Google Authenticator, 1Password or another authenticator app. Then type the 6-digit code it shows.</p><img class="qr" src="${esc(f.qr)}" alt="QR code for your authenticator app"><p class="small mute">Can\u2019t scan? Enter this key: <code>${esc(f.secret)}</code></p><form class="gate-form ha-ask" data-a-mfacode><label>6-digit Code<input name="code" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" autocomplete="one-time-code" required></label><button class="btn" type="submit">Turn On</button></form>`
+     : '<p>Off. Turn it on so a stolen password isn\u2019t enough to see your clients.</p><p class="st-reset"><button type="button" class="btn ghost" data-a-mfaon>Set Up Two-Step Sign-In</button></p>'}${note(V_ADMIN.mfaMsg)}</div>`;
+  },
+  paint(){ const d = document.querySelector('[data-login-cards]'); if (d) d.innerHTML = this.html(); },
+  async load(){ if (!CLOUD || !DB.sb || DB.visit || V_ADMIN.mfa !== null) return; const r = await DB.sb.auth.mfa.listFactors(); V_ADMIN.mfa = {on:!!(r.data && r.data.totp && r.data.totp.length)}; this.paint(); }
+};
+document.addEventListener('submit', async e => {
+  const f = e.target;
+  if (f.matches('[data-a-pw]')){ e.preventDefault();
+    if (f.pw.value !== f.pw2.value){ V_ADMIN.pwMsg = 'The two passwords don\u2019t match.'; return LoginCards.paint(); }
+    const r = await DB.sb.auth.updateUser({password:f.pw.value}); V_ADMIN.pwMsg = r.error ? r.error.message : 'Password changed.'; LoginCards.paint(); }
+  if (f.matches('[data-a-mfacode]')){ e.preventDefault();
+    const r = await DB.sb.auth.mfa.challengeAndVerify({factorId:V_ADMIN.mfa.id, code:f.code.value.trim()});
+    if (r.error){ V_ADMIN.mfaMsg = 'That code didn\u2019t work. Try the newest one.'; return LoginCards.paint(); }
+    V_ADMIN.mfa = {on:true}; V_ADMIN.mfaMsg = 'Two-step sign-in is on.'; LoginCards.paint(); }
+});
+document.addEventListener('click', async e => {
+  if (e.target.closest('[data-a-mfaon]')){
+    const old = await DB.sb.auth.mfa.listFactors();
+    for (const x of (old.data && old.data.all || []).filter(x => x.status !== 'verified')) await DB.sb.auth.mfa.unenroll({factorId:x.id});
+    const r = await DB.sb.auth.mfa.enroll({factorType:'totp', friendlyName:SETTINGS.appName});
+    if (r.error){ V_ADMIN.mfaMsg = r.error.message; return LoginCards.paint(); }
+    V_ADMIN.mfa = {on:false, id:r.data.id, qr:r.data.totp.qr_code, secret:r.data.totp.secret}; V_ADMIN.mfaMsg = ''; LoginCards.paint(); }
+  if (e.target.closest('[data-a-mfaoff]')){
+    const r = await DB.sb.auth.mfa.listFactors();
+    for (const x of (r.data && r.data.totp || [])){ const u = await DB.sb.auth.mfa.unenroll({factorId:x.id}); if (u.error){ V_ADMIN.mfaMsg = u.error.message; return LoginCards.paint(); } }
+    V_ADMIN.mfa = {on:false}; V_ADMIN.mfaMsg = 'Two-step sign-in is off.'; LoginCards.paint(); }
+});
+
+// ---------- Admin > Practitioners ----------
+const Practitioners = {
+  rows:null, link:null, msg:'', busy:false,
+  async load(){ if (!CLOUD || DB.role !== 'admin') return; try { this.rows = await DB.must(DB.sb.rpc('clidash_practitioners')); } catch (e){ this.rows ||= []; this.msg = e.message || String(e); } },
+  who:r => r.practice || r.name || r.email,
+  // What the pill says: [words, color]
+  state(r){ return r.status === 'blocked' ? ['Blocked', 'off'] : r.status === 'paused' ? ['Paused', 'wait'] : r.joined ? ['Active', 'on'] : r.link_until && new Date(r.link_until) > new Date() ? ['Invited', 'wait'] : ['Link Expired', 'off']; },
+  row(r){
+    const day = t => t ? fmtDate(iso10(new Date(t)), {month:'short', day:'numeric', year:'numeric'}) : '\u2014', [word, tone] = this.state(r), b = (k, l, cls = 'ghost') => `<button type="button" class="btn sm ${cls}" data-pt="${k}" ${this.busy ? 'disabled' : ''} aria-label="${l}, ${esc(this.who(r))}">${l}</button>`;
+    const acts = r.mine || r.role === 'admin' ? '' : !r.joined ? b('link', 'New Link') + b('uninvite', 'Cancel Invitation') : r.status === 'active' ? b('as', 'Log In As') + b('paused', 'Pause') + b('blocked', 'Block') + b('link', 'Reset Password') : b('as', 'Log In As') + b('active', 'Turn Back On') + (r.status === 'paused' ? b('blocked', 'Block') : '');
+    return `<li class="pt" data-pt-id="${esc(r.id)}"><div class="pt-who"><b>${esc(r.name || r.practice || r.email)}</b>${r.name && r.practice ? `<span>${esc(r.practice)}</span>` : ''}${r.name || r.practice ? `<span>${esc(r.email)}</span>` : ''}</div>
+     <span class="pt-st pt-${tone}">${r.mine ? 'You' : word}</span>
+     <dl><div><dt>${r.joined ? 'Joined' : 'Invited'}</dt><dd>${day(r.joined || r.invited)}</dd></div><div><dt>Last Login</dt><dd>${day(r.seen)}</dd></div><div><dt>People Added</dt><dd>${r.people}</dd></div></dl>
+     ${r.help ? '<p class="pt-help">Asked for help. Names and notes show when you log in as them.</p>' : ''}${acts ? `<div class="fbtns">${acts}</div>` : ''}</li>`;
+  },
+  html(){
+    const L = this.link, n = (this.rows || []).filter(r => r.joined).length;
+    return `<section class="acard wide">${Look.head('letter', 'Invite a Practitioner')}<p>They get their own private account. Their clients, notes, forms and settings are only theirs.</p>
+      <form class="pt-new" data-pt-new><label>Name<input name="name" maxlength="80" autocomplete="off"></label><label>Email<input type="email" name="email" maxlength="200" autocomplete="off" required></label><button class="btn" type="submit" ${this.busy ? 'disabled' : ''}>Make an Invitation</button></form>
+      ${L ? `<div class="lg-link" role="status"><p><b>Send this link to ${esc(L.name || L.email)}.</b> It\u2019s private, works once, and lasts 7 days.</p><input readonly value="${esc(L.link)}" aria-label="Private Link" data-pt-sel><div class="fbtns"><button type="button" class="btn sm" data-pt-copy>Copy Link</button><a class="btn ghost sm" href="${esc(this.mail(L))}">Write the Email</a></div></div>` : ''}
+      ${this.msg ? `<p class="gate-err" role="alert">${esc(this.msg)}</p>` : ''}</section>
+     <section class="acard wide">${Look.head('people', 'Practitioners')}${this.rows === null ? '<p class="mute">Loading\u2026</p>' : `<p class="small mute">${n} ${n === 1 ? 'account' : 'accounts'}. <b>Pause</b> lets them see and download, but not change anything. <b>Block</b> keeps them and their clients out. Neither deletes anything.</p><ul class="pts">${this.rows.map(r => this.row(r)).join('')}</ul>`}</section>`;
+  },
+  mail:L => `mailto:${encodeURIComponent(L.email)}?subject=${encodeURIComponent(`Your ${SETTINGS.appName} account`)}&body=${encodeURIComponent(`Hi${L.name ? ' ' + L.name : ''},\n\nYour ${SETTINGS.appName} account is ready. Open this link to get in:\n\n${L.link}\n\nThis link is private and works once, for 7 days.`)}`,
+  paint(){ const d = document.getElementById('adp-people'); if (d) d.innerHTML = this.html(); },
+  async act(fn){ if (this.busy) return; this.busy = true; this.msg = ''; this.paint(); try { await fn(); } catch (e){ this.msg = e.message || String(e); } await this.load(); this.busy = false; this.paint(); },
+  invite(email, name){ return this.act(async () => { this.link = null; this.link = {...await loginCall({action:'invite_practitioner', email, name, app:location.origin + location.pathname}), name}; }); },
+  ask(r, k){
+    const who = esc(this.who(r)), go = (html, yes, fn, cls = '') => dialog(html, [[yes, 'yes', cls], ['Cancel', 'no', 'ghost']], v => { if (v === 'yes') this.act(fn); }, yes), set = s => () => DB.must(DB.sb.rpc('clidash_practitioner_set', {p_id:r.id, p_status:s}));
+    if (k === 'as') return Visit.open(r.id);
+    if (k === 'active') return this.act(set('active'));
+    if (k === 'paused') return go(`<p><b>Pause ${who}?</b></p><p class="mute">They can log in, look and download, but not add or change anything. Their clients can still see their charts.</p>`, 'Pause', set('paused'));
+    if (k === 'blocked') return go(`<p><b>Block ${who}?</b></p><p class="mute">They and their clients can\u2019t get in until you turn the account back on. Nothing is deleted.</p>`, 'Block', set('blocked'), 'dangerbtn');
+    if (k === 'uninvite') return go(`<p><b>Cancel ${who}\u2019s invitation?</b></p><p class="mute">Their link stops working.</p>`, 'Cancel Invitation', () => DB.must(DB.sb.rpc('clidash_practitioner_uninvite', {p_id:r.id})), 'dangerbtn');
+    if (k === 'link') return r.joined ? go(`<p><b>Reset ${who}\u2019s password?</b></p><p class="mute">You get a link to send them, and they choose a new password. The old one works until then.</p>`, 'Make a Link', () => this.renew(r)) : this.act(() => this.renew(r));
+  },
+  async renew(r){ this.link = null; this.link = {...await loginCall({action:'invite_practitioner', email:r.email, app:location.origin + location.pathname}), name:r.name}; }
+};
+document.addEventListener('submit', e => { const f = e.target; if (!f.matches('[data-pt-new]')) return; e.preventDefault(); Practitioners.invite(f.elements.email.value.trim(), f.elements.name.value.trim()); });
+document.addEventListener('click', async e => {
+  const b = e.target.closest('[data-pt]'); if (b) return Practitioners.ask(Practitioners.rows.find(r => r.id === b.closest('[data-pt-id]').dataset.ptId), b.dataset.pt);
+  if (e.target.matches('[data-pt-sel]')) return e.target.select();
+  const c = e.target.closest('[data-pt-copy]'); if (c){ const i = document.querySelector('[data-pt-sel]'); try { await navigator.clipboard.writeText(i.value); c.textContent = 'Copied'; } catch { i.focus(); i.select(); c.textContent = 'Press \u2318C or Ctrl+C'; } }
+});
+
 // The Privacy Policy and Terms of Use, and the step where someone with the full app accepts both the first time they log in.
 // Clients and family members with their own login never see that step.
 // Whenever the words change, add a line at the TOP of LEGAL.changes with a new version: the date, then .2, .3 and so on for more on the same day.
@@ -4294,6 +4494,7 @@ document.addEventListener('change', e => { if (!Logins.box() || !e.target.matche
 // the changes nobody has been told about: a notice on Home for most updates, or a new agreement for very important ones.
 // Before the app goes public: add the business email as LEGAL.contact, and confirm LEGAL.state and LEGAL.by once the business is registered.
 const LEGAL = { by:'11:11 Tribe Software, LLC', contact:'', state:'Maryland', changes:[
+  {v:'2026-12-28', doc:'privacy', what:'Every practitioner has a private account now. Added Google login, and when we can look at an account.'},
   {v:'2026-12-27.2', doc:'privacy', what:'City suggestions also work on the intake form. Only the typed place is sent.'},
   {v:'2026-12-27', doc:'privacy', what:'Added intake and permission forms: what they keep, and who can see it.'},
   {v:'2026-12-26.2', doc:'privacy', what:'Added the app log: chart calculations and errors.'},
@@ -4321,28 +4522,30 @@ Object.assign(LEGAL, {
     parts:() => [
     ['Who We Are', `<p>${LEGAL.by} runs Akasha Charts. \u201cWe\u201d means us. This policy is for everyone who uses the app, including clients and family members with their own login.</p>`],
     ['What the App Keeps', `<ul>
-      <li><b>Your account:</b> your email, when you log in, and the dates you accepted these documents. Your password is stored scrambled, so we can\u2019t read it.</li>
+      <li><b>Your account:</b> your email, when you log in, and the dates you accepted these documents. Your password is stored scrambled, so we can\u2019t read it. If you log in with Google, Google gives us your name, email and a link to your photo, never your Google password.</li>
       <li><b>People you add:</b> names, photos, contact details, birth date, time and place, and their astrology, Human Design and numerology.</li>
       <li><b>Your practice:</b> appointments, session notes, transcripts, goals, notes about people, rates and whether a session was paid. The app never asks for card numbers.</li>
       <li><b>Forms:</b> what someone fills in on an intake or permission form you send, the exact words they agreed to, and when. To stop spam, the open link also keeps a scrambled form of the sender\u2019s internet address for a short time.</li>
       <li><b>Your settings.</b></li>
       <li><b>Feature requests:</b> what you suggest and what you vote for.</li>
       <li><b>Your listing:</b> what you write for ${LISTING_NAME}, if you choose to make one.</li>
-      <li><b>An app log:</b> chart calculations and errors, with whose login and whose chart it was. We leave out names, birth details, contact details and notes. Entries older than 30 days are cleared as new ones come in.</li></ul>`],
+      <li><b>An app log:</b> chart calculations and errors, with whose login and whose chart it was. We leave out names, birth details, contact details and notes. Entries older than 30 days are cleared as new ones come in.</li>
+      <li><b>Help visits:</b> each time we open your account, and the note you write when you ask for help.</li></ul>`],
     ['How We Use It', `<p>To run the app: show charts, save your work, let people log in and keep everything secure. We don\u2019t use it for marketing or to train AI.</p>`],
     ['Your Clients\u2019 Emails', `<p>Emails and phone numbers you add for clients, family and friends are there for you. We never sell them, put them on a mailing list, use them for marketing or give them to anyone else to use. The app uses an email for one thing: that person\u2019s own login, if you turn it on.</p>`],
     ['Who Can See It', `<ul>
-      <li><b>Your practice:</b> everyone with full access to the same practice sees the same people and notes.</li>
+      <li><b>You:</b> your account is private. Other practitioners never see your people, notes, forms or settings.</li>
       <li><b>Clients with a login:</b> their own chart, and family charts you choose to share with them.</li>
       <li><b>Family members with a login:</b> only their own chart.</li>
       <li><b>Forms:</b> answers go to the practice that sent the form. A form link opens only the blank form, never anyone\u2019s answers.</li>
       <li><b>Feature requests:</b> everyone with the full app sees the ones an admin has approved, without your name. Admins see all of them, and who sent each one.</li>
       <li><b>Your listing:</b> once you publish it and we approve it, anyone on the internet. You can take it down any time.</li>
-      <li><b>Us:</b> only for the reasons at the top of this page.</li></ul>
+      <li><b>Us:</b> we see your name, email, last login and how many people you\u2019ve added. We can\u2019t see your clients\u2019 names or notes in the app unless you turn it on in Settings, for 24 hours at a time. Settings also lists each time we opened your account. We run the database, so we could technically open it, but we don\u2019t read your notes.</li></ul>
       <p>Clients and family members never see your notes, contact details or billing.</p>`],
     ['Companies That Help Run the App', `<ul>
       <li><b>Supabase</b> stores the information and handles logins, in the United States. It\u2019s encrypted while stored and while it travels.</li>
       <li><b>GitHub</b> delivers the app to your browser.</li>
+      <li><b>Google</b> handles your login if you choose Continue with Google.</li>
       <li><b>Google Fonts</b> and <b>jsDelivr</b> deliver lettering and code the app needs.</li>
       <li><b>Photon</b>, by Komoot, suggests cities when you type a birthplace, in the app or on a form, and finds the birthplace on the map when you calculate a chart. It gets only the place you typed, never a name, date or time.</li></ul>
       <p>Charts are calculated in your own browser. Birth dates and times aren\u2019t sent anywhere to do it.</p>
@@ -4350,7 +4553,7 @@ Object.assign(LEGAL, {
     ['On Your Device', `<p>Your browser keeps you logged in and remembers a few settings. We don\u2019t use advertising cookies or follow you to other websites, so nothing changes if your browser sends a Do Not Track signal.</p>`],
     ['Keeping It Safe', `<p>Everything is behind a login, except a blank form for the person you send it to. Practitioners can add two-step sign-in, and we suggest you do. No app can promise perfect security. If your information is ever exposed, we\u2019ll tell you promptly.</p>`],
     ['Changing or Deleting Information', `<p>You can edit or delete anyone you\u2019ve added, at any time. Deleting a person also deletes their chart and sessions. Copies can stay in backups for a while.</p>
-      <p>To close your account or ask for a copy of your information, write to us. If you\u2019re a client or family member, ask your practitioner first.</p>`],
+      <p>Practitioners can download everything under Backup, and delete their account under Settings. If you\u2019re a client or family member, ask your practitioner first.</p>`],
     ['Children', `<p>The full app is for adults. Add a child\u2019s chart only if you\u2019re their parent or guardian, or have that person\u2019s permission. Children under 13 shouldn\u2019t have their own login.</p>`],
     ['Changes to This Policy', `<p>We\u2019ll update the date at the top. For most updates, practitioners will see a notice in the app. If something important changes, they\u2019ll be asked to accept the new version when they log in.</p>`],
     ['Contact Us', ask()]] },
@@ -5962,7 +6165,7 @@ function shell(){
   const tabs = tabsOf(c);
   const d = document.createElement('div'); d.className = 'pm'; d.setAttribute('role','dialog'); d.setAttribute('aria-modal','true'); d.setAttribute('aria-label', dialogName());
   d.innerHTML = `<canvas class="pm-cv" aria-hidden="true"></canvas><div class="pm-shade"></div><div class="pm-tag" hidden></div>
-   <header class="pm-top"><div class="pm-brand${ownBranding() ? '' : ' pm-lotus'}">${ownBranding() ? clientBrandHTML() : `${lotusSVG('pm-logo')}<p class="pm-name">${esc(SETTINGS.appName)}</p>${SETTINGS.subtitle ? `<p class="pm-by">Presented by ${esc(SETTINGS.subtitle)}</p>` : ''}`}</div><div class="pm-tabs" role="tablist">${tabsHTML(tabs)}</div><div class="pm-right"><div class="pm-who">${people.length > 1 ? `<label class="pm-pick"><select aria-label="Whose Chart">${people.map((p, i) => `<option value="${i}" ${p===base?'selected':''}>${esc(displayName(p))}</option>`).join('')}</select>${ic('<path d="m7 10 5 5 5-5"/>')}</label>` : `<p>${esc(displayName(c))}</p>`}<div class="pm-born">${bornHTML()}</div></div><button type="button" class="pm-x" data-pm="close" aria-label="${portal ? 'Log Out' : 'Leave Presentation Mode'}">${ic(portal ? ICON.logout : '<path d="M6 6l12 12M18 6 6 18"/>')}<span>${portal ? 'Log Out' : 'Leave'}</span></button></div></header>
+   <header class="pm-top"><div class="pm-brand${ownBranding() ? '' : ' pm-lotus'}">${ownBranding() ? clientBrandHTML() : `${lotusSVG('pm-logo')}<p class="pm-name">${esc(SETTINGS.appName)}</p>${SETTINGS.subtitle ? `<p class="pm-by">Presented by ${esc(SETTINGS.subtitle)}</p>` : ''}`}</div><div class="pm-tabs" role="tablist">${tabsHTML(tabs)}</div><div class="pm-right">${portal?.doors || ''}<div class="pm-who">${people.length > 1 ? `<label class="pm-pick"><select aria-label="Whose Chart">${people.map((p, i) => `<option value="${i}" ${p===base?'selected':''}>${esc(displayName(p))}</option>`).join('')}</select>${ic('<path d="m7 10 5 5 5-5"/>')}</label>` : `<p>${esc(displayName(c))}</p>`}<div class="pm-born">${bornHTML()}</div></div><button type="button" class="pm-x" data-pm="close" aria-label="${portal ? 'Log Out' : 'Leave Presentation Mode'}">${ic(portal ? ICON.logout : '<path d="M6 6l12 12M18 6 6 18"/>')}<span>${portal ? 'Log Out' : 'Leave'}</span></button></div></header>
    <div class="pm-side"><div class="pm-zod" role="group" aria-label="Zodiac" hidden><button type="button" data-zodiac="tropical">Tropical</button><button type="button" data-zodiac="sidereal">Sidereal</button></div><div class="pm-groups" role="group" aria-label="What to List"></div><nav class="pm-list" aria-label="Details to Explore"></nav></div><div class="pm-free"></div><section class="pm-read" aria-live="polite"></section>
    <footer class="pm-bar"><p class="pm-hint"></p><div><div class="pm-ways" ${tabs.includes('chart') ? '' : 'hidden'}><button type="button" class="pm-play" data-pm="play">${ic('<circle cx="12" cy="12" r="4.5"/><path d="M4.6 15.6c-1.7 1.7-2.4 3.1-1.8 3.7 1.2 1.2 6.3-1.9 11.3-6.9s8.1-10.1 6.9-11.3c-.6-.6-2 .1-3.7 1.8"/>')}<span>Play</span></button><button type="button" class="pm-play pm-study" data-pm="learn" >${ic('<path d="M12 6.5C10 5 7 4.5 3.5 4.8v13c3.5-.3 6.5.2 8.5 1.7 2-1.5 5-2 8.5-1.7v-13C17 4.5 14 5 12 6.5zM12 6.5v13"/>')}<span>Learn</span></button></div><button type="button" data-pm="prev" aria-label="Previous">${ic('<path d="M15 5l-7 7 7 7"/>')}</button><button type="button" data-pm="next" aria-label="Next">${ic('<path d="M9 5l7 7-7 7"/>')}</button><button type="button" data-pm="pause" aria-pressed="false">${ic('')}<span></span></button><button type="button" data-pm="flat" aria-pressed="false">${ic('<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="3"/>')}<span>Face On</span></button><button type="button" data-pm="mute" ${Sound.off ? 'hidden' : ''}>${ic('')}<span></span></button><button type="button" data-pm="full" aria-label="Full Screen" ${document.fullscreenEnabled ? '' : 'hidden'}>${ic('<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>')}<span>Full Screen</span></button><button type="button" data-pm="pdf" aria-label="Download a PDF Report" ${tabs.length && !see.includes('nopdf') ? '' : 'hidden'}>${ic('<path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 19.5h14"/>')}<span>PDF Report</span></button></div></footer>
    <div class="pm-title">${titleHTML()}</div>`;
@@ -7038,12 +7241,12 @@ const HELP = [
   ['Start Here', [
     {id:'start', title:'Get Started', about:'Add yourself, then your first client. About five minutes.', words:'begin new setup first owner profile birth onboarding', steps:[
       ['Add Yourself', 'Open <b>Fam & Friends</b> and press <b>Add Person</b>. Your own chart lives here, beside the people you love.', {pic:['friends', 'The Fam & Friends page with the Add person button marked'], show:[['friends', '[data-newclient]']]}],
-      ['Say It\u2019s You', 'Type your name. Under <b>This Person Is</b>, choose <b>Owner</b>. Your photo then shows at the bottom of the menu.', {admin:'Only an admin can choose Owner. If you don\u2019t see it, pick Friend for now.', pic:['owner', 'The profile form with This person is set to Owner'], show:[['', '[data-form=profile] label:has([name=kind])'], ['friends', '[data-newclient]']]}],
+      ['Say It\u2019s You', 'Type your name. Under <b>This Person Is</b>, choose <b>Owner</b>. Your photo then shows at the bottom of the menu.', {pic:['owner', 'The profile form with This person is set to Owner'], show:[['', '[data-form=profile] label:has([name=kind])'], ['friends', '[data-newclient]']]}],
       ['Enter Your Birth Info', 'Scroll down to <b>Birth</b> and add your date, time and place. Tick <b>Unknown</b> if you don\u2019t have the time. Then press <b>Save</b>.', {pic:['birth', 'The Birth part of the form, with date, time and place filled in'], show:[['', '[data-form=profile] .fsec:has([name=bdate])'], [() => myCard() || 'friends', '[data-tab=Profile],[data-newclient]']]}],
       ['See Your Chart', 'Once your birth details are saved, the app works out your chart. Open <b>Charts</b> to see it. Human Design and Numerology are there too, if you turned them on.', {show:[['', '[data-charts]'], [() => myCard() || 'friends', '[data-charts],[data-newclient]']]}],
       ['See It in 3D', 'Press <b>Presentation Mode</b> on your page. Click a planet to read about it.', {pic:['present', 'A chart in Presentation Mode'], show:[['', '[data-present]'], [() => myCard() || 'friends', '[data-present],[data-newclient]']]}],
       ['Add Your First Client', 'Open <b>Clients</b>, press <b>New Client</b>, and fill in their page the same way. Or send them a form from <b>Forms</b>, and it fills itself in.', {show:[['clients', '[data-newclient]']]}],
-      ['Change Your Business Details', 'You added your business, what you offer and your zodiac when you first logged in. Change them any time in <b>Settings</b>.', {admin:'Only an admin can change these.', show:[['settings', '[data-stab=practice]']]}]
+      ['Change Your Business Details', 'You added your business, what you offer and your zodiac when you first logged in. Change them any time in <b>Settings</b>.', {show:[['settings', '[data-stab=practice]']]}]
     ], next:['clients', 'forms', 'present']},
     {id:'menu', title:'Find Your Way Around', about:'What each part of the menu is for.', words:'menu navigation collapse light dark theme screensaver full screen fullscreen home', steps:[
       ['The Main Pages', '<b>Home</b> shows what\u2019s coming up. <b>Clients</b> and <b>Fam & Friends</b> hold your people. <b>Session Notes</b> holds your notes, <b>Calendar</b> shows your month, and <b>Forms</b> is where you send forms.', {show:[['home', '.nav a[href="#home"]']]}],
@@ -7082,7 +7285,7 @@ const HELP = [
     ], next:['present', 'clientview']}
   ]],
   ['Client Logins', [
-    {id:'logins', admin:true, title:'Give a Client a Login', about:'Send them a link to their own chart.', words:'client login log in invite send link password email family access dashboard turn off', steps:[
+    {id:'logins', title:'Give a Client a Login', about:'Send them a link to their own chart.', words:'client login log in invite send link password email family access dashboard turn off', steps:[
       ['Open Permissions', 'Go to the client\u2019s page and press <b>Permissions</b>. It opens right there. Add their email if it isn\u2019t there.', {show:[['', '.perm-mail'], ['', '[data-perms]'], ['clients', '[data-person]']]}],
       ['Tick Can Log In', 'A private link appears.', {pic:['login', 'Can log in is ticked, with the private link and the Write the email button'], show:[['', '#login-box .lg-on']]}],
       ['Send the Link', 'Press <b>Write the Email</b>. The message is already written, so you only press send. Or copy the link and text it.', {show:[['', '.lg-link .fbtns']]}],
@@ -7100,8 +7303,8 @@ const HELP = [
       ['Their Own Chart', 'They log in and land in <b>Presentation Mode</b>. They never see your notes, your other clients or the rest of the app.', {pic:['clientview', 'What a client sees after logging in']}],
       ['Everything They Can Do', 'Read about each part of their chart, play the games, take the lessons and download their PDF, unless you turned it off.'],
       ['Choose What They See', 'On their page, press <b>Permissions</b> and tick what they can see.', {show:[['', '[data-see]'], ['', '[data-perms]'], ['clients', '[data-person]']]}],
-      ['See It for Yourself', 'An admin can press <b>Log In As</b> at the top of the client\u2019s page. Press <b>Exit</b> to come back.', {show:[['', '[data-logas]'], ['clients', '[data-person]']]}],
-      ['They Forgot Their Password', 'An admin can open their <b>Permissions</b>, press <b>Reset Password</b> and send the new link.']
+      ['See It for Yourself', 'Press <b>Log In As</b> at the top of the client\u2019s page. Press <b>Exit</b> to come back.', {show:[['', '[data-logas]'], ['clients', '[data-person]']]}],
+      ['They Forgot Their Password', 'Open their <b>Permissions</b>, press <b>Reset Password</b> and send the new link.']
     ], next:['logins', 'permissions', 'games']}
   ]],
   ['People', [
@@ -7121,9 +7324,9 @@ const HELP = [
       ['It Comes Back to You', 'Someone new joins <b>Clients</b> with their chart worked out. A client you already have keeps the birth info you saved.'],
       ['Find Their Answers', 'Open <b>Details</b> on their page and scroll down to <b>Forms</b>. It shows the date they agreed, and the exact words they agreed to.'],
       ['When Their Birth Details Don\u2019t Match', 'A form never replaces a birth date you already have. If theirs is different, you\u2019ll see both side by side in <b>Forms</b> and on their page. Press <b>Keep Mine</b> or <b>Use Theirs</b>. If you use theirs, their chart updates and you see what changed.', {show:[['forms', '[data-fm-ftab=sent]']]}],
-      ['Write Your Own Message', 'Open the <b>Your Message</b> tab in <b>Forms</b> and change the words your link goes out with. Press <b>Their Name</b>, <b>Link</b> or <b>My Name</b> to add one, and it\u2019s filled in when you send. To change it for one person, edit it in <b>Ready to Send</b>.', {admin:'Only an admin can change it for everyone.', show:[['forms', '[data-fm-ftab=message]']]}],
-      ['Ask Your Own Questions', 'Open the <b>Intake Form</b> tab in <b>Forms</b>. Turn questions on or off, or add your own.', {admin:'Only an admin can change the forms.', show:[['forms', '[data-fm-ftab=intake]']]}],
-      ['Change What They Agree To', 'Open the <b>Permission Form</b> tab. The wording is a starting point, so have a lawyer look it over.', {admin:'Only an admin can change the forms.', show:[['forms', '[data-fm-ftab=permit]']]}],
+      ['Write Your Own Message', 'Open the <b>Your Message</b> tab in <b>Forms</b> and change the words your link goes out with. Press <b>Their Name</b>, <b>Link</b> or <b>My Name</b> to add one, and it\u2019s filled in when you send. To change it for one person, edit it in <b>Ready to Send</b>.', {show:[['forms', '[data-fm-ftab=message]']]}],
+      ['Ask Your Own Questions', 'Open the <b>Intake Form</b> tab in <b>Forms</b>. Turn questions on or off, or add your own.', {show:[['forms', '[data-fm-ftab=intake]']]}],
+      ['Change What They Agree To', 'Open the <b>Permission Form</b> tab. The wording is a starting point, so have a lawyer look it over.', {show:[['forms', '[data-fm-ftab=permit]']]}],
       ['One Link for Everyone', 'On the <b>Intake Form</b> tab, press <b>Make My Link</b> and put it in your bio. People who use it wait on <b>Forms</b> until you press <b>Add to Clients</b>.'],
       ['Good to Know', 'A link works once, for 60 days. Press <b>Remove</b> to stop one sooner.']
     ], next:['clients', 'privacy']},
@@ -7138,7 +7341,7 @@ const HELP = [
       ['Pick a Planet', 'Click any planet on the wheel or in the table. Its sign and house are explained under the wheel.', {pic:['chart', 'A client\u2019s chart, with the wheel and the placements table']}],
       ['Light Up a Sign', 'Click a sign on the wheel, or a stellium under it, and every matching row lights up. Click it again to clear it.', {show:[['', '.w-shit'], ['clients', '[data-person]']]}],
       ['Light Up an Element', 'Click <b>Fire</b>, <b>Earth</b>, <b>Air</b> or <b>Water</b> above the table to see which placements are in it.'],
-      ['Chart Alerts', 'What you always want pointed out, like the 8th house or Scorpio. They check every row in the table, Chiron and the Nodes included. You\u2019ll see them above the table, and clients never do. Press <b>Chart Alerts</b> to close or open them. The app remembers it for each person. Each alert can highlight its row. A house alert can color the house number, and the others can color the placement. Pick any color you like.', {admin:'An admin picks them under <b>Settings</b>, in <b>Chart Alerts</b>.', show:[['settings', '[data-stab=alerts]']]}],
+      ['Chart Alerts', 'What you always want pointed out, like the 8th house or Scorpio. They check every row in the table, Chiron and the Nodes included. You\u2019ll see them above the table, and clients never do. Press <b>Chart Alerts</b> to close or open them. The app remembers it for each person. Each alert can highlight its row. A house alert can color the house number, and the others can color the placement. Pick any color you like.', {show:[['settings', '[data-stab=alerts]']]}],
       ['Critical Degrees', 'A degree in bold red is a critical one. Hover over it to see why.'],
       ['See the Aspects', 'They\u2019re under the placements, the Sun\u2019s first. Click another planet for its own, or press <b>All</b>. They\u2019re closest first, and drawn across the wheel. Blue lines flow and red lines pull. Want them to see aspects too? Tick <b>Aspects</b> in <b>Permissions</b>.', {show:[['', '.asps'], ['clients', '[data-person]']]}],
       ['See What a Word Means', 'Hover over a word, or tap it on a phone.'],
@@ -7146,7 +7349,7 @@ const HELP = [
       ['No Birth Time?', 'Tick <b>Unknown</b>. The chart still shows the signs, without houses, degrees or a Rising sign. The Birth Time Finder can help you narrow it down.']
     ], next:['sidereal', 'birthtime', 'hd', 'compare', 'present']},
     {id:'sidereal', title:'Sidereal Charts', about:'The same chart, by the stars.', words:'sidereal vedic jyotish tropical lahiri nakshatra zodiac whole sign rahu ketu', steps:[
-      ['Turn It On', 'In <b>Settings</b>, under <b>My Practice</b>, tick <b>Tropical</b>, <b>Sidereal</b> or both. The whole app follows it, the PDF included.', {admin:'Only an admin can change this.', show:[['settings', '[data-zuses]']]}],
+      ['Turn It On', 'In <b>Settings</b>, under <b>My Practice</b>, tick <b>Tropical</b>, <b>Sidereal</b> or both. The whole app follows it, the PDF included.', {show:[['settings', '[data-zuses]']]}],
       ['Switch Zodiacs', 'With both ticked, every page opens in tropical. Under <b>Charts</b>, <b>Astrology</b>, press <b>Sidereal</b> above the wheel. Press <b>Tropical</b> to go back.', {show:[['', '[data-zod]'], ['clients', '[data-person]']]}],
       ['What Changes', 'Lahiri, whole sign houses, the nakshatra for each planet, and Rahu and Ketu. Nothing new is saved: it’s worked out from the chart you have.'],
       ['Everywhere Else', '<b>Share</b> and <b>Compare</b> let you pick one. The games follow the zodiac showing in <b>Presentation Mode</b>.'],
@@ -7162,7 +7365,7 @@ const HELP = [
     {id:'hd', title:'Human Design and Numerology', about:'Their type, centers, gifts and numbers.', words:'human design type strategy authority profile gates gifts centers life path numbers numerology expression soul urge', steps:[
       ['Human Design', 'On their page, press <b>Charts</b>, then <b>Human Design</b>. It fills in when their birth details are saved. Without a birth time, it\u2019s worked out for 12 noon and marked <b>Estimated</b>. The <b>Birth Time Finder</b> can help.', {pic:['hd', 'The Human Design page with the bodygraph']}],
       ['Numerology', 'Press <b>Charts</b>, then <b>Numerology</b>, to see their Life Path. For the full set, add their full names in <b>Edit Details</b> and tick <b>Calculate Full Numerology</b>.', {pic:['numbers', 'The Numerology page']}],
-      ['Don\u2019t See These Tabs?', 'An admin can turn each one on or off under <b>Settings</b>, in <b>My Practice</b>.']
+      ['Don\u2019t See These Tabs?', 'Turn each one on or off under <b>Settings</b>, in <b>My Practice</b>.']
     ], next:['charts', 'present']},
     {id:'compare', title:'Compare Two Charts', about:'Any two people, side by side.', words:'compare synastry relationship couple side by side', steps:[
       ['Open Compare Charts', 'Press <b>Compare</b> at the top of anyone\u2019s page, and pick who to compare them with.', {pic:['compare', 'Two charts side by side'], show:[['compare', '[data-cmp="0"]']]}],
@@ -7187,7 +7390,7 @@ const HELP = [
     ], next:['calendar']}
   ]],
   ['The App', [
-    {id:'settings', admin:true, title:'Make It Yours', about:'Your practice name, colors, fonts and sizes.', words:'settings theme color palette font size practice name logo timezone turn off install app', steps:[
+    {id:'settings', title:'Make It Yours', about:'Your practice name, colors, fonts and sizes.', words:'settings theme color palette font size practice name logo timezone turn off install app', steps:[
       ['Your Practice', 'In <b>Settings</b>, open <b>My Practice</b> and add your own name and your practice name. Pick your time zone and 12 or 24-hour time. Add your <b>Booking Link</b> for the PDF.', {pic:['settings', 'The Look tab in Settings, with color palettes'], show:[['settings', '[data-stab=practice]']]}],
       ['Choose What You Use', 'Also in <b>My Practice</b>. Turn on Human Design, Numerology, Session Notes, Forms and Payments, and pick your zodiac. Only astrology is on when you start.', {show:[['settings', '[data-mod=astrology]']]}],
       ['Theme, Colors and Fonts', 'Open the <b>Look</b> tab. Changes save as you make them.', {show:[['settings', '[data-stab=look]']]}],
@@ -7210,11 +7413,18 @@ const HELP = [
       ['Keep It Private', 'These files have client details in them. Save them somewhere only you can open.']
     ], next:['privacy', 'settings']},
     {id:'privacy', title:'Keep Client Details Private', about:'Screensaver, auto logout and two-step sign-in.', words:'security privacy password logout two-step mfa authenticator screensaver terms log out', steps:[
-      ['Step Away Safely', 'The screensaver hides your screen after 5 minutes. After longer, the app logs out and saves your work first. An admin can change the times under <b>Settings</b>, in <b>Security</b>.'],
+      ['Step Away Safely', 'The screensaver hides your screen after 5 minutes. After longer, the app logs out and saves your work first. Change the times under <b>Settings</b>, in <b>Security</b>.'],
       ['Get Their Permission', 'Send the permission form from <b>Forms</b>. The date they agreed is saved on their page.', {show:[['forms', '[data-fm-send-to]']]}],
-      ['Use Two-Step Sign-In', 'Admins can turn it on from the <b>Admin</b> page. Logging in then takes a code from your phone too.'],
+      ['Use Two-Step Sign-In', 'Turn it on in <b>Settings</b>, under <b>Security</b>. Logging in then takes a code from your phone too.', {show:[['settings', '[data-stab=security]']]}],
       ['Log Out', '<b>Log Out</b> is in the menu. Use it on any computer you share.']
     ], next:['forms', 'settings']},
+    {id:'account', on:() => !!CLOUD, title:'Your Account and Login', about:'Google, your password, My Chart, and letting us help.', words:'google password change my chart switch slider account private help access paused cancel', steps:[
+      ['Your Account Is Private', 'Your people, notes, forms and settings are only yours. Other practitioners never see them.'],
+      ['Log In with Google', 'Press <b>Continue with Google</b> on the login page. It works with the email your invitation went to.'],
+      ['Change Your Password', 'Open <b>Settings</b>, then <b>Security</b>.', {show:[['settings', '[data-stab=security]']]}],
+      ['See Your Own Chart', 'If another practitioner shares your chart with you, <b>My Practice</b> and <b>My Chart</b> appear at the top of the menu. The app opens on the one you used last.'],
+      ['Let Us Help', 'If something looks wrong, open <b>Settings</b>, then <b>Security</b>, and turn on <b>Let Akasha Charts Help</b>. We can look but not change anything. It turns off after 24 hours, and you\u2019ll see every visit.', {show:[['settings', '[data-stab=security]']]}]
+    ], next:['privacy', 'settings']},
     {id:'news', title:'App News and the Changelog', about:'Where to see what\u2019s new.', words:'news announcement update changelog version new features coming', steps:[
       ['App News', 'Announcements and new features. Big news also pops up on Home.', {show:[['', 'a[href="#news"]']]}],
       ['Changelog', 'Every change to the app, newest first, with its version number.', {show:[['', 'a[href="#changelog"]']]}]
@@ -7410,7 +7620,7 @@ const Help = (() => {
 const Requests = (() => {
   let items = null, admin = false, problem = '', form = null, msg = '', sending = false, sent = false, turn = 0, checked = 0; const busy = new Set();
   // Without a database there is nobody to share with, so the section stays off (the preview brings its own list)
-  const on = () => CLOUD ? !!DB.role : !!LS.get('requests', null);
+  const on = () => CLOUD ? !!DB.role && !DB.visit : !!LS.get('requests', null);
   const call = (f, a) => DB.must(DB.sb.rpc('clidash_requests_' + f, a));
   // [name, what the form asks, the hint in the title box]. Only ideas can be shared and voted on
   const KIND = {question:['Question', 'What would you like to know?', 'How do I add a second practitioner?'], problem:['Problem', 'What went wrong?', 'The PDF didn\u2019t download'], feature:['Idea', 'What would you like?', 'Text reminders for clients']};
@@ -7589,7 +7799,7 @@ Object.assign(ICON, {
   cards:'<rect x="4" y="4" width="16" height="7" rx="1.5"/><rect x="4" y="13" width="16" height="7" rx="1.5"/><path d="M7.5 7.5h.01M11 7.5h5.5M7.5 16.5h.01M11 16.5h5.5"/>'
 });
 // Without a database there is nobody to approve a listing, so all of this stays off (the preview brings its own LISTING_SAMPLE)
-const listingOn = () => CLOUD ? !!DB.role : typeof LISTING_SAMPLE !== 'undefined';
+const listingOn = () => CLOUD ? !!DB.role && !DB.visit : typeof LISTING_SAMPLE !== 'undefined';
 const listingCall = (f, a) => CLOUD ? DB.must(DB.sb.rpc('clidash_' + f, a)) : LISTING_SAMPLE.call(f, a);
 const listingProblem = e => /PGRST202|42883/.test(e.code || '') ? 'missing' : 'offline';
 const listingTrouble = p => `<p>${p === 'missing' ? (helpAdmin() ? 'Listings aren\u2019t set up in your database yet. Run <b>clidash-v1.14.sql</b> in the Supabase SQL editor, then refresh this page.' : 'Listings aren\u2019t ready yet.') : 'Couldn\u2019t load this. Check your internet connection and refresh the page.'}</p>`;
@@ -7838,7 +8048,7 @@ const FormStore = (() => {
     async call(f, a){
       if (!CLOUD) return structuredClone(L[f](a) ?? null);
       if (f !== 'list') return DB.must(DB.sb.rpc('clidash_form_' + f, a));
-      const out = []; for (let i = 0; ; i += 1000){ const l = await DB.must(DB.sb.from('clidash_forms').select(COLS).order('created_at').range(i, i + 999)); out.push(...l); if (l.length < 1000) return out; }
+      if (DB.visit) return structuredClone(DB.visit.forms); const out = []; for (let i = 0; ; i += 1000){ const l = await DB.must(DB.sb.from('clidash_forms').select(COLS).order('created_at').range(i, i + 999)); out.push(...l); if (l.length < 1000) return out; }
     },
     async remove(id){ if (CLOUD) await DB.must(DB.sb.from('clidash_forms').delete().eq('id', id)); else keep(local().filter(r => r.id !== id)); }
   };
@@ -7941,7 +8151,7 @@ const FORMS_DEFAULT = { messages:{
   points:['Keep my name, contact details and birth details.', 'Make my charts and use them in our sessions.', 'Keep notes about our sessions.', 'Store this data securely online, in Akasha Charts.'] };
 const Forms = (() => {
   let rows = null, problem = '', tab = 'sent', busy = false, checked = 0, linkTimer = 0; const work = {}; // work: form id -> 'work', 'yes' or 'no', while a chart is being worked out
-  const on = () => SETTINGS.modules.forms !== false, canEdit = () => helpAdmin() || inDemo(), firstWord = n => String(n || '').trim().split(/\s+/)[0] || 'them';
+  const on = () => SETTINGS.modules.forms !== false, canEdit = () => !DB.locked, firstWord = n => String(n || '').trim().split(/\s+/)[0] || 'them';
   // Practices that saved their form before v3.29 have the first wording of the last line. It becomes the new one, unless they changed it
   const FIRST = 'Store all of this online, in Akasha Charts.', cfg = () => { const s = SETTINGS.forms || {}, x = {...structuredClone(FORMS_DEFAULT), ...structuredClone(s)}; x.points = x.points.map(p => p === FIRST ? FORMS_DEFAULT.points.at(-1) : p); return x; }, setCfg = x => { SETTINGS.forms = x; LS.set('settings', SETTINGS); clearTimeout(linkTimer); linkTimer = setTimeout(freshLink, 1200); };
   // The words a form goes out with. A form that's been sent keeps the ones it was sent with
@@ -7980,7 +8190,7 @@ const Forms = (() => {
   // Puts what came back on each person's page. A form from the open link waits until the practitioner adds them
   let settling = false;
   async function settleAll(){
-    if (settling || !rows || !here()) return; settling = true; let any = false;
+    if (settling || !rows || !here() || DB.locked) return; settling = true; let any = false;
     try { for (const r of rows.filter(r => r.done_at && !r.settled_at && !r.came && !r.open)) if (here() && await FormStore.call('settle', {p_id:r.id})){ r.settled_at = new Date().toISOString(); any = true; await place(r); } }
     catch (e){ console.error('forms', e); } finally { settling = false; } if (any) again();
   }
@@ -8532,8 +8742,8 @@ const Alerts = (() => {
 // Settings > Your Account: save the settings to a file, load them back, and cancel the account.
 // Only settings travel this way. People, charts and notes are saved on the Backup page and are never loaded from here.
 const Account = (() => {
-  const STAY = ['ownerId', 'appName', 'tagline', 'showImport', 'showRefer']; // belong to this account, not to someone's taste
-  const cancelable = () => !helpAdmin() || inDemo();
+  const STAY = ['ownerId', ...APP_KEYS]; // belong to this account or to the whole app, not to someone's taste
+  const cancelable = () => (!helpAdmin() || inDemo()) && !DB.visit;
   const html = () => `<div class="st-sec"><h2>Save and Load Settings</h2><p>Keep a copy of your settings, or bring them back after changing things.</p>
      <div class="fbtns"><button type="button" class="btn" data-set-save>Save Settings</button><label class="btn ghost ac-load">Load Settings<input type="file" accept=".json,application/json" data-set-load></label></div>
      <p class="st-note" data-set-msg role="status"></p></div>
@@ -8564,11 +8774,11 @@ const Account = (() => {
     dialog('<p><b>Load these settings?</b></p><p class="mute">They replace the settings you have now. Your people and notes don\u2019t change.</p>', [['Load Settings','yes'],['Cancel','no','ghost']], v => { if (v !== 'yes') return;
       Object.assign(SETTINGS, s); applyZone(); applyAccent(); LS.set('settings', SETTINGS); TYPES.splice(0, TYPES.length, ...lines(SETTINGS.services)); MEDIUMS.splice(0, MEDIUMS.length, ...lines(SETTINGS.mediums)); render(); say('Your settings are loaded.'); }, 'Load Settings');
   }
-  // Nothing is deleted yet. The real one has to wait until every practitioner has a private account; until then all logins share the same people.
   function cancel(){
     if (!cancelable()) return;
     dialog(`<p><b>Cancel your account?</b></p><p class="mute">Everything is deleted right away: ${CLIENTS.length} people, their charts and ${heldSessions().length} sessions. Nobody can bring it back.</p><label class="dlg-f">Type DELETE to Confirm<input data-ac-word autocomplete="off"></label><p class="sp-len" role="alert" data-ac-msg hidden></p>`, [['Delete Everything','yes','dangerbtn'],['Keep My Account','no','ghost']], (v, d) => {
       if (v !== 'yes') return; const m = d.querySelector('[data-ac-msg]'); if (d.querySelector('[data-ac-word]').value.trim().toUpperCase() !== 'DELETE'){ m.textContent = 'Type DELETE first.'; m.hidden = false; return true; }
+      if (CLOUD){ m.textContent = 'Deleting\u2026'; m.hidden = false; DB.must(DB.sb.rpc('clidash_cancel')).then(() => { DB.leaving = true; return DB.sb.auth.signOut({scope:'local'}).catch(() => {}); }).then(() => { try { localStorage.removeItem('ins.settings'); } catch {} DB.toLogin(); }, e => { m.textContent = e.message || String(e); }); return true; }
       setTimeout(() => dialog('<p><b>This is where your account would end</b></p><p class="mute">This is the demo, so nothing was deleted.</p>', [['Close','no','ghost']], () => {}, 'Demo')); }, 'Cancel Account');
   }
   document.addEventListener('click', e => { if (e.target.closest('[data-set-save]')) save(); else if (e.target.closest('[data-cancel-account]')) cancel(); });
@@ -8665,22 +8875,21 @@ const Backup = (() => {
 // Random tips: once each time someone logs in, at a moment that can't be guessed, one tip slides down from the top. Settings > My Practice turns them off.
 // It waits while something else is going on: Presentation Mode, the screensaver, a dialog, or someone in the middle of a sentence.
 const TipBar = (() => {
-  const canSet = () => helpAdmin() || inDemo();
   // [words, link, what the link says, whether it applies]
   const TIPS = [
-    ['Don\u2019t want these tips? Turn off Show Random Tips in Settings, or press Turn Off Tips right here.', '#settings', 'Open Settings', canSet],
+    ['Don\u2019t want these tips? Turn off Show Random Tips in Settings, or press Turn Off Tips right here.', '#settings', 'Open Settings'],
     ['You\u2019re one of our founding practitioners. If something looks wrong or could be better, send us a ticket.', '#tickets-new', 'New Ticket', () => Requests.on()],
     ['See something you\u2019d love in the app? Vote for the ideas you like, or add your own.', '#tickets', 'See the Ideas', () => Requests.on()],
     ['Let new clients fill in their own birth info. Send them your intake form.', '#forms', 'Open Forms', () => Forms.on()],
-    ['Put your intake form link in your bio, and new people can find their way to you.', '#forms', 'Open Forms', () => Forms.on() && canSet()],
+    ['Put your intake form link in your bio, and new people can find their way to you.', '#forms', 'Open Forms', () => Forms.on()],
     ['Click an element count above a chart, like Fire, and every placement in it lights up.', '#clients', 'Open Clients', () => SETTINGS.modules.astrology],
-    ['Chart Alerts point out what matters to you in every chart. Pick your own houses, signs and aspects.', '#settings', 'Open Settings', () => SETTINGS.modules.astrology && canSet()],
+    ['Chart Alerts point out what matters to you in every chart. Pick your own houses, signs and aspects.', '#settings', 'Open Settings', () => SETTINGS.modules.astrology],
     ['Don\u2019t know a birth time? The Birth Time Finder helps you narrow it down.', '#help-birthtime', 'How It Works', () => SETTINGS.modules.astrology],
     ['Press Compare on anyone\u2019s page to see two charts side by side.', '#clients', 'Open Clients', () => SETTINGS.modules.astrology],
     ['On a session page, press Charts at the edge to see their chart while you write.', '#sessions', 'Session Notes', usesNotes],
     ['Your work belongs to you. Download a backup any time.', '#backup', 'Open Backup', () => true],
     ['Click a column\u2019s name on Clients to sort by it. The app remembers.', '#clients', 'Open Clients', () => true],
-    ['Pick the colors and fonts that feel like you.', '#settings', 'Open Settings', canSet],
+    ['Pick the colors and fonts that feel like you.', '#settings', 'Open Settings'],
     ['Press Share on anyone\u2019s page for a PDF of their chart.', '#clients', 'Open Clients', anyChart],
     ['Look up anything with the search on Help.', '#help', 'Open Help', () => true]
   ];
@@ -8692,7 +8901,7 @@ const TipBar = (() => {
   function tryIt(){ wait = null; if (once() || !on()) return; if (busy()){ wait = setTimeout(tryIt, 10000); return; } show(); }
   // The next one they haven't seen, picked at random. After the last one it starts over.
   function pick(){
-    const l = TIPS.map((t, i) => i).filter(i => TIPS[i][3]()), seen = LS.get('tipsSeen', []); let left = l.filter(i => !seen.includes(i)); const again = !left.length; if (again) left = l;
+    const l = TIPS.map((t, i) => i).filter(i => !TIPS[i][3] || TIPS[i][3]()), seen = LS.get('tipsSeen', []); let left = l.filter(i => !seen.includes(i)); const again = !left.length; if (again) left = l;
     const i = left[Math.floor(Math.random() * left.length)]; LS.set('tipsSeen', again ? [i] : [...seen, i]); return TIPS[i];
   }
   // A sunrise in light mode and a starry night in dark mode. Both are drawn, and tipbar.css shows the one that fits
@@ -8704,7 +8913,7 @@ const TipBar = (() => {
     bar = document.createElement('aside'); bar.className = 'tipbar h-d'; bar.setAttribute('role', 'status'); bar.setAttribute('aria-label', 'Tip');
     bar.innerHTML = `${SKY}<p><b>Tip</b> ${esc(words)}</p><span class="tipbar-b"><a href="${href}">${esc(label)}</a><button type="button" class="linkbtn" data-tip-off>Turn Off Tips</button></span><button type="button" class="tipbar-x" data-tip-x aria-label="Close" title="Close">${icon('x')}</button>`;
     document.body.append(bar); void bar.offsetWidth; bar.classList.add('on');
-    bar.addEventListener('click', e => { if (e.target.closest('[data-tip-off]')){ if (canSet()){ SETTINGS.tips = false; LS.set('settings', SETTINGS); const s = document.querySelector('[data-on=tips]'); if (s) s.checked = false; } else LS.set('tipsOff', true); savedNote('Tips Are Off'); hide(); } else if (e.target.closest('a,[data-tip-x]')) hide(); });
+    bar.addEventListener('click', e => { if (e.target.closest('[data-tip-off]')){ SETTINGS.tips = false; LS.set('settings', SETTINGS); const s = document.querySelector('[data-on=tips]'); if (s) s.checked = false; savedNote('Tips Are Off'); hide(); } else if (e.target.closest('a,[data-tip-x]')) hide(); });
   }
   function hide(){ const b = bar; bar = null; if (!b) return; b.classList.remove('on'); setTimeout(() => b.remove(), 350); }
   document.addEventListener('input', () => { typed = Date.now(); }, true); addEventListener('keydown', e => { if (e.key === 'Escape') hide(); });
@@ -8716,7 +8925,7 @@ const TipBar = (() => {
 // Where someone's very first login lands, once they've agreed to the Privacy Policy and Terms: their business, then what they offer.
 // Everything here is a setting that's also in Settings, and it saves as they go. Finishing goes to Home, where the welcome and the tour are waiting.
 const Setup = (() => {
-  const wanted = () => helpAdmin(); // only someone who can change the settings
+  const wanted = () => !inDemo();
   const field = (k, l, h = '', type = 'text', auto = 'off') => `<label class="su-f"><span>${l}</span><input type="${type}" data-su="${k}" value="${esc(SETTINGS[k])}" autocomplete="${auto}">${h ? `<small>${h}</small>` : ''}</label>`;
   const part = (k, l, h) => `<label class="st-item st-switch"><span class="st-txt"><b>${l}</b><small>${h}</small></span><input type="checkbox" role="switch" data-su-mod="${k}" ${SETTINGS.modules[k] ? 'checked' : ''}></label>`;
   // The usual services, plus any of their own
@@ -9048,17 +9257,16 @@ const fmtPhone = v => { const s = String(v||'').trim(), d = s.replace(/\D/g,'');
   return s; };
 const HD_KEYS = ['type','strategy','authority','profile','definition','cross','notSelf','signature','digestion','sense','environment'];
 const HD_FREE = ['digestion','sense','environment'];
-const ADMIN_ONLY = ['setup','settings','admin','listings'];
+const ADMIN_ONLY = ['admin','listings'];
 const isAdmin = () => !CLOUD && !inDemo() || DB.role === 'admin';
-// Demo Mode has Settings too, to try out. Nothing there is saved
 const canBook = () => inDemo() && usesNotes(); // Booking is only in Demo Mode for now (src/demo/booking.js)
-const mayOpen = h => !ADMIN_ONLY.includes(h) || isAdmin() || ['settings','setup'].includes(h) && inDemo();
+const mayOpen = h => !ADMIN_ONLY.includes(h) || isAdmin();
 const NAV_SUB = ['admin','settings','refer','listings','backup','import'];
 // The smaller links at the bottom of the menu: [page, name, icon, whether it exists]
 const LOW_MENU = [['news','App News','news',() => true], ['tickets','Tickets','ticket',() => Requests.on()], ['changelog','Changelog','log',() => true], ['help','Help','help',() => typeof Help !== 'undefined']];
 function rail(r){
   const cur = (r.v==='client'||r.v==='family'||r.v==='birthtime') ? pageOf(byId(r.id)) : r.v==='compare' ? cmpPage() : r.v==='session' ? (V.from.startsWith('#client-') ? pageOf(byId(findSession(r.k).c)) : V.from.slice(1)||'sessions') : ['privacy','terms'].includes(r.v) ? 'help' : r.v;
-  $('rail').innerHTML = `${brandHTML()}
+  $('rail').innerHTML = `${brandHTML()}${Doors.html('practice')}
    <nav class="nav" aria-label="Main">${[['home','Home','home'],['clients',PAGE_NAME.clients,'users'],['friends',PAGE_NAME.friends,'heart'],...(usesNotes() ? [['sessions','Session Notes','note'],['calendar','Calendar','calendar']] : []),...(canBook() ? [['booking','Booking','booking']] : []),...(Forms.on() ? [['forms','Forms','forms']] : []),...(listingOn() ? [['my-listing','My Listing','pin']] : []),['admin','Admin','shield'],['settings','Settings','gear'],...(referOn() && SETTINGS.showRefer === true ? [['refer',REFER.name,'gift']] : []),...(listingOn() ? [['listings','Listings','cards']] : []),['backup','Backup','backup'],['import','Import & Export','swap']].filter(([h]) => mayOpen(h) && (h !== 'import' || SETTINGS.showImport !== false)).map(([h,l,ic],i,arr)=>`${NAV_SUB.includes(h) && !NAV_SUB.includes((arr[i-1]||[])[0]) ? '<hr class="nav-hr">' : ''}<a href="#${h}" class="${h==='admin'?'nav-admin':NAV_SUB.includes(h)?'nav-sub':''}${h==='refer'?' nav-gift':''}" aria-current="${cur===h?'page':'false'}" title="${esc(l)}">${icon(ic)}<span>${esc(l)}</span>${h==='home' ? Notices.badge() : h==='booking' ? Booking.badge() : h==='forms' ? Forms.badge() : h==='listings' ? Listings.badge() : ''}</a>`).join('')}${CLOUD && DB.user ? `<button type="button" class="nav-out" data-g-signout title="Log Out ${esc(DB.user.email)}">${icon('logout')}<span>Log Out</span></button>` : inDemo() ? `<a class="nav-out" href="index.html#admin" title="Log Out of the Demo">${icon('logout')}<span>Log Out</span></a>` : ''}</nav>
    <div class="railend"><nav class="nav-low" aria-label="More">${LOW_MENU.filter(m => m[3]()).map(([h,l,ic]) => `<a href="#${h}" aria-current="${cur===h?'page':'false'}" title="${esc(l)}">${icon(ic)}<span>${esc(l)}</span>${h==='changelog' ? ` <small class="nav-ver">${APP_VERSION}</small>` : h==='tickets' ? Requests.badge() : ''}</a>`).join('')}</nav>
    <div class="railfoot">${themeSwitchHTML()}<button type="button" class="railsaver" data-saver-menu aria-label="Start the Screensaver" title="Start the Screensaver">${icon('saver')}</button></div></div>${practiceHTML(ownerPerson())}`;
@@ -9162,6 +9370,14 @@ function removeClient(c){
 
 // ---------- Changelog ----------
 const CHANGELOG = [
+  {v:'v4.0', date:'2026-12-28', title:'Your Own Private Account', items:[
+    'Every practitioner has a private account. Your people, notes, forms and settings are only yours.',
+    'Log in with Google, or with your email and password.',
+    'If another practitioner shares your chart with you, switch between My Practice and My Chart.',
+    'Settings, client logins and Log In As are open to every practitioner. Your password and two-step sign-in are in Settings, under Security.',
+    'Ask Akasha Charts to look at a problem. We can\u2019t see names or notes unless you turn it on, it ends after 24 hours, and you see every visit.',
+    'Cancel Account in Settings deletes your practice for good.'
+  ]},
   {v:'v3.34', date:'2026-12-28', title:'Your Tagline, Your Spacing', items:[
     'The tagline is on the login page and the screensaver. An admin can change it in Admin.',
     'Admin has two new sliders under Size & Spacing: Space Above the Logo and Space Above Home.'
@@ -9624,8 +9840,8 @@ const keyOf = x => { const o = ownerOf(x); return o ? `f:${o.id}~${x.id}` : `c:$
 // The same without the letter, as links and logins use it
 const idOf = x => { const o = ownerOf(x); return o ? `${o.id}~${x.id}` : x.id; };
 const callThem = x => x.nick || displayName(x) || x.name || 'them';
-// Log in as: admins only, and not for the owner's own card
-const canViewAs = x => (!!CLOUD || Logins.pretend) && isAdmin() && !(!ownerOf(x) && isOwner(x));
+// Log In As: not for the owner's own card, and not while an admin is looking at someone's account
+const canViewAs = x => (!!CLOUD || Logins.pretend) && !DB.visit && !(!ownerOf(x) && isOwner(x));
 const permsOf = x => `permissions-${idOf(x)}`;
 const editKind = x => ownerOf(x) ? 'fam' : 'profile';
 
@@ -9660,9 +9876,9 @@ function editMore(x){
    ${o ? '' : `<div id="delbox" hidden>${deleteHTML(x)}</div>`}</div>`;
 }
 
-// Permissions, in the main area of their page: what someone can see (sidereal.js) and whether they can log in (portal.js). Logins are for admins, and not for the owner's own card.
+// Permissions, in the main area of their page: what someone can see (sidereal.js) and whether they can log in (portal.js). Not for the owner's own card.
 function permissionsPane(x){
-  const o = ownerOf(x), key = idOf(x), logins = isAdmin() && !(!o && isOwner(x));
+  const o = ownerOf(x), key = idOf(x), logins = !inDemo() && !DB.visit && !(!o && isOwner(x));
   return `<div class="perm-top"><h2 tabindex="-1">Permissions</h2><p class="perm-saved" data-saved role="status"></p></div>
    <div class="perms">${Sidereal.accessBox(x)}
    ${logins ? `<section class="login-box perm"><div class="lg-head"><h3>${o ? 'Login' : 'Client Login'}</h3><button type="button" class="linkbtn" data-help-open="logins">How This Works</button></div>
@@ -9901,7 +10117,7 @@ function profileForm(c){
    ${photoRow(c)}
    <section class="fsec"><h3>About</h3><div class="fgrid">
     ${nameFields(c)}
-    <label>This Person Is<select name="kind">${optList(isAdmin()||isOwner(c) ? [...KINDS,'Owner'] : KINDS, kindLabel(c), '', ownerPerson() && !isOwner(c) ? 'Owner' : '')}</select>${!isAdmin() ? '' : ownerPerson() && !isOwner(c) ? `<small>${esc(displayName(ownerPerson()))} is the owner. To choose someone else, change their type first.</small>` : '<small>Owner is you. Only one person can be the owner.</small>'}</label>
+    <label>This Person Is<select name="kind">${optList(isAdmin()||isOwner(c) ? [...KINDS,'Owner'] : KINDS, kindLabel(c), '', ownerPerson() && !isOwner(c) ? 'Owner' : '')}</select>${inDemo() ? '' : ownerPerson() && !isOwner(c) ? `<small>${esc(displayName(ownerPerson()))} is the owner. To choose someone else, change their type first.</small>` : '<small>Owner is you. Only one person can be the owner.</small>'}</label>
     <label>Status<select name="status">${optList(['Active','Prospect','Inactive'],c.status)}</select></label>
    </div></section>
    <section class="fsec"><h3>Birth</h3><div class="fgrid">
@@ -9949,7 +10165,7 @@ function saveForm(form, c, auto){
   const fd = new FormData(form), g = fieldsOf(fd), kind = form.dataset.form;
   const fp0 = (kind==='profile' || kind==='fam') && !c.calcFp && hasChart(c) ? calcFp(c) : null;
   if (kind==='profile'){
-    if (isAdmin()){ if (g('kind')==='Owner') setOwner(c.id); else if (isOwner(c)) setOwner(''); }
+    if (!inDemo()){ if (g('kind')==='Owner') setOwner(c.id); else if (isOwner(c)) setOwner(''); }
     Object.assign(c, namesFrom(g, fd, c), {numFull:fd.has('numFull'), kind:g('kind')==='Owner' ? (kindOf(c)==='Client' ? 'Family' : kindOf(c)) : g('kind')||'Client', status:g('status'), email:g('email'), phone:fmtPhone(g('phone')), contact:g('contact'), referral:g('referral'), start:g('start'), goals:g('goals'), notes:g('notes'), services:fd.getAll('services')});
     if (fd.has('rate')) Object.assign(c, {rate:g('rate'), billing:g('billing')});
     birthFrom(c, g, fd);
@@ -10200,7 +10416,7 @@ async function saveOut(o, box){
 document.addEventListener('click', async e => {
   const wb = e.target.closest('[data-who]'); if (wb){ V.impWho = wb.dataset.who; $('imp-who').value = V.impWho; document.querySelector('[data-who-cur]').textContent = whoLabel(V.impWho); document.querySelectorAll('[data-who]').forEach(b => b.setAttribute('aria-pressed', b === wb)); return; }
   if (e.target.closest('[data-imp-sample]')){ $('imp-text').value = IMPORT_SAMPLE; V.impText = IMPORT_SAMPLE; $('imp-who').value = ''; V.impWho = ''; return; }
-  if (e.target.closest('[data-imp-read]')){ V.impText = $('imp-text').value; V.impWho = $('imp-who').value; V.imp = parseImport(V.impText); V.impNewId = 'c' + Date.now().toString(36); V.out = null; $('imp-review').innerHTML = reviewHTML(); $('imp-review').scrollIntoView({behavior:'smooth', block:'start'}); return; }
+  if (e.target.closest('[data-imp-read]')){ V.impText = $('imp-text').value; V.impWho = $('imp-who').value; V.imp = parseImport(V.impText); V.impNewId = newId('c'); V.out = null; $('imp-review').innerHTML = reviewHTML(); $('imp-review').scrollIntoView({behavior:'smooth', block:'start'}); return; }
   if (e.target.closest('[data-imp-sql]') && impFam()){ const f = reviewToClient(e.target.closest('form')), o = JSON.parse(JSON.stringify(impOwner())); o.family = (o.family||[]).filter(x => x.id !== f.id).concat(f); V.out = {where:'imp', name:`${fileSlug(f.name, 'family')}-import.sql`, type:'text/plain', text: sqlWrap(sqlForClient(o), `import of ${f.name||'a family member'} (family of ${displayName(o)})`)}; const box = document.getElementById('imp-out'); if (box) box.innerHTML = outHTML(V.out); else render(); return; }
   if (e.target.closest('[data-imp-sql]')){ const c = reviewToClient(e.target.closest('form')); V.out = {where:'imp', name:`${fileSlug(c.name, 'client')}-import.sql`, type:'text/plain', text: sqlWrap(sqlForClient(c), `import for ${c.name||'a new client'}`)}; $('imp-out').innerHTML = outHTML(V.out); $('imp-out').scrollIntoView({behavior:'smooth', block:'nearest'}); return; }
   const ex = e.target.closest('[data-export]'); if (ex){ V.out = {where:'ex', ...exportFile(ex.dataset.export)}; $('ex-out').innerHTML = outHTML(V.out); return; }
@@ -10262,7 +10478,7 @@ const calcReady = c => { const b = (c && c.birth) || {}; return !!(b.date && (b.
 const hasChart = c => (c.placements||[]).some(p => SIGNS.includes(p[1])) || !!(c.hd && c.hd.type);
 // What the chart was last worked out from. Names count only when full numerology is on.
 const calcFp = c => { const b = c.birth || {}; return JSON.stringify([b.date||'', b.timeUnknown ? '' : b.time||'', !!b.timeUnknown, (b.place||'').trim().toLowerCase(), c.numFull ? [c.name||'', c.marriedName||''] : '', !!c.numFull, ...(b.exact ? [b.lat, b.lon] : [])]); };
-const calcBtn = c => !isAdmin() || !calcReady(c) ? '' : `<span class="calc-wrap" title="Work the chart out from the birth details."><button type="button" class="btn sm ghost" data-calc-for>${icon('spark')}${hasChart(c) ? 'Recalculate' : 'Calculate'} Chart</button></span>`;
+const calcBtn = c => !isAdmin() || DB.locked || !calcReady(c) ? '' : `<span class="calc-wrap" title="Work the chart out from the birth details."><button type="button" class="btn sm ghost" data-calc-for>${icon('spark')}${hasChart(c) ? 'Recalculate' : 'Calculate'} Chart</button></span>`;
 // Needs working out: complete birth details, and no chart yet or one worked out from other details (or names, with full numerology)
 const calcDue = c => calcReady(c) && (!hasChart(c) || (!!c.calcFp && c.calcFp !== calcFp(c)));
 
@@ -10383,7 +10599,7 @@ async function calcRun(form){
     Trace.chart(base, 'shown', {input, R:V.imp, ms:performance.now() - t0});
     if (base && calcEst() && calcEst().time === input.time){ V.imp.estNote = calcEst().note; V.imp.checks.unshift('The birth time is an estimate. Saving adds that to their notes.'); }
     if (!base) V.calcName = input.name;
-    V.impNewId = 'c' + Date.now().toString(36); V.out = null; msg.textContent = '';
+    V.impNewId = newId('c'); V.out = null; msg.textContent = '';
     $('imp-review').innerHTML = reviewHTML(); $('imp-review').scrollIntoView({behavior:'smooth', block:'start'});
   } catch (e) {
     console.error('calculate', e); Trace.error('calculate', e);
@@ -10452,7 +10668,7 @@ function calcOpen(who, est){ V.calcEst = est ? {...est, who} : null; V.impWho = 
 // After any save of Details (new people included): work the chart out by itself once it's due. It waits a moment, and while a field
 // in the form is still being typed in, so it doesn't run between the date and the place. Done, Save or leaving the page runs it at once.
 let calcTimer = 0;
-function calcSoon(c, now){ V.calcDue = c; clearTimeout(calcTimer); calcTimer = setTimeout(calcFlush, now ? 0 : 2500); }
+function calcSoon(c, now){ if (DB.locked) return; V.calcDue = c; clearTimeout(calcTimer); calcTimer = setTimeout(calcFlush, now ? 0 : 2500); }
 function calcFlush(){
   clearTimeout(calcTimer); const was = V.calcDue; if (!was) return;
   if (document.activeElement && document.activeElement.closest('form[data-form]')){ calcTimer = setTimeout(calcFlush, 1500); return; }
@@ -10589,7 +10805,7 @@ const PAGES = {
 function openPerms(){ const h = decodeURIComponent(location.hash.slice(1)); if (!h.startsWith('permissions-')) return; const [cid, fid] = h.slice(12).split('~'), x = personAt(cid, fid); if (!x || x.isNew) return; V.perms = true; V.edit = null; history.replaceState(null, '', personHref({id:cid, fid})); }
 function render(){
   openPerms(); const r = route(); if (r.v==='book'){ last = location.hash; return Booking.draw(true); } if (inDemo()) Booking.hide();
-  dropAbandonedFamily(r); if (Sound.sampling && r.v!=='settings') Sound.stop(); rail(r); const m = $('main');
+  dropAbandonedFamily(r); if (Sound.sampling && r.v!=='settings') Sound.stop(); rail(r); AccountBar.paint(); const m = $('main');
   if (r.v!=='session' && r.v!=='settings' && r.v!=='admin') V.from = location.hash || '#home';
   // The session on screen is never redrawn over what's being typed. Only the charts beside it are.
   if (r.v==='session' && m.firstElementChild?.dataset.sk===r.k) return ChartDock.mount(byId(findSession(r.k).c));
@@ -10647,7 +10863,7 @@ document.addEventListener('click', e => {
   if (e.target.closest('[data-railtog]')){ V.collapsed = !V.collapsed; LS.set('railCollapsed', V.collapsed); rail(route()); document.querySelector('[data-railtog]').focus(); return; }
   if (e.target.closest('[data-backup-all]')){ V.out = {where:'wipe', ...exportFile('json')}; $('wipe-out').innerHTML = outHTML(V.out); return; }
   if (e.target.closest('[data-wipe]')){ if (!isAdmin()) return; if (CLOUD) DB.wipe(); const gone = LS.get('deleted', []); CLIENTS.forEach(c => gone.push(c.id)); LS.set('deleted', [...new Set(gone)]); try { localStorage.setItem('ins.clients', '{}'); } catch {} LS.set('added', []); LS.set('edits', {}); CLIENTS.splice(0); SESSIONS.splice(0); V.deletedName = 'Everyone'; location.hash = 'clients'; return; }
-  if (e.target.closest('[data-dup]')){ const src = byId(route().id), c = JSON.parse(JSON.stringify(src)); c.id = 'c' + Date.now().toString(36); c.name = displayName(src) + ' (copy)'; c.nick = src.nick; CLIENTS.push(c); saveClient(c); V.tab = 'Profile'; location.hash = 'client-' + c.id; setTimeout(() => { V.edit = 'profile'; render(); const f = document.querySelector('[name=name]'); f?.focus(); f?.select(); }); return; }
+  if (e.target.closest('[data-dup]')){ const src = byId(route().id), c = JSON.parse(JSON.stringify(src)); c.id = newId('c'); c.name = displayName(src) + ' (copy)'; c.nick = src.nick; CLIENTS.push(c); saveClient(c); V.tab = 'Profile'; location.hash = 'client-' + c.id; setTimeout(() => { V.edit = 'profile'; render(); const f = document.querySelector('[name=name]'); f?.focus(); f?.select(); }); return; }
   if (e.target.closest('[data-backup]')){ const c = byId(route().id); V.out = {where:'del', name:`${fileSlug(c.name, 'client')}-backup.json`, type:'application/json', text: JSON.stringify({app:SETTINGS.appName, exported_at:new Date().toISOString(), client:c, sessions:SESSIONS.filter(s=>s.c===c.id)}, null, 2)}; $('del-out').innerHTML = outHTML(V.out); return; }
   if (e.target.closest('[data-delete]')){ removeClient(byId(route().id)); return; }
   const zd = e.target.closest('[data-zod]'); if (zd){ V.sidereal = zd.dataset.zod; render(); document.querySelector(`[data-zod="${V.sidereal}"]`)?.focus(); return; }
@@ -10656,7 +10872,7 @@ document.addEventListener('click', e => {
   const so = e.target.closest('[data-sort]'); if (so){ setPeoplePref('people_sort', so.dataset.sort); render(); document.querySelector(`[data-sort="${so.dataset.sort}"]`)?.focus(); return; }
   const mv = e.target.closest('[data-mv]'); if (mv){ const d = +mv.dataset.mv; if (!d){ V.y=TODAY.getFullYear(); V.m=TODAY.getMonth(); } else { const x = new Date(V.y, V.m+d, 1); V.y=x.getFullYear(); V.m=x.getMonth(); } render(); document.querySelector(`[data-mv="${d}"]`)?.focus(); return; }
   const ft = e.target.closest('[data-ftab]'); if (ft){ V.perms = false; V.ftab = ft.dataset.ftab; V.edit = null; render(); return; }
-  const af = e.target.closest('[data-addfam]'); if (af){ const o = byId(af.dataset.addfam), f = newFamily('f' + Date.now().toString(36)); (o.family ||= []).push(f); V.ftab = 'Details'; V.edit = 'fam'; location.hash = `family-${o.id}~${f.id}`; return; }
+  const af = e.target.closest('[data-addfam]'); if (af){ const o = byId(af.dataset.addfam), f = newFamily(newId('f')); (o.family ||= []).push(f); V.ftab = 'Details'; V.edit = 'fam'; location.hash = `family-${o.id}~${f.id}`; return; }
   if (e.target.closest('[data-fm-tab]')) V.tab = 'Forms';
   if (e.target.closest('[data-famback]')){ V.tab = 'Family'; }
   if (e.target.closest('[data-famdel]')){ const r = route(), o = byId(r.id), f = fById(r.id, r.fid);
@@ -10730,7 +10946,7 @@ addEventListener('scroll', hideTip, {passive:true});
 // A link to a form opens the form and nothing else: no login, no app
 if (FORM_KEY) FormPage.start(); else {
 applyAccent(); document.title = SETTINGS.appName; Present.opening.start(SETTINGS.appName);
-const first = () => { render(); Present.opening.ready(); TipBar.start(); };
+const first = () => { render(); Present.opening.ready(); if (!DB.visit) TipBar.start(); };
 if (CLOUD) DB.boot(first); else useBuiltIn().then(async found => { if (found) return; DB.first = await Legal.check(); ungate(); first(); Idle.start('local'); News.afterLogin(DB.first); });
 }
 
