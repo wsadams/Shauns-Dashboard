@@ -3684,6 +3684,7 @@ const DB = {
     this.sb.auth.onAuthStateChange(ev => { if (ev === 'SIGNED_OUT' && !this.leaving){ if (this.user) this.toLogin(); else this.signInForm(); } });
     const { data } = await this.sb.auth.getSession();
     if (WELCOME) return Portal.welcome(data && data.session);
+    if (RESET) return Forgot.choose();
     if (data && data.session && Idle.ranOut()) return Idle.logOut();
     if (data && data.session) return this.afterSignIn(data.session.user);
     this.signInForm(back);
@@ -3696,8 +3697,7 @@ const DB = {
       <label>Password<input type="password" name="password" autocomplete="current-password" required></label>
       ${msg?`<p class="gate-err" role="alert">${esc(msg)}</p>`:''}
       <button class="btn" type="submit">Log In</button>
-      <p class="small mute">Forgot your password? Ask your practitioner for a new link. Practitioners, ask Akasha Charts.</p>
-     </form><div data-google></div>${badConnection?'<button class="linkbtn" data-g-config>Fix the Connection</button>':''}`); Google.show();
+     </form><button class="linkbtn" type="button" data-w-forgot-open>Forgot Password?</button><div data-google></div>${badConnection?'<button class="linkbtn" data-g-config>Fix the Connection</button>':''}`); Google.show();
   },
   async afterSignIn(user){
     this.user = user; localSet('active', {t:Date.now(), mins:0});
@@ -3944,7 +3944,8 @@ const Idle = {
 // in Presentation Mode. Everything they can see comes from one database call, clidash_my_charts (clidash-v1.3.sql).
 // Private links are made by the clidash-client-login function, because creating a login takes the secret key.
 const WELCOME = (/^#welcome=([\w-]{20,})$/.exec(location.hash) || [])[1] || '';
-addEventListener('hashchange', () => { if (/^#welcome=/.test(location.hash)) location.reload(); });
+const RESET = (/^#reset=([\w-]{20,})$/.exec(location.hash) || [])[1] || ''; // an emailed Forgot Password link
+addEventListener('hashchange', () => { if (/^#(welcome|reset)=/.test(location.hash)) location.reload(); });
 
 // connection.json sits beside the app and holds the project URL and publishable key, so the login page works on any device.
 // Without it, only browsers connected on the Admin page can log in.
@@ -3955,8 +3956,8 @@ async function builtInConnection(){
 // Runs only when this browser has no connection. Leaves alone a browser that keeps its own clients, or was disconnected on purpose.
 async function useBuiltIn(){
   if (inDemo()) return false;
-  if (!WELCOME && (LS.get('local', false) || Object.keys(LS.get('clients', {})).length)) return false;
-  const c = await builtInConnection(); if (!c){ if (WELCOME) gate('<p>This link can\u2019t open here yet. Let your practitioner know.</p>'); return !!WELCOME; }
+  if (!WELCOME && !RESET && (LS.get('local', false) || Object.keys(LS.get('clients', {})).length)) return false;
+  const c = await builtInConnection(); if (!c){ if (WELCOME || RESET) gate('<p>This link can\u2019t open here yet. Let your practitioner know.</p>'); return !!(WELCOME || RESET); }
   localSet('cloud', c);
   // if the browser can't save it (storage full or blocked), reloading would go round forever
   if (!LS.get('cloud', null)){ gate('<p>This browser can\u2019t save your login, because its storage is full or blocked. Clear this site\u2019s data, or use another browser.</p>'); return true; }
@@ -3972,6 +3973,35 @@ async function loginCall(body){
   if (!r.ok) throw new Error(j.error || 'Client logins aren\u2019t set up in your database yet.');
   return j;
 }
+
+// What to say once the app has tried to email a link. who: their name, ready for the page
+const mailed = (L, who) => `<p><b>${L.sent ? `Email sent to ${esc(L.email)}.` : L.madeUp ? 'That\u2019s a made-up address, so no email was sent.' : L.emailFailed ? 'The email didn\u2019t go out.' : `Send this link to ${who}.`}</b> ${L.sent ? 'You can also share the link yourself.' : L.emailFailed ? `Send this link to ${who} yourself.` : ''} It\u2019s private, works once, and lasts 7 days.</p>`;
+
+// ---------- Forgot Password ----------
+const Forgot = {
+  form(msg = '', email = ''){
+    gate(`<form class="gate-form" data-w-forgot><p>We\u2019ll email you a link to choose a new password.</p><label>Email<input type="email" name="email" autocomplete="username" maxlength="200" value="${esc(email)}" required></label>
+      ${msg ? `<p class="gate-err" role="alert">${esc(msg)}</p>` : ''}<button class="btn" type="submit">Email Me a Link</button></form><button class="linkbtn" type="button" data-w-login>Back to Log In</button>`);
+    document.querySelector('.op-gate [name=email]')?.focus({preventScroll:true});
+  },
+  sent(email){ gate(`<p role="status">If <b>${esc(email)}</b> has a login, a link is on its way. It works once, for 1 hour. Check your spam folder too.</p><button class="linkbtn" type="button" data-w-login>Back to Log In</button>`); },
+  choose(msg = ''){
+    gate(`<form class="gate-form" data-w-reset><p>Choose a new password.</p><label>New Password<input type="password" name="password" autocomplete="new-password" minlength="10" required><span class="small">At least 10 characters</span></label>
+      ${msg ? `<p class="gate-err" role="alert">${esc(msg)}</p>` : ''}<button class="btn" type="submit">Save and Log In</button></form><button class="linkbtn" type="button" data-w-login>Go to Log In</button>`);
+    document.querySelector('.op-gate [name=password]')?.focus({preventScroll:true});
+  }
+};
+document.addEventListener('click', e => { if (e.target.closest('[data-w-forgot-open]')) Forgot.form('', document.querySelector('[data-g-signin] [name=email]')?.value.trim() || ''); });
+document.addEventListener('submit', async e => {
+  const f = e.target; if (!f.matches('[data-w-forgot],[data-w-reset]')) return; e.preventDefault();
+  const b = f.querySelector('button'), go = f.matches('[data-w-forgot]'), v = go ? f.email.value.trim() : f.password.value; b.disabled = true; b.textContent = 'One moment\u2026';
+  if (go){ try { await loginCall({action:'forgot', email:v, app:location.origin + location.pathname}); return Forgot.sent(v); } catch (err){ return Forgot.form(err.message, v); } }
+  let email; try { email = (await loginCall({action:'reset', token:RESET, password:v})).email; } catch (err){ return Forgot.choose(err.message); }
+  history.replaceState(null, '', '#home');
+  const r = await DB.sb.auth.signInWithPassword({email, password:v});
+  if (r.error) return DB.signInForm('Your new password is saved. Log in with it.');
+  DB.afterSignIn(r.data.user);
+});
 
 // ---------- The client's side ----------
 const Portal = {
@@ -4051,8 +4081,8 @@ const Logins = {
      ${on ? `<p class="lg-state" role="status">${state}</p>` : ''}
      ${moved ? `<p class="notice">${icon('info')}<span>Their email is now ${esc(email)}. Send a new link to switch the login to it.</span></p>` : ''}
      ${on && this.ready === false ? `<p class="notice">${icon('info')}<span>Links won\u2019t open on other people\u2019s devices yet. The app\u2019s connection file still has to be added.</span></p>` : ''}
-     ${on && L ? `<div class="lg-link">${L.sent ? `<p><b>Email sent to ${esc(L.email)}.</b> You can also share the link yourself.</p>` : `<p><b>${L.emailFailed ? 'The email didn\u2019t go out.' : 'Send this link to ' + who + '.'}</b> ${L.emailFailed ? `Send this link to ${who} yourself. ` : ''}It\u2019s private and works once.</p>`}
-       <input readonly value="${esc(L.link)}" aria-label="Private Link" data-lg-sel><div class="fbtns"><button type="button" class="btn sm" data-lg-copy>Copy Link</button><a class="btn ghost sm" href="${esc(this.mail(c, L))}">Write the Email</a></div></div>` : ''}
+     ${on && L ? `<div class="lg-link">${mailed(L, who)}
+       <input readonly value="${esc(L.link)}" aria-label="Private Link" data-lg-sel><div class="fbtns"><button type="button" class="btn sm" data-lg-copy>Copy Link</button>${L.sent || L.madeUp ? '' : `<a class="btn ghost sm" href="${esc(this.mail(c, L))}">Write the Email</a>`}</div></div>` : ''}
      ${on ? `<div class="fbtns"><button type="button" class="btn ghost sm" data-lg-new ${busy ? 'disabled' : ''}>${r.accepted_at && !moved ? 'Reset Password' : 'New Link'}</button></div>` : ''}
      ${busy ? '<p class="mute" role="status">One moment\u2026</p>' : ''}${this.msg[w.key] ? `<p class="gate-err" role="alert">${esc(this.msg[w.key])}</p>` : ''}
 `, on && fam.length ? `<fieldset class="lg-fam"><legend>Family charts ${who} can see</legend>${fam.map(f => `<label class="st-check"><input type="checkbox" data-lg-share="${esc(personId(f))}" ${(this.shares[w.key]||[]).includes(personId(f)) ? 'checked' : ''}><span>${esc(f.name)}${f.relation ? `<small>${esc(f.relation)}</small>` : ''}</span></label>`).join('')}<p class="small mute">What\u2019s ticked under What ${who} Can See applies to these charts too. Ask adults before you share their chart.</p></fieldset>` : '');
@@ -4247,8 +4277,8 @@ const Practitioners = {
   html(){
     const L = this.link, n = (this.rows || []).filter(r => r.joined).length;
     return `<section class="acard wide">${Look.head('letter', 'Invite a Practitioner')}<p>They get their own private account. Their clients, notes, forms and settings are only theirs.</p>
-      <form class="pt-new" data-pt-new><label>Name<input name="name" maxlength="80" autocomplete="off"></label><label>Email<input type="email" name="email" maxlength="200" autocomplete="off" required></label><button class="btn" type="submit" ${this.busy ? 'disabled' : ''}>Make an Invitation</button></form>
-      ${L ? `<div class="lg-link" role="status"><p><b>Send this link to ${esc(L.name || L.email)}.</b> It\u2019s private, works once, and lasts 7 days.</p><input readonly value="${esc(L.link)}" aria-label="Private Link" data-pt-sel><div class="fbtns"><button type="button" class="btn sm" data-pt-copy>Copy Link</button><a class="btn ghost sm" href="${esc(this.mail(L))}">Write the Email</a></div></div>` : ''}
+      <form class="pt-new" data-pt-new><label>Name<input name="name" maxlength="80" autocomplete="off"></label><label>Email<input type="email" name="email" maxlength="200" autocomplete="off" required></label><button class="btn" type="submit" ${this.busy ? 'disabled' : ''}>Send Invitation</button></form>
+      ${L ? `<div class="lg-link" role="status">${mailed(L, esc(L.name || L.email))}<input readonly value="${esc(L.link)}" aria-label="Private Link" data-pt-sel><div class="fbtns"><button type="button" class="btn sm" data-pt-copy>Copy Link</button>${L.sent || L.madeUp ? '' : `<a class="btn ghost sm" href="${esc(this.mail(L))}">Write the Email</a>`}</div></div>` : ''}
       ${this.msg ? `<p class="gate-err" role="alert">${esc(this.msg)}</p>` : ''}</section>
      <section class="acard wide">${Look.head('people', 'Practitioners')}${this.rows === null ? '<p class="mute">Loading\u2026</p>' : `<p class="small mute">${n} ${n === 1 ? 'account' : 'accounts'}. <b>Pause</b> lets them see and download, but not change anything. <b>Block</b> keeps them and their clients out. Neither deletes anything.</p><ul class="pts">${this.rows.map(r => this.row(r)).join('')}</ul>`}</section>`;
   },
@@ -4263,7 +4293,7 @@ const Practitioners = {
     if (k === 'paused') return go(`<p><b>Pause ${who}?</b></p><p class="mute">They can log in, look and download, but not add or change anything. Their clients can still see their charts.</p>`, 'Pause', set('paused'));
     if (k === 'blocked') return go(`<p><b>Block ${who}?</b></p><p class="mute">They and their clients can\u2019t get in until you turn the account back on. Nothing is deleted.</p>`, 'Block', set('blocked'), 'dangerbtn');
     if (k === 'uninvite') return go(`<p><b>Cancel ${who}\u2019s invitation?</b></p><p class="mute">Their link stops working.</p>`, 'Cancel Invitation', () => DB.must(DB.sb.rpc('clidash_practitioner_uninvite', {p_id:r.id})), 'dangerbtn');
-    if (k === 'link') return r.joined ? go(`<p><b>Reset ${who}\u2019s password?</b></p><p class="mute">You get a link to send them, and they choose a new password. The old one works until then.</p>`, 'Make a Link', () => this.renew(r)) : this.act(() => this.renew(r));
+    if (k === 'link') return r.joined ? go(`<p><b>Reset ${who}\u2019s password?</b></p><p class="mute">They get a link by email to choose a new one. The old one works until then.</p>`, 'Send the Link', () => this.renew(r)) : this.act(() => this.renew(r));
   },
   async renew(r){ this.link = null; this.link = {...await loginCall({action:'invite_practitioner', email:r.email, app:location.origin + location.pathname}), name:r.name}; }
 };
@@ -7076,7 +7106,7 @@ const HELP = [
     {id:'logins', title:'Give a Client a Login', about:'Send them a link to their own chart.', words:'client login log in invite send link password email family access dashboard turn off', steps:[
       ['Open Permissions', 'Go to the client\u2019s page and press <b>Permissions</b>. It opens right there. Add their email if it isn\u2019t there.', {show:[['', '.perm-mail'], ['', '[data-perms]'], ['clients', '[data-person]']]}],
       ['Tick Can Log In', 'A private link appears.', {pic:['login', 'Can log in is ticked, with the private link and the Write the email button'], show:[['', '#login-box .lg-on']]}],
-      ['Send the Link', 'Press <b>Write the Email</b>. The message is already written, so you only press send. Or copy the link and text it.', {show:[['', '.lg-link .fbtns']]}],
+      ['Send the Link', 'The app emails it to them. You can also copy the link and text it.', {show:[['', '.lg-link .fbtns']]}],
       ['They Pick a Password', 'That\u2019s it. They go straight to their chart. The link works once, for 7 days. If it runs out, press <b>New Link</b>.'],
       ['Share Family Charts', 'Tick the family members they can see. A family member can have their own login too, from <b>Permissions</b> on their page.'],
       ['Turn It Off', 'Untick <b>Can Log In</b> anytime.']
@@ -7092,7 +7122,7 @@ const HELP = [
       ['Everything They Can Do', 'Read about each part of their chart, play the games, take the lessons and download their PDF, unless you turned it off.'],
       ['Choose What They See', 'On their page, press <b>Permissions</b> and tick what they can see.', {show:[['', '[data-see]'], ['', '[data-perms]'], ['clients', '[data-person]']]}],
       ['See It for Yourself', 'Press <b>Log In As</b> at the top of the client\u2019s page. Press <b>Exit</b> to come back.', {show:[['', '[data-logas]'], ['clients', '[data-person]']]}],
-      ['They Forgot Their Password', 'Open their <b>Permissions</b>, press <b>Reset Password</b> and send the new link.']
+      ['They Forgot Their Password', 'They press <b>Forgot Password?</b> on the login page and get a link by email. Or open their <b>Permissions</b> and press <b>Reset Password</b>.']
     ], next:['logins', 'permissions', 'games']}
   ]],
   ['People', [
@@ -7107,7 +7137,7 @@ const HELP = [
       ['Delete Someone', 'Press <b>Edit Details</b>, then <b>Delete</b> at the bottom. It removes their sessions too, and can\u2019t be undone.']
     ], next:['forms', 'family', 'charts']},
     {id:'forms', on:() => Forms.on(), title:'Send an Intake or Permission Form', about:'They fill it in, and it lands on their page.', words:'message template text email mismatch match different birth time keep mine use theirs form forms intake permission consent agree agreement link questions birth info new client send onboarding', steps:[
-      ['Send One', 'Open <b>Forms</b> and press <b>Send a Form</b>. Pick a client, or type a name for someone new. Then copy the message and send it to them.', {pic:['forms', 'The Forms page with the Send a Form button marked'], show:[['forms', '[data-fm-send-to]']]}],
+      ['Send One', 'Open <b>Forms</b> and press <b>Send a Form</b>. Pick a client, or type a name for someone new. Then press <b>Email It</b>, or copy the message into a text. Replies go to your own email.', {pic:['forms', 'The Forms page with the Send a Form button marked'], show:[['forms', '[data-fm-send-to]']]}],
       ['What They Do', 'They open the link, with no login. They add their birth info, answer your questions and tap <b>I Agree</b>. It takes about 4 minutes.', {pic:['formview', 'The intake form as a client sees it']}],
       ['It Comes Back to You', 'Someone new joins <b>Clients</b> with their chart worked out. A client you already have keeps the birth info you saved.'],
       ['Find Their Answers', 'Open <b>Details</b> on their page and scroll down to <b>Forms</b>. It shows the date they agreed, and the exact words they agreed to.'],
@@ -7209,7 +7239,7 @@ const HELP = [
     {id:'account', on:() => !!CLOUD, title:'Your Account and Login', about:'Google, your password, My Chart, and letting us help.', words:'google password change my chart choose account private help access paused cancel', steps:[
       ['Your Account Is Private', 'Your people, notes, forms and settings are only yours. Other practitioners never see them.'],
       ['Log In with Google', 'Press <b>Continue with Google</b> on the login page. It works with the email your invitation went to.'],
-      ['Change Your Password', 'Open <b>Settings</b>, then <b>Security</b>.', {show:[['settings', '[data-stab=security]']]}],
+      ['Change Your Password', 'Open <b>Settings</b>, then <b>Security</b>. If you forgot it, press <b>Forgot Password?</b> on the login page.', {show:[['settings', '[data-stab=security]']]}],
       ['See Your Own Chart', 'If another practitioner shares your chart with you, choose <b>My Chart</b> on the login page before you log in. To go back, log out and choose <b>My Practice</b>.'],
       ['Let Us Help', 'If something looks wrong, open <b>Settings</b>, then <b>Security</b>, and turn on <b>Let Akasha Charts Help</b>. We can look but not change anything. It turns off after 48 hours. A banner shows while we\u2019re in your account, and every visit is listed there.', {show:[['settings', '[data-stab=security]']]}]
     ], next:['privacy', 'settings']},
@@ -7803,7 +7833,7 @@ const Notices = (() => {
 // where links are made and answers come back. In the database a stranger can only open one form by its key and answer it (clidash-v1.19.sql).
 const FORM_KEY = (/^#form-([0-9a-f]{32})$/.exec(location.hash) || [])[1] || '';
 addEventListener('hashchange', () => { if (/^#form-[0-9a-f]{32}$/.test(location.hash)) location.reload(); });
-Object.assign(ICON, {forms:'<rect x="5" y="3.5" width="14" height="17" rx="2"/><path d="m8.5 9 1.4 1.4L12.4 8M14.5 9.5h1.5M8.5 15l1.4 1.4 2.5-2.4M14.5 15.5h1.5"/>', copy:ICON.copy || '<rect x="8.5" y="8.5" width="11" height="11" rx="2"/><path d="M15.5 8.5v-2a2 2 0 0 0-2-2h-7a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h2"/>'});
+Object.assign(ICON, {letter:'<rect x="3.5" y="5.5" width="17" height="13" rx="2"/><path d="m4 7 8 6 8-6"/>', forms:'<rect x="5" y="3.5" width="14" height="17" rx="2"/><path d="m8.5 9 1.4 1.4L12.4 8M14.5 9.5h1.5M8.5 15l1.4 1.4 2.5-2.4M14.5 15.5h1.5"/>', copy:ICON.copy || '<rect x="8.5" y="8.5" width="11" height="11" rx="2"/><path d="M15.5 8.5v-2a2 2 0 0 0-2-2h-7a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h2"/>'});
 const FORM_NAME = {intake:'Intake Form', permit:'Permission Form'};
 const BORN_SURE = {certificate:'It\u2019s on my birth certificate', told:'Someone told me', guess:'It\u2019s a guess', none:'I don\u2019t know it'};
 const formYes = l => `<ul class="bk-yes-l">${l.map(p => `<li>${icon('check')}<span>${esc(p)}</span></li>`).join('')}</ul>`, formDay = t => fmtDate(localDay(new Date(t)), {month:'long', day:'numeric', year:'numeric'});
@@ -8009,7 +8039,7 @@ const Forms = (() => {
     const p = personOfRow(r), nm = p ? displayName(p) : r.name || 'Someone New', w = work[r.id], b = (k, l, cls = 'ghost', ic = '') => `<button type="button" class="btn ${cls}" data-fm-act="${k}" data-id="${r.id}" aria-label="${l}: ${esc(nm)}">${ic && icon(ic)}${l}</button>`;
     const line = r.done_at ? !p ? 'Used your open link' : w === 'work' ? 'Working out the chart\u2026' : w === 'yes' ? 'On their page, chart included' : w === 'no' ? 'On their page. The chart needs a look.' : differs(r) ? 'Doesn\u2019t match your record' : 'On their page' : ended(r) ? 'The link has ended' : `Sent ${ago(r.created_at)}`;
     return `<li class="bk-sent h-${listingHue(nm)}">${p ? avatarHTML(p, 'av lg') : `<span class="av lg">${esc(initials(nm))}</span>`}<div class="bk-sn"><h3>${esc(nm)}</h3><p>${line}</p></div><ul class="bk-st">${r.forms.map(f => state(f, r)).join('')}</ul>
-      <div class="gate-row">${r.done_at ? p ? `<a class="btn ghost" href="#client-${esc(p.id)}" data-fm-tab>Open Their Page</a>` : b('add', 'Add to Clients', '') + b('remove', 'Delete') : (ended(r) ? '' : b('message', 'Copy Message', 'ghost', 'copy') + b('look', 'See What They See')) + b('remove', 'Remove')}</div>${r.done_at && !p && r.intake ? `<details class="bk-more"><summary>Read Their Answers</summary>${r.email ? `<p>${esc(r.email)}</p>` : ''}${answers(r.intake, r)}</details>` : ''}${differs(r) ? matchBox(r, differs(r)) : ''}</li>`;
+      <div class="gate-row">${r.done_at ? p ? `<a class="btn ghost" href="#client-${esc(p.id)}" data-fm-tab>Open Their Page</a>` : b('add', 'Add to Clients', '') + b('remove', 'Delete') : (ended(r) ? '' : b('message', 'Send Again', 'ghost', 'letter') + b('look', 'See What They See')) + b('remove', 'Remove')}</div>${r.done_at && !p && r.intake ? `<details class="bk-more"><summary>Read Their Answers</summary>${r.email ? `<p>${esc(r.email)}</p>` : ''}${answers(r.intake, r)}</details>` : ''}${differs(r) ? matchBox(r, differs(r)) : ''}</li>`;
   }
   const none = (t, p) => `<div class="bk-none h-a">${helpDraw('letter')}<p><b>${t}</b><br>${p}</p></div>`;
   function sentTab(){
@@ -8049,7 +8079,7 @@ const Forms = (() => {
   function pane(p){
     if (problem === 'missing') return '<p class="mute">Forms aren\u2019t set up in your database yet.</p>'; if (!rows){ check(0); return '<p class="mute" role="status">Loading\u2026</p>'; }
     const mine = rows.filter(r => r.person_id === personId(p)).sort((a, b) => a.created_at.localeCompare(b.created_at)), last = k => mine.filter(r => r[k]).pop(), n = esc(p.nick || displayName(p).split(' ')[0]), A = last('agreed'), I = last('intake');
-    const ask = (f, t) => { const w = mine.filter(r => r.forms.includes(f) && !r.done_at && !ended(r)).pop(); return w ? `<p class="bk-wait">${icon('clock')}<span>Sent ${formDay(w.created_at)}. Waiting to hear back.</span></p><div class="gate-row"><button type="button" class="btn ghost" data-fm-act="message" data-id="${w.id}">${icon('copy')}Copy Message</button><button type="button" class="btn ghost" data-fm-act="look" data-id="${w.id}">See What They See</button></div>` : `<p>${t}</p><div class="gate-row"><button type="button" class="btn" data-fm-send-to data-who="${esc(p.id)}" data-f="${f}">Send ${FORM_NAME[f]}</button></div>`; };
+    const ask = (f, t) => { const w = mine.filter(r => r.forms.includes(f) && !r.done_at && !ended(r)).pop(); return w ? `<p class="bk-wait">${icon('clock')}<span>Sent ${formDay(w.created_at)}. Waiting to hear back.</span></p><div class="gate-row"><button type="button" class="btn ghost" data-fm-act="message" data-id="${w.id}">${icon('letter')}Send Again</button><button type="button" class="btn ghost" data-fm-act="look" data-id="${w.id}">See What They See</button></div>` : `<p>${t}</p><div class="gate-row"><button type="button" class="btn" data-fm-send-to data-who="${esc(p.id)}" data-f="${f}">Send ${FORM_NAME[f]}</button></div>`; };
     return `<div class="bkp bk-fp" data-fm-pane><section class="h-a"><header>${helpDraw('letter')}<div><h3>Permission Form</h3>${A ? `<p class="bk-agreed">${icon('check')}Agreed ${formDay(A.agreed.at)}</p>` : ''}</div></header>${A ? agreedTo(A.agreed) : ask('permit', `${n} hasn\u2019t been asked yet.`)}</section>
      <section class="h-h"><header>${helpDraw('planet')}<div><h3>Intake Form</h3>${I ? `<p class="bk-agreed">${icon('check')}Filled in ${formDay(I.intake.at)}</p>` : ''}</div></header>${I ? (differs(I) ? matchBox(I, differs(I)) : '') + answers(I.intake, I) : ask('intake', 'Not sent yet.')}</section></div>`;
   }
@@ -8070,9 +8100,15 @@ const Forms = (() => {
         (async () => { try { if (CLOUD && p) await DB.flush(); const nid = await FormStore.call('send', {p_forms:f, p_asks:asks(f), p_name:p ? '' : nm, p_person:p ? personId(p) : null}); await load(); d.remove(); tab = 'sent'; again(); ready(rows.find(r => r.id === nid)); } catch (e){ going = false; failed(d, e); } })(); return true; }, 'Send a Form');
     const d = top(); d.querySelector('[data-sf-who]').addEventListener('change', e => { d.querySelector('[data-sf-new]').hidden = !!e.target.value; });
   }
+  // The app emails it, or the message is copied into a text. The email needs a database, because that's where it's sent from
   function ready(r){
-    const p = personOfRow(r); dialog(`<h2 class="bk-dh">Ready to Send</h2><p>Paste this into a text or an email to ${esc(p ? displayName(p) : r.name)}.</p><textarea class="bk-msg" rows="9" aria-label="Message">${esc(message(r))}</textarea>${canEdit() ? '<p class="bk-every">Changes here are for this one only. <button type="button" class="linkbtn" data-fm-every>Edit It for Everyone</button></p>' : ''}`, [['Copy Message','copy',''],['Copy Link','link','ghost'],['Done','no','ghost']],
-      v => { if (v === 'no') return; copy(v === 'copy' ? document.querySelector('.bk-msg').value : linkOf(r)).catch(() => { const t = document.querySelector('.bk-msg'); t.focus(); t.select(); }); return true; }, 'Ready to Send'); const d = top(); d.querySelector('[data-fm-every]')?.addEventListener('click', () => { d.remove(); tab = 'message'; seen = r.forms.length > 1 ? 'both' : r.forms[0]; if (location.hash === '#forms') render(); else location.hash = 'forms'; setTimeout(() => document.querySelector(`[name=fm-msg][data-k=${seen}]`)?.focus(), 80); });
+    const p = personOfRow(r), mail = !!CLOUD && canEdit(); let going = false;
+    const email = async d => { const i = d.querySelector('[data-rs-email]'), to = i.value.trim(), say = m => { d.querySelector('[data-rs-err]').textContent = m; }; say('');
+      if (!to || !i.checkValidity()){ say('Add their email first.'); return i.focus(); } if (going) return; going = true; const b = d.querySelector('[data-dv=email]'); b.disabled = true; b.textContent = 'Sending\u2026';
+      try { await loginCall({action:'send_form', id:r.id, email:to, message:d.querySelector('.bk-msg').value, app:location.origin + location.pathname}); if (p && !p.email){ p.email = to; saveClient(p); } d.remove(); savedNote(`Sent to ${to}`); }
+      catch (e){ say(e.message); going = false; b.disabled = false; b.textContent = 'Email It'; } };
+    dialog(`<h2 class="bk-dh">Ready to Send</h2><p>${mail ? `Email it to ${esc(p ? displayName(p) : r.name)}, or copy the message into a text.` : `Paste this into a text or an email to ${esc(p ? displayName(p) : r.name)}.`}</p>${mail ? `<label class="dlg-f">Their Email<input type="email" data-rs-email maxlength="200" autocomplete="off" value="${esc(p?.email || '')}"><small>Replies go to your own email.</small></label>` : ''}<textarea class="bk-msg" rows="9" aria-label="Message">${esc(message(r))}</textarea>${canEdit() ? '<p class="bk-every">Changes here are for this one only. <button type="button" class="linkbtn" data-fm-every>Edit It for Everyone</button></p>' : ''}${mail ? '<p class="gate-err" role="alert" data-rs-err></p>' : ''}`, [...(mail ? [['Email It','email','']] : []),['Copy Message','copy',mail ? 'ghost' : ''],['Copy Link','link','ghost'],['Done','no','ghost']],
+      (v, d) => { if (v === 'no') return; if (v === 'email'){ email(d); return true; } copy(v === 'copy' ? document.querySelector('.bk-msg').value : linkOf(r)).catch(() => { const t = document.querySelector('.bk-msg'); t.focus(); t.select(); }); return true; }, 'Ready to Send'); const d = top(); d.querySelector('[data-fm-every]')?.addEventListener('click', () => { d.remove(); tab = 'message'; seen = r.forms.length > 1 ? 'both' : r.forms[0]; if (location.hash === '#forms') render(); else location.hash = 'forms'; setTimeout(() => document.querySelector(`[name=fm-msg][data-k=${seen}]`)?.focus(), 80); });
   }
   const byRow = id => (rows || []).find(r => r.id === id), redraw = () => { const y = scrollY; render(); scrollTo(0, y); };
   const link = async fresh => { try { await FormStore.call('link', {p_forms:openForms(), p_asks:asks(openForms()), p_new:fresh}); await load(); redraw(); } catch (e){ console.error('form link', e); calcFlash('That didn\u2019t work. Check your internet connection and try again.'); } };
@@ -8951,6 +8987,8 @@ const CHANGELOG = [
     'Settings, client logins and Log In As are open to every practitioner. Your password and two-step sign-in are in Settings, under Security.',
     'Ask Akasha Charts to look at a problem. We can\u2019t see names or notes unless you turn it on, it ends after 48 hours, and you see every visit. A banner shows while we\u2019re looking.',
     'Compare shows only the family listed on someone\u2019s page. Without family, the button is hidden.',
+    'Invitations and forms go out by email, right from the app. Replies to your forms come to your own email.',
+    'Forgot Password on the login page emails you a link to choose a new one.',
     'Cancel Account in Settings deletes your practice for good.'
   ]},
   {v:'v3.34', date:'2026-12-28', title:'Your Tagline, Your Spacing', items:[
