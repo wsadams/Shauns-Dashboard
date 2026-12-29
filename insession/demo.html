@@ -1623,7 +1623,7 @@ button.el{border:0;font:inherit;color:inherit;text-align:left;cursor:pointer}but
 .ha-ask{display:grid;gap:10px;max-width:480px;margin-top:10px}.ha-ask>label{font-weight:600;font-size:14px}.ha-ask textarea{font:inherit;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}.ha-ask .btn{justify-self:start}
 [data-help-access] h3{margin:26px 0 6px;font-size:16px}.ha-log{list-style:none;margin:0;padding:0;max-width:720px}.ha-log li{display:grid;grid-template-columns:150px minmax(0,1fr);gap:14px;padding:9px 0;border-top:1px solid var(--line);font-size:14.5px}.ha-log time{color:var(--mute)}
 /* A look-only account: the buttons that add or change something are put away. Anything left still can't save. */
-.look-only :is([data-new],[data-newclient],[data-apptnew],[data-apptdone],[data-apptoff],[data-edit],[data-addfam],[data-dup],[data-delopen],[data-famdel],[data-rmphoto],[data-calc-for],[data-cancel-account]){display:none!important}
+.look-only :is([data-new],[data-newclient],[data-apptnew],[data-apptdone],[data-apptoff],[data-edit],[data-addfam],[data-dup],[data-delopen],[data-famdel],[data-rmphoto],[data-calc-for],[data-cancel-account]:not(.visiting *)){display:none!important}
 .visiting :is([data-a-pw],[data-login-cards]){display:none!important}
 @media(max-width:820px){.work{grid-area:auto}#acctbar{padding:10px 16px}.pt-new{grid-template-columns:1fr}.pt{grid-template-columns:minmax(0,1fr) auto}.pt dl{grid-column:1/-1}.ha-log li{grid-template-columns:1fr;gap:2px}}
 .st-look [data-login-cards]{margin-top:22px}.st-look [data-login-cards]+.st-sec{margin-top:22px}
@@ -3170,7 +3170,7 @@ This report is a general guide, not a personal reading. It\u2019s here to spark 
 
 As you read, notice what stirs in you. Pause there. Something in you may already know.`, introClose:'You and the Stars are One.' };
 // Chart Alerts (alerts.js): house 8, Scorpio, and a New Moon, Full Moon or eclipse to start
-const ALERTS_DEFAULT = { houses:[{h:8, z:'tropical', why:'They may go through deep change more often than most.'}], signs:[{s:'Scorpio', z:'tropical', why:'They may go through deep change more often than most.'}], aspects:[], moon:{new:true, full:true, eclipse:true} };
+const ALERTS_DEFAULT = { houses:[], signs:[{s:'Scorpio', z:'tropical', row:'#ffebeb', ink:'#d92b3a', why:'They may go through deep change more often than most.'}], aspects:[], moon:{new:true, full:true, eclipse:true, row:'#fff8c7'} };
 // What someone new starts with. Nobody's own details belong here
 const SETTINGS_DEFAULT = { ...INTRO_DEFAULT, appName:'Akasha Charts', subtitle:'', owner:'', email:'', bookLink:'', timezone:'auto', clock24:false, tips:true, alerts:ALERTS_DEFAULT, currency:'USD', rate:'',
   services:'Birth Chart Reading\nHuman Design Reading\nNumerology Reading\nEnergy Healing\nCoaching\nFollow-Up Session', mediums:'In person\nZoom\nCall\nFaceTime',
@@ -4014,7 +4014,7 @@ const menuCardHTML = () => `<section class="acard h-c">${Look.head('place', 'Men
   <label class="st-check adm-check"><input type="checkbox" data-a-showrefer ${SETTINGS.showRefer === true ? 'checked' : ''}>Show ${REFER.name} in the menu</label>
   <p class="small mute">The <a class="adm-link" href="#refer">Referral page</a>. ${referOpen() ? 'Every practitioner sees it.' : 'Only admins see it until plans and payments are ready.'}</p></section>`;
 // Admin's tabs: the name, the color and the drawing of each
-const AD_TABS = {today:['Today','h-a','bell'], todo:['To-Do','h-d','pen'], people:['Practitioners','h-e','people'], general:['General','h-b','shell'], news:['App News','h-c','letter'], legal:['Privacy & Terms','h-g','lock'], skills:['Specialties','h-e','moon'], size:['Size & Spacing','h-h','paint'], log:['Log','h-f','bars']};
+const AD_TABS = {today:['Today','h-a','bell'], people:['Practitioners','h-e','people'], todo:['To-Do','h-d','pen'], general:['General','h-b','shell'], news:['App News','h-c','letter'], legal:['Privacy & Terms','h-g','lock'], skills:['Specialties','h-e','moon'], size:['Size & Spacing','h-h','paint'], log:['Log','h-f','bars']};
 function adminPageHTML(){
   const head = Look.hero('h-a adm-top', Look.scene.admin(), `<h1>Admin</h1><p>What needs you, your list, and everything that runs ${esc(SETTINGS.appName)}.</p><a class="btn ghost" href="demo.html" title="The whole app with made-up people">${icon('users')}Demo Mode</a>`);
   const cur = (V_ADMIN.tab === 'skills' && !Specialties.on()) ? 'general' : V_ADMIN.tab, panel = k => `<div class="admin ${AD_TABS[k][1]}" role="tabpanel" id="adp-${k}" aria-labelledby="adt-${k}" ${k===cur?'':'hidden'}>`;
@@ -4394,9 +4394,9 @@ const HelpAccess = {
   html:() => !CLOUD || inDemo() || DB.role === 'admin' ? '' : `<div class="st-sec" data-help-access>${HelpAccess.body()}</div>`,
   body(){
     const on = this.until, line = x => x.kind === 'visit' ? `Akasha Charts opened your account. Names and notes were ${x.shown ? 'showing' : 'hidden'}.` : `You turned this on: \u201c${esc(x.note)}\u201d`;
-    return `<h2>Let Akasha Charts Help</h2><p>If something isn\u2019t working, we can look at your account. We can\u2019t change anything, and we don\u2019t see your clients\u2019 names or notes unless you turn this on. It turns off by itself after 24 hours.</p>
+    return `<h2>Let Akasha Charts Help</h2><p>If something isn\u2019t working, we can look at your account. We can\u2019t change anything, and we don\u2019t see your clients\u2019 names or notes unless you turn this on. It turns off by itself after 48 hours.</p>
      ${on ? `<p class="ha-on"><b>On until ${esc(accWhen(on))}.</b></p><p class="st-reset"><button type="button" class="btn ghost" data-ha-off ${this.busy || DB.visit ? 'disabled' : ''}>Turn Off</button></p>`
-      : `<form class="ha-ask" data-ha-form><label for="ha-note">What Should We Look At?</label><textarea id="ha-note" name="note" rows="2" maxlength="500" required ${DB.locked ? 'disabled' : ''}></textarea><button class="btn" type="submit" ${this.busy || DB.locked ? 'disabled' : ''}>Turn On for 24 Hours</button></form>`}
+      : `<form class="ha-ask" data-ha-form><label for="ha-note">What Should We Look At?</label><textarea id="ha-note" name="note" rows="2" maxlength="500" required ${DB.locked ? 'disabled' : ''}></textarea><button class="btn" type="submit" ${this.busy || DB.locked ? 'disabled' : ''}>Turn On for 48 Hours</button></form>`}
      ${this.msg ? `<p class="gate-err" role="alert">${esc(this.msg)}</p>` : ''}
      <h3>Who Looked, and When</h3>${this.data === null ? '<p class="mute">Loading\u2026</p>' : !this.data.log.length ? '<p class="mute">Nobody has opened your account.</p>' : `<ul class="ha-log">${this.data.log.map(x => `<li><time datetime="${esc(x.at)}">${esc(accWhen(x.at))}</time><span>${line(x)}</span></li>`).join('')}</ul>`}`;
   },
@@ -4405,7 +4405,7 @@ const HelpAccess = {
 };
 document.addEventListener('submit', e => { if (!e.target.matches('[data-ha-form]')) return; e.preventDefault(); HelpAccess.set(true, e.target.elements.note.value.trim()); });
 document.addEventListener('click', e => { if (e.target.closest('[data-ha-off]')) HelpAccess.set(false); });
-// Once a minute: whether an admin is looking, and whether the 24 hours are up
+// Once a minute: whether an admin is looking, and whether the 48 hours are up
 setInterval(() => { if (HelpAccess.data && !document.hidden && DB.role !== 'admin') HelpAccess.load(); }, 60000);
 
 // ---------- Settings > Security: password and two-step ----------
@@ -4496,6 +4496,7 @@ document.addEventListener('click', async e => {
 // the changes nobody has been told about: a notice on Home for most updates, or a new agreement for very important ones.
 // Before the app goes public: add the business email as LEGAL.contact, and confirm LEGAL.state and LEGAL.by once the business is registered.
 const LEGAL = { by:'11:11 Tribe Software, LLC', contact:'', state:'Maryland', changes:[
+  {v:'2026-12-28.2', doc:'privacy', what:'When you let us look at your account, it lasts 48 hours.'},
   {v:'2026-12-28', doc:'privacy', what:'Every practitioner has a private account now. Added Google login, and when we can look at an account.'},
   {v:'2026-12-27.2', doc:'privacy', what:'City suggestions also work on the intake form. Only the typed place is sent.'},
   {v:'2026-12-27', doc:'privacy', what:'Added intake and permission forms: what they keep, and who can see it.'},
@@ -4542,7 +4543,7 @@ Object.assign(LEGAL, {
       <li><b>Forms:</b> answers go to the practice that sent the form. A form link opens only the blank form, never anyone\u2019s answers.</li>
       <li><b>Feature requests:</b> everyone with the full app sees the ones an admin has approved, without your name. Admins see all of them, and who sent each one.</li>
       <li><b>Your listing:</b> once you publish it and we approve it, anyone on the internet. You can take it down any time.</li>
-      <li><b>Us:</b> we see your name, email, last login and how many people you\u2019ve added. We can\u2019t see your clients\u2019 names or notes in the app unless you turn it on in Settings, for 24 hours at a time. Settings also lists each time we opened your account. We run the database, so we could technically open it, but we don\u2019t read your notes.</li></ul>
+      <li><b>Us:</b> we see your name, email, last login and how many people you\u2019ve added. We can\u2019t see your clients\u2019 names or notes in the app unless you turn it on in Settings, for 48 hours at a time. Settings also lists each time we opened your account. We run the database, so we could technically open it, but we don\u2019t read your notes.</li></ul>
       <p>Clients and family members never see your notes, contact details or billing.</p>`],
     ['Companies That Help Run the App', `<ul>
       <li><b>Supabase</b> stores the information and handles logins, in the United States. It\u2019s encrypted while stored and while it travels.</li>
@@ -7343,7 +7344,7 @@ const HELP = [
       ['Pick a Planet', 'Click any planet on the wheel or in the table. Its sign and house are explained under the wheel.', {pic:['chart', 'A client\u2019s chart, with the wheel and the placements table']}],
       ['Light Up a Sign', 'Click a sign on the wheel, or a stellium under it, and every matching row lights up. Click it again to clear it.', {show:[['', '.w-shit'], ['clients', '[data-person]']]}],
       ['Light Up an Element', 'Click <b>Fire</b>, <b>Earth</b>, <b>Air</b> or <b>Water</b> above the table to see which placements are in it.'],
-      ['Chart Alerts', 'What you always want pointed out, like the 8th house or Scorpio. They check every row in the table, Chiron and the Nodes included. You\u2019ll see them above the table, and clients never do. Press <b>Chart Alerts</b> to close or open them. The app remembers it for each person. Each alert can highlight its row. A house alert can color the house number, and the others can color the placement. Pick any color you like.', {show:[['settings', '[data-stab=alerts]']]}],
+      ['Chart Alerts', 'What you always want pointed out, like Scorpio or the 8th house. They check every row in the table, Chiron and the Nodes included. You\u2019ll see them above the table, and clients never do. Press <b>Chart Alerts</b> to close or open them. The app remembers it for each person. Each alert can highlight its row. A house alert can color the house number, and the others can color the placement. Pick any color you like.', {show:[['settings', '[data-stab=alerts]']]}],
       ['Critical Degrees', 'A degree in bold red is a critical one. Hover over it to see why.'],
       ['See the Aspects', 'They\u2019re under the placements, the Sun\u2019s first. Click another planet for its own, or press <b>All</b>. They\u2019re closest first, and drawn across the wheel. Blue lines flow and red lines pull. Want them to see aspects too? Tick <b>Aspects</b> in <b>Permissions</b>.', {show:[['', '.asps'], ['clients', '[data-person]']]}],
       ['See What a Word Means', 'Hover over a word, or tap it on a phone.'],
@@ -7369,8 +7370,8 @@ const HELP = [
       ['Numerology', 'Press <b>Charts</b>, then <b>Numerology</b>, to see their Life Path. For the full set, add their full names in <b>Edit Details</b> and tick <b>Calculate Full Numerology</b>.', {pic:['numbers', 'The Numerology page']}],
       ['Don\u2019t See These Tabs?', 'Turn each one on or off under <b>Settings</b>, in <b>My Practice</b>.']
     ], next:['charts', 'present']},
-    {id:'compare', title:'Compare Two Charts', about:'Any two people, side by side.', words:'compare synastry relationship couple side by side', steps:[
-      ['Open Compare Charts', 'Press <b>Compare</b> at the top of anyone\u2019s page, and pick who to compare them with.', {pic:['compare', 'Two charts side by side'], show:[['compare', '[data-cmp="0"]']]}],
+    {id:'compare', title:'Compare Two Charts', about:'Someone and their family, side by side.', words:'compare synastry relationship couple side by side', steps:[
+      ['Open Compare Charts', 'Press <b>Compare</b> at the top of someone\u2019s page, and pick someone in their family. The button shows once they have family listed.', {pic:['compare', 'Two charts side by side'], show:[['compare', '[data-cmp="0"]']]}],
       ['Change Who', 'Pick a person at the top of each side. <b>Swap Sides</b> trades their places.'],
       ['Look for Matches', 'Rows where both people share a sign are shaded.']
     ], next:['charts', 'family']}
@@ -7425,7 +7426,7 @@ const HELP = [
       ['Log In with Google', 'Press <b>Continue with Google</b> on the login page. It works with the email your invitation went to.'],
       ['Change Your Password', 'Open <b>Settings</b>, then <b>Security</b>.', {show:[['settings', '[data-stab=security]']]}],
       ['See Your Own Chart', 'If another practitioner shares your chart with you, choose <b>My Chart</b> on the login page before you log in. To go back, log out and choose <b>My Practice</b>.'],
-      ['Let Us Help', 'If something looks wrong, open <b>Settings</b>, then <b>Security</b>, and turn on <b>Let Akasha Charts Help</b>. We can look but not change anything. It turns off after 24 hours. A banner shows while we\u2019re in your account, and every visit is listed there.', {show:[['settings', '[data-stab=security]']]}]
+      ['Let Us Help', 'If something looks wrong, open <b>Settings</b>, then <b>Security</b>, and turn on <b>Let Akasha Charts Help</b>. We can look but not change anything. It turns off after 48 hours. A banner shows while we\u2019re in your account, and every visit is listed there.', {show:[['settings', '[data-stab=security]']]}]
     ], next:['privacy', 'settings']},
     {id:'news', title:'App News and the Changelog', about:'Where to see what\u2019s new.', words:'news announcement update changelog version new features coming', steps:[
       ['App News', 'Announcements and new features. Big news also pops up on Home.', {pic:['news', 'The App News page'], show:[['', 'a[href="#news"]']]}],
@@ -8750,7 +8751,7 @@ const Account = (() => {
      <div class="fbtns"><button type="button" class="btn" data-set-save>Save Settings</button><label class="btn ghost ac-load">Load Settings<input type="file" accept=".json,application/json" data-set-load></label></div>
      <p class="st-note" data-set-msg role="status"></p></div>
     <div class="st-sec"><h2>Cancel Account</h2><p>Deletes everything: your people, their charts, your session notes and your login. It can\u2019t be undone. <a href="#backup">Back Up</a> first if you want to keep a copy.</p>
-     <p class="st-reset"><button type="button" class="btn dangerbtn" data-cancel-account ${cancelable() ? '' : 'disabled aria-describedby="ac-why"'}>Cancel Account</button></p>${cancelable() ? '' : '<p class="st-note" id="ac-why">An admin account can\u2019t be canceled.</p>'}</div>`;
+     <p class="st-reset"><button type="button" class="btn dangerbtn" data-cancel-account ${cancelable() ? '' : 'disabled aria-describedby="ac-why"'}>Cancel Account</button></p>${cancelable() ? '' : `<p class="st-note" id="ac-why">${DB.visit ? 'Only they can cancel their account.' : 'An admin account can\u2019t be canceled.'}</p>`}</div>`;
   const say = t => { const m = document.querySelector('[data-set-msg]'); if (m) m.textContent = t; };
   async function save(){
     const settings = Object.fromEntries(Object.keys(SETTINGS_DEFAULT).filter(k => !STAY.includes(k)).map(k => [k, SETTINGS[k]])), name = `akasha-charts-settings-${localDay()}.json`;
@@ -8887,7 +8888,7 @@ const TipBar = (() => {
     ['Click an element count above a chart, like Fire, and every placement in it lights up.', '#clients', 'Open Clients', () => SETTINGS.modules.astrology],
     ['Chart Alerts point out what matters to you in every chart. Pick your own houses, signs and aspects.', '#settings', 'Open Settings', () => SETTINGS.modules.astrology],
     ['Don\u2019t know a birth time? The Birth Time Finder helps you narrow it down.', '#help-birthtime', 'How It Works', () => SETTINGS.modules.astrology],
-    ['Press Compare on anyone\u2019s page to see two charts side by side.', '#clients', 'Open Clients', () => SETTINGS.modules.astrology],
+    ['Added someone\u2019s family? Press Compare on their page to see two charts side by side.', '#clients', 'Open Clients', () => SETTINGS.modules.astrology],
     ['On a session page, press Charts at the edge to see their chart while you write.', '#sessions', 'Session Notes', usesNotes],
     ['Your work belongs to you. Download a backup any time.', '#backup', 'Open Backup', () => true],
     ['Click a column\u2019s name on Clients to sort by it. The app remembers.', '#clients', 'Open Clients', () => true],
@@ -9377,7 +9378,8 @@ const CHANGELOG = [
     'Log in with Google, or with your email and password.',
     'If another practitioner shares your chart with you, choose My Practice or My Chart on the login page.',
     'Settings, client logins and Log In As are open to every practitioner. Your password and two-step sign-in are in Settings, under Security.',
-    'Ask Akasha Charts to look at a problem. We can\u2019t see names or notes unless you turn it on, it ends after 24 hours, and you see every visit. A banner shows while we\u2019re looking.',
+    'Ask Akasha Charts to look at a problem. We can\u2019t see names or notes unless you turn it on, it ends after 48 hours, and you see every visit. A banner shows while we\u2019re looking.',
+    'Compare shows only the family listed on someone\u2019s page. Without family, the button is hidden.',
     'Cancel Account in Settings deletes your practice for good.'
   ]},
   {v:'v3.34', date:'2026-12-28', title:'Your Tagline, Your Spacing', items:[
@@ -9854,19 +9856,15 @@ function personHead(x, lines){
      ${act(`data-edit="${editKind(x)}"`, 'edit', 'Edit Details', editing ? 'aria-current="true"' : '')}
      ${!anyChart() ? '' : act(`data-perms="${permsOf(x)}"`, 'shield', 'Permissions', V.perms ? 'aria-current="true"' : '')}
      ${canViewAs(x) ? act('data-logas', 'logas', 'Log In As') : ''}
-     ${SETTINGS.modules.astrology ? act('data-cmpask', 'compare', 'Compare') : ''}
+     ${SETTINGS.modules.astrology && kinOf(x).length > 1 ? act('data-cmpask', 'compare', 'Compare') : ''}
      ${act(`data-share="${keyOf(x)}"`, 'share', 'Share')}</div>
     ${!(x.birth && x.birth.date) || !anyChart() ? '' : `<button type="button" class="btn present-go" style="--at:-${(performance.now()/1000%9).toFixed(2)}s" data-present="${keyOf(x)}">${icon('spark')}Presentation Mode</button>`}</div>`}</div></header>`;
 }
 
-// Who to compare them with: their family first, then everyone else
+// Who to compare them with: only the family listed on their page. No family, no Compare button.
 function compareDialog(x){
-  const o = ownerOf(x) || x, seen = new Set([x]), row = (p, k, note) => { if (seen.has(p) || p.isNew || !p.name) return ''; seen.add(p); return `<option value="${esc(k)}">${esc(displayName(p) || p.name)}${note ? ` (${esc(note)})` : ''}</option>`; };
-  const kin = row(o, `c:${o.id}`, '') + (o.family||[]).map(f => row(f, `f:${o.id}~${f.id}`, f.relation)).join('');
-  const rest = [...CLIENTS].filter(c => c !== o).sort(byLast).map(c => row(c, `c:${c.id}`, kindLabel(c) === 'Client' ? '' : kindLabel(c))).join('');
-  const who = esc(callThem(x));
-  if (!kin && !rest) return dialog(`<p><b>No one to compare with yet</b></p><p class="mute small">Add another person first.</p>`, [['Close','no','ghost']], () => {}, 'Compare');
-  dialog(`<p><b>Compare ${who}\u2019s chart</b></p><label class="dlg-f">With<select data-cmp-who>${kin ? `<optgroup label="Family">${kin}</optgroup>` : ''}${rest ? `<optgroup label="Everyone else">${rest}</optgroup>` : ''}</select></label>`, [['Compare','go',''],['Cancel','no','ghost']], (v, d) => {
+  const list = kinOf(x).filter(([, p]) => p !== x).map(([k, p]) => `<option value="${esc(k)}">${esc(displayName(p) || p.name)}${p.relation ? ` (${esc(p.relation)})` : ''}</option>`).join('');
+  dialog(`<p><b>Compare ${esc(callThem(x))}\u2019s chart</b></p><label class="dlg-f">With<select data-cmp-who>${list}</select></label>`, [['Compare','go',''],['Cancel','no','ghost']], (v, d) => {
     if (v !== 'go') return; V.cmp = [keyOf(x), d.querySelector('[data-cmp-who]').value]; V.cmpFrom = location.hash; location.hash = 'compare'; }, 'Compare');
 }
 
@@ -9916,6 +9914,8 @@ document.addEventListener('click', async e => {
 
 // ---------- Compare two charts ----------
 const personOf = k => { if (!k) return null; if (k.startsWith('c:')) return byId(k.slice(2)) || null; return famAt(k.slice(2)) || null; };
+// Someone and the family listed on their page, as [key, person]
+const kinOf = x => { const o = ownerOf(x) || x; return [[`c:${o.id}`, o], ...(o.family||[]).map(f => [`f:${o.id}~${f.id}`, f])].filter(([, p]) => p.name && !p.isNew); };
 const degMin = p => `${p[2]}\u00b0${String(p[3]||0).padStart(2,'0')}\u2032`;
 const posTxt = (x, p) => p ? `<span class="sym">${SIGN_GLYPH[p[1]]}${VS}</span> ${esc(p[1])}${hasTime(x)&&hasDeg(p)?` ${degMin(p)}`:''}${p[4]?' <span class="rx">\u211e</span>':''}` : dash;
 const cmpBackLabel = () => { const h = (V.cmpFrom||'').slice(1); if (h.startsWith('client-') && byId(h.slice(7))) return 'Back to ' + displayName(byId(h.slice(7))); if (h.startsWith('family-')){ const f = famAt(h.slice(7)); if (f) return 'Back to ' + (f.name || 'family member'); } return PAGE_NAME.clients; };
@@ -9950,11 +9950,11 @@ function cmpNum(P){
   return `<h2 class="cmp-h">Numerology</h2><p class="mute small">Pythagorean numbers as entered. Matching numbers are highlighted.</p><div class="tablewrap"><table class="table compact cmp-t cmp-3">${head}<tbody>${keys.map(k => cmpRow(tip(esc(NUM_LABEL[k][0]), NUM_LABEL[k][0]+': '+NUM_LABEL[k][1]), A[k], Z[k], A[k]!=null&&numTip(k,A[k]), Z[k]!=null&&numTip(k,Z[k]))).join('')}</tbody></table></div>`;
 }
 function comparePage(){
-  if (!V.cmp || !V.cmp.every(personOf)){ const c = CLIENTS.find(x => (x.family||[]).length) || CLIENTS[0]; V.cmp = c ? [`c:${c.id}`, (c.family||[]).length ? `f:${c.id}~${c.family[0].id}` : `c:${(CLIENTS[1]||c).id}`] : [null, null]; }
-  const opts = cur => CLIENTS.map(c => `<optgroup label="${esc(displayName(c))}"><option value="c:${c.id}" ${cur===`c:${c.id}`?'selected':''}>${esc(displayName(c))} (client)</option>${(c.family||[]).map(f => `<option value="f:${c.id}~${f.id}" ${cur===`f:${c.id}~${f.id}`?'selected':''}>${esc(f.name||'Unnamed')}${f.relation?` (${esc(f.relation)})`:''}</option>`).join('')}</optgroup>`).join('');
+  if (!V.cmp || !V.cmp.every(personOf)){ const c = CLIENTS.find(x => kinOf(x).length > 1); V.cmp = c ? kinOf(c).slice(0, 2).map(([k]) => k) : [null, null]; }
+  const opts = cur => kinOf(personOf(V.cmp[0])).map(([k, p]) => `<option value="${k}" ${cur===k?'selected':''}>${esc(displayName(p) || p.name)}${p.relation ? ` (${esc(p.relation)})` : ''}</option>`).join('');
   // Both charts in the same zodiac, or a shared sign would mean nothing
   const zod = Sidereal.both() ? V.cmpZod || 'tropical' : Sidereal.uses(), P = V.cmp.map(personOf).map(x => !x || zod === 'tropical' ? x : Sidereal.showAny(x));
-  const sub = x => { if (!x) return ''; const o = ownerOf(x); return o ? `${esc(x.relation||'Family')} of ${esc(o.nick||displayName(o))}` : 'Client'; };
+  const sub = x => { if (!x) return ''; const o = ownerOf(x); return o ? `${esc(x.relation||'Family')} of ${esc(o.nick||displayName(o))}` : kindLabel(x); };
   const cv = V.cmpView || 'Astrology';
   const col = (x, i) => `<section class="cmp-col"><label class="flab">Chart ${i+1}<select data-cmp="${i}">${opts(V.cmp[i])}</select></label>
     ${x ? `<h2>${esc(displayName(x))}</h2><p class="mute">${sub(x)}</p><p class="born small">${bornLine(x)}</p>${cv==='Astrology' ? `<div class="cmp-wheel">${wheelSVG(x,{size:380})}</div>${x.placements.length?notesHTML(x):''}` : cv==='Human Design' ? (x.hd&&x.hd.type ? `<div class="cmp-bg">${bodygraphSVG(x)}</div>` : '<p class="mute">No Human Design added yet.</p>') : ''}` : '<p class="mute">Pick a chart.</p>'}</section>`;
@@ -9965,10 +9965,10 @@ function comparePage(){
   const elems = x => { const n = {fire:0, earth:0, air:0, water:0}; PLANETS10.forEach(b => { const p = place(x,b); if (p && ELEMENT[p[1]]) n[ELEMENT[p[1]]]++; }); return n; };
   const el = P[0] && P[1] ? (() => { const a = elems(P[0]), z = elems(P[1]); return `<table class="table compact cmp-el"><thead><tr><th>Element (10 Planets)</th><th>${esc(displayName(P[0]))}</th><th>${esc(displayName(P[1]))}</th></tr></thead><tbody>${['fire','earth','air','water'].map(k=>`<tr><th scope="row">${k[0].toUpperCase()+k.slice(1)}</th><td>${a[k]}</td><td>${z[k]}</td></tr>`).join('')}</tbody></table>`; })() : '';
   const zbar = cv !== 'Astrology' || !Sidereal.both() ? '' : `<div class="seg zod" role="group" aria-label="Zodiac">${[['tropical','Tropical'],['sidereal','Sidereal']].map(([k, t]) => `<button type="button" data-cmpzod="${k}" aria-pressed="${zod===k}">${t}</button>`).join('')}</div>`;
-  return `<nav class="sp-crumbs"><a href="${V.cmpFrom||'#clients'}">${icon('arrow','i sp-back')}${esc(cmpBackLabel())}</a></nav><div class="pagehead"><div><h1>Compare Charts</h1><p>Two charts side by side. Either side can be anyone: a client or any family member, so you can compare two family members too.</p></div></div>
-   ${CLIENTS.length ? `<div class="cmp-bar"><div class="ctabs cmp-tabs" role="tablist">${['Astrology','Human Design','Numerology'].map(t=>`<button role="tab" aria-selected="${t===cv}" data-cmpview="${t}">${t}</button>`).join('')}</div>${zbar}<button type="button" class="btn ghost sm" data-cmpswap>Swap Sides</button></div><div class="cmp">${col(P[0],0)}${col(P[1],1)}</div>
+  return `<nav class="sp-crumbs"><a href="${V.cmpFrom||'#clients'}">${icon('arrow','i sp-back')}${esc(cmpBackLabel())}</a></nav><div class="pagehead"><div><h1>Compare Charts</h1><p>Two charts side by side, from the same family.</p></div></div>
+   ${P[0] ? `<div class="cmp-bar"><div class="ctabs cmp-tabs" role="tablist">${['Astrology','Human Design','Numerology'].map(t=>`<button role="tab" aria-selected="${t===cv}" data-cmpview="${t}">${t}</button>`).join('')}</div>${zbar}<button type="button" class="btn ghost sm" data-cmpswap>Swap Sides</button></div><div class="cmp">${col(P[0],0)}${col(P[1],1)}</div>
    ${cv==='Human Design' ? cmpHD(P) : cv==='Numerology' ? cmpNum(P) : rows?`<h2 class="cmp-h">Placements</h2><div class="tablewrap"><table class="table compact cmp-t"><thead><tr><th>Body</th><th>${esc(displayName(P[0]))}</th><th>House</th><th>${esc(displayName(P[1]))}</th><th>House</th><th></th></tr></thead><tbody>${rows}</tbody></table></div>${el}`:''}`
-   : '<p class="mute">Add a client first.</p>'}`;
+   : '<p class="mute">Add someone\u2019s family first, on their page.</p>'}`;
 }
 
 // ---------- Client page ----------
