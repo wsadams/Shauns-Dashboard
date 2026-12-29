@@ -765,6 +765,12 @@ a.clink{color:var(--ink);text-decoration:underline;text-decoration-color:var(--l
 .lg-dlg[open]{display:flex;flex-direction:column}.lg-dlg::backdrop{background:rgb(0 0 0/.55)}
 .lg-dlg header{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:16px 24px;border-bottom:1px solid var(--line)}.lg-dlg header h1{font-size:22px}
 .lg-dlg .legal{max-width:none;flex:1;overflow-y:auto;padding:18px 24px 32px;outline-offset:-3px}
+/* the bar under it: scroll to the end, then the button turns on */
+.lg-dlg footer{display:flex;justify-content:space-between;align-items:center;gap:12px 16px;flex-wrap:wrap;padding:12px 24px;border-top:1px solid var(--line);background:var(--panel)}
+.lg-dlg footer p{display:flex;align-items:center;gap:8px;margin:0;font-weight:600}.lg-dlg footer .i{width:20px;height:20px;color:var(--acc)}
+.lg-dlg footer:has(.btn:disabled) .i{animation:lg-down 1.4s ease-in-out infinite}.lg-dlg footer .btn:disabled,.op-gate .lg-ask .btn:disabled{opacity:.4;cursor:not-allowed}
+.op-gate .lg-tick:has(:disabled){opacity:.55;cursor:not-allowed}.lg-docs small{display:flex;align-items:center;gap:5px}.lg-docs small .i{width:16px;height:16px}
+@keyframes lg-down{50%{transform:translateY(5px)}}@media(prefers-reduced-motion:reduce){.lg-dlg footer .i{animation:none!important}}
 /* what changed, on the step that asks again */
 .op-gate .lg-news{margin:0;padding-left:20px;display:grid;gap:4px;color:#ecd7d0;font-size:15px}
 /* Admin > Privacy & Terms */
@@ -1615,6 +1621,7 @@ button.el{border:0;font:inherit;color:inherit;text-align:left;cursor:pointer}but
 .pm .op-gate .gg{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;height:48px;border:1px solid #dadce0;border-radius:99px;background:#fff;color:#1f1f1f;font-size:16px;font-weight:600;cursor:pointer}.pm .op-gate .gg:hover{background:#f6f6f6}.pm .op-gate .gg:disabled{opacity:.7}
 .op-gate .gg-or{display:flex;align-items:center;gap:12px;margin:0 0 14px!important;font-size:14px!important}.gg-or::before,.gg-or::after{content:"";flex:1;height:1px;background:#f3cfc440}
 .pt-new{display:grid;grid-template-columns:1fr 1.3fr auto;gap:12px;align-items:end}.pt-new label{display:grid;gap:6px;font-weight:600;font-size:14px}.pt-new input{font:inherit;font-weight:400;min-height:44px;padding:0 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);min-width:0}
+.pt-bar{margin:14px 0 4px;scroll-margin-top:80px}.pt-bar .lk-sort select{border-radius:10px}[data-pt-list] .pager{max-width:none}
 .pts{list-style:none;margin:8px 0 0;padding:0}.pt{display:grid;grid-template-columns:minmax(0,1.4fr) 104px minmax(0,1.6fr);gap:10px 20px;align-items:center;padding:18px 0;border-top:1px solid var(--line)}
 .pt-who{display:grid;gap:2px;min-width:0}.pt-who b{font-size:16.5px}.pt-who span{font-size:14px;color:var(--mute);overflow-wrap:anywhere}
 .pt-st{justify-self:start;padding:4px 12px;border-radius:99px;font-size:13px;font-weight:700;background:var(--panel);color:var(--ink)}.pt-on{background:color-mix(in oklab,#4f9d69 24%,var(--bg))}.pt-wait{background:color-mix(in oklab,#d8a13a 28%,var(--bg))}.pt-off{background:color-mix(in oklab,#c0564a 24%,var(--bg))}
@@ -3234,7 +3241,7 @@ const wipeHTML = () => `<section class="acard wide st-danger h-f"><h2>Delete All
      <label class="st-check"><input type="checkbox" data-wipeok>I understand all ${CLIENTS.length} clients and ${SESSIONS.length} sessions will be permanently deleted.</label>
      <label class="st-check"><input type="checkbox" data-wipeok>I have a backup of my data.</label>
      <button type="button" class="btn dangerbtn" data-wipe disabled>Delete All Data</button></div></section>`;
-const APP_VERSION = 'v4.0';
+const APP_VERSION = 'v4.01';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; });
@@ -4476,45 +4483,62 @@ document.addEventListener('click', async e => {
 
 // ---------- Admin > Practitioners ----------
 const Practitioners = {
-  rows:null, link:null, msg:'', busy:false,
+  rows:null, link:null, msg:'', busy:false, q:'', sort:'joined', page:1,
   async load(){ if (!CLOUD || DB.role !== 'admin') return; try { this.rows = await DB.must(DB.sb.rpc('clidash_practitioners')); } catch (e){ this.rows ||= []; this.msg = e.message || String(e); } },
   who:r => r.practice || r.name || r.email,
   // What the pill says: [words, color]
-  state(r){ return r.status === 'blocked' ? ['Blocked', 'off'] : r.status === 'paused' ? ['Paused', 'wait'] : r.joined ? ['Active', 'on'] : r.link_until && new Date(r.link_until) > new Date() ? ['Invited', 'wait'] : ['Link Expired', 'off']; },
+  state(r){ return r.status === 'blocked' ? ['Suspended', 'off'] : r.status === 'paused' ? ['Paused', 'wait'] : r.joined ? ['Active', 'on'] : r.link_until && new Date(r.link_until) > new Date() ? ['Invited', 'wait'] : ['Link Expired', 'off']; },
   row(r){
     const day = t => t ? fmtDate(iso10(new Date(t)), {month:'short', day:'numeric', year:'numeric'}) : '\u2014', [word, tone] = this.state(r), b = (k, l, cls = 'ghost') => `<button type="button" class="btn sm ${cls}" data-pt="${k}" ${this.busy ? 'disabled' : ''} aria-label="${l}, ${esc(this.who(r))}">${l}</button>`;
-    const acts = r.mine || r.role === 'admin' ? '' : !r.joined ? b('link', 'New Link') + b('uninvite', 'Cancel Invitation') : r.status === 'active' ? b('as', 'Log In As') + b('paused', 'Pause') + b('blocked', 'Block') + b('link', 'Reset Password') : b('as', 'Log In As') + b('active', 'Turn Back On') + (r.status === 'paused' ? b('blocked', 'Block') : '');
+    const acts = r.mine || r.role === 'admin' ? '' : !r.joined ? b('link', 'New Link') + b('uninvite', 'Cancel Invitation') : r.status === 'active' ? b('as', 'Log In As') + b('paused', 'Pause') + b('blocked', 'Suspend') + b('link', 'Reset Password') : b('as', 'Log In As') + b('active', 'Turn Back On') + (r.status === 'paused' ? b('blocked', 'Suspend') : b('delete', 'Delete Account', 'ghost danger'));
     return `<li class="pt" data-pt-id="${esc(r.id)}"><div class="pt-who"><b>${esc(r.name || r.practice || r.email)}</b>${r.name && r.practice ? `<span>${esc(r.practice)}</span>` : ''}${r.name || r.practice ? `<span>${esc(r.email)}</span>` : ''}</div>
      <span class="pt-st pt-${tone}">${r.mine ? 'You' : word}</span>
      <dl><div><dt>${r.joined ? 'Joined' : 'Invited'}</dt><dd>${day(r.joined || r.invited)}</dd></div><div><dt>Last Login</dt><dd>${day(r.seen)}</dd></div><div><dt>People Added</dt><dd>${r.people}</dd></div></dl>
      ${r.help ? `<p class="pt-help">${icon('shield')}<span><b>Gave You Permission</b> until ${esc(accWhen(r.help))}. Names and notes show when you log in as them.${r.help_note ? `<small>\u201c${esc(r.help_note)}\u201d</small>` : ''}</span></p>` : r.mine || !r.joined ? '' : '<p class="pt-hid">Names and notes are hidden from you.</p>'}${acts ? `<div class="fbtns">${acts}</div>` : ''}</li>`;
   },
+  // Search, sort and pages. Newest first to start, and an invitation counts from the day it was sent
+  SORTS:{joined:['Date Joined', r => -new Date(r.joined || r.invited || 0)], name:['Name', r => (r.name || r.practice || r.email).toLowerCase()], seen:['Last Login', r => -new Date(r.seen || 0)], people:['People Added', r => -r.people]},
+  PAGE:20,
+  listHTML(){
+    const q = this.q.trim().toLowerCase(), key = this.SORTS[this.sort][1], all = this.rows.filter(r => [r.name, r.email, r.practice].some(x => (x || '').toLowerCase().includes(q))).map(r => [key(r), r]).sort(([a], [b]) => typeof a === 'string' ? a.localeCompare(b) : a - b);
+    const n = Math.max(1, Math.ceil(all.length / this.PAGE)), p = this.page = Math.min(this.page, n), step = (to, l) => to < 1 || to > n ? '<span class="pg-step" aria-hidden="true"></span>' : `<button type="button" class="pg-step" data-pt-page="${to}">${l}</button>`;
+    return `${q ? `<p class="small mute" role="status">${all.length ? `${all.length} found` : 'No one matches.'}</p>` : ''}<ul class="pts">${all.slice((p - 1) * this.PAGE, p * this.PAGE).map(([, r]) => this.row(r)).join('')}</ul>
+     ${n < 2 ? '' : `<nav class="pager" aria-label="Practitioner Pages">${step(p - 1, 'Back')}<span class="pg-nums">${pageNums(p, n).map(i => i ? `<button type="button" data-pt-page="${i}" aria-label="Page ${i}"${i === p ? ' aria-current="page"' : ''}>${i}</button>` : '<span class="pg-gap" aria-hidden="true">\u2026</span>').join('')}</span><span class="pg-of">Page ${p} of ${n}</span>${step(p + 1, 'Next')}</nav>`}`;
+  },
+  again(page = 1){ this.page = page; const d = document.querySelector('[data-pt-list]'); if (d) d.innerHTML = this.listHTML(); },
   html(){
     const L = this.link, n = (this.rows || []).filter(r => r.joined).length;
     return `<section class="acard wide">${Look.head('letter', 'Invite a Practitioner')}<p>They get their own private account. Their clients, notes, forms and settings are only theirs.</p>
       <form class="pt-new" data-pt-new><label>Name<input name="name" maxlength="80" autocomplete="off"></label><label>Email<input type="email" name="email" maxlength="200" autocomplete="off" required></label><button class="btn" type="submit" ${this.busy ? 'disabled' : ''}>Send Invitation</button></form>
       ${L ? `<div class="lg-link" role="status">${mailed(L, esc(L.name || L.email))}<input readonly value="${esc(L.link)}" aria-label="Private Link" data-pt-sel><div class="fbtns"><button type="button" class="btn sm" data-pt-copy>Copy Link</button>${L.sent || L.madeUp ? '' : `<a class="btn ghost sm" href="${esc(this.mail(L))}">Write the Email</a>`}</div></div>` : ''}
       ${this.msg ? `<p class="gate-err" role="alert">${esc(this.msg)}</p>` : ''}</section>
-     <section class="acard wide">${Look.head('people', 'Practitioners')}${this.rows === null ? '<p class="mute">Loading\u2026</p>' : `<p class="small mute">${n} ${n === 1 ? 'account' : 'accounts'}. <b>Pause</b> lets them see and download, but not change anything. <b>Block</b> keeps them and their clients out. Neither deletes anything.</p><ul class="pts">${this.rows.map(r => this.row(r)).join('')}</ul>`}</section>`;
+     <section class="acard wide">${Look.head('people', 'Practitioners')}${this.rows === null ? '<p class="mute">Loading\u2026</p>' : `<p class="small mute">${n} ${n === 1 ? 'account' : 'accounts'}. <b>Pause</b> lets them see and download, but not change anything. <b>Suspend</b> keeps them and their clients out. Neither deletes anything. You can delete an account after you suspend it.</p>
+      <div class="toolbar pt-bar"><label class="search">${icon('search')}<input type="search" data-pt-q placeholder="Search name, email or practice" aria-label="Search name, email or practice" value="${esc(this.q)}"></label><label class="lk-sort">Sort By<select data-pt-sort>${Object.entries(this.SORTS).map(([k, [l]]) => `<option value="${k}" ${k === this.sort ? 'selected' : ''}>${l}</option>`).join('')}</select></label></div><div data-pt-list>${this.listHTML()}</div>`}</section>`;
   },
   mail:L => `mailto:${encodeURIComponent(L.email)}?subject=${encodeURIComponent(`Your ${SETTINGS.appName} account`)}&body=${encodeURIComponent(`Hi${L.name ? ' ' + L.name : ''},\n\nYour ${SETTINGS.appName} account is ready. Open this link to get in:\n\n${L.link}\n\nThis link is private and works once, for 7 days.`)}`,
   paint(){ const d = document.getElementById('adp-people'); if (d) d.innerHTML = this.html(); },
   async act(fn){ if (this.busy) return; this.busy = true; this.msg = ''; this.paint(); try { await fn(); } catch (e){ this.msg = e.message || String(e); } await this.load(); this.busy = false; this.paint(); },
-  invite(email, name){ return this.act(async () => { this.link = null; this.link = {...await loginCall({action:'invite_practitioner', email, name, app:location.origin + location.pathname}), name}; }); },
+  invite(email, name){ return this.act(async () => { if (this.rows.some(r => r.email === email.toLowerCase() && r.status === 'blocked')) throw new Error('This person is suspended. Turn their account back on first.'); this.link = null; this.link = {...await loginCall({action:'invite_practitioner', email, name, app:location.origin + location.pathname}), name}; }); },
   ask(r, k){
     const who = esc(this.who(r)), go = (html, yes, fn, cls = '') => dialog(html, [[yes, 'yes', cls], ['Cancel', 'no', 'ghost']], v => { if (v === 'yes') this.act(fn); }, yes), set = s => () => DB.must(DB.sb.rpc('clidash_practitioner_set', {p_id:r.id, p_status:s}));
     if (k === 'as') return Visit.open(r.id);
     if (k === 'active') return this.act(set('active'));
     if (k === 'paused') return go(`<p><b>Pause ${who}?</b></p><p class="mute">They can log in, look and download, but not add or change anything. Their clients can still see their charts.</p>`, 'Pause', set('paused'));
-    if (k === 'blocked') return go(`<p><b>Block ${who}?</b></p><p class="mute">They and their clients can\u2019t get in until you turn the account back on. Nothing is deleted.</p>`, 'Block', set('blocked'), 'dangerbtn');
+    if (k === 'blocked') return go(`<p><b>Suspend ${who}?</b></p><p class="mute">They and their clients can\u2019t get in until you turn the account back on. Nothing is deleted.</p>`, 'Suspend', set('blocked'), 'dangerbtn');
+    if (k === 'delete') return dialog(`<p><b>Delete ${who}\u2019s account?</b></p><p class="mute">Their login, ${r.people} ${r.people === 1 ? 'person' : 'people'}, charts and session notes are deleted right away, and their clients lose their logins to them. Nobody can bring it back.</p><label class="dlg-f">Type DELETE to Confirm<input data-pt-word autocomplete="off"></label><p class="sp-len" role="alert" hidden>Type DELETE first.</p>`, [['Delete Account','yes','dangerbtn'],['Cancel','no','ghost']], (v, d) => {
+      if (v !== 'yes') return; if (d.querySelector('[data-pt-word]').value.trim().toUpperCase() !== 'DELETE'){ d.querySelector('[role=alert]').hidden = false; return true; }
+      this.act(() => DB.must(DB.sb.rpc('clidash_practitioner_delete', {p_id:r.id}))); }, 'Delete Account');
     if (k === 'uninvite') return go(`<p><b>Cancel ${who}\u2019s invitation?</b></p><p class="mute">Their link stops working.</p>`, 'Cancel Invitation', () => DB.must(DB.sb.rpc('clidash_practitioner_uninvite', {p_id:r.id})), 'dangerbtn');
     if (k === 'link') return r.joined ? go(`<p><b>Reset ${who}\u2019s password?</b></p><p class="mute">They get a link by email to choose a new one. The old one works until then.</p>`, 'Send the Link', () => this.renew(r)) : this.act(() => this.renew(r));
   },
   async renew(r){ this.link = null; this.link = {...await loginCall({action:'invite_practitioner', email:r.email, app:location.origin + location.pathname}), name:r.name}; }
 };
+document.addEventListener('input', e => { if (e.target.matches('[data-pt-q]')){ Practitioners.q = e.target.value; Practitioners.again(); } });
+document.addEventListener('change', e => { if (e.target.matches('[data-pt-sort]')){ Practitioners.sort = e.target.value; Practitioners.again(); } });
 document.addEventListener('submit', e => { const f = e.target; if (!f.matches('[data-pt-new]')) return; e.preventDefault(); Practitioners.invite(f.elements.email.value.trim(), f.elements.name.value.trim()); });
 document.addEventListener('click', async e => {
   const b = e.target.closest('[data-pt]'); if (b) return Practitioners.ask(Practitioners.rows.find(r => r.id === b.closest('[data-pt-id]').dataset.ptId), b.dataset.pt);
+  const g = e.target.closest('[data-pt-page]'); if (g){ Practitioners.again(+g.dataset.ptPage); document.querySelector('.pt-bar').scrollIntoView({block:'start'}); document.querySelector('[data-pt-list] [aria-current]').focus({preventScroll:true}); return; }
   if (e.target.matches('[data-pt-sel]')) return e.target.select();
   const c = e.target.closest('[data-pt-copy]'); if (c){ const i = document.querySelector('[data-pt-sel]'); try { await navigator.clipboard.writeText(i.value); c.textContent = 'Copied'; } catch { i.focus(); i.select(); c.textContent = 'Press \u2318C or Ctrl+C'; } }
 });
@@ -4672,6 +4696,7 @@ const Legal = {
     const need = this.needed(a, p); if (!need.length) return false;
     const isNew = !Object.values(a).some(v => v.length);
     this.news = isNew ? [] : LEGAL.changes.filter(c => need.includes(c.doc) && c.v > ([...(a[c.doc]||[])].sort().pop() || ''));
+    this.seen = new Set();
     await new Promise(done => { this.done = done; this.need = need; this.isNew = isNew; this.ask(); });
     return isNew;
   },
@@ -4717,22 +4742,27 @@ const Legal = {
     this.redraw();
   },
   ask(msg = '', ticked = false){
-    const t = k => LEGAL[k].title, both = this.need.length === 2, only = this.need[0];
+    const ready = this.need.every(k => this.seen.has(k)), t = k => LEGAL[k].title, both = this.need.length === 2, only = this.need[0];
     const says = both ? 'I\u2019ve read the Privacy Policy and I agree to the Terms of Use.' : only === 'privacy' ? 'I\u2019ve read the new Privacy Policy.' : 'I agree to the new Terms of Use.';
     gate(`<form class="gate-form lg-ask" data-lg-agree>
       <h2>${this.isNew ? 'Before You Start' : 'Something Changed'}</h2>
-      <p>${both ? `${this.isNew ? 'Please read these two.' : 'We updated these two. Please read them again.'} They\u2019re short.` : `We updated the ${t(only)}. Please read it again.`}</p>
+      <p>${both ? `${this.isNew ? 'Please read these two.' : 'We updated these two. Please read them again.'} They\u2019re short.` : `We updated the ${t(only)}. Please read it again.`}${ready ? '' : ` Open ${both ? 'each one' : 'it'} and scroll to the bottom to turn on the button.`}</p>
       ${this.news.length ? `<ul class="lg-news">${[...new Set(this.news.map(c => c.what))].map(w => `<li>${esc(w)}</li>`).join('')}</ul>` : ''}
-      <div class="lg-docs">${this.need.map(k => `<button type="button" data-lg-read="${k}">${icon(k === 'privacy' ? 'shield' : 'note')}<span>${t(k)}</span><small>Read</small></button>`).join('')}</div>
-      <label class="lg-tick"><input type="checkbox" name="ok" required ${ticked ? 'checked' : ''}><span>${says}</span></label>
+      <div class="lg-docs">${this.need.map(k => `<button type="button" data-lg-read="${k}">${icon(k === 'privacy' ? 'shield' : 'note')}<span>${t(k)}</span><small>${this.seen.has(k) ? `${icon('check')}Done` : 'Read'}</small></button>`).join('')}</div>
+      <label class="lg-tick"><input type="checkbox" name="ok" required ${ticked ? 'checked' : ''} ${ready ? '' : 'disabled'}><span>${says}</span></label>
       ${msg ? `<p class="gate-err" role="alert">${esc(msg)}</p>` : ''}
-      <button class="btn" type="submit">Agree and Continue</button></form>${CLOUD ? '<button class="linkbtn" type="button" data-g-signout>Log Out</button>' : ''}`);
+      <button class="btn" type="submit" ${ready ? '' : 'disabled'}>Agree and Continue</button></form>${CLOUD ? '<button class="linkbtn" type="button" data-g-signout>Log Out</button>' : ''}`);
   },
   read(k){
-    const d = document.createElement('dialog'); d.className = 'lg-dlg'; d.setAttribute('aria-labelledby', 'lg-dlg-t');
-    d.innerHTML = `<header><h1 id="lg-dlg-t">${LEGAL[k].title}</h1><button type="button" class="btn ghost sm" data-lg-close>Close</button></header><article class="legal" tabindex="0" aria-labelledby="lg-dlg-t">${this.body(k)}</article>`;
+    const next = this.need.find(x => x !== k && !this.seen.has(x)), d = document.createElement('dialog'); d.className = 'lg-dlg'; d.setAttribute('aria-labelledby', 'lg-dlg-t');
+    d.innerHTML = `<header><h1 id="lg-dlg-t">${LEGAL[k].title}</h1><button type="button" class="btn ghost sm" data-lg-close>Close</button></header><article class="legal" tabindex="0" aria-labelledby="lg-dlg-t">${this.body(k)}</article>
+      <footer><p aria-live="polite">${icon('down')}<span>Scroll to the bottom to continue</span></p><button type="button" class="btn" data-lg-done disabled>${next ? `Next: ${LEGAL[next].title}` : 'Done'}</button></footer>`;
     document.body.appendChild(d); d.addEventListener('close', () => d.remove());
-    d.addEventListener('click', e => { if (e.target === d || e.target.closest('[data-lg-close]')) d.close(); }); d.showModal(); d.querySelector('article').focus();
+    d.addEventListener('click', e => { if (e.target === d || e.target.closest('[data-lg-close]')) d.close(); }); d.showModal(); const a = d.querySelector('article'), b = d.querySelector('[data-lg-done]'); a.focus();
+    // The button turns on at the bottom, and stays on
+    const end = () => { if (a.scrollTop + a.clientHeight < a.scrollHeight - 40) return; b.disabled = false; d.querySelector('footer p').innerHTML = `${icon('check')}<span>You\u2019ve reached the end</span>`; };
+    a.addEventListener('scroll', end); end();
+    b.addEventListener('click', () => { this.seen.add(k); d.close(); this.ask('', document.querySelector('[data-lg-agree] [name=ok]').checked); if (next) this.read(next); else document.querySelector('[data-lg-agree] [name=ok]').focus(); });
   }
 };
 document.addEventListener('click', e => { const b = e.target.closest('[data-lg-read]'); if (b) Legal.read(b.dataset.lgRead); });
@@ -9409,15 +9439,18 @@ function removeClient(c){
 
 // ---------- Changelog ----------
 const CHANGELOG = [
+  {v:'v4.01', date:'2026-12-28', title:'Email from the App', items:[
+    'Compare shows only the family listed on someone\u2019s page. Without family, the button is hidden.',
+    'Invitations and forms go out by email, right from the app. Replies to your forms come to your own email.',
+    'Forgot Password on the login page emails you a link to choose a new one.',
+    'New accounts scroll to the end of the Privacy Policy and Terms of Use before agreeing.'
+  ]},
   {v:'v4.0', date:'2026-12-28', title:'Your Own Private Account', items:[
     'Every practitioner has a private account. Your people, notes, forms and settings are only yours.',
     'Log in with Google, or with your email and password.',
     'If another practitioner shares your chart with you, choose My Practice or My Chart on the login page.',
     'Settings, client logins and Log In As are open to every practitioner. Your password and two-step sign-in are in Settings, under Security.',
     'Ask Akasha Charts to look at a problem. We can\u2019t see names or notes unless you turn it on, it ends after 48 hours, and you see every visit. A banner shows while we\u2019re looking.',
-    'Compare shows only the family listed on someone\u2019s page. Without family, the button is hidden.',
-    'Invitations and forms go out by email, right from the app. Replies to your forms come to your own email.',
-    'Forgot Password on the login page emails you a link to choose a new one.',
     'Cancel Account in Settings deletes your practice for good.'
   ]},
   {v:'v3.34', date:'2026-12-28', title:'Your Tagline, Your Spacing', items:[
@@ -10262,7 +10295,7 @@ function cropPhoto(file, done){
 // ---------- Sessions ----------
 const SHOW_N = [20, 50, 100];
 // The page numbers to offer: the first, the last and those around the current one, with 0 for a gap
-const pageNums = (p, n) => [...Array(n)].map((_,i) => i+1).filter(i => n < 8 || i===1 || i===n || Math.abs(i-p) < 2).flatMap((i,k,l) => k && i-l[k-1] > 1 ? [0,i] : [i]);
+function pageNums(p, n){ return [...Array(n)].map((_,i) => i+1).filter(i => n < 8 || i===1 || i===n || Math.abs(i-p) < 2).flatMap((i,k,l) => k && i-l[k-1] > 1 ? [0,i] : [i]); }
 function sessionsPager(p, n){
   const step = (to, l) => to < 1 || to > n ? '<span class="pg-step" aria-hidden="true"></span>' : `<button type="button" class="pg-step" data-sqp="${to}">${l}</button>`;
   return n < 2 ? '' : `<nav class="pager" aria-label="Session Pages">${step(p-1,'Newer')}<span class="pg-nums">${pageNums(p, n).map(i => i ? `<button type="button" data-sqp="${i}" aria-label="Page ${i}"${i===p?' aria-current="page"':''}>${i}</button>` : '<span class="pg-gap" aria-hidden="true">\u2026</span>').join('')}</span><span class="pg-of">Page ${p} of ${n}</span>${step(p+1,'Older')}</nav>`;
