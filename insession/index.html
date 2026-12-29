@@ -1586,7 +1586,7 @@ button.el{border:0;font:inherit;color:inherit;text-align:left;cursor:pointer}but
 /* Backup */
 .bk .hp-hero p{margin-bottom:0}.bk .bk-n{margin:4px 0 18px;font-weight:700}.bk-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:22px}
 .bk .lk{display:flex;flex-direction:column;align-items:flex-start;padding-bottom:24px}.bk .lk p{margin:0 0 16px;font-size:16px;max-width:46ch}.bk .lk>.btn,.bk .lk>.fbtns{margin-top:auto}.bk .btn{border-radius:99px}
-.bk-msg{min-height:24px;margin:-14px 0 14px;font-weight:650}.bk-note{display:flex;gap:10px;align-items:flex-start;margin:26px 0 0;max-width:70ch;color:color-mix(in oklab,var(--mute) 55%,var(--ink))}.bk-note .i{flex:none;width:20px;height:20px;margin-top:2px}
+.bk-say{min-height:24px;margin:-14px 0 14px;font-weight:650}.bk-note{display:flex;gap:10px;align-items:flex-start;margin:26px 0 0;max-width:70ch;color:color-mix(in oklab,var(--mute) 55%,var(--ink))}.bk-note .i{flex:none;width:20px;height:20px;margin-top:2px}
 /* Settings > Your Account */
 .st-look .st-sec>p a{color:var(--ht);font-weight:650}.st-look .st-note:empty{display:none}
 .ac-load{position:relative;cursor:pointer}.ac-load input{position:absolute;inset:0;opacity:0;cursor:pointer;font-size:0}.ac-load:has(:focus-visible){outline:2px solid var(--acc);outline-offset:2px}.st-sec .dangerbtn:disabled{background:color-mix(in oklab,var(--mute) 45%,var(--bg));color:var(--bg);opacity:1}
@@ -8642,7 +8642,7 @@ const Backup = (() => {
   function page(){
     const n = everyone().length, s = notes().length;
     return `<div class="bk">${Look.hero('h-b', Look.scene.backup(), `<h1>Backup</h1><p>Your work belongs to you. Download it any time and keep your own copy.</p><p class="bk-n">${n} ${n === 1 ? 'person' : 'people'}${usesNotes() ? ` and ${s} session${s === 1 ? '' : 's'}` : ''}</p>${btn('zip', 'Download Everything')}`)}
-     <p class="bk-msg" role="status" data-bk-msg></p>
+     <p class="bk-say" role="status" data-bk-msg></p>
      <div class="bk-g">${['json','xlsx','pdf'].map(k => Look.panel(FILES[k].cls, FILES[k].art, FILES[k].t, `<p>${about(FILES[k])}</p>${btn(k, 'Download')}`)).join('')}
       ${Look.panel('h-g', 'pen', 'CSV Files', `<p>Plain tables that almost any program can open.</p><span class="fbtns">${tables().map(([k, l]) => btn('csv:' + k, l)).join('')}</span>`)}</div>
      <p class="bk-note">${icon('lock')}<span>These files have private details about your clients, and they aren\u2019t locked. Keep them where only you can open them.</span></p></div>`;
