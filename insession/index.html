@@ -1219,9 +1219,9 @@ body:has(#book:not([hidden])) .cities{--bg:#fffaf9;--ink:#33222a;--mute:#75606a;
 .calc-warn{max-height:45vh;overflow:auto;margin:.5em 0 0;padding-left:1.2em;font-size:14px;line-height:1.45}
 .calc-warn li{margin:.25em 0}
 .calc-ask{margin-top:10px}
-.ad-check{display:flex!important;flex-direction:row!important;align-items:center;gap:10px;font-weight:600}
-.ad-check input{width:20px;height:20px;accent-color:var(--acc)}
-.ad-link{color:var(--acc);font-weight:600}
+.adm-check{display:flex!important;flex-direction:row!important;align-items:center;gap:10px;font-weight:600}
+.adm-check input{width:20px;height:20px;accent-color:var(--acc)}
+.adm-link{color:var(--acc);font-weight:600}
 .fbtns.autosave{align-items:center;gap:14px}
 .calc-toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:60;margin:0;box-shadow:0 6px 24px rgba(0,0,0,.25)}
 .calc-moved{display:block;margin:12px 0;max-height:min(52vh,460px);overflow:auto}.calc-moved>div{display:grid;grid-template-columns:118px minmax(0,1fr);gap:12px;padding:9px 0;border-top:1px solid var(--line);font-size:15px}.calc-moved dt{font-weight:650}.calc-moved dd{display:flex;flex-wrap:wrap;align-items:center;gap:2px 9px;margin:0}.calc-moved s{color:var(--mute)}.calc-moved .i{width:15px;height:15px;color:var(--acc)}
@@ -1514,20 +1514,21 @@ body:has(#book:not([hidden])) .cities{--bg:#fffaf9;--ink:#33222a;--mute:#75606a;
 /* Inactive people are dimmed until you point at them */
 [data-person][data-away]:not(:hover,:focus-visible)>*{opacity:.5;filter:grayscale(.85)}
 @media(prefers-reduced-motion:no-preference){[data-person][data-away]>*{transition:opacity .16s,filter .16s}}
+/* Class names here start with adm-, not ad-: ad blockers hide .ad-top, .ad-tabs and .ad-link. */
 /* Admin in the same look as the other pages: the greenhouse on top, a tile for each tab, one color and drawing per card */
-.ad-look{max-width:1128px}
+.adm-look{max-width:1128px}
 .hp-scene .glass{fill:color-mix(in oklab,var(--kg) 26%,light-dark(#fff,var(--bg)))}
-.ad-look .ctabs{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:8px;margin:0 0 24px;border:0;overflow:visible}
-.ad-look .ctabs button{position:relative;display:grid;justify-items:center;align-content:start;gap:4px;height:auto;min-width:0;margin:0;padding:12px 6px;border:0;border-radius:20px;background:none;color:var(--ink);font-size:14.5px;font-weight:650;line-height:1.25;text-align:center;white-space:normal}
-.ad-look .ctabs .hp-art{width:48px;height:48px}
-.ad-look .ctabs button:hover{background:color-mix(in oklab,var(--hp) 60%,var(--bg))}.ad-look .ctabs button[aria-selected=true]{background:color-mix(in oklab,var(--hc) 24%,var(--bg));color:var(--ht)}
-.ad-look .lg-count{position:absolute;top:8px;left:calc(50% + 14px);margin:0;background:var(--ht);color:var(--bg)}
+.adm-look .ctabs{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:8px;margin:0 0 24px;border:0;overflow:visible}
+.adm-look .ctabs button{position:relative;display:grid;justify-items:center;align-content:start;gap:4px;height:auto;min-width:0;margin:0;padding:12px 6px;border:0;border-radius:20px;background:none;color:var(--ink);font-size:14.5px;font-weight:650;line-height:1.25;text-align:center;white-space:normal}
+.adm-look .ctabs .hp-art{width:48px;height:48px}
+.adm-look .ctabs button:hover{background:color-mix(in oklab,var(--hp) 60%,var(--bg))}.adm-look .ctabs button[aria-selected=true]{background:color-mix(in oklab,var(--hc) 24%,var(--bg));color:var(--ht)}
+.adm-look .lg-count{position:absolute;top:8px;left:calc(50% + 14px);margin:0;background:var(--ht);color:var(--bg)}
 .admin{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:22px}.admin[hidden]{display:none}
 /* a card */
 .acard{--soft:color-mix(in oklab,var(--mute) 45%,var(--ink));--edge:color-mix(in oklab,var(--hc) 34%,var(--bg));display:grid;gap:12px;align-content:start;min-width:0;padding:20px 26px 24px;border-radius:22px;background:var(--hp)}.acard>*{--mute:var(--soft);--line:var(--edge)}
-.acard :is(.ad-link,.linkbtn,.lg-since b){color:var(--ht)}.acard input[type=range]{accent-color:var(--ht)}
+.acard :is(.adm-link,.linkbtn,.lg-since b){color:var(--ht)}.acard input[type=range]{accent-color:var(--ht)}
 .acard.wide{grid-column:1/-1}.acard p{margin:0;max-width:72ch}.acard .steps{margin:0;padding-left:20px;display:grid;gap:6px}
-.acard h2{margin:0;color:var(--ht);font-size:21px;line-height:1.2}.ad-h{display:flex;align-items:center;gap:14px}.ad-h h2{flex:1}.ad-h .hp-art{flex:none;width:56px;height:56px}
+.acard h2{margin:0;color:var(--ht);font-size:21px;line-height:1.2}.adm-h{display:flex;align-items:center;gap:14px}.adm-h h2{flex:1}.adm-h .hp-art{flex:none;width:56px;height:56px}
 .acard .btn{border-radius:99px}.acard>.btn,.acard .gate-form>.btn{justify-self:start}.acard .btn:not(.ghost,.dangerbtn){background:var(--ht);color:var(--bg)}.acard .btn.ghost{background:var(--bg);border-color:color-mix(in oklab,var(--hc) 40%,var(--bg))}
 .acard :is(input:not([type=checkbox],[type=range]),textarea,select){border-color:var(--edge);border-radius:14px}.acard input[type=checkbox]{accent-color:var(--ht)}
 .acard.st-danger{border:0}.acard.st-danger h2{color:var(--warn)}
@@ -1536,7 +1537,7 @@ body:has(#book:not([hidden])) .cities{--bg:#fffaf9;--ink:#33222a;--mute:#75606a;
 .td-card{background:color-mix(in oklab,var(--hp) 55%,var(--bg))}.td-board{margin-inline:-10px}.td-sec :is(h3,h4){color:var(--ht);font-size:17px}.td-sec .hp-art{width:38px;height:38px}
 /* what's waiting */
 .acard .nt{margin:0}.acard .nt li{background:var(--bg)}
-@media(max-width:820px){.ad-look .ctabs{display:flex;gap:4px;margin-inline:-4px;overflow-x:auto;scrollbar-width:none}.ad-look .ctabs button{flex:0 0 92px}.acard{padding:18px 18px 20px}.td-board{margin-inline:-6px}}
+@media(max-width:820px){.adm-look .ctabs{display:flex;gap:4px;margin-inline:-4px;overflow-x:auto;scrollbar-width:none}.adm-look .ctabs button{flex:0 0 92px}.acard{padding:18px 18px 20px}.td-board{margin-inline:-6px}}
 /* Session notes as a real open book: a cloth cover with a spine, the sheets showing at every edge, two curved pages and a ribbon. The text sits on the lines, so the line height is a fixed 32px. */
 .sp{container-type:inline-size}
 .book{--row:32px;--c1:light-dark(color-mix(in oklab,var(--acc) 52%,#fff),color-mix(in oklab,var(--acc) 40%,#2a2024));--c2:light-dark(color-mix(in oklab,var(--acc) 82%,#fff),color-mix(in oklab,var(--acc) 26%,#1d1618));--paper:light-dark(#fffdf8,color-mix(in oklab,var(--hc) 7%,#211c1b));--shade:light-dark(#7a5148,#000);--sheet:color-mix(in oklab,var(--shade) 26%,var(--paper));--rule:color-mix(in oklab,var(--hc) 26%,var(--paper));
@@ -3794,17 +3795,17 @@ const nameCardHTML = () => `<section class="acard h-b">${Look.head('bloom', 'Nam
 document.addEventListener('input', e => { if (!e.target.matches('[data-a-tagline]')) return; SETTINGS.tagline = e.target.value; LS.set('settings', SETTINGS); document.querySelectorAll('[data-tagline]').forEach(el => { el.textContent = tagline(); }); });
 document.addEventListener('input', e => { if (!e.target.matches('[data-a-appname]')) return; SETTINGS.appName = e.target.value; LS.set('settings', SETTINGS); document.querySelectorAll('[data-brand=appName]').forEach(el => { el.textContent = SETTINGS.appName; }); document.title = SETTINGS.appName; });
 // Admin > General: show or hide Import & Export and the Referral page in the menu. Hidden, they still work at #import and #refer.
-const menuCardHTML = () => `<section class="acard h-c">${Look.head('place', 'Menu')}<label class="st-check ad-check"><input type="checkbox" data-a-showimport ${SETTINGS.showImport !== false ? 'checked' : ''}>Show Import & Export in the menu</label>
-  <p class="small mute">Charts are calculated on each person now, so you may not need it. Hiding it deletes nothing: backups and spreadsheets are still there at <a class="ad-link" href="#import">Import & Export</a>.</p>
-  <label class="st-check ad-check"><input type="checkbox" data-a-showrefer ${SETTINGS.showRefer === true ? 'checked' : ''}>Show ${REFER.name} in the menu</label>
-  <p class="small mute">The <a class="ad-link" href="#refer">Referral page</a>. ${referOpen() ? 'Every practitioner sees it.' : 'Only admins see it until plans and payments are ready.'}</p></section>`;
+const menuCardHTML = () => `<section class="acard h-c">${Look.head('place', 'Menu')}<label class="st-check adm-check"><input type="checkbox" data-a-showimport ${SETTINGS.showImport !== false ? 'checked' : ''}>Show Import & Export in the menu</label>
+  <p class="small mute">Charts are calculated on each person now, so you may not need it. Hiding it deletes nothing: backups and spreadsheets are still there at <a class="adm-link" href="#import">Import & Export</a>.</p>
+  <label class="st-check adm-check"><input type="checkbox" data-a-showrefer ${SETTINGS.showRefer === true ? 'checked' : ''}>Show ${REFER.name} in the menu</label>
+  <p class="small mute">The <a class="adm-link" href="#refer">Referral page</a>. ${referOpen() ? 'Every practitioner sees it.' : 'Only admins see it until plans and payments are ready.'}</p></section>`;
 // Admin's tabs: the name, the color and the drawing of each
 const AD_TABS = {today:['Today','h-a','bell'], todo:['To-Do','h-d','pen'], people:['Practitioners','h-e','people'], general:['General','h-b','shell'], news:['App News','h-c','letter'], legal:['Privacy & Terms','h-g','lock'], skills:['Specialties','h-e','moon'], size:['Size & Spacing','h-h','paint'], log:['Log','h-f','bars']};
 function adminPageHTML(){
-  const head = Look.hero('h-a ad-top', Look.scene.admin(), `<h1>Admin</h1><p>What needs you, your list, and everything that runs ${esc(SETTINGS.appName)}.</p><a class="btn ghost" href="demo.html" title="The whole app with made-up people">${icon('users')}Demo Mode</a>`);
+  const head = Look.hero('h-a adm-top', Look.scene.admin(), `<h1>Admin</h1><p>What needs you, your list, and everything that runs ${esc(SETTINGS.appName)}.</p><a class="btn ghost" href="demo.html" title="The whole app with made-up people">${icon('users')}Demo Mode</a>`);
   const cur = (V_ADMIN.tab === 'skills' && !Specialties.on()) ? 'general' : V_ADMIN.tab, panel = k => `<div class="admin ${AD_TABS[k][1]}" role="tabpanel" id="adp-${k}" aria-labelledby="adt-${k}" ${k===cur?'':'hidden'}>`;
-  const tabs = `<div class="ctabs ad-tabs" role="tablist" aria-label="Admin">${Object.entries(AD_TABS).filter(([k]) => (k !== 'skills' || Specialties.on()) && (k !== 'people' || CLOUD)).map(([k,[l,look,art]]) => `<button type="button" class="${look}" role="tab" id="adt-${k}" data-adtab="${k}" aria-controls="adp-${k}" aria-selected="${k===cur}" tabindex="${k===cur?0:-1}">${Look.draw(art)}<span>${k === 'legal' ? l + Legal.tabCount() : l}</span></button>`).join('')}</div>`;
-  if (!CLOUD) return `<div class="ad-look">${head}${tabs}
+  const tabs = `<div class="ctabs adm-tabs" role="tablist" aria-label="Admin">${Object.entries(AD_TABS).filter(([k]) => (k !== 'skills' || Specialties.on()) && (k !== 'people' || CLOUD)).map(([k,[l,look,art]]) => `<button type="button" class="${look}" role="tab" id="adt-${k}" data-adtab="${k}" aria-controls="adp-${k}" aria-selected="${k===cur}" tabindex="${k===cur?0:-1}">${Look.draw(art)}<span>${k === 'legal' ? l + Legal.tabCount() : l}</span></button>`).join('')}</div>`;
+  if (!CLOUD) return `<div class="adm-look">${head}${tabs}
   ${panel('news')}${News.adminHTML()}</div>
   ${panel('legal')}${Legal.adminHTML()}</div>
   ${Specialties.on() ? `${panel('skills')}${Specialties.html()}</div>` : ''}
@@ -3818,7 +3819,7 @@ function adminPageHTML(){
      <ol class="steps"><li>In Supabase, open the SQL editor and run <b>clidash-schema.sql</b> (put your email in it first).</li><li>Under Authentication, Users, choose Add user and create your login with a strong password.</li><li>Paste your project URL and publishable key below.</li></ol>
      ${connectForm(V_ADMIN.connMsg)}</section>${wipeHTML()}</div></div>`;
   const L = localData();
-  return `<div class="ad-look">${head}${tabs}
+  return `<div class="adm-look">${head}${tabs}
   ${panel('news')}${News.adminHTML()}</div>
   ${panel('legal')}${Legal.adminHTML()}</div>
   ${Specialties.on() ? `${panel('skills')}${Specialties.html()}</div>` : ''}
@@ -4440,7 +4441,7 @@ const Legal = {
     const W = this.untold(), n = W.length, all = this.waiting().length, newest = f => Object.values(this.pushed).flatMap(f).filter(Boolean).sort().pop(), asked = newest(p => p.at), last = newest(p => [p.at, p.toldAt]);
     return wrap(`<p>Updates go in quietly. New people agree to the newest version when they first log in. You choose how everyone else hears about it.</p>
      <p class="lg-since"><b>${n}</b><span>${n === 1 ? 'change' : 'changes'} people haven\u2019t been told about${last ? `<small>Last told ${day(last)}</small>` : ''}</span></p>
-     ${n ? `<ul class="lg-changes">${W.map(c => `<li><a class="ad-link" href="#${c.doc}">${LEGAL[c.doc].title}</a><span>${esc(c.what)}</span><time datetime="${c.v.slice(0,10)}">${fmtDate(c.v.slice(0,10), {month:'short', day:'numeric'})}</time></li>`).join('')}</ul>` : ''}
+     ${n ? `<ul class="lg-changes">${W.map(c => `<li><a class="adm-link" href="#${c.doc}">${LEGAL[c.doc].title}</a><span>${esc(c.what)}</span><time datetime="${c.v.slice(0,10)}">${fmtDate(c.v.slice(0,10), {month:'short', day:'numeric'})}</time></li>`).join('')}</ul>` : ''}
      ${this.pushMsg ? `<p class="small" role="status">${esc(this.pushMsg)}</p>` : ''}
      <div class="lg-ways">
       <div><h3>For Most Updates</h3><p>Puts a notice on Home that says what changed, with a link to read it.</p>
@@ -6787,7 +6788,7 @@ const News = (() => {
       app.inert = true; document.body.appendChild(d); addEventListener('keydown', key); draw();
     });
   }
-  const onHome = () => !!document.querySelector('#main :is(.greet,.ad-top)'); // where people land after logging in: Home, or Admin for an admin
+  const onHome = () => !!document.querySelector('#main :is(.greet,.adm-top)'); // where people land after logging in: Home, or Admin for an admin
   // After login, for practitioners and admins. first: they just logged in for the first time ever. On any page but Home the pop-up waits until Home is opened.
   async function afterLogin(first){
     await load(); refresh();
@@ -6999,7 +7000,7 @@ const hero = (cls, scene, inner) => `<div class="hp-hero lk-hero ${cls}">${scene
 // A tinted section: its drawing, its title, and what's inside
 const panel = (cls, k, title, inner, side = '') => `<section class="lk ${cls}"><header>${draw(k)}<h2>${title}</h2>${side}</header>${inner}</section>`;
 // The top of a card on the Admin page: its drawing, its title, and a button if it has one
-const head = (k, title, side = '') => `<header class="ad-h">${draw(k)}<h2>${title}</h2>${side}</header>`;
+const head = (k, title, side = '') => `<header class="adm-h">${draw(k)}<h2>${title}</h2>${side}</header>`;
 const EL_LOOK = {fire:'h-a', earth:'h-d', air:'h-c', water:'h-g'};
 const sunOf = c => (big3(c)[0] || [])[1];
 const lookOf = c => EL_LOOK[ELEMENT[sunOf(c)]] || 'h-b';
