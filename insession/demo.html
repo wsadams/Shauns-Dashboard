@@ -7249,9 +7249,9 @@ const HELP = [
       ['Change Your Business Details', 'You added your business, what you offer and your zodiac when you first logged in. Change them any time in <b>Settings</b>.', {show:[['settings', '[data-stab=practice]']]}]
     ], next:['clients', 'forms', 'present']},
     {id:'menu', title:'Find Your Way Around', about:'What each part of the menu is for.', words:'menu navigation collapse light dark theme screensaver full screen fullscreen home', steps:[
-      ['The Main Pages', '<b>Home</b> shows what\u2019s coming up. <b>Clients</b> and <b>Fam & Friends</b> hold your people. <b>Session Notes</b> holds your notes, <b>Calendar</b> shows your month, and <b>Forms</b> is where you send forms.', {show:[['home', '.nav a[href="#home"]']]}],
+      ['The Main Pages', '<b>Home</b> shows what\u2019s coming up. <b>Clients</b> and <b>Fam & Friends</b> hold your people. <b>Session Notes</b> holds your notes, <b>Calendar</b> shows your month, and <b>Forms</b> is where you send forms.', {pic:['menu', 'The menu on the left, with the main pages marked'], show:[['home', '.nav a[href="#home"]']]}],
       ['Make the Menu Smaller', 'Press the round button on the line beside the menu. Press it again to bring the menu back.', {show:[['', '.railtog']]}],
-      ['Light or Dark', 'Choose <b>Light</b>, <b>Dark</b> or <b>Auto</b> at the bottom of the menu. Auto follows your computer.', {show:[['', '.railfoot .themesw']]}],
+      ['Light or Dark', 'Choose <b>Light</b>, <b>Dark</b> or <b>Auto</b> at the bottom of the menu. Auto follows your computer.', {pic:['menulow', 'Light, Dark, Auto and the screensaver button at the bottom of the menu'], show:[['', '.railfoot .themesw']]}],
       ['Hide Your Screen', 'The icon beside it starts the screensaver. Click anywhere to come back.', {show:[['', '.railsaver']]}],
       ['Fill the Whole Screen', 'Press the corners icon at the top right of the page. Press it again, or press <b>Esc</b>, to go back.', {show:[['', '.fullbtn']]}]
     ], again:true, next:['start', 'settings']}
@@ -7268,10 +7268,10 @@ const HELP = [
       ['Leave', 'Press <b>Leave</b> at the top right, or the Esc key.']
     ], next:['pdf', 'games', 'logins']},
     {id:'pdf', title:'The PDF Report', about:'Their whole chart in a book they can keep.', words:'pdf download report print gifts love relationships personal year booking link contents intro', steps:[
-      ['Get One', 'Press <b>Share</b> on their page, then <b>PDF Report</b>. It\u2019s in <b>Presentation Mode</b> too.', {show:[['', '[data-share]'], ['clients', '[data-person]']]}],
-      ['What\u2019s in It', 'Their Sun, Moon and Rising come first. Then their gifts, their love life, and every placement explained. It follows the zodiac you use and what you ticked in <b>Permissions</b>.'],
+      ['Get One', 'Press <b>Share</b> on their page, then <b>PDF Report</b>. It\u2019s in <b>Presentation Mode</b> too.', {pic:['share', 'The Share box, with PDF Report and Copy as Text'], show:[['', '[data-share]'], ['clients', '[data-person]']]}],
+      ['What\u2019s in It', 'Their Sun, Moon and Rising come first. Then their gifts, their love life, and every placement explained. It follows the zodiac you use and what you ticked in <b>Permissions</b>.', {pic:['report', 'Three pages of a PDF report: the cover, the Sun and Moon, and their gifts']}],
       ['Their Year', 'This page shows when their numerology has a <b>Personal Year</b>. Tick <b>Calculate Full Numerology</b> in <b>Edit Details</b> to add it.'],
-      ['Invite Them to Book', 'The last page invites them to a real reading with you. Add your <b>Booking Link</b> in <b>Settings</b>, under <b>My Practice</b>, and it goes there.', {show:[['settings', '[data-stab=practice]']]}],
+      ['Invite Them to Book', 'The last page invites them to a real reading with you. Add your <b>Booking Link</b> in <b>Settings</b>, under <b>My Practice</b>, and it goes there.', {pic:['booklink', 'The Booking Link box in Settings'], show:[['settings', '[data-stab=practice]']]}],
       ['Change the Intro', 'The page after the cover is yours to write. It\u2019s in <b>Settings</b>, under <b>My Practice</b>.'],
       ['Turn Off the Download', 'Untick <b>PDF Report Download</b> in their <b>Permissions</b>. You can still make one from <b>Share</b>.', {show:[['', '[data-see=pdf]'], ['', '[data-perms]'], ['clients', '[data-person]']]}]
     ], next:['permissions', 'present']},
@@ -7349,18 +7349,18 @@ const HELP = [
       ['No Birth Time?', 'Tick <b>Unknown</b>. The chart still shows the signs, without houses, degrees or a Rising sign. The Birth Time Finder can help you narrow it down.']
     ], next:['sidereal', 'birthtime', 'hd', 'compare', 'present']},
     {id:'sidereal', title:'Sidereal Charts', about:'The same chart, by the stars.', words:'sidereal vedic jyotish tropical lahiri nakshatra zodiac whole sign rahu ketu', steps:[
-      ['Turn It On', 'In <b>Settings</b>, under <b>My Practice</b>, tick <b>Tropical</b>, <b>Sidereal</b> or both. The whole app follows it, the PDF included.', {show:[['settings', '[data-zuses]']]}],
-      ['Switch Zodiacs', 'With both ticked, every page opens in tropical. Under <b>Charts</b>, <b>Astrology</b>, press <b>Sidereal</b> above the wheel. Press <b>Tropical</b> to go back.', {show:[['', '[data-zod]'], ['clients', '[data-person]']]}],
+      ['Turn It On', 'In <b>Settings</b>, under <b>My Practice</b>, tick <b>Tropical</b>, <b>Sidereal</b> or both. The whole app follows it, the PDF included.', {pic:['zodiacs', 'Your Zodiac in Settings, with Tropical and Sidereal ticked'], show:[['settings', '[data-zuses]']]}],
+      ['Switch Zodiacs', 'With both ticked, every page opens in tropical. Under <b>Charts</b>, <b>Astrology</b>, press <b>Sidereal</b> above the wheel. Press <b>Tropical</b> to go back.', {pic:['sidereal', 'A client\u2019s sidereal chart, with the Tropical and Sidereal switch marked'], show:[['', '[data-zod]'], ['clients', '[data-person]']]}],
       ['What Changes', 'Lahiri, whole sign houses, the nakshatra for each planet, and Rahu and Ketu. Nothing new is saved: it’s worked out from the chart you have.'],
       ['Everywhere Else', '<b>Share</b> and <b>Compare</b> let you pick one. The games follow the zodiac showing in <b>Presentation Mode</b>.'],
       ['Show It to Them', 'If you use both, press <b>Permissions</b> on their page and tick <b>Sidereal Chart</b>. Then it’s in Presentation Mode and their login.', {show:[['', '[data-see]'], ['', '[data-perms]'], ['clients', '[data-person]']]}]
     ], next:['permissions', 'charts', 'present']},
     {id:'birthtime', title:BirthTime.NAME, about:'Don\u2019t know the birth time? Narrow it down.', words:'rectification rectify unknown birth time guess rising ascendant midheaven window estimate', steps:[
-      ['Open It', 'On the page of someone with no birth time, press <b>Narrow Down the Time</b> under the wheel.'],
-      ['Enter the Window', 'Type the earliest and latest it could be, or pick a part of the day.'],
-      ['Move Through the Time', 'Drag the slider and watch the wheel. The bars show what holds and when the rest changes, including their Human Design type.'],
-      ['Compare the Rising Signs', 'Tick what sounds like them. Then see which signs turn up in their family.'],
-      ['Keep What You Learned', '<b>Save to Notes</b> keeps the window and the likely Rising. A birth time is only set if you press <b>Use</b> and save the chart.']
+      ['Open It', 'On the page of someone with no birth time, press <b>Narrow Down the Time</b> under the wheel.', {pic:['btopen', 'A client with no birth time, with the Narrow Down the Time button marked']}],
+      ['Enter the Window', 'Type the earliest and latest it could be, or pick a part of the day.', {pic:['btwindow', 'The earliest and latest time, the birth place and the Calculate button']}],
+      ['Move Through the Time', 'Drag the slider and watch the wheel. The bars show what holds and when the rest changes, including their Human Design type.', {pic:['btslider', 'The wheel beside the time slider, with bars that show when each part changes']}],
+      ['Compare the Rising Signs', 'Tick what sounds like them. Then see which signs turn up in their family.', {pic:['btrising', 'Leo Rising and Virgo Rising side by side, with boxes to tick']}],
+      ['Keep What You Learned', '<b>Save to Notes</b> keeps the window and the likely Rising. A birth time is only set if you press <b>Use</b> and save the chart.', {pic:['btsave', 'The possible Rising signs, with the Save to Notes button marked']}]
     ], next:['charts', 'compare']},
     {id:'hd', title:'Human Design and Numerology', about:'Their type, centers, gifts and numbers.', words:'human design type strategy authority profile gates gifts centers life path numbers numerology expression soul urge', steps:[
       ['Human Design', 'On their page, press <b>Charts</b>, then <b>Human Design</b>. It fills in when their birth details are saved. Without a birth time, it\u2019s worked out for 12 noon and marked <b>Estimated</b>. The <b>Birth Time Finder</b> can help.', {pic:['hd', 'The Human Design page with the bodygraph']}],
@@ -7402,18 +7402,18 @@ const HELP = [
       ['Put It on Your Computer', 'Open the <b>Install</b> tab. The app then opens in its own window.', {show:[['settings', '[data-stab=app]']]}]
     ], next:['privacy', 'menu']},
     {id:'listing', on:() => listingOn(), title:'Get Listed on Our Website', about:'Help people find you on Find an Astrologer.', words:'listing directory website publish unpublish public profile find an astrologer price logo city', steps:[
-      ['Fill It In', 'Open <b>My Listing</b> and add your picture, city, specialties, price and a link. The link can go to your website, Instagram, Linktree or booking page. It saves as you go, and only you can see it.', {show:[['my-listing', '.nav a[href="#my-listing"]']]}],
-      ['Publish It', 'Press <b>Publish</b>. We look at every listing first. Home tells you when it\u2019s approved.', {show:[['my-listing', '[data-ls-status]']]}],
+      ['Fill It In', 'Open <b>My Listing</b> and add your picture, city, specialties, price and a link. The link can go to your website, Instagram, Linktree or booking page. It saves as you go, and only you can see it.', {pic:['listing', 'My Listing, with the picture, name and fun fact filled in'], show:[['my-listing', '.nav a[href="#my-listing"]']]}],
+      ['Publish It', 'Press <b>Publish</b>. We look at every listing first. Home tells you when it\u2019s approved.', {pic:['listpub', 'My Listing with the Publish button marked'], show:[['my-listing', '[data-ls-status]']]}],
       ['Change It Later', 'Edit it any time, then press <b>Publish Changes</b>. The approved version stays up until the new one is approved.'],
       ['Take It Down', 'Press <b>Unpublish</b>. It comes down right away, and what you wrote stays in the app.']
     ], next:['privacy']},
     {id:'backup', title:'Back Up Your Work', about:'Download everything and keep your own copy.', words:'backup export download excel spreadsheet csv pdf copy save data', steps:[
-      ['Download It', 'Open <b>Backup</b> and press <b>Download Everything</b>. You can do it any time.', {show:[['backup', '[data-bk=zip]']]}],
+      ['Download It', 'Open <b>Backup</b> and press <b>Download Everything</b>. You can do it any time.', {pic:['backup', 'The Backup page with the Download Everything button marked'], show:[['backup', '[data-bk=zip]']]}],
       ['Pick One Kind', '<b>Full Backup</b> has every detail. The <b>Excel Spreadsheet</b> and <b>CSV Files</b> open as tables. The <b>PDF</b> is for reading or printing.'],
       ['Keep It Private', 'These files have client details in them. Save them somewhere only you can open.']
     ], next:['privacy', 'settings']},
     {id:'privacy', title:'Keep Client Details Private', about:'Screensaver, auto logout and two-step sign-in.', words:'security privacy password logout two-step mfa authenticator screensaver terms log out', steps:[
-      ['Step Away Safely', 'The screensaver hides your screen after 5 minutes. After longer, the app logs out and saves your work first. Change the times under <b>Settings</b>, in <b>Security</b>.'],
+      ['Step Away Safely', 'The screensaver hides your screen after 5 minutes. After longer, the app logs out and saves your work first. Change the times under <b>Settings</b>, in <b>Security</b>.', {pic:['security', 'The Screensaver and Auto Logout settings']}],
       ['Get Their Permission', 'Send the permission form from <b>Forms</b>. The date they agreed is saved on their page.', {show:[['forms', '[data-fm-send-to]']]}],
       ['Use Two-Step Sign-In', 'Turn it on in <b>Settings</b>, under <b>Security</b>. Logging in then takes a code from your phone too.', {show:[['settings', '[data-stab=security]']]}],
       ['Log Out', '<b>Log Out</b> is in the menu. Use it on any computer you share.']
@@ -7426,7 +7426,7 @@ const HELP = [
       ['Let Us Help', 'If something looks wrong, open <b>Settings</b>, then <b>Security</b>, and turn on <b>Let Akasha Charts Help</b>. We can look but not change anything. It turns off after 24 hours, and you\u2019ll see every visit.', {show:[['settings', '[data-stab=security]']]}]
     ], next:['privacy', 'settings']},
     {id:'news', title:'App News and the Changelog', about:'Where to see what\u2019s new.', words:'news announcement update changelog version new features coming', steps:[
-      ['App News', 'Announcements and new features. Big news also pops up on Home.', {show:[['', 'a[href="#news"]']]}],
+      ['App News', 'Announcements and new features. Big news also pops up on Home.', {pic:['news', 'The App News page'], show:[['', 'a[href="#news"]']]}],
       ['Changelog', 'Every change to the app, newest first, with its version number.', {show:[['', 'a[href="#changelog"]']]}]
     ], next:['menu']}
   ]]
