@@ -3295,7 +3295,7 @@ const wipeHTML = () => `<section class="acard wide st-danger h-f"><h2>Delete All
      <label class="st-check"><input type="checkbox" data-wipeok>I understand all ${CLIENTS.length} clients and ${SESSIONS.length} sessions will be permanently deleted.</label>
      <label class="st-check"><input type="checkbox" data-wipeok>I have a backup of my data.</label>
      <button type="button" class="btn dangerbtn" data-wipe disabled>Delete All Data</button></div></section>`;
-const APP_VERSION = 'v4.06';
+const APP_VERSION = 'v4.07';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; });
@@ -3984,10 +3984,18 @@ const DB = {
       <button class="btn" type="submit">Log In</button>
      </form><button class="linkbtn" type="button" data-w-forgot-open>Forgot Password?</button><div data-google></div>${badConnection?'<button class="linkbtn" data-g-config>Fix the Connection</button>':''}`); Google.show();
   },
+  // Every password login goes through clidash-client-login, which locks after 3 wrong ones. A database that isn't on clidash-v2.3.sql yet still takes it directly.
+  async passwordIn(email, password){
+    try { const s = await loginCall({action:'login', email, password}); return await this.sb.auth.setSession(s); }
+    catch (e){ return e.status === 404 ? this.sb.auth.signInWithPassword({email, password}) : {error:e}; }
+  },
+  // Two-step sign-in asks for the code once every 24 hours on a device. The device keeps a key for that, for each login, and it stays after logging out.
+  async remember(){ const r = await this.sb.rpc('clidash_remember'); if (r.data) localSet('devices', {...LS.get('devices', {}), [this.user.id]:r.data}); },
+  async known(){ const r = await this.sb.rpc('clidash_know_me', {p_token:LS.get('devices', {})[this.user.id] || ''}); return r.data === true; },
   async afterSignIn(user){
     this.user = user; localSet('active', {t:Date.now(), mins:0});
     const aal = await this.sb.auth.mfa.getAuthenticatorAssuranceLevel();
-    if (aal.data && aal.data.nextLevel === 'aal2' && aal.data.currentLevel !== 'aal2') return this.codeForm();
+    if (aal.data && aal.data.nextLevel === 'aal2' && aal.data.currentLevel !== 'aal2' && !await this.known()) return this.codeForm();
     const again = `<div class="gate-row"><button class="btn" data-g-retry>Try Again</button><button class="btn ghost" data-g-signout>Log Out</button></div>`;
     let door; try { door = await Doors.open(); } catch (e){ return gate(`<p class="gate-err">Couldn\u2019t open your account: ${esc(e.message || e)}</p>${again}`); }
     if (door === 'pick') return Doors.pick();
@@ -4013,6 +4021,7 @@ const DB = {
     if (!totp) return this.codeForm('No authenticator found for this account.');
     const r = await this.sb.auth.mfa.challengeAndVerify({factorId:totp.id, code});
     if (r.error) return this.codeForm('That code didn\u2019t work. Try the newest one.');
+    await this.remember();
     const s = await this.sb.auth.getSession(); this.goHome(); this.afterSignIn(s.data.session.user);
   }
 };
@@ -4048,10 +4057,10 @@ function disconnect(){ localSet('local', true); try { localStorage.removeItem('i
 document.addEventListener('submit', async e => {
   const f = e.target;
   if (f.matches('[data-g-signin]')){ e.preventDefault(); const b = f.querySelector('button'); b.disabled = true; b.textContent = 'Logging in\u2026';
-    const r = await DB.sb.auth.signInWithPassword({email:f.email.value.trim(), password:f.password.value});
+    const r = await DB.passwordIn(f.email.value.trim(), f.password.value);
     if (r.error){ const m = r.error.message || ''; if (/api key/i.test(m)) return DB.signInForm('The saved Supabase key isn\u2019t working.', true);
-      if (/fetch|network|load failed/i.test(m)) return DB.signInForm('Couldn\u2019t reach your database. Check your internet connection and try again.', true);
-      return DB.signInForm(/invalid/i.test(m) ? 'Incorrect email or password.' : m); }
+      if (/fetch|network|load failed|couldn\u2019t reach/i.test(m)) return DB.signInForm('Couldn\u2019t reach your database. Check your internet connection and try again.', true);
+      return DB.signInForm(/^invalid/i.test(m) ? 'Incorrect email or password.' : m); }
     DB.goHome(); DB.afterSignIn(r.data.user); }
   if (f.matches('[data-g-code]')){ e.preventDefault(); DB.verifyCode(f.code.value.trim()); }
   if (f.matches('[data-g-connect]')){ e.preventDefault(); const p = saveConnection(f); if (p) { const host = f.closest('.op-gate') ? 'gate' : 'admin'; if (host === 'gate') gate(connectForm(p, true)); else { V_ADMIN.connMsg = p; adminRerender(); } } }
@@ -4349,7 +4358,7 @@ async function loginCall(body){
   try { r = await fetch(CLOUD.url + '/functions/v1/clidash-client-login', {method:'POST', headers:{apikey:CLOUD.key, 'Content-Type':'application/json', ...(s ? {Authorization:'Bearer ' + s.access_token} : {})}, body:JSON.stringify(body)}); }
   catch { throw new Error('Couldn\u2019t reach your database. Check your internet connection and try again.'); }
   const j = await r.json().catch(() => ({}));
-  if (!r.ok) throw new Error(j.error || 'Client logins aren\u2019t set up in your database yet.');
+  if (!r.ok) throw Object.assign(new Error(j.error || 'Client logins aren\u2019t set up in your database yet.'), {status:r.status});
   return j;
 }
 
@@ -4378,7 +4387,7 @@ document.addEventListener('submit', async e => {
   if (go){ try { await loginCall({action:'forgot', email:v, app:location.origin + location.pathname}); return Forgot.sent(v); } catch (err){ return Forgot.form(err.message, v); } }
   let email; try { email = (await loginCall({action:'reset', token:RESET, password:v})).email; } catch (err){ return Forgot.choose(err.message); }
   history.replaceState(null, '', '#home');
-  const r = await DB.sb.auth.signInWithPassword({email, password:v});
+  const r = await DB.passwordIn(email, v);
   if (r.error) return DB.signInForm('Your new password is saved. Log in with it.');
   DB.afterSignIn(r.data.user);
 });
@@ -4424,7 +4433,7 @@ document.addEventListener('submit', async e => {
   const b = f.querySelector('button'), password = f.password.value; b.disabled = true; b.textContent = 'One moment\u2026';
   try { await loginCall({action:'accept', token:WELCOME, password}); } catch (err){ return Portal.form(err.message); }
   history.replaceState(null, '', '#home');
-  const r = await DB.sb.auth.signInWithPassword({email:Portal.email, password});
+  const r = await DB.passwordIn(Portal.email, password);
   if (r.error) return DB.signInForm('Your password is saved. Log in to see your chart.');
   DB.afterSignIn(r.data.user);
 });
@@ -4609,7 +4618,7 @@ const LoginCards = {
   html(){
     const f = V_ADMIN.mfa, by = DB.user?.app_metadata?.providers || [], google = by.includes('google') && !by.includes('email'), note = t => t ? `<p class="st-note" role="status">${esc(t)}</p>` : '';
     return `${google ? '' : `<div class="st-sec"><h2>Change Password</h2><form class="gate-form ha-ask" data-a-pw><label>New Password<input type="password" name="pw" autocomplete="new-password" minlength="10" required></label><label>Type It Again<input type="password" name="pw2" autocomplete="new-password" minlength="10" required></label>${note(V_ADMIN.pwMsg)}<button class="btn" type="submit">Change Password</button></form></div>`}
-    <div class="st-sec"><h2>Two-Step Sign-In</h2>${f === null ? '<p class="mute">Checking\u2026</p>' : f.on ? '<p>On. You\u2019ll be asked for a 6-digit code from your authenticator app each time you log in.</p><p class="st-reset"><button type="button" class="btn ghost" data-a-mfaoff>Turn Off</button></p>'
+    <div class="st-sec"><h2>Two-Step Sign-In</h2>${f === null ? '<p class="mute">Checking\u2026</p>' : f.on ? '<p>On. We\u2019ll ask for a 6-digit code from your authenticator app once every 24 hours on each device.</p><p class="st-reset"><button type="button" class="btn ghost" data-a-mfaoff>Turn Off</button></p>'
      : f.qr ? `<p>Scan this with Google Authenticator, 1Password or another authenticator app. Then type the 6-digit code it shows.</p><img class="qr" src="${esc(f.qr)}" alt="QR code for your authenticator app"><p class="small mute">Can\u2019t scan? Enter this key: <code>${esc(f.secret)}</code></p><form class="gate-form ha-ask" data-a-mfacode><label>6-digit Code<input name="code" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" autocomplete="one-time-code" required></label><button class="btn" type="submit">Turn On</button></form>`
      : '<p>Off. Turn it on so a stolen password isn\u2019t enough to see your clients.</p><p class="st-reset"><button type="button" class="btn ghost" data-a-mfaon>Set Up Two-Step Sign-In</button></p>'}${note(V_ADMIN.mfaMsg)}</div>`;
   },
@@ -4620,11 +4629,12 @@ document.addEventListener('submit', async e => {
   const f = e.target;
   if (f.matches('[data-a-pw]')){ e.preventDefault();
     if (f.pw.value !== f.pw2.value){ V_ADMIN.pwMsg = 'The two passwords don\u2019t match.'; return LoginCards.paint(); }
-    const r = await DB.sb.auth.updateUser({password:f.pw.value}); V_ADMIN.pwMsg = r.error ? r.error.message : 'Password changed.'; LoginCards.paint(); }
+    let bad; try { await loginCall({action:'password', password:f.pw.value}); } catch (err){ bad = err.status === 404 ? (await DB.sb.auth.updateUser({password:f.pw.value})).error : err; }
+    V_ADMIN.pwMsg = bad ? bad.message : 'Password changed.'; LoginCards.paint(); }
   if (f.matches('[data-a-mfacode]')){ e.preventDefault();
     const r = await DB.sb.auth.mfa.challengeAndVerify({factorId:V_ADMIN.mfa.id, code:f.code.value.trim()});
     if (r.error){ V_ADMIN.mfaMsg = 'That code didn\u2019t work. Try the newest one.'; return LoginCards.paint(); }
-    V_ADMIN.mfa = {on:true}; V_ADMIN.mfaMsg = 'Two-step sign-in is on.'; LoginCards.paint(); }
+    await DB.remember(); V_ADMIN.mfa = {on:true}; V_ADMIN.mfaMsg = 'Two-step sign-in is on.'; LoginCards.paint(); }
 });
 document.addEventListener('click', async e => {
   if (e.target.closest('[data-a-mfaon]')){
@@ -4728,8 +4738,10 @@ document.addEventListener('click', async e => {
 // Whenever the words change, add a line at the TOP of LEGAL.changes with a new version: the date, then .2, .3 and so on for more on the same day.
 // The change goes in quietly, and new people accept the newest wording. Everyone else hears about it from Admin > Privacy & Terms, which counts
 // the changes nobody has been told about: a notice on Home for most updates, or a new agreement for very important ones.
-// Before the app goes public: add the business email as LEGAL.contact, and confirm LEGAL.state and LEGAL.by once the business is registered.
-const LEGAL = { by:'11:11 Tribe Software, LLC', contact:'', state:'Maryland', changes:[
+// Before the app goes public: add the business email as LEGAL.contact, and confirm LEGAL.state once the business is registered. Add ", LLC" back to LEGAL.by then, not before.
+const LEGAL = { by:'11:11 Tribe Software', contact:'', state:'Maryland', changes:[
+  {v:'2026-12-30.2', doc:'privacy', what:'After a wrong password, we keep the email and a scrambled internet address for a short time, to stop guessing. Our name is now written 11:11 Tribe Software.'},
+  {v:'2026-12-30.2', doc:'terms', what:'Our name is now written 11:11 Tribe Software.'},
   {v:'2026-12-30', doc:'privacy', what:'When you delete someone, we keep a copy of their forms and login for up to 24 hours, so Undo can bring them back.'},
   {v:'2026-12-28.2', doc:'privacy', what:'When you let us look at your account, it lasts 48 hours.'},
   {v:'2026-12-28', doc:'privacy', what:'Every practitioner has a private account now. Added Google login, and when we can look at an account.'},
@@ -4760,7 +4772,7 @@ Object.assign(LEGAL, {
     parts:() => [
     ['Who We Are', `<p>${LEGAL.by} runs Akasha Charts. \u201cWe\u201d means us. This policy is for everyone who uses the app, including clients and family members with their own login.</p>`],
     ['What the App Keeps', `<ul>
-      <li><b>Your account:</b> your email, when you log in, and the dates you accepted these documents. Your password is stored scrambled, so we can\u2019t read it. If you log in with Google, Google gives us your name, email and a link to your photo, never your Google password.</li>
+      <li><b>Your account:</b> your email, when you log in, and the dates you accepted these documents. Your password is stored scrambled, so we can\u2019t read it. If you log in with Google, Google gives us your name, email and a link to your photo, never your Google password. After a wrong password, we keep the email typed and a scrambled form of the internet address for a short time, to stop guessing.</li>
       <li><b>People you add:</b> names, photos, contact details, birth date, time and place, and their astrology, Human Design and numerology.</li>
       <li><b>Your practice:</b> appointments, session notes, transcripts, goals, notes about people, rates and whether a session was paid. The app never asks for card numbers.</li>
       <li><b>Forms:</b> what someone fills in on an intake or permission form you send, the exact words they agreed to, and when. To stop spam, the open link also keeps a scrambled form of the sender\u2019s internet address for a short time.</li>
@@ -7675,13 +7687,13 @@ const HELP = [
     {id:'privacy', title:'Keep Client Details Private', about:'Screensaver, auto logout and two-step sign-in.', words:'security privacy password logout two-step mfa authenticator screensaver terms log out', steps:[
       ['Step Away Safely', 'The screensaver hides your screen after 5 minutes. After longer, the app logs out and saves your work first. Change the times under <b>Settings</b>, in <b>Security</b>.', {pic:['security', 'The Screensaver and Auto Logout settings']}],
       ['Get Their Permission', 'Send the permission form from <b>Forms</b>. The date they agreed is saved on their page.', {show:[['forms', '[data-fm-send-to]']]}],
-      ['Use Two-Step Sign-In', 'Turn it on in <b>Settings</b>, under <b>Security</b>. Logging in then takes a code from your phone too.', {show:[['settings', '[data-stab=security]']]}],
+      ['Use Two-Step Sign-In', 'Turn it on in <b>Settings</b>, under <b>Security</b>. Logging in then takes a code from your phone too, once every 24 hours on each device.', {show:[['settings', '[data-stab=security]']]}],
       ['Log Out', '<b>Log Out</b> is in the menu. Use it on any computer you share.']
     ], next:['forms', 'settings']},
     {id:'account', on:() => !!CLOUD, title:'Your Account and Login', about:'Google, your password, My Chart, and letting us help.', words:'google password change my chart choose account private help access paused cancel', steps:[
       ['Your Account Is Private', 'Your people, notes, forms and settings are only yours. Other practitioners never see them.'],
       ['Log In with Google', 'Press <b>Continue with Google</b> on the login page. It works with the email your invitation went to.'],
-      ['Change Your Password', 'Open <b>Settings</b>, then <b>Security</b>. If you forgot it, press <b>Forgot Password?</b> on the login page. If you only log in with Google, there\u2019s no password here to change.', {show:[['settings', '[data-stab=security]']]}],
+      ['Change Your Password', 'Open <b>Settings</b>, then <b>Security</b>. If you forgot it, press <b>Forgot Password?</b> on the login page. After 3 wrong passwords, wait 15 minutes or use that link. If you only log in with Google, there\u2019s no password here to change.', {show:[['settings', '[data-stab=security]']]}],
       ['See Your Own Chart', 'If another practitioner shares your chart with you, choose <b>My Chart</b> on the login page before you log in. To go back, log out and choose <b>My Practice</b>.'],
       ['Let Us Help', 'If something looks wrong, open <b>Settings</b>, then <b>Security</b>, and turn on <b>Let Akasha Charts Help</b>. We can look but not change anything. It turns off after 48 hours. A banner shows while we\u2019re in your account, and every visit is listed there.', {show:[['settings', '[data-stab=security]']]}]
     ], next:['privacy', 'settings']},
@@ -9651,6 +9663,10 @@ function removeClient(c){
 
 // ---------- Changelog ----------
 const CHANGELOG = [
+  {v:'v4.07', date:'2026-12-30', title:'Safer Logins', items:[
+    'Two-step sign-in asks for a code once every 24 hours on each device, not at every login. Turn it on or off in Settings, under Security.',
+    'After 3 wrong passwords, logging in locks for 15 minutes. Forgot Password? gets you back in right away.'
+  ]},
   {v:'v4.06', date:'2026-12-30', title:'Undo Brings Back Everything', items:[
     'When you undo deleting someone, their forms and login come back too.',
     'To do that, we keep a copy of their forms and login for up to 24 hours after you delete them. The Privacy Policy says so.'
