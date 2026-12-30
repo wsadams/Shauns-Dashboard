@@ -2984,7 +2984,7 @@ function linkTip(c, a, b){
 
 // Shared by all prototypes: sample long notes, saving edits, the full session page, theme switch.
 const KEY = s => s.c + '-' + s.n;
-const LS = { get(k,d){ try{ const v = localStorage.getItem('ins.'+k); return v==null?d:JSON.parse(v); }catch{ return d; } }, set(k,v){ if (CLOUD && ['added','edits','deleted'].includes(k)) return; if (k==='settings') Undo.saved('set'); if (CLOUD && k==='settings' && DB.role) DB.pushSettings(); try{ localStorage.setItem('ins.'+k, JSON.stringify(v)); if (k==='settings' && !CLOUD) savedNote(); }catch{} } };
+const LS = { get(k,d){ try{ const v = localStorage.getItem('ins.'+k); return v==null?d:JSON.parse(v); }catch{ return d; } }, set(k,v,auto){ if (CLOUD && ['added','edits','deleted'].includes(k)) return; if (k==='settings') Undo.saved('set', auto); if (CLOUD && k==='settings' && DB.role) DB.pushSettings(); try{ localStorage.setItem('ins.'+k, JSON.stringify(v)); if (k==='settings' && !CLOUD) savedNote(); }catch{} } };
 // The small note in the corner after something is saved. Quick changes in a row share one note. With a database, it shows once the database has the change.
 function savedNote(msg = 'Saved'){
   clearTimeout(savedNote.wait);
@@ -3295,7 +3295,7 @@ const wipeHTML = () => `<section class="acard wide st-danger h-f"><h2>Delete All
      <label class="st-check"><input type="checkbox" data-wipeok>I understand all ${CLIENTS.length} clients and ${SESSIONS.length} sessions will be permanently deleted.</label>
      <label class="st-check"><input type="checkbox" data-wipeok>I have a backup of my data.</label>
      <button type="button" class="btn dangerbtn" data-wipe disabled>Delete All Data</button></div></section>`;
-const APP_VERSION = 'v4.05';
+const APP_VERSION = 'v4.06';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; });
@@ -3913,6 +3913,14 @@ const DB = {
     this.run('settings', async () => { await this.must(this.sb.from(T.settings).upsert({data:own})); if (this.role === 'admin') await this.must(this.sb.from('clidash_app').update({data:app}).eq('one', true)); }); }); },
   deleteSession(s){ return this.run('the deletion', () => this.must(this.sb.from(T.sessions).delete().eq('id', sessionRowId(s))), 's:'+KEY(s)); },
   deleteClient(c){ return this.run('the deletion', () => this.must(this.sb.from(T.people).delete().eq('id', personId(c))), 'c:'+c.id); },
+  // After Undo put someone back: the database adds their forms and logins, which it set aside when they were deleted (clidash-v2.2.sql). Says what's worth knowing.
+  async undelete(people){
+    let note = ''; this.flush(); // the people first
+    await this.run('their forms and login', async () => { const r = await this.sb.rpc('clidash_undelete', {p_people:people.flatMap(c => [c, ...(c.family || []).filter(f => f.name)]).map(personId)});
+      if (r.error && !/PGRST202|42883/.test(r.error.code || '')) throw r.error; note = r.error ? ' Their forms and login didn\u2019t come back.' : r.data ? '' : ' They need a new login link. Send it from Permissions.'; }, 'back:' + people.map(c => c.id));
+    Object.keys(Logins.row).forEach(k => { if (people.some(c => c.id === k.split('~')[0])) delete Logins.row[k]; }); Logins.mount();
+    Forms.load().then(() => { if (!document.querySelector('form[data-form]')) this.render(); }); return note;
+  },
   wipe(){ this.unsaved.clear(); return this.run('the deletion', async () => { const r = await this.sb.from('clidash_forms').delete().not('id', 'is', null); if (r.error && !/42P01|PGRST205/.test(r.error.code)) throw r.error; await this.must(this.sb.from(T.people).delete().not('id', 'is', null)); }); },
   // ----- reads -----
   async all(table){
@@ -4188,7 +4196,7 @@ const Undo = (() => {
       const was = base.get(ref), is = keep(ref); if (!was && !is) continue;
       const old = !was ? null : !is ? was : Object.fromEntries([...new Set([...Object.keys(was), ...Object.keys(is)])].filter(k => was[k] !== is[k] && (ref === 'set' || bare(was[k]) !== bare(is[k]))).map(k => [k, was[k]]));
       if (old && !Object.keys(old).length) continue;
-      if (!auto){ before[ref] = old; continue; }
+      if (!auto){ before[ref] = old; continue; } if (ref === 'set') continue;
       const mine = steps.filter(s => ref in s.before), s = mine.findLast(s => !s.before[ref] || ['birth', 'name', 'marriedName', 'numFull', 'family'].some(k => k in s.before[ref])) || mine.at(-1);
       if (s && s.before[ref] && old) s.before[ref] = {...old, ...s.before[ref]};
     }
@@ -4222,16 +4230,16 @@ const Undo = (() => {
   function back(s){
     steps.pop(); times++; if (CLOUD) DB.flush(); // anything still waiting is saved first, so it can't land on top of this
     const refs = Object.keys(s.before).sort((a, b) => 'cs'.indexOf(a[0]) - 'cs'.indexOf(b[0]) || (a === 'set') - (b === 'set')), again = [];
-    let returned = false;
+    const returned = [];
     const put = (o, old) => Object.entries(old).forEach(([k, v]) => { if (v === undefined) delete o[k]; else o[k] = JSON.parse(v); });
     for (const ref of refs){
       const old = s.before[ref], id = ref.slice(2);
       if (ref === 'set'){ put(SETTINGS, old); applyZone(); applyAccent(); document.title = SETTINGS.appName; TYPES.splice(0, TYPES.length, ...lines(SETTINGS.services)); MEDIUMS.splice(0, MEDIUMS.length, ...lines(SETTINGS.mediums)); LS.set('settings', SETTINGS); if ('forms' in old) Forms.freshLink(); }
       else if (ref[0] === 'c'){ let c = CLIENTS.find(c => c.id === id);
         if (!old){ if (c) removeClient(c); noOneDeleted(); continue; }
-        const had = c && (c.family || []).map(f => f.id); returned ||= !c || 'family' in old && famOf(old.family).some(f => !had.includes(f.id));
+        const had = c && (c.family || []).map(f => f.id); const gone = !c || 'family' in old && famOf(old.family).some(f => !had.includes(f.id));
         if (!c){ c = {id}; CLIENTS.push(c); noOneDeleted(); LS.set('deleted', LS.get('deleted', []).filter(x => x !== id)); }
-        const fam = famOf(base.get(ref)?.family); put(c, old); saveClient(c); again.push('family' in old && (c.family || []).find(f => JSON.stringify(f) !== JSON.stringify(fam.find(g => g.id === f.id))) || c); }
+        const fam = famOf(base.get(ref)?.family); put(c, old); saveClient(c); if (gone) returned.push(c); again.push('family' in old && (c.family || []).find(f => JSON.stringify(f) !== JSON.stringify(fam.find(g => g.id === f.id))) || c); }
       else { let x = findSession(id); if (!old){ if (x) deleteSession(x); continue; }
         if (!x){ x = {}; SESSIONS.push(x); } put(x, old); saveSession(x); const open = document.querySelector('#main [data-sk]'); if (open?.dataset.sk === id) open.removeAttribute('data-sk'); } // drawn again, with the old words
     }
@@ -4240,7 +4248,7 @@ const Undo = (() => {
     const [, kind, key] = /^#(client|family|birthtime|s)-(.+)$/.exec(decodeURIComponent(location.hash)) || [], own = kind && key.split('~')[0];
     if (kind === 's' ? !findSession(key) : kind && !(key.includes('~') ? fById(...key.split('~')) : byId(own))) location.hash = kind === 's' ? 'sessions' : key.includes('~') && byId(own) ? 'client-' + own : 'clients';
     render(); document.querySelector('[data-undo]')?.focus({preventScroll:true});
-    calcFlash(`Undone: ${say(s)}.${returned && CLOUD ? ' Forms and logins don\u2019t come back.' : ''}`);
+    if (returned.length && CLOUD) DB.undelete(returned).then(note => calcFlash(`Undone: ${say(s)}.${note}`)); else calcFlash(`Undone: ${say(s)}.`);
     again.forEach(c => calcSoon(c, true)); // only works out a chart that no longer fits the birth details
   }
   document.addEventListener('click', e => { if (e.target.closest('[data-undo]')) press(); });
@@ -4722,6 +4730,7 @@ document.addEventListener('click', async e => {
 // the changes nobody has been told about: a notice on Home for most updates, or a new agreement for very important ones.
 // Before the app goes public: add the business email as LEGAL.contact, and confirm LEGAL.state and LEGAL.by once the business is registered.
 const LEGAL = { by:'11:11 Tribe Software, LLC', contact:'', state:'Maryland', changes:[
+  {v:'2026-12-30', doc:'privacy', what:'When you delete someone, we keep a copy of their forms and login for up to 24 hours, so Undo can bring them back.'},
   {v:'2026-12-28.2', doc:'privacy', what:'When you let us look at your account, it lasts 48 hours.'},
   {v:'2026-12-28', doc:'privacy', what:'Every practitioner has a private account now. Added Google login, and when we can look at an account.'},
   {v:'2026-12-27.2', doc:'privacy', what:'City suggestions also work on the intake form. Only the typed place is sent.'},
@@ -4781,7 +4790,7 @@ Object.assign(LEGAL, {
       <p>Like any website, these companies can see your device\u2019s internet address. Links to other sites, such as Astro-Seek, follow their own policies.</p>`],
     ['On Your Device', `<p>Your browser keeps you logged in and remembers a few settings. We don\u2019t use advertising cookies or follow you to other websites, so nothing changes if your browser sends a Do Not Track signal.</p>`],
     ['Keeping It Safe', `<p>Everything is behind a login, except a blank form for the person you send it to. Practitioners can add two-step sign-in, and we suggest you do. No app can promise perfect security. If your information is ever exposed, we\u2019ll tell you promptly.</p>`],
-    ['Changing or Deleting Information', `<p>You can edit or delete anyone you\u2019ve added, at any time. Deleting a person also deletes their chart and sessions. Copies can stay in backups for a while.</p>
+    ['Changing or Deleting Information', `<p>You can edit or delete anyone you\u2019ve added, at any time. Deleting a person also deletes their chart, sessions, forms and login. So that Undo can bring them back, we keep a copy of their forms and login for up to 24 hours. Then it\u2019s deleted. Copies can stay in backups for a while.</p>
       <p>Practitioners can download everything under Backup, and delete their account under Settings. If you\u2019re a client or family member, ask your practitioner first.</p>`],
     ['Children', `<p>The full app is for adults. Add a child\u2019s chart only if you\u2019re their parent or guardian, or have that person\u2019s permission. Children under 13 shouldn\u2019t have their own login.</p>`],
     ['Changes to This Policy', `<p>We\u2019ll update the date at the top. For most updates, practitioners will see a notice in the app. If something important changes, they\u2019ll be asked to accept the new version when they log in.</p>`],
@@ -7567,7 +7576,7 @@ const HELP = [
       ['Add a Photo', 'In the same form, upload a photo or choose an avatar. You can zoom, rotate, brighten or darken a photo before you save it. Without one, you\u2019ll see their initials.'],
       ['Find Someone', 'Type in the search box above the list. Switch between <b>List</b> and <b>Cards</b> beside it. Click a column\u2019s name to sort by it, or use <b>Sort By</b>. The app remembers both.', {show:[['clients', '.search']]}],
       ['Share Their Chart', 'Press <b>Share</b> at the top of their page. <b>PDF Report</b> has what you ticked in Permissions. <b>Copy as Text</b> is for pasting into a note.', {show:[['', '[data-share]'], ['clients', '[data-person]']]}],
-      ['Delete Someone', 'Press <b>Edit Details</b>, then <b>Delete</b> at the bottom. It removes their sessions, forms and login too. <b>Undo</b> brings back the person and their sessions, until you refresh or log out.']
+      ['Delete Someone', 'Press <b>Edit Details</b>, then <b>Delete</b> at the bottom. It removes their sessions, forms and login too. <b>Undo</b> in the menu brings it all back, until you refresh or log out.']
     ], next:['forms', 'family', 'charts']},
     {id:'forms', on:() => Forms.on(), title:'Send an Intake or Permission Form', about:'They fill it in, and it lands on their page.', words:'message template text email mismatch match different birth time keep mine use theirs form forms intake permission consent agree agreement link questions birth info new client send onboarding', steps:[
       ['Send One', 'Open <b>Forms</b> and press <b>Send a Form</b>. Pick a client, or type a name for someone new. Then press <b>Email It</b>, or copy the message into a text. Replies go to your own email.', {pic:['forms', 'The Forms page with the Send a Form button marked'], show:[['forms', '[data-fm-send-to]']]}],
@@ -8418,7 +8427,7 @@ const Forms = (() => {
   const STATES = 'al alabama ak alaska az arizona ar arkansas ca california co colorado ct connecticut de delaware fl florida ga georgia hi hawaii id idaho il illinois in indiana ia iowa ks kansas ky kentucky la louisiana me maine md maryland ma massachusetts mi michigan mn minnesota ms mississippi mo missouri mt montana ne nebraska nv nevada nh new-hampshire nj new-jersey nm new-mexico ny new-york nc north-carolina nd north-dakota oh ohio ok oklahoma or oregon pa pennsylvania ri rhode-island sc south-carolina sd south-dakota tn tennessee tx texas ut utah vt vermont va virginia wa washington wv west-virginia wi wisconsin wy wyoming dc district-of-columbia'.split(' '), stateOf = w => { const i = STATES.indexOf(w); return i >= 0 && i % 2 === 0 ? STATES[i + 1].replace(/-/g, ' ') : w; };
   const spot = t => { const l = String(t || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f.]/g, '').split(',').map(s => s.trim().replace(/\s+/g, ' ')).filter(s => s && !/^(us|usa|united states|united states of america)$/.test(s)); return l.map((w, i) => i ? stateOf(w) : w); };
   const samePlace = (a, b) => { const x = spot(a), y = spot(b); return x[0] === y[0] && (x.length < 2 || y.length < 2 || x[1] === y[1] || x[x.length - 1] === y[y.length - 1]); };
-  const decided = () => [...(SETTINGS.formsOk || []), ...LS.get('formsOk', [])], decide = r => { if (canEdit()){ SETTINGS.formsOk = [...new Set([...(SETTINGS.formsOk || []).filter(byRow), r.id])]; LS.set('settings', SETTINGS); } else LS.set('formsOk', [...LS.get('formsOk', []).filter(byRow), r.id]); };
+  const decided = () => [...(SETTINGS.formsOk || []), ...LS.get('formsOk', [])], decide = (r, auto) => { if (canEdit()){ SETTINGS.formsOk = [...new Set([...(SETTINGS.formsOk || []).filter(byRow), r.id])]; LS.set('settings', SETTINGS, auto); } else LS.set('formsOk', [...LS.get('formsOk', []).filter(byRow), r.id]); };
   const newest = r => !rows.some(x => x.person_id === r.person_id && x.intake && x.done_at > r.done_at);
   function differs(r){
     const p = r.intake && r.settled_at && !r.name && personOfRow(r), i = r.intake; if (!p || !p.birth?.date || !newest(r) || decided().includes(r.id)) return null; const b = p.birth, out = [], day = d => fmtDate(d, {month:'long', day:'numeric', year:'numeric'});
@@ -8451,7 +8460,7 @@ const Forms = (() => {
       p = newClient('Client'); delete p.isNew; Object.assign(p, {name:r.name || 'New Client', nick:firstWord(r.name || 'New'), status:'Active', email:r.email || '', cusps:{}, start:localDay()}); saveClient(p, true);
       if (CLOUD) await DB.flush(); await FormStore.call('person', {p_id:r.id, p_person:personId(p)}); r.person_id = personId(p); }
     if (!i || known && p.birth?.date){ calcFlash(`${p.nick || displayName(p)} sent a form back.${differs(r) ? ' Their birth details don\u2019t match yours.' : ''}`); return again(); } // an existing birth date is never replaced
-    if (known) decide(r); const a = i.answers || {}; if (a.goal && !p.goals) p.goals = a.goal; if (a.heard && !p.referral) p.referral = a.heard; if (a.fullname && !known) Object.assign(p, {display:displayName(p), name:a.fullname, numFull:true});
+    if (known) decide(r, true); const a = i.answers || {}; if (a.goal && !p.goals) p.goals = a.goal; if (a.heard && !p.referral) p.referral = a.heard; if (a.fullname && !known) Object.assign(p, {display:displayName(p), name:a.fullname, numFull:true});
     p.birth = {...p.birth, date:i.date, time:i.time, timeUnknown:!i.time, place:i.place}; saveClient(p, true);
     const m = SETTINGS.modules; if (!m.astrology && !m.humanDesign && !m.numerology) return again();
     work[r.id] = 'work'; again(); try { work[r.id] = await chartNow(p) ? 'yes' : 'no'; } catch (e){ console.error('form chart', e); work[r.id] = 'no'; } again();
@@ -9642,6 +9651,10 @@ function removeClient(c){
 
 // ---------- Changelog ----------
 const CHANGELOG = [
+  {v:'v4.06', date:'2026-12-30', title:'Undo Brings Back Everything', items:[
+    'When you undo deleting someone, their forms and login come back too.',
+    'To do that, we keep a copy of their forms and login for up to 24 hours after you delete them. The Privacy Policy says so.'
+  ]},
   {v:'v4.05', date:'2026-12-30', title:'Mindful Descriptions', items:[
     'Descriptions across astrology, Human Design and numerology are kinder and more useful. A challenge now comes with something the person can do about it.',
     'They\u2019re the same everywhere: a person\u2019s page, Presentation Mode, the PDF Report and the Birth Time Finder.'
@@ -10370,7 +10383,7 @@ function profileView(c){
 function deleteHTML(c){
   const n = heldSessions().filter(s=>s.c===c.id).length, nm = esc(displayName(c));
   return `<section class="delbox" aria-labelledby="delh"><h3 id="delh">Delete ${nm}?</h3>
-   <p>This removes ${nm} and everything attached to them: their profile, chart, Human Design, numerology, and <b>${n} session${n===1?'':'s'}</b> with every summary, note and transcript, plus any appointments. <b>Undo</b> in the menu brings them back until you refresh or log out, but not their forms or login.</p>
+   <p>This removes ${nm} and everything attached to them: their profile, chart, Human Design, numerology, and <b>${n} session${n===1?'':'s'}</b> with every summary, note and transcript, plus any appointments. <b>Undo</b> in the menu brings them back until you refresh or log out.</p>
    <label class="st-check"><input type="checkbox" data-delok>I understand ${nm} and all ${n} of their sessions will be deleted.</label>
    <label class="st-check"><input type="checkbox" data-delok>I have a backup of ${nm}\u2019s data.</label>
    <p class="small mute">No backup yet? <button type="button" class="linkbtn" data-backup>Download ${nm}\u2019s data</button> first.</p>
