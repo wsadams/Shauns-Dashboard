@@ -128,6 +128,7 @@ dt{color:var(--mute)}dd{margin:0;font-weight:600}
 .nav a.nav-admin,.nav a.nav-admin span{font-weight:800}
 .nav a.nav-sub{font-weight:500}.nav a.nav-sub span{font-weight:500}
 .imp-tip{display:flex;gap:8px;align-items:flex-start;background:color-mix(in oklab,var(--acc) 9%,transparent);border-radius:10px;padding:10px 12px;margin:0}.imp-tip svg{flex:none;width:16px;height:16px;margin-top:2px}.imp-tip a{color:var(--acc);font-weight:700}
+.fam-add{margin:0 0 14px}
 .famlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;margin-bottom:14px}
 .famcard{display:flex;gap:12px;align-items:center;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--bg);text-decoration:none;color:var(--ink)}.famcard:hover{border-color:var(--acc)}
 .famcard .fc-b{display:grid;gap:2px;min-width:0}.famcard small{color:var(--mute);font-size:12.5px}
@@ -780,6 +781,12 @@ a.clink{color:var(--ink);text-decoration:underline;text-decoration-color:var(--l
 .lg-ways{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:14px;margin-top:6px}.lg-ways>div{display:grid;gap:8px;align-content:start;grid-template-rows:auto 1fr auto;padding:18px 20px;border-radius:14px;background:var(--bg)}.lg-ways h3{margin:0;font-size:16px}.lg-ways .btn{justify-self:start;margin-top:6px}.lg-ways .btn:disabled{opacity:.45;cursor:not-allowed}
 .lg-changes{list-style:none;margin:0;padding:0}.lg-changes li{display:grid;grid-template-columns:130px minmax(0,1fr) auto;gap:4px 16px;padding:10px 0;border-top:1px solid var(--line)}.lg-changes time{color:var(--mute);font-size:14px}
 @media(max-width:600px){.lg-changes li{grid-template-columns:minmax(0,1fr) auto}.lg-changes span{grid-column:1/-1;grid-row:2}}
+/* Admin's preview of being asked to agree again */
+.lg-try{width:100vw;height:100dvh;max-width:none;max-height:none;padding:0;border:0;background:#0c0708}.lg-try[open]{display:flex;flex-direction:column}
+.lg-try-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 20px;background:var(--panel);color:var(--ink)}.lg-try-bar p{margin:0}.lg-try-bar b{margin-right:8px}
+.lg-try .pm{position:relative;inset:auto;flex:1;min-height:0}
+/* The two choices when Demo Mode opens */
+.leave-card .st-check:has([name=login],[name=first]){display:flex;gap:12px;align-items:flex-start;margin:0 0 14px;font-weight:600;cursor:pointer}.leave-card .st-check :is([name=login],[name=first]){width:20px;height:20px;margin:2px 0 0;flex:none;accent-color:var(--acc)}.leave-card .st-check small{display:block;font-weight:500;color:var(--mute)}
 /* the smaller links above Light, Dark and Auto */
 .railend{margin-top:auto;display:grid;gap:12px}.railend .railfoot{margin:0}
 .nav-low{display:flex;flex-wrap:wrap;font-size:12.5px;line-height:1.4}
@@ -1575,7 +1582,7 @@ body:has(#book:not([hidden])) .cities{--bg:#fffaf9;--ink:#33222a;--mute:#75606a;
 .alerts ul[hidden]{display:none}.alerts ul{list-style:none;margin:0;padding:0}.alerts li+li{border-top:1px solid color-mix(in oklab,var(--acc) 22%,transparent)}
 .alerts button{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;width:100%;min-height:40px;padding:9px 0;border:0;background:none;color:var(--ink);font:inherit;font-size:15px;text-align:left;cursor:pointer}
 .alerts button:hover b,.alerts button[aria-pressed=true] b{text-decoration:underline;text-underline-offset:4px}.alerts span{color:color-mix(in oklab,var(--mute) 55%,var(--ink))}
-.alerts p{margin:-5px 0 9px;font-size:14px;color:color-mix(in oklab,var(--mute) 60%,var(--ink))}.al-z{margin-left:auto;font-size:12.5px;color:color-mix(in oklab,var(--mute) 60%,var(--ink))}
+.alerts p{margin:-5px 0 9px;font-size:14px;color:color-mix(in oklab,var(--mute) 60%,var(--ink))}
 .ptab tr.al-hl td,.ptab tr.al-hl:hover td{background:oklch(from var(--al-row) max(l,.84) min(c,.17) h)}/* always a light row with dark words, like a real highlighter */.ptab tr.al-hl{--ink:#2b1c20;--mute:#4f3d43;--acc:#97304d;color-scheme:light}.ptab tr.al-hl :is(td,small,.sym){color:var(--ink)}.ptab tr.al-hl .crit{color:#a80f22}.ptab tr.al-hl.on td{box-shadow:inset 0 2px var(--acc),inset 0 -2px var(--acc)}
 .ptab tr.al-ink td:nth-child(-n+2) :is(.tip,.sym){color:light-dark(oklch(from var(--al-ink) min(l,.48) c h),oklch(from var(--al-ink) max(l,.8) min(c,.14) h));font-weight:700}
 .ptab tr.al-hl.al-ink td:nth-child(-n+2) :is(.tip,.sym){color:oklch(from var(--al-ink) min(l,.45) c h)}
@@ -1635,6 +1642,7 @@ button.el{border:0;font:inherit;color:inherit;text-align:left;cursor:pointer}but
 @media(max-width:820px){.work{grid-area:auto}#acctbar{padding:10px 16px}.pt-new{grid-template-columns:1fr}.pt{grid-template-columns:minmax(0,1fr) auto}.pt dl{grid-column:1/-1}.ha-log li{grid-template-columns:1fr;gap:2px}}
 .st-look [data-login-cards]{margin-top:22px}.st-look [data-login-cards]+.st-sec{margin-top:22px}
 #acctbar .btn.ghost,[data-login-cards] .btn.ghost,[data-help-access] .btn.ghost{background:var(--bg);border-color:color-mix(in oklab,var(--ink) 26%,var(--bg))}
+.em-used{color:var(--warn);font-weight:600}.em-used:empty{display:none}
 /* Booking in Demo Mode. The form pages it shares are in forms.css */
 #bookpage[hidden]{display:none!important}
 .look-night{--bg:#2a2140;--ink:#f3eefb;--mute:#b9afd0;--line:#45396a;--acc:#cdb4f2;--acc-ink:#241a3a;--s1:#140f26;--s2:#33245a;--far:#3d2c68;--near:#2a1d4d;--stem:#8a74bd;--petal:#efe6ff;--moon:#f8e7c4;color-scheme:dark}
@@ -1772,6 +1780,8 @@ addEventListener('error', () => { const o = document.getElementById('opening'); 
 // The whole app with made-up people, as a practitioner sees it. It's a page of its own, built from the same code as the app, and it can't
 // reach real data: this storage lives in memory and hides the browser's own, and the page's security policy lets it talk to no database.
 const DEMO = true;
+// Picked on Admin: start at the login screen, and as someone's very first login
+const DEMO_LOGIN = /[?&]login=1/.test(location.search), DEMO_FIRST = /[?&]first=1/.test(location.search);
 const localStorage = (() => { const m = {}; return { getItem:k => k in m ? m[k] : null, setItem(k, v){ m[k] = String(v); }, removeItem(k){ delete m[k]; } }; })();
 if (!location.hash) history.replaceState(null, '', '#home');
 {
@@ -1853,7 +1863,7 @@ if (!location.hash) history.replaceState(null, '', '#home');
   put('added', [...past, ...NEXT.map(([id, n, a, z]) => one(id, day(n), a, z, {n:-1}))]);
 
   put('settings', {appName:'Akasha Charts', subtitle:'Juniper Healing Arts', owner:'Sam Rivers', ownerId:'me', email:'sam@example.com', rate:'140', services:'Astrology\nVedic Astrology\nHuman Design\nNumerology\nCoaching\nReiki', mediums:'In person\nZoom\nCall', logoutOn:false, showImport:false});
-  put('agreed', {privacy:['2026-12-25'], terms:['2026-12-25']}); put('v1', 1); put('newsSeen', ['a11ce000-0000-4000-8000-000000000001']); put('tour.here', 1);
+  put('v1', 1); if (!DEMO_FIRST){ put('agreed', {privacy:['2026-12-25'], terms:['2026-12-25']}); put('newsSeen', ['a11ce000-0000-4000-8000-000000000001']); put('tour.here', 1); }
   const ask = (id, title, details, votes, ago, o) => ({id, title, details, shared:true, asked:false, created_at:new Date(now - ago * 864e5).toISOString(), mine:false, votes, voted:false, from:'', ...o});
   put('requests', [ask('rq1', 'Text Reminders for Clients', 'A text the day before, so fewer people forget.', 14, 9), ask('rq2', 'Moon Calendar on Home', 'Show the Moon sign for each day beside my appointments.', 11, 6, {voted:true}), ask('rq3', 'Group Sessions', 'One session with several people in it, for couples and circles.', 4, 3, {mine:true, voted:true}),
     ask('rq4', 'How do I hide Numerology?', '', 0, 5, {kind:'question', shared:false, mine:true, status:'done', reply:'Open Settings, then My Practice, and turn Numerology off.'}), ask('rq5', 'A photo came out sideways', 'I uploaded it from my phone.', 0, 1, {kind:'problem', shared:false, mine:true, status:'working', reply:'Thank you for telling us. We\u2019re fixing it. For now, press Rotate before you save it.'})]);
@@ -1925,8 +1935,10 @@ const houseFromCusps = (cl, L) => { for (let h = 0; h < 12; h++){ const a = cl[h
 const houseOf = (c, p) => { if (!hasTime(c) || !hasDeg(p)) return null; if (p[5]) return p[5]; if (p[0]==='ASC') return 1; if (p[0]==='MC') return 10; const cl = cuspLons(c); return cl ? houseFromCusps(cl, lon(p)) : Math.floor(((lon(p) - lon(place(c,'ASC')) + 360) % 360) / 30) + 1; };
 const sessionsFor = id => SESSIONS.filter(s => s.c === id && !isAppt(s)).sort((a,b) => b.date.localeCompare(a.date));
 const virtual = m => m !== 'In person';
-// The placements the element counts go by
-const inElements = (c, p) => SIGNS.includes(p[1]) && !['ASC','MC','North Node','Chiron'].includes(p[0]) && c.placements.some(x => x[0] === p[0]);
+// Left out of the element counts and Chart Alerts, unless the practitioner turns them on in Settings (pointsCount, pointsAlerts)
+const POINTS = ['Lilith','Lot of Fortune','Lot of Spirit','MC'];
+// The placements the element counts go by. The Ascendant and the MC only count with a birth time
+const inElements = (c, p) => SIGNS.includes(p[1]) && !['North Node','Chiron'].includes(p[0]) && (SETTINGS.pointsCount || !POINTS.includes(p[0])) && (hasTime(c) || !['ASC','MC'].includes(p[0])) && c.placements.some(x => x[0] === p[0]);
 const elementCounts = c => { const e={fire:0,earth:0,air:0,water:0}; c.placements.filter(p => inElements(c, p)).forEach(p=>e[ELEMENT[p[1]]]++); return e; };
 
 // Medium icons: one authored stroke set, 24px grid, 1.6 stroke
@@ -3213,7 +3225,7 @@ As you read, notice what stirs in you. Pause there. Something in you may already
 // Chart Alerts (alerts.js): house 8, Scorpio, and a New Moon, Full Moon or eclipse to start
 const ALERTS_DEFAULT = { houses:[], signs:[{s:'Scorpio', z:'tropical', row:'#ffebeb', ink:'#d92b3a', why:'They may go through deep change more often than most.'}], aspects:[], moon:{new:true, full:true, eclipse:true, row:'#fff8c7'} };
 // What someone new starts with. Nobody's own details belong here
-const SETTINGS_DEFAULT = { ...INTRO_DEFAULT, appName:'Akasha Charts', subtitle:'', owner:'', email:'', bookLink:'', timezone:'auto', clock24:false, tips:true, alerts:ALERTS_DEFAULT, currency:'USD', rate:'',
+const SETTINGS_DEFAULT = { ...INTRO_DEFAULT, appName:'Akasha Charts', subtitle:'', owner:'', email:'', bookLink:'', timezone:'auto', clock24:false, tips:true, pointsCount:false, pointsAlerts:false, alerts:ALERTS_DEFAULT, currency:'USD', rate:'',
   services:'Birth Chart Reading\nHuman Design Reading\nNumerology Reading\nEnergy Healing\nCoaching\nFollow-Up Session', mediums:'In person\nZoom\nCall\nFaceTime',
   // Someone new starts with astrology, in tropical. The rest is one tap away on the setup page and in Settings
   modules:{astrology:true, humanDesign:false, numerology:false, notes:true, forms:true, payments:true}, zodiac:'tropical', forms:null, theme:'impeccable', palette:'rose', font:'modern', accent:'', titleSize:24, taglineSize:13, openSize:56, menuSize:14, menuGap:12, presentSound:'star', presentVolume:60, logoTop:30, menuUnder:22, pageTop:44, saverOn:true, saverMins:5, logoutOn:true, logoutMins:15,
@@ -3229,7 +3241,7 @@ const SETTINGS = Object.assign({}, SETTINGS_DEFAULT, olderSettings(LS.get('setti
 const TAGLINE = 'Your Healing Practice, All in One Space';
 const tagline = () => (SETTINGS.tagline||'').trim() || TAGLINE; // Admin can change it: the menu, the login page and the screensaver
 // The settings that belong to the whole app, not to one practice. Admins change them; they're kept in clidash_app (clidash-v2.0.sql)
-const APP_KEYS = ['appName', 'tagline', 'showImport', 'showRefer', 'titleSize', 'taglineSize', 'openSize', 'menuSize', 'menuGap', 'greetingSize', 'logoTop', 'menuUnder', 'pageTop', 'calculator'];
+const APP_KEYS = ['appName', 'tagline', 'showImport', 'showRefer', 'titleSize', 'taglineSize', 'openSize', 'menuSize', 'menuGap', 'greetingSize', 'logoTop', 'menuUnder', 'pageTop', 'calculator', 'legalSeen'];
 // Puts one practice's settings in place of whatever was there, so nothing is left over from another login on this computer
 function useSettings(own, app){
   Object.keys(SETTINGS).forEach(k => { delete SETTINGS[k]; }); Object.assign(SETTINGS, structuredClone(SETTINGS_DEFAULT), olderSettings(own), app);
@@ -3275,7 +3287,7 @@ const wipeHTML = () => `<section class="acard wide st-danger h-f"><h2>Delete All
      <label class="st-check"><input type="checkbox" data-wipeok>I understand all ${CLIENTS.length} clients and ${SESSIONS.length} sessions will be permanently deleted.</label>
      <label class="st-check"><input type="checkbox" data-wipeok>I have a backup of my data.</label>
      <button type="button" class="btn dangerbtn" data-wipe disabled>Delete All Data</button></div></section>`;
-const APP_VERSION = 'v4.02';
+const APP_VERSION = 'v4.03';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; });
@@ -3322,6 +3334,7 @@ function settingsPageHTML(){
     <div class="st-sec"><h2>What the App Shows</h2><p>Turn off anything you don\u2019t use in your practice.</p>
      ${m('astrology','Astrology','Charts and the zodiac wheel.')}
      ${zodiacPick()}
+     ${sw('pointsCount','Count Lilith, the Lots and the MC','In the Fire, Earth, Air and Water counts on each chart.')}
      ${m('humanDesign','Human Design','Human Design, under Charts on each client.')}
      ${m('numerology','Numerology','Numerology, under Charts on each client.')}
      ${m('notes','Session Notes','Your notes and the Calendar. Turned off, they leave the menu and your clients\u2019 pages. Nothing is deleted.')}
@@ -4045,6 +4058,12 @@ function localData(){
   const sessions = added.map(s => ({...s, ...(edits[KEY(s)]||{})})).filter(s => clients.some(c => c.id === s.c));
   return {clients, sessions};
 }
+// Demo Mode asks where to start. demo.html reads the answer from its address (src/demo/)
+document.addEventListener('click', e => { const a = e.target.closest?.('[data-demo-open]'); if (!a || e.metaKey || e.ctrlKey || e.shiftKey) return; e.preventDefault();
+  dialog(`<p><b>Open Demo Mode</b></p><p class="mute">The whole app with made-up people. Nothing is saved.</p>
+   <label class="st-check"><input type="checkbox" name="login"><span>Start at the Login Screen<small>With a made-up email and password filled in.</small></span></label>
+   <label class="st-check"><input type="checkbox" name="first"><span>First Login<small>Shows the terms, the setup page and the tour.</small></span></label>`,
+   [['Open Demo Mode','yes'],['Cancel','no','ghost']], (v, d) => { if (v !== 'yes') return; const on = [...d.querySelectorAll('input:checked')].map(i => i.name + '=1').join('&'); location.href = 'demo.html' + (on ? '?' + on : ''); }, 'Open Demo Mode'); });
 // Admin > General: the name of the app, for everyone
 const nameCardHTML = () => `<section class="acard h-b">${Look.head('bloom', 'Name and Tagline')}<div class="gate-form"><label>App Name<input data-a-appname maxlength="60" value="${esc(SETTINGS.appName)}" autocomplete="off"></label><label>Tagline<input data-a-tagline maxlength="80" value="${esc(tagline())}" autocomplete="off"><small class="mute">Under the name in the menu, on the login page and on the screensaver.</small></label></div></section>`;
 document.addEventListener('input', e => { if (!e.target.matches('[data-a-tagline]')) return; SETTINGS.tagline = e.target.value; LS.set('settings', SETTINGS); document.querySelectorAll('[data-tagline]').forEach(el => { el.textContent = tagline(); }); });
@@ -4060,7 +4079,7 @@ const calculatorCardHTML = () => Object.keys(ENGINES).length < 2 ? '' : `<sectio
 // Admin's tabs: the name, the color and the drawing of each
 const AD_TABS = {today:['Today','h-a','bell'], people:['Practitioners','h-e','people'], todo:['To-Do','h-d','pen'], general:['General','h-b','shell'], news:['App News','h-c','letter'], legal:['Privacy & Terms','h-g','lock'], skills:['Specialties','h-e','moon'], size:['Size & Spacing','h-h','paint'], log:['Log','h-f','bars']};
 function adminPageHTML(){
-  const head = Look.hero('h-a adm-top', Look.scene.admin(), `<h1>Admin</h1><p>What needs you, your list, and everything that runs ${esc(SETTINGS.appName)}.</p><a class="btn ghost" href="demo.html" title="The whole app with made-up people">${icon('users')}Demo Mode</a>`);
+  const head = Look.hero('h-a adm-top', Look.scene.admin(), `<h1>Admin</h1><p>What needs you, your list, and everything that runs ${esc(SETTINGS.appName)}.</p><a class="btn ghost" href="demo.html" data-demo-open title="The whole app with made-up people">${icon('users')}Demo Mode</a>`);
   const cur = (V_ADMIN.tab === 'skills' && !Specialties.on()) ? 'general' : V_ADMIN.tab, panel = k => `<div class="admin ${AD_TABS[k][1]}" role="tabpanel" id="adp-${k}" aria-labelledby="adt-${k}" ${k===cur?'':'hidden'}>`;
   const tabs = `<div class="ctabs adm-tabs" role="tablist" aria-label="Admin">${Object.entries(AD_TABS).filter(([k]) => (k !== 'skills' || Specialties.on()) && (k !== 'people' || CLOUD)).map(([k,[l,look,art]]) => `<button type="button" class="${look}" role="tab" id="adt-${k}" data-adtab="${k}" aria-controls="adp-${k}" aria-selected="${k===cur}" tabindex="${k===cur?0:-1}">${Look.draw(art)}<span>${k === 'legal' ? l + Legal.tabCount() : l}</span></button>`).join('')}</div>`;
   if (!CLOUD) return `<div class="adm-look">${head}${tabs}
@@ -4487,8 +4506,8 @@ setInterval(() => { if (HelpAccess.data && !document.hidden && DB.role !== 'admi
 const loginCardsHTML = () => !CLOUD || inDemo() || DB.visit ? '' : `<div data-login-cards>${LoginCards.html()}</div>`;
 const LoginCards = {
   html(){
-    const f = V_ADMIN.mfa, note = t => t ? `<p class="st-note" role="status">${esc(t)}</p>` : '';
-    return `<div class="st-sec"><h2>Change Password</h2><form class="gate-form ha-ask" data-a-pw><label>New Password<input type="password" name="pw" autocomplete="new-password" minlength="10" required></label><label>Type It Again<input type="password" name="pw2" autocomplete="new-password" minlength="10" required></label>${note(V_ADMIN.pwMsg)}<button class="btn" type="submit">Change Password</button></form></div>
+    const f = V_ADMIN.mfa, by = DB.user?.app_metadata?.providers || [], google = by.includes('google') && !by.includes('email'), note = t => t ? `<p class="st-note" role="status">${esc(t)}</p>` : '';
+    return `${google ? '' : `<div class="st-sec"><h2>Change Password</h2><form class="gate-form ha-ask" data-a-pw><label>New Password<input type="password" name="pw" autocomplete="new-password" minlength="10" required></label><label>Type It Again<input type="password" name="pw2" autocomplete="new-password" minlength="10" required></label>${note(V_ADMIN.pwMsg)}<button class="btn" type="submit">Change Password</button></form></div>`}
     <div class="st-sec"><h2>Two-Step Sign-In</h2>${f === null ? '<p class="mute">Checking\u2026</p>' : f.on ? '<p>On. You\u2019ll be asked for a 6-digit code from your authenticator app each time you log in.</p><p class="st-reset"><button type="button" class="btn ghost" data-a-mfaoff>Turn Off</button></p>'
      : f.qr ? `<p>Scan this with Google Authenticator, 1Password or another authenticator app. Then type the 6-digit code it shows.</p><img class="qr" src="${esc(f.qr)}" alt="QR code for your authenticator app"><p class="small mute">Can\u2019t scan? Enter this key: <code>${esc(f.secret)}</code></p><form class="gate-form ha-ask" data-a-mfacode><label>6-digit Code<input name="code" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" autocomplete="one-time-code" required></label><button class="btn" type="submit">Turn On</button></form>`
      : '<p>Off. Turn it on so a stolen password isn\u2019t enough to see your clients.</p><p class="st-reset"><button type="button" class="btn ghost" data-a-mfaon>Set Up Two-Step Sign-In</button></p>'}${note(V_ADMIN.mfaMsg)}</div>`;
@@ -4518,6 +4537,28 @@ document.addEventListener('click', async e => {
     for (const x of (r.data && r.data.totp || [])){ const u = await DB.sb.auth.mfa.unenroll({factorId:x.id}); if (u.error){ V_ADMIN.mfaMsg = u.error.message; return LoginCards.paint(); } }
     V_ADMIN.mfa = {on:false}; V_ADMIN.mfaMsg = 'Two-step sign-in is off.'; LoginCards.paint(); }
 });
+
+// ---------- An email that's already in use ----------
+// Only a warning, because a practitioner can be someone's client too. It looks at this practice's own people. An admin's also looks at
+// the practitioners. It never says anything about another practice's clients.
+const SameEmail = {
+  app:{}, // {subj, isOwner}, from connect.js
+  text(email, me){
+    const e = (email || '').trim().toLowerCase(), hit = x => x !== me && (x.email || '').trim().toLowerCase() === e; if (!e) return '';
+    const who = CLIENTS.flatMap(c => [c, ...(c.family || [])]).filter(x => !x.isNew && hit(x)).map(displayName), own = me && this.app.isOwner(me);
+    if (!own) (DB.role === 'admin' && Practitioners.rows || []).filter(hit).forEach(r => who.push(r.mine ? 'your own login' : `${Practitioners.who(r)}, a practitioner`));
+    if (!own && DB.role !== 'admin' && DB.user && hit(DB.user)) who.push('your own login');
+    return who.length ? `Already used by ${who.join(' and ')}. You can still use it.` : '';
+  },
+  async check(i){
+    const page = i.closest('[data-form=profile],[data-form=fam],.perm-mail'); if (!page && !i.closest('[data-pt-new]')) return;
+    if (DB.role === 'admin' && !Practitioners.rows) await Practitioners.load();
+    const l = i.closest('label'), t = this.text(i.value, page && this.app.subj()); let n = l.querySelector('.em-used');
+    if (!n){ if (!t) return; n = document.createElement('small'); n.className = 'em-used'; n.setAttribute('role', 'status'); l.append(n); }
+    n.textContent = t;
+  }
+};
+['input', 'focusin'].forEach(k => document.addEventListener(k, e => { if (e.target.matches?.('input[type=email][name=email]')) SameEmail.check(e.target); }));
 
 // ---------- Admin > Practitioners ----------
 const Practitioners = {
@@ -4742,7 +4783,9 @@ const Legal = {
   // ----- Admin > Privacy & Terms -----
   // Changes made since everyone was last asked to agree, and the ones they haven't been told about in any way
   waiting(){ return this.pushed ? LEGAL.changes.filter(c => c.v > (this.pushed[c.doc]?.v || '')) : []; },
-  untold(){ return this.waiting().filter(c => c.v > (this.pushed[c.doc]?.told || '')); },
+  // Acknowledged: an admin cleared the count without telling anyone. The newest version cleared is kept with the app's settings, as {privacy:v, terms:v}
+  untold(){ const ok = SETTINGS.legalSeen || {}; return this.waiting().filter(c => c.v > (this.pushed[c.doc]?.told || '') && c.v > (ok[c.doc] || '')); },
+  acknowledge(){ SETTINGS.legalSeen = Object.fromEntries(this.DOCS.map(k => [k, LEGAL[k].version])); LS.set('settings', SETTINGS); this.pushMsg = 'Cleared. Nobody was told.'; this.redraw(); },
   tabCount(){ const n = this.noPush ? 0 : this.untold().length; return n ? ` <span class="lg-count" aria-label="${n} ${n === 1 ? 'change' : 'changes'} people haven\u2019t been told about">${n}</span>` : ''; },
   adminHTML(){
     const wrap = s => `<section class="acard wide lg-admin">${Look.head('lock', 'Privacy & Terms')}${s}</section>`, day = d => fmtDate(iso10(new Date(d)), {month:'long', day:'numeric', year:'numeric'});
@@ -4751,13 +4794,13 @@ const Legal = {
     const W = this.untold(), n = W.length, all = this.waiting().length, newest = f => Object.values(this.pushed).flatMap(f).filter(Boolean).sort().pop(), asked = newest(p => p.at), last = newest(p => [p.at, p.toldAt]);
     return wrap(`<p>Updates go in quietly. New people agree to the newest version when they first log in. You choose how everyone else hears about it.</p>
      <p class="lg-since"><b>${n}</b><span>${n === 1 ? 'change' : 'changes'} people haven\u2019t been told about${last ? `<small>Last told ${day(last)}</small>` : ''}</span></p>
-     ${n ? `<ul class="lg-changes">${W.map(c => `<li><a class="adm-link" href="#${c.doc}">${LEGAL[c.doc].title}</a><span>${esc(c.what)}</span><time datetime="${c.v.slice(0,10)}">${fmtDate(c.v.slice(0,10), {month:'short', day:'numeric'})}</time></li>`).join('')}</ul>` : ''}
+     ${n ? `<ul class="lg-changes">${W.map(c => `<li><a class="adm-link" href="#${c.doc}">${LEGAL[c.doc].title}</a><span>${esc(c.what)}</span><time datetime="${c.v.slice(0,10)}">${fmtDate(c.v.slice(0,10), {month:'short', day:'numeric'})}</time></li>`).join('')}</ul><div class="fbtns"><button type="button" class="btn ghost" data-lg-ack>Acknowledged</button><span class="small mute">Clears this count. Nobody is told.</span></div>` : ''}
      ${this.pushMsg ? `<p class="small" role="status">${esc(this.pushMsg)}</p>` : ''}
      <div class="lg-ways">
       <div><h3>For Most Updates</h3><p>Puts a notice on Home that says what changed, with a link to read it.</p>
        ${!this.noTell ? `<button type="button" class="btn" data-lg-tell ${n ? '' : 'disabled'}>Let Everyone Know</button>` : CLOUD ? '<p class="small mute">To use this, run <b>clidash-v1.16.sql</b> in the Supabase SQL editor, then refresh this page.</p>' : '<p class="small mute">This works once you connect to Supabase.</p>'}</div>
       <div><h3>For Very Important Ones</h3><p>No one can use the app until they agree. ${all} ${all === 1 ? 'change' : 'changes'} since everyone was last asked${asked ? `, ${day(asked)}` : ''}.</p>
-       <button type="button" class="btn ghost" data-lg-push ${all ? '' : 'disabled'}>Ask Everyone to Agree Again</button></div></div>`);
+       <button type="button" class="btn ghost" data-lg-push ${all ? '' : 'disabled'}>Ask Everyone to Agree Again</button> <button type="button" class="linkbtn" data-lg-try>See What They\u2019ll See</button></div></div>`);
   },
   redraw(){ const p = document.getElementById('adp-legal'), t = document.querySelector('#adt-legal>span'); if (p) p.innerHTML = this.adminHTML(); if (t) t.innerHTML = 'Privacy & Terms' + this.tabCount(); Waiting.draw(); },
   // The notice on Home, for everyone with the full app except the admin who sends it
@@ -4779,17 +4822,29 @@ const Legal = {
     } catch (e){ console.error('legal push', e); this.pushMsg = 'That didn\u2019t go through. Check your internet connection and try again.'; }
     this.redraw();
   },
+  // Admin's preview of being asked again: the same screen in a window of its own. Nobody is asked, and nothing is sent or saved.
+  // With no changes waiting, it shows the newest one of each document.
+  trial:null,
+  preview(){
+    const W = this.waiting(), d = this.trial = document.createElement('dialog');
+    this.news = W.length ? W : this.DOCS.map(k => LEGAL.changes.find(c => c.doc === k)); this.need = this.DOCS.filter(k => this.news.some(c => c.doc === k)); this.isNew = false; this.seen = new Set();
+    d.className = 'lg-try'; d.setAttribute('aria-label', 'Preview');
+    d.innerHTML = `<div class="lg-try-bar"><p><b>Preview</b> Nobody is asked, and nothing is saved.</p><button type="button" class="btn sm" data-lg-tryend>Close Preview</button></div><div class="pm op named gated"><div class="pm-title"><div class="op-in"><img class="op-logo" src="logo.svg" alt=""><p class="op-name">${esc(SETTINGS.appName)}</p><p class="op-by">${esc(tagline())}</p><div class="op-gate"></div></div></div></div>`;
+    d.addEventListener('close', () => { d.remove(); this.trial = null; document.querySelector('[data-lg-try]')?.focus(); });
+    document.body.appendChild(d); d.showModal(); this.ask();
+  },
   ask(msg = '', ticked = false){
     const ready = this.need.every(k => this.seen.has(k)), t = k => LEGAL[k].title, both = this.need.length === 2, only = this.need[0];
     const says = both ? 'I\u2019ve read the Privacy Policy and I agree to the Terms of Use.' : only === 'privacy' ? 'I\u2019ve read the new Privacy Policy.' : 'I agree to the new Terms of Use.';
-    gate(`<form class="gate-form lg-ask" data-lg-agree>
+    const show = this.trial ? h => { this.trial.querySelector('.op-gate').innerHTML = h; } : gate;
+    show(`<form class="gate-form lg-ask" data-lg-agree>
       <h2>${this.isNew ? 'Before You Start' : 'Something Changed'}</h2>
       <p>${both ? `${this.isNew ? 'Please read these two.' : 'We updated these two. Please read them again.'} They\u2019re short.` : `We updated the ${t(only)}. Please read it again.`}${ready ? '' : ` Open ${both ? 'each one' : 'it'} and scroll to the bottom to turn on the button.`}</p>
       ${this.news.length ? `<ul class="lg-news">${[...new Set(this.news.map(c => c.what))].map(w => `<li>${esc(w)}</li>`).join('')}</ul>` : ''}
       <div class="lg-docs">${this.need.map(k => `<button type="button" data-lg-read="${k}">${icon(k === 'privacy' ? 'shield' : 'note')}<span>${t(k)}</span><small>${this.seen.has(k) ? `${icon('check')}Done` : 'Read'}</small></button>`).join('')}</div>
       <label class="lg-tick"><input type="checkbox" name="ok" required ${ticked ? 'checked' : ''} ${ready ? '' : 'disabled'}><span>${says}</span></label>
       ${msg ? `<p class="gate-err" role="alert">${esc(msg)}</p>` : ''}
-      <button class="btn" type="submit" ${ready ? '' : 'disabled'}>Agree and Continue</button></form>${CLOUD ? '<button class="linkbtn" type="button" data-g-signout>Log Out</button>' : ''}`);
+      <button class="btn" type="submit" ${ready ? '' : 'disabled'}>Agree and Continue</button></form>${CLOUD && !this.trial ? '<button class="linkbtn" type="button" data-g-signout>Log Out</button>' : ''}`);
   },
   read(k){
     const next = this.need.find(x => x !== k && !this.seen.has(x)), d = document.createElement('dialog'); d.className = 'lg-dlg'; d.setAttribute('aria-labelledby', 'lg-dlg-t');
@@ -4805,11 +4860,12 @@ const Legal = {
 };
 document.addEventListener('click', e => { const b = e.target.closest('[data-lg-read]'); if (b) Legal.read(b.dataset.lgRead); });
 document.addEventListener('submit', async e => {
-  const f = e.target; if (!f.matches('[data-lg-agree]')) return; e.preventDefault();
+  const f = e.target; if (!f.matches('[data-lg-agree]')) return; e.preventDefault(); if (Legal.trial) return Legal.trial.close();
   const b = f.querySelector('[type=submit]'); b.disabled = true; b.textContent = 'One moment\u2026';
   try { await Legal.save(Legal.need); } catch (err){ console.error('agreement', err); return Legal.ask('That didn\u2019t save. Check your internet connection and try again.', true); }
   Legal.done();
 });
+document.addEventListener('click', e => { if (e.target.closest('[data-lg-ack]')) Legal.acknowledge(); else if (e.target.closest('[data-lg-try]')) Legal.preview(); else if (e.target.closest('[data-lg-tryend]')) Legal.trial.close(); });
 document.addEventListener('click', e => { if (!e.target.closest('[data-lg-tell]')) return;
   const names = Legal.DOCS.filter(k => Legal.untold().some(c => c.doc === k)).map(k => LEGAL[k].title).join(' and ');
   dialog(`<p><b>Let everyone know?</b></p><p class="mute">Everyone with the full app gets a notice on Home about the new ${names}. They can read it or dismiss it, and keep working.</p>`, [['Let Everyone Know','yes'],['Cancel','no','ghost']], v => { if (v === 'yes') Legal.tell(); }, 'Let everyone know?'); });
@@ -7441,8 +7497,8 @@ const HELP = [
     {id:'charts', title:'Read a Chart', about:'The wheel, the placements and what they mean.', words:'astrology wheel planet house sign degree ascendant rising placements natal birth elements retrograde aspects trine square sextile opposition conjunction', steps:[
       ['Pick a Planet', 'Click any planet on the wheel or in the table. Its sign and house are explained under the wheel.', {pic:['chart', 'A client\u2019s chart, with the wheel and the placements table']}],
       ['Light Up a Sign', 'Click a sign on the wheel, or a stellium under it, and every matching row lights up. Click it again to clear it.', {show:[['', '.w-shit'], ['clients', '[data-person]']]}],
-      ['Light Up an Element', 'Click <b>Fire</b>, <b>Earth</b>, <b>Air</b> or <b>Water</b> above the table to see which placements are in it.'],
-      ['Chart Alerts', 'What you always want pointed out, like Scorpio or the 8th house. They check every row in the table, Chiron and the Nodes included. You\u2019ll see them above the table, and clients never do. Press <b>Chart Alerts</b> to close or open them. The app remembers it for each person. Each alert can highlight its row. A house alert can color the house number, and the others can color the placement. Pick any color you like.', {show:[['settings', '[data-stab=alerts]']]}],
+      ['Light Up an Element', 'Click <b>Fire</b>, <b>Earth</b>, <b>Air</b> or <b>Water</b> above the table to see which placements are in it. The counts leave out Chiron, the Nodes, Lilith, the Lots and the MC. To count Lilith, the Lots and the MC, turn them on in <b>Settings</b>, under <b>My Practice</b>.'],
+      ['Chart Alerts', 'What you always want pointed out, like Scorpio or the 8th house. They check the planets, Chiron, the Nodes and the Rising, in the zodiac on screen. You can add Lilith, the Lots and the MC in <b>Settings</b>. You\u2019ll see them above the table, and clients never do. Press <b>Chart Alerts</b> to close or open them. The app remembers it for each person. Each alert can highlight its row. A house alert can color the house number, and the others can color the placement. Pick any color you like.', {show:[['settings', '[data-stab=alerts]']]}],
       ['Critical Degrees', 'A degree in bold red is a critical one. Hover over it to see why.'],
       ['See the Aspects', 'They\u2019re under the placements, the Sun\u2019s first. Click another planet for its own, or press <b>All</b>. They\u2019re closest first, and drawn across the wheel. Blue lines flow and red lines pull. Want them to see aspects too? Tick <b>Aspects</b> in <b>Permissions</b>.', {show:[['', '.asps'], ['clients', '[data-person]']]}],
       ['See What a Word Means', 'Hover over a word, or tap it on a phone.'],
@@ -7522,7 +7578,7 @@ const HELP = [
     {id:'account', on:() => !!CLOUD, title:'Your Account and Login', about:'Google, your password, My Chart, and letting us help.', words:'google password change my chart choose account private help access paused cancel', steps:[
       ['Your Account Is Private', 'Your people, notes, forms and settings are only yours. Other practitioners never see them.'],
       ['Log In with Google', 'Press <b>Continue with Google</b> on the login page. It works with the email your invitation went to.'],
-      ['Change Your Password', 'Open <b>Settings</b>, then <b>Security</b>. If you forgot it, press <b>Forgot Password?</b> on the login page.', {show:[['settings', '[data-stab=security]']]}],
+      ['Change Your Password', 'Open <b>Settings</b>, then <b>Security</b>. If you forgot it, press <b>Forgot Password?</b> on the login page. If you only log in with Google, there\u2019s no password here to change.', {show:[['settings', '[data-stab=security]']]}],
       ['See Your Own Chart', 'If another practitioner shares your chart with you, choose <b>My Chart</b> on the login page before you log in. To go back, log out and choose <b>My Practice</b>.'],
       ['Let Us Help', 'If something looks wrong, open <b>Settings</b>, then <b>Security</b>, and turn on <b>Let Akasha Charts Help</b>. We can look but not change anything. It turns off after 48 hours. A banner shows while we\u2019re in your account, and every visit is listed there.', {show:[['settings', '[data-stab=security]']]}]
     ], next:['privacy', 'settings']},
@@ -8792,48 +8848,51 @@ const Alerts = (() => {
   // ----- finding them -----
   // Each hit: {title, who, why, z, lit}. lit lights up its rows, the way a stellium does
   function find(o){
-    const a = Object.fromEntries(Object.entries(mine()).map(([k, l]) => [k, Array.isArray(l) ? l.map(r => ({...r, z:zOf(r)})) : l])), out = [], base = o.tropical || o, views = {}, view = z => views[z] ||= z !== 'sidereal' ? base : o.sidereal ? o : Sidereal.showAny(base), both = Sidereal.both() && [...a.houses, ...a.signs, ...a.aspects].some(r => r.z === 'sidereal');
-    const add = (title, who, r, house) => out.push({title, who, why:r.why || '', z:r.z || '', row:rowOf(r), ink:inkOf(r), house, lit:who.length ? 'bodies:' + who.join('+') : ''}), here = (v, f) => chartBodies(v).filter(p => SIGNS.includes(p[1]) && f(p)).map(p => p[0]); // every row of the chart
+    const a = Object.fromEntries(Object.entries(mine()).map(([k, l]) => [k, Array.isArray(l) ? l.map(r => ({...r, z:zOf(r)})) : l])), out = [], base = o.tropical || o, views = {}, view = z => views[z] ||= z !== 'sidereal' ? base : o.sidereal ? o : Sidereal.showAny(base);
+    const add = (title, who, r, house) => out.push({title, who, why:r.why || '', z:r.z || '', row:rowOf(r), ink:inkOf(r), house, lit:who.length ? 'bodies:' + who.join('+') : ''}), here = (v, f) => chartBodies(v).filter(p => SIGNS.includes(p[1]) && (SETTINGS.pointsAlerts || !POINTS.includes(p[0])) && f(p)).map(p => p[0]); // every row of the chart, Lilith, the Lots and the MC only if they're turned on
     a.houses.forEach(r => { const v = view(r.z), l = hasTime(v) ? here(v, p => !['ASC','MC'].includes(p[0]) && houseOf(v, p) === +r.h) : []; if (l.length) add(`${ORD(+r.h)} House`, l, r, true); });
     a.signs.forEach(r => { const v = view(r.z), l = here(v, p => p[1] === r.s && (hasTime(v) || !['ASC','MC'].includes(p[0]))); if (l.length) add(r.s, l, r); });
     if (a.aspects.length){ const all = Aspects.forPage(base); a.aspects.forEach(r => { if (all.some(x => x.n === r.k && [x.a, x.b].includes(r.a) && [x.a, x.b].includes(r.b) && r.a !== r.b)) add(`${r.a} ${ANGLES[r.k]} ${r.b}`, [r.a, r.b], r); }); }
     const ph = moonPhase(o).phase, ec = a.moon.eclipse && bornEclipse(o);
     if (ec) out.push({title:`Born Near a ${ec.solar ? 'Solar' : 'Lunar'} Eclipse`, who:['Sun','Moon'], why:'Within a day of it.', z:'', row:rowOf(a.moon), ink:inkOf(a.moon), lit:'bodies:Sun+Moon'});
     if (ph === 'New Moon' && a.moon.new || ph === 'Full Moon' && a.moon.full) out.push({title:`Born on a ${ph}`, who:['Moon'], why:'', z:'', row:rowOf(a.moon), ink:inkOf(a.moon), lit:'bodies:Moon'});
-    return {hits:out, both};
+    // Only the zodiac on screen. The Moon's and the eclipses have none, so they're on both
+    return out.filter(h => !h.z || h.z === (o.sidereal ? 'sidereal' : 'tropical'));
   }
   // c is the chart as it's shown, tropical or sidereal. key is whose it is, for remembering whether their alerts are closed
   function card(c, key){
-    if (!c.placements.length) return ''; const {hits, both} = find(c); if (!hits.length) return '';
+    if (!c.placements.length) return ''; const hits = find(c); if (!hits.length) return '';
     const shut = app.alertsShut().includes(key);
-    return `<section class="alerts" aria-label="Chart Alerts"><h3><button type="button" class="al-fold" data-al-fold="${esc(key)}" aria-expanded="${!shut}">${icon('spark')}<span>Chart Alerts</span><small>${hits.length}</small>${icon('down','i al-chev')}</button></h3><ul${shut ? ' hidden' : ''}>${hits.map(h => `<li><button type="button" data-lit="${esc(h.lit)}" aria-pressed="${app.V.lit === h.lit}">${h.row || h.ink ? `<i class="al-dot" style="${h.row ? `background:${h.row};` : ''}${h.ink ? `border-color:${h.ink}` : ''}"></i>` : ''}<b>${esc(h.title)}</b>${/^Born/.test(h.title) || / (conjunct|sextile|square|trine|opposite) /.test(h.title) ? '' : `<span>${esc(h.who.join(', '))}</span>`}${both && h.z ? `<small class="al-z">${ZODIACS[h.z]}</small>` : ''}</button>${h.why ? `<p>${esc(h.why)}</p>` : ''}</li>`).join('')}</ul></section>`;
+    return `<section class="alerts" aria-label="Chart Alerts"><h3><button type="button" class="al-fold" data-al-fold="${esc(key)}" aria-expanded="${!shut}">${icon('spark')}<span>Chart Alerts</span><small>${hits.length}</small>${icon('down','i al-chev')}</button></h3><ul${shut ? ' hidden' : ''}>${hits.map(h => `<li><button type="button" data-lit="${esc(h.lit)}" aria-pressed="${app.V.lit === h.lit}">${h.row || h.ink ? `<i class="al-dot" style="${h.row ? `background:${h.row};` : ''}${h.ink ? `border-color:${h.ink}` : ''}"></i>` : ''}<b>${esc(h.title)}</b>${/^Born/.test(h.title) || / (conjunct|sextile|square|trine|opposite) /.test(h.title) ? '' : `<span>${esc(h.who.join(', '))}</span>`}</button>${h.why ? `<p>${esc(h.why)}</p>` : ''}</li>`).join('')}</ul></section>`;
   }
-  // The bodies to mark in the table on screen: an alert for the other zodiac only shows in the card
-  const marked = c => { const m = {}; find(c).hits.forEach(h => { if (!h.z || h.z === (c.sidereal ? 'sidereal' : 'tropical')) h.who.forEach(b => (m[b] ||= []).push(h.title)); }); return m; };
+  // The bodies to mark in the table on screen
+  const marked = c => { const m = {}; find(c).forEach(h => h.who.forEach(b => (m[b] ||= []).push(h.title))); return m; };
 
   // The colors for each marked row. When two alerts share a row, the first one with a color wins
-  const colors = c => { const m = {}; find(c).hits.forEach(h => { if (!h.z || h.z === (c.sidereal ? 'sidereal' : 'tropical')) h.who.forEach(b => { const x = m[b] ||= {row:'', ink:'', num:''}, k = h.house ? 'num' : 'ink'; x.row ||= h.row; x[k] ||= h.ink; }); }); return m; };
+  const colors = c => { const m = {}; find(c).forEach(h => h.who.forEach(b => { const x = m[b] ||= {row:'', ink:'', num:''}, k = h.house ? 'num' : 'ink'; x.row ||= h.row; x[k] ||= h.ink; })); return m; };
 
   // ----- Settings -----
   const opts = (l, v) => l.map(x => { const [k, t] = Array.isArray(x) ? x : [x, x]; return `<option value="${esc(k)}" ${String(k) === String(v) ? 'selected' : ''}>${esc(t)}</option>`; }).join('');
   const sel = (k, l, v, name) => `<select data-al-f="${k}" aria-label="${name}">${opts(l, v)}</select>`;
   const HOUSES = HOUSE_THEME.map((t, i) => [i + 1, `${ORD(i + 1)} House`]);
   const KINDS = {
-    houses:{title:'Houses', about:'When a planet, Chiron, Lilith, a Node or a Lot is in it.', add:'Add a House', fresh:() => ({h:12, z:'tropical', why:''}), pick:r => sel('h', HOUSES, r.h, 'House')},
-    signs:{title:'Signs', about:'When anything in the chart is in it, Chiron and the Rising included.', add:'Add a Sign', fresh:() => ({s:'Aries', z:'tropical', why:''}), pick:r => sel('s', SIGNS, r.s, 'Sign')},
-    aspects:{title:'Aspects', about:'Like Moon Opposition Sun. They need a birth time.', add:'Add an Aspect', fresh:() => ({a:'Moon', k:'Opposition', b:'Sun', z:'tropical', why:''}), pick:r => sel('a', BODIES, r.a, 'Body') + sel('k', Object.keys(ANGLES), r.k, 'Aspect') + sel('b', BODIES, r.b, 'Body or Placement')}
+    houses:{title:'Houses', about:() => SETTINGS.pointsAlerts ? 'When a planet, Chiron, Lilith, a Node or a Lot is in it.' : 'When a planet, Chiron or a Node is in it.', add:'Add a House', fresh:() => ({h:12, z:'tropical', why:''}), pick:r => sel('h', HOUSES, r.h, 'House')},
+    signs:{title:'Signs', about:() => `When a planet, Chiron, a Node or the Rising is in it.${SETTINGS.pointsAlerts ? ' Lilith, the Lots and the MC too.' : ''}`, add:'Add a Sign', fresh:() => ({s:'Aries', z:'tropical', why:''}), pick:r => sel('s', SIGNS, r.s, 'Sign')},
+    aspects:{title:'Aspects', about:() => 'Like Moon Opposition Sun. They need a birth time.', add:'Add an Aspect', fresh:() => ({a:'Moon', k:'Opposition', b:'Sun', z:'tropical', why:''}), pick:r => sel('a', BODIES, r.a, 'Body') + sel('k', Object.keys(ANGLES), r.k, 'Aspect') + sel('b', BODIES, r.b, 'Body or Placement')}
   };
   const paint = (r, house) => `<div class="al-paint">${[['row', 'Highlight the Row', rowOf(r), CANARY], ['ink', house ? 'Color the House Number' : 'Color the Placement', inkOf(r), INK]].map(([k, t, v, start]) => `<span><label><input type="checkbox" data-al-on="${k}" ${v ? 'checked' : ''}>${t}</label><input type="color" data-al-color="${k}" value="${v || start}" aria-label="${t}: Pick a Color" title="Pick a Color"></span>`).join('')}</div>`;
   const row = (kind, r, i) => `<li class="al-row al-${kind}" data-al-row="${kind}:${i}"><div class="al-pick">${KINDS[kind].pick(r)}${Sidereal.both() ? sel('z', Object.entries(ZODIACS), r.z, 'Zodiac') : ''}</div><input data-al-f="why" maxlength="120" value="${esc(r.why || '')}" placeholder="Why it matters to you" aria-label="Why"><button type="button" class="td-b" data-al-del aria-label="Remove" title="Remove">${icon('x')}</button>${paint(r, kind === 'houses')}</li>`;
   function inner(){
     const a = mine(), sw = (k, l, h) => `<label class="st-item st-switch"><span class="st-txt"><b>${l}</b><small>${h}</small></span><input type="checkbox" role="switch" data-al-moon="${k}" ${a.moon[k] ? 'checked' : ''}></label>`;
-    return `<div class="st-sec"><h2>Chart Alerts</h2><p>What you always want pointed out in someone\u2019s chart. Only you see these. Clients never do.</p></div>
-     ${Object.entries(KINDS).map(([k, x]) => `<div class="st-sec"><h2>${x.title}</h2><p>${x.about}</p><ul class="al-list">${a[k].map((r, i) => row(k, r, i)).join('')}</ul><p class="st-reset"><button type="button" class="btn ghost" data-al-add="${k}">${icon('plus')}${x.add}</button></p></div>`).join('')}
+    return `<div class="st-sec"><h2>Chart Alerts</h2><p>What you always want pointed out in someone\u2019s chart. Only you see these. Clients never do.</p>
+      <label class="st-item st-switch"><span class="st-txt"><b>Include Lilith, the Lots and the MC</b><small>In your house and sign alerts.</small></span><input type="checkbox" role="switch" data-al-points ${SETTINGS.pointsAlerts ? 'checked' : ''}></label></div>
+     ${Object.entries(KINDS).map(([k, x]) => `<div class="st-sec"><h2>${x.title}</h2><p>${x.about()}</p><ul class="al-list">${a[k].map((r, i) => row(k, r, i)).join('')}</ul><p class="st-reset"><button type="button" class="btn ghost" data-al-add="${k}">${icon('plus')}${x.add}</button></p></div>`).join('')}
      <div class="st-sec"><h2>Moon</h2>${sw('new', 'Born on a New Moon', 'Within about a day of it.')}${sw('full', 'Born on a Full Moon', 'Within about a day of it.')}${sw('eclipse', 'Born Near an Eclipse', 'A solar or lunar eclipse within a day.')}<div data-al-row="moon:0">${paint(a.moon)}</div></div>`;
   }
   const save = a => { SETTINGS.alerts = a; LS.set('settings', SETTINGS); };
   const box = () => document.querySelector('[data-alerts]'), draw = () => { const b = box(); if (b) b.innerHTML = inner(); };
   document.addEventListener('input', e => {
+    if (e.target.matches?.('[data-al-points]')){ SETTINGS.pointsAlerts = e.target.checked; LS.set('settings', SETTINGS); draw(); return document.querySelector('[data-al-points]').focus(); }
     const pk = e.target.dataset?.alOn || e.target.dataset?.alColor;
     if (pk){ const [k, i] = e.target.closest('[data-al-row]').dataset.alRow.split(':'), a = structuredClone(mine()), span = e.target.closest('span'); (k === 'moon' ? a.moon : a[k][i])[pk] = span.querySelector('[data-al-on]').checked ? span.querySelector('[data-al-color]').value : ''; return save(a); }
     const f = e.target.dataset?.alF, li = f && e.target.closest('[data-al-row]'), m = e.target.dataset?.alMoon; if (!li && !m) return; const a = structuredClone(mine());
@@ -9041,7 +9100,7 @@ const TipBar = (() => {
 // Where someone's very first login lands, once they've agreed to the Privacy Policy and Terms: their business, then what they offer.
 // Everything here is a setting that's also in Settings, and it saves as they go. Finishing goes to Home, where the welcome and the tour are waiting.
 const Setup = (() => {
-  const wanted = () => !inDemo();
+  const wanted = () => !inDemo() || DEMO_FIRST;
   const field = (k, l, h = '', type = 'text', auto = 'off') => `<label class="su-f"><span>${l}</span><input type="${type}" data-su="${k}" value="${esc(SETTINGS[k])}" autocomplete="${auto}">${h ? `<small>${h}</small>` : ''}</label>`;
   const part = (k, l, h) => `<label class="st-item st-switch"><span class="st-txt"><b>${l}</b><small>${h}</small></span><input type="checkbox" role="switch" data-su-mod="${k}" ${SETTINGS.modules[k] ? 'checked' : ''}></label>`;
   // The usual services, plus any of their own
@@ -9143,12 +9202,12 @@ const Booking = (() => {
     <svg class="bk-hills" viewBox="0 0 1440 300" preserveAspectRatio="xMidYMax slice"><path d="M0 170c240-110 470-90 720-30s500 60 720-50v210H0z" class="far"/><path d="M0 240c300-80 560-70 800-30s440 30 640-30v120H0z" class="near"/>${flower(150,182,1.2)}${flower(214,204,.85)}${flower(560,186,.9)}${flower(860,196,.9)}${flower(1230,176,1.2)}${flower(1300,196,.85)}</svg></div>`;
   const PAGE = {
     when(){
-      const s = svc(c.svc), first = new Date(c.y, c.m, 1), lead = (first.getDay() + 6) % 7, n = new Date(c.y, c.m + 1, 0).getDate(), now = c.y === TODAY.getFullYear() && c.m === TODAY.getMonth();
+      const s = svc(c.svc), first = new Date(c.y, c.m, 1), lead = first.getDay(), n = new Date(c.y, c.m + 1, 0).getDate(), now = c.y === TODAY.getFullYear() && c.m === TODAY.getMonth();
       const ts = c.date ? open(c.date, s.mins) : [], part = (l, name) => l.length ? `<h4>${name}</h4><div class="bk-times">${l.map(t => `<button type="button" data-bk-time="${t}" aria-pressed="${t === c.start}">${inZone(c.date, t, c.zone)}</button>`).join('')}</div>` : '';
       return `<section class="bk-card"><h2 tabindex="-1">Pick a Day and Time</h2>
        ${s.how === 'both' ? `<fieldset class="ls-pick bk-how"><legend>How would you like to meet?</legend>${['online','person'].map(k => `<label><input type="radio" name="how" value="${k}" ${c.how === k ? 'checked' : ''}><span>${BOOK_HOW[k]}</span></label>`).join('')}</fieldset>` : ''}
        <div class="bk-when"><div class="bk-cal"><div class="bk-mon"><h3 aria-live="polite">${first.toLocaleDateString('en-US', {month:'long', year:'numeric'})}</h3><button type="button" class="navbtn prev" data-bk-mv="-1" aria-label="Previous Month" ${now ? 'disabled' : ''}>${icon('arrow')}</button><button type="button" class="navbtn" data-bk-mv="1" aria-label="Next Month">${icon('arrow')}</button></div>
-        <div class="bk-grid">${['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].map(d => `<span>${d}</span>`).join('')}${'<i></i>'.repeat(lead)}${[...Array(n)].map((_, i) => { const d = localDay(new Date(c.y, c.m, i + 1)), can = open(d, s.mins).length; return `<button type="button" data-bk-day="${d}" ${can ? '' : 'disabled'} aria-pressed="${d === c.date}" aria-label="${longDay(d)}${can ? '' : ', no open times'}">${i + 1}</button>`; }).join('')}</div></div>
+        <div class="bk-grid">${['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].map(d => `<span>${d}</span>`).join('')}${'<i></i>'.repeat(lead)}${[...Array(n)].map((_, i) => { const d = localDay(new Date(c.y, c.m, i + 1)), can = open(d, s.mins).length; return `<button type="button" data-bk-day="${d}" ${can ? '' : 'disabled'} aria-pressed="${d === c.date}" aria-label="${longDay(d)}${can ? '' : ', no open times'}">${i + 1}</button>`; }).join('')}</div></div>
        <div class="bk-slots"><h3>${c.date ? longDay(c.date) : 'Pick a day'}</h3>${part(ts.filter(t => mins(t) < 720), 'Morning')}${part(ts.filter(t => mins(t) >= 720), 'Afternoon')}
         <label class="bk-zone">Time Zone<select name="zone">${BOOK_ZONES.map(([z, l]) => `<option value="${z}" ${z === c.zone ? 'selected' : ''}>${l}</option>`).join('')}</select></label></div></div>
        ${oops()}${nav('pick', 'Continue')}</section>`;
@@ -9486,6 +9545,15 @@ function removeClient(c){
 
 // ---------- Changelog ----------
 const CHANGELOG = [
+  {v:'v4.03', date:'2026-12-30', title:'Fixes and Small Changes', items:[
+    'Chart Alerts follow the zodiac on screen. Tropical alerts no longer show on the Vedic chart.',
+    'The element counts include the Ascendant. Lilith, the Lots and the MC are left out of the counts and your alerts, unless you turn them on in Settings.',
+    'Add Family Member is at the top of the Family tab.',
+    'Calendar weeks start on Sunday.',
+    'You see a note when an email is already used by someone else on your list.',
+    'Change Password is hidden if you log in with Google.',
+    'Admin: Privacy & Terms has an Acknowledged button and a preview of being asked to agree again. Demo Mode can start at the login screen, or as a first login.'
+  ]},
   {v:'v4.02', date:'2026-12-29', title:'A New Chart Calculator', items:[
     'Charts are worked out with Ephemera. In our tests, its signs and houses matched Swiss Ephemeris every time. Your saved charts don\u2019t change.',
     'Chart Alerts use it for eclipses too, in the birth place\u2019s own time zone.',
@@ -9924,9 +9992,9 @@ function chartColumn(c){
 }
 function familyPane(c){
   const fam = c.family || [], who = esc(c.nick || displayName(c));
-  return `<div class="fam">${fam.length ? `<div class="famlist">${fam.map(f => `<a class="famcard" href="#family-${c.id}~${f.id}">${avatarHTML(f,'av')}<span class="fc-b"><b>${esc(f.name ? displayName(f) : 'Unnamed')}</b><small>${esc(f.relation||'Family')}</small>${SETTINGS.modules.astrology?`<small>${big3txt(f)}</small>`:''}</span></a>`).join('')}</div>`
-    : `<p class="mute">No family members yet. Add the people whose charts you read alongside ${who}. They get a chart, but no sessions or billing.</p>`}
-   <div class="fbtns"><button type="button" class="btn" data-addfam="${c.id}">${icon('plus')}Add Family Member</button></div></div>`;
+  return `<div class="fam"><div class="fbtns fam-add"><button type="button" class="btn" data-addfam="${c.id}">${icon('plus')}Add Family Member</button></div>
+   ${fam.length ? `<div class="famlist">${fam.map(f => `<a class="famcard" href="#family-${c.id}~${f.id}">${avatarHTML(f,'av')}<span class="fc-b"><b>${esc(f.name ? displayName(f) : 'Unnamed')}</b><small>${esc(f.relation||'Family')}</small>${SETTINGS.modules.astrology?`<small>${big3txt(f)}</small>`:''}</span></a>`).join('')}</div>`
+    : `<p class="mute">No family members yet. Add the people whose charts you read alongside ${who}. They get a chart, but no sessions or billing.</p>`}</div>`;
 }
 function famDetails(c, f){
   if (V.edit === 'fam' || f.isNew){ const b = f.birth||{};
@@ -10403,7 +10471,7 @@ function apptDialog(a, o = {}){
 // ---------- Calendar ----------
 const moonDot = p => `<svg class="mn" viewBox="-10 -10 20 20" aria-hidden="true"><circle r="8" class="${p === 0 ? 'o' : 'l'}"/>${p === 90 ? '<path d="M0-8a8 8 0 0 0 0 16z" class="o"/>' : p === 270 ? '<path d="M0-8a8 8 0 0 1 0 16z" class="o"/>' : ''}<circle r="8" class="r"/></svg>`;
 function calendar(){
-  const first = new Date(V.y, V.m, 1), start = new Date(V.y, V.m, 1 - ((first.getDay()+6)%7));
+  const first = new Date(V.y, V.m, 1), start = new Date(V.y, V.m, 1 - first.getDay());
   const days = []; for (let i=0;i<42;i++){ const d = new Date(start.getFullYear(), start.getMonth(), start.getDate()+i); if (i>=35 && d.getMonth()!==V.m) break; days.push(d); }
   const inMonth = SESSIONS.filter(s => { const d = parseDate(s.date); return d.getFullYear()===V.y && d.getMonth()===V.m; }).sort(byStart);
   const byDay = {}; inMonth.forEach(s => (byDay[s.date] ||= []).push(s));
@@ -10412,7 +10480,7 @@ function calendar(){
   const chip = s => { const c = byId(s.c); return `<a class="chip ${virtual(s.medium)?'v h-c':'p h-d'} ${isAppt(s)?'up':''}" ${apptLink(s)}><b>${mediumIcon(s.medium)}${fmtTime(s.start)} ${esc(c.nick||displayName(c))}</b><span>${esc(s.type)}</span></a>`; };
   return `<div class="lk-cal h-c">${Look.hero('h-c', Look.scene.season(V.m), `<h1>${title}</h1><div class="cl-top"><button class="navbtn prev" data-mv="-1" aria-label="Previous Month">${icon('arrow')}</button><button class="navbtn" data-mv="1" aria-label="Next Month">${icon('arrow')}</button><button class="btn ghost" data-mv="0">Today</button><button class="btn" data-apptnew>${icon('plus')}New Appointment</button></div>`)}
    <div class="cl-bar">${moons.length ? `<div class="cl-moons">${moons.filter(x => x.p % 180 === 0).map(x => `<span>${moonDot(x.p)}${x.name}, ${first.toLocaleDateString('en-US',{month:'short'})} ${x.d}</span>`).join('')}</div>` : ''}<span class="key"><span class="h-c"><i></i>Virtual</span><span class="h-d"><i></i>In person</span><span><i class="open"></i>Appointment</span></span></div>
-   <div class="cal" role="grid" aria-label="${title}">${['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].map(d=>`<div class="dow">${d}</div>`).join('')}${days.map(d=>{const k=iso(d);return `<div class="day ${d.getMonth()!==V.m?'out':''} ${k===iso(TODAY)?'today':''}"><span class="dn"><b>${d.getDate()}</b>${d.getMonth()===V.m ? moons.filter(x => x.d===d.getDate()).map(x => `<span title="${x.name}">${moonDot(x.p)}</span>`).join('') : ''}<button type="button" class="dayadd" data-apptnew="${k}" aria-label="New appointment on ${fmtDate(k,{month:'long',day:'numeric'})}">${icon('plus')}</button></span>${(byDay[k]||[]).map(chip).join('')}</div>`;}).join('')}</div>
+   <div class="cal" role="grid" aria-label="${title}">${['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].map(d=>`<div class="dow">${d}</div>`).join('')}${days.map(d=>{const k=iso(d);return `<div class="day ${d.getMonth()!==V.m?'out':''} ${k===iso(TODAY)?'today':''}"><span class="dn"><b>${d.getDate()}</b>${d.getMonth()===V.m ? moons.filter(x => x.d===d.getDate()).map(x => `<span title="${x.name}">${moonDot(x.p)}</span>`).join('') : ''}<button type="button" class="dayadd" data-apptnew="${k}" aria-label="New appointment on ${fmtDate(k,{month:'long',day:'numeric'})}">${icon('plus')}</button></span>${(byDay[k]||[]).map(chip).join('')}</div>`;}).join('')}</div>
    <div class="agenda">${Object.entries(byDay).map(([k,ss])=>`<h3>${fmtDate(k,{weekday:'long',month:'short',day:'numeric'})}</h3>${ss.map(chip).join('')}`).join('') || '<p class="mute">Nothing on the calendar this month.</p>'}</div></div>`;
 }
 
@@ -10871,6 +10939,7 @@ Object.assign(ChartDock.app, {chartColumn, chartView, hdView, numView, hideTip})
 Object.assign(BirthTime.app, {V, calcLocate, calcWhere, render, callThem, bornLine, kindLabel, saveSubj, keyOf, calcOpen:(key, est) => { const p = personOf(key); calcInPlace(p, est).then(done => { if (done) calcShowChart(p); }); }});
 Object.assign(Alerts.app, {V, alertsShut, setAlertsShut});
 Object.assign(Sidereal.app, {V, render, subj, saveSubj, isOwner});
+Object.assign(SameEmail.app, {subj, isOwner});
 document.addEventListener('submit', e => { const f = e.target.closest('[data-bt-form]'); if (!f) return; e.preventDefault(); e.stopImmediatePropagation(); BirthTime.run(subj(), f); }, true);
 document.addEventListener('click', e => { if (route().v === 'birthtime') BirthTime.click(e, subj()); });
 document.addEventListener('change', e => { if (route().v === 'birthtime') BirthTime.change(e); });
@@ -11091,6 +11160,12 @@ Logins.invite = async function(w){ this.keepEmail(w); const email = w.x.email.tr
 Logins.toggle = function(w, on){ if (on) return this.invite(w); delete this.link[w.key]; this.row[w.key].enabled = false; this.paint(); };
 Logins.share = function(w, pid, on){ const l = this.shares[w.key]; this.shares[w.key] = on ? [...l, pid] : l.filter(i => i !== pid); this.paint(); };
 Portal.viewAs = async (w, from) => { const fam = (w.x.family || []).filter(f => (Logins.shares[w.key] || []).includes(personId(f))); Present.open(w.x, from, {as:displayName(w.x), logOut:() => Present.close()}, [w.x, ...fam]); };
+// The login screen, already filled in. Any password works, and the links that need a database are off
+if (DEMO_LOGIN){ const check = Legal.check; Legal.check = async function(){
+  DB.signInForm(); const f = document.querySelector('[data-g-signin]'); f.email.value = 'sam@example.com'; f.password.value = 'made-up-password';
+  document.querySelectorAll('.op-gate [data-door=chart],.op-gate [data-w-forgot-open]').forEach(b => { b.disabled = true; b.title = 'Not in Demo Mode'; });
+  await new Promise(done => f.addEventListener('submit', e => { e.preventDefault(); e.stopPropagation(); done(); })); gate('', 'Loading your clients\u2026');
+  return check.call(this); }; }
 // The bar at the top of every page
 { const bar = document.createElement('div'); bar.className = 'demobar'; bar.setAttribute('role', 'region'); bar.setAttribute('aria-label', 'Demo Mode');
   bar.innerHTML = `<p><b>Demo Mode</b><span>Everyone here is made up. Nothing is saved.</span></p><button type="button" data-demo="over">Start Over</button><a href="index.html#admin">Exit Demo Mode</a>`;
