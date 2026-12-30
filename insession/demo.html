@@ -798,6 +798,12 @@ a.clink{color:var(--ink);text-decoration:underline;text-decoration-color:var(--l
 .nav-low .nav-ver{font-size:11.5px;font-weight:500;opacity:.8;font-variant-numeric:tabular-nums}.app.collapsed .nav-ver{display:none}
 .acct b{font-size:13.5px}
 @media(max-width:820px){.railend{margin:0;display:block}.nav-low,.app.collapsed .nav-low{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;scrollbar-width:none}.nav-low a,.app.collapsed .nav-low a{flex:none;min-height:32px;padding:0 10px}.nav-low .i{display:none}.app.collapsed .nav-low span,.app.collapsed .nav-ver{display:inline}}
+/* Undo looks like the links under it, and says what it will take back (undo.js) */
+.nav-undo{flex:1 0 100%;display:flex;align-items:center;gap:9px;min-height:27px;padding:0 12px;border:0;border-radius:8px;background:none;color:var(--ink);font:inherit;font-weight:700;text-align:left;cursor:pointer}
+.nav-undo small{min-width:0;font-size:11.5px;font-weight:500;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.nav-undo:not(:disabled):hover{background:var(--panel)}.nav-undo:disabled{color:var(--mute);font-weight:500;opacity:.65;cursor:default}
+.app.collapsed .nav-undo{flex:0 0 44px;padding:0;justify-content:center}.app.collapsed .nav-undo small{display:none}
+@media(max-width:820px){.nav-undo,.app.collapsed .nav-undo{flex:none;min-height:32px;padding:0 10px}.app.collapsed .nav-undo small{display:inline}}
+@media(min-width:821px){.nav-undo{min-height:min(28px,3vh)}}
 /* links in the news; the page itself is in look.css */
 .nws a:not(.btn),.nw-body a{color:var(--acc);overflow-wrap:anywhere}
 /* the pop-up */
@@ -820,6 +826,7 @@ a.clink{color:var(--ink);text-decoration:underline;text-decoration-color:var(--l
 .nw-form .st-check{display:flex;align-items:flex-start;gap:10px;font-weight:600;cursor:pointer}.nw-form .st-check input{flex:none;width:18px;height:18px;margin:3px 0 0;accent-color:var(--acc)}.nw-form .st-check small{display:block;color:var(--mute);font-size:13.5px;font-weight:500}.nw-sub{margin-left:28px}
 /* On a shorter screen the rows of the menu move closer together, so all of it fits */
 @media(min-width:821px){.nav{--menu-row:max(27px,min(calc(var(--menu-size,14px)*1.5 + var(--menu-gap,12px)),3.55vh))}.rail{gap:min(22px,2vh)}.nav-low a{min-height:min(28px,3vh)}}
+@media(min-width:821px) and (max-height:829px){.nav{--menu-row:max(26px,min(calc(var(--menu-size,14px)*1.5 + var(--menu-gap,12px)),3.3vh))}.nav-low :is(a,.nav-undo){min-height:min(22px,3vh)}}
 @media(min-width:821px) and (max-height:749px){.nav{--menu-row:max(25px,3.4vh)}}
 /* Help: the page */
 .hp{max-width:1080px}.hp-one{max-width:860px}
@@ -2071,7 +2078,7 @@ function avatarPicker(x, open){
   let saved = {}; try { saved = JSON.parse(localStorage.getItem('ins.clients') || '{}'); } catch {}
   Object.values(saved).forEach(c => { const i = CLIENTS.findIndex(x => x.id === c.id); if (i >= 0) CLIENTS[i] = c; else CLIENTS.push(c); });
 })();
-function saveClient(c){ if (CLOUD) return DB.pushClient(c); let saved = {}; try { saved = JSON.parse(localStorage.getItem('ins.clients') || '{}'); } catch {} saved[c.id] = c; try { localStorage.setItem('ins.clients', JSON.stringify(saved)); savedNote(); } catch { alertSaveFull(); } }
+function saveClient(c, auto){ Undo.saved('c:' + c.id, auto); if (CLOUD) return DB.pushClient(c); let saved = {}; try { saved = JSON.parse(localStorage.getItem('ins.clients') || '{}'); } catch {} saved[c.id] = c; try { localStorage.setItem('ins.clients', JSON.stringify(saved)); savedNote(); } catch { alertSaveFull(); } }
 function alertSaveFull(){ const s = document.querySelector('.sp-status,[data-status]'); if (s) s.textContent = 'Could not save: browser storage is full. Try a smaller photo.'; }
 function newClient(kind = 'Client'){
   const c = { id:newId('c'), name:'', nick:'', kind, status: kind==='Client' ? 'Prospect' : 'Active', services:[], contact:'', email:'', phone:'', start:'', referral:'', rate:'', billing:'', num:{},
@@ -2977,7 +2984,7 @@ function linkTip(c, a, b){
 
 // Shared by all prototypes: sample long notes, saving edits, the full session page, theme switch.
 const KEY = s => s.c + '-' + s.n;
-const LS = { get(k,d){ try{ const v = localStorage.getItem('ins.'+k); return v==null?d:JSON.parse(v); }catch{ return d; } }, set(k,v){ if (CLOUD && ['added','edits','deleted'].includes(k)) return; if (CLOUD && k==='settings' && DB.role) DB.pushSettings(); try{ localStorage.setItem('ins.'+k, JSON.stringify(v)); if (k==='settings' && !CLOUD) savedNote(); }catch{} } };
+const LS = { get(k,d){ try{ const v = localStorage.getItem('ins.'+k); return v==null?d:JSON.parse(v); }catch{ return d; } }, set(k,v){ if (CLOUD && ['added','edits','deleted'].includes(k)) return; if (k==='settings') Undo.saved('set'); if (CLOUD && k==='settings' && DB.role) DB.pushSettings(); try{ localStorage.setItem('ins.'+k, JSON.stringify(v)); if (k==='settings' && !CLOUD) savedNote(); }catch{} } };
 // The small note in the corner after something is saved. Quick changes in a row share one note. With a database, it shows once the database has the change.
 function savedNote(msg = 'Saved'){
   clearTimeout(savedNote.wait);
@@ -3042,6 +3049,7 @@ const paidLike = v => !!v && !/not paid|unpaid|due|owed|pending/i.test(v);
 const findSession = k => SESSIONS.find(s => KEY(s) === k);
 function saveSession(s){
   const appt = s.appt && findSession(s.appt); delete s.appt; delete s.isNew; s.upcoming = isUpcoming(s);
+  Undo.saved(Undo.refOf(s)); if (appt) Undo.saved(Undo.refOf(appt));
   if (CLOUD){ const p = DB.pushSession(s, appt && !appt.isNew ? appt : null); if (appt) SESSIONS.splice(SESSIONS.indexOf(appt), 1); return p; }
   const a = LS.get('added', []), i = a.findIndex(x => KEY(x)===KEY(s));
   if (i >= 0) a[i] = s; else a.push(s); LS.set('added', a);
@@ -3052,7 +3060,7 @@ function saveSession(s){
 // Removes a session everywhere. A new, never-saved session only leaves memory.
 function deleteSession(s, saved = true){
   const i = SESSIONS.indexOf(s); if (i >= 0) SESSIONS.splice(i, 1);
-  if (!saved) return;
+  if (!saved) return; Undo.saved(Undo.refOf(s));
   if (CLOUD) return DB.deleteSession(s);
   LS.set('added', LS.get('added', []).filter(x => KEY(x)!==KEY(s)));
   const edits = LS.get('edits', {}); delete edits[KEY(s)]; LS.set('edits', edits);
@@ -3112,7 +3120,7 @@ function sessionPageHTML(s, o = {}){
   const opt = (arr, v) => arr.map(x => `<option ${x===v?'selected':''}>${esc(x)}</option>`).join('');
   return `<article class="sp" data-sk="${KEY(s)}">
    <nav class="sp-crumbs">${o.back ? `<a href="${o.back[1]}">${icon('arrow','i sp-back')}${esc(o.back[0])}</a>` : ''}<span class="sp-actions"><span class="sp-status" aria-live="polite">${s.isNew?'New session, not saved yet':''}</span><button type="button" class="btn ghost sm sp-del" data-sdel>${icon('trash')}Delete</button><button type="button" class="btn sm" data-ssave ${s.isNew?'':'disabled'}>Save</button></span></nav>
-   <div class="sp-confirm" data-sconfirm hidden role="alertdialog" aria-label="Delete this session?"><p><b>Delete this session?</b> ${esc(displayName(c))}, session ${s.n}${s.date?', '+fmtDate(s.date,{month:'long',day:'numeric',year:'numeric'}):''}. The notes go with it. This can’t be undone.</p><div class="fbtns"><button type="button" class="btn dangerbtn" data-sdel-yes>Yes, Delete It</button><button type="button" class="btn ghost" data-sdel-no>Cancel</button></div></div>
+   <div class="sp-confirm" data-sconfirm hidden role="alertdialog" aria-label="Delete this session?"><p><b>Delete this session?</b> ${esc(displayName(c))}, session ${s.n}${s.date?', '+fmtDate(s.date,{month:'long',day:'numeric',year:'numeric'}):''}. The notes go with it. <b>Undo</b> in the menu brings it back until you refresh or log out.</p><div class="fbtns"><button type="button" class="btn dangerbtn" data-sdel-yes>Yes, Delete It</button><button type="button" class="btn ghost" data-sdel-no>Cancel</button></div></div>
    <header class="sp-head">
     <div class="sp-who">${avatarHTML(c,'sp-av')}<div><p class="sp-client">${o.clientHref?`<a href="${o.clientHref}">${esc(displayName(c))}</a>`:esc(displayName(c))} \u00b7 Session ${s.n}</p>
      <h1 class="sp-title">${s.date?fmtDate(s.date,{weekday:'long',month:'long',day:'numeric',year:'numeric'}):'Pick a Date Below'}</h1>
@@ -3287,7 +3295,7 @@ const wipeHTML = () => `<section class="acard wide st-danger h-f"><h2>Delete All
      <label class="st-check"><input type="checkbox" data-wipeok>I understand all ${CLIENTS.length} clients and ${SESSIONS.length} sessions will be permanently deleted.</label>
      <label class="st-check"><input type="checkbox" data-wipeok>I have a backup of my data.</label>
      <button type="button" class="btn dangerbtn" data-wipe disabled>Delete All Data</button></div></section>`;
-const APP_VERSION = 'v4.03';
+const APP_VERSION = 'v4.04';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; });
@@ -3940,7 +3948,7 @@ const DB = {
       notes:r.summary||'', summary:(r.summary||'').split('\n')[0], headline:(r.summary||'').split(/\.\s|\n/)[0], transcript:r.transcript||'', extra:r.additional_notes||'', email:r.follow_up_email||'',
       follow:r.follow_up_on||'', payment:r.payment_status||'', paid:!!r.paid, amount:r.amount==null?'':+r.amount, breakthrough:'', theirs:'', mine:'', upcoming:false, _u:!!r.session_date && r.session_date >= today}));
     CLIENTS.splice(0, CLIENTS.length, ...list); SESSIONS.splice(0, SESSIONS.length, ...ss); refreshUpcoming();
-    useSettings((settings[0]||{}).data, app); if (!v) localSet('settings', SETTINGS);
+    useSettings((settings[0]||{}).data, app); if (!v) localSet('settings', SETTINGS); Undo.reset();
   },
   // ----- sign-in flow -----
   async boot(render){
@@ -4153,6 +4161,91 @@ document.addEventListener('click', async e => {
     } catch (err) { V_ADMIN.moveMsg = 'Stopped part way: ' + (err.message || err) + '. Fix the problem and press Copy again; it won\u2019t make duplicates.'; }
     adminRerender(); }
 });
+
+// ---------- Undo: the button in the menu ----------
+// It takes back the last thing that was saved: a person, their family, a session, an appointment or a setting. Press it again for the one before.
+// saveClient, saveSession, deleteSession, removeClient and LS.set('settings') say what they saved. That's compared with a copy from before, and
+// only the parts that changed are kept. It all stays in this page, so it's gone after a refresh or a log out.
+const Undo = (() => {
+  const MOST = 20, steps = [], waiting = new Map(), base = new Map(); // step: {what, name, before}, where before is ref -> the old parts, or null if it wasn't there yet
+  let timer = 0, typed = 0, times = 0;
+  // ref: 'c:' and a person's id, 's:' and a session's key, or 'set' for Settings
+  const refOf = s => 's:' + KEY(s), pack = (o, not = []) => Object.fromEntries(Object.entries(o).filter(([k, v]) => v !== undefined && !not.includes(k)).map(([k, v]) => [k, JSON.stringify(v)]));
+  function now(ref){
+    if (ref === 'set') return pack(SETTINGS);
+    if (ref[0] === 's'){ const s = findSession(ref.slice(2)); return s && !s.isNew ? pack(s, ['upcoming', '_u', 'appt']) : null; }
+    const c = CLIENTS.find(c => c.id === ref.slice(2)); return c && !c.isNew ? pack({...c, family:(c.family || []).filter(f => !f.isNew)}) : null; // someone new counts once they're saved with a name
+  }
+  // Saving a form fills in empty boxes that weren't there before. That isn't a change anyone made
+  const bare = j => j === undefined ? undefined : JSON.stringify(JSON.parse(j), (k, v) => v === '' || v === null || v === false || typeof v === 'object' && !Object.keys(v).length ? undefined : v);
+  const keep = ref => { const is = now(ref); if (is) base.set(ref, is); else base.delete(ref); return is; };
+  function reset(){ steps.length = 0; waiting.clear(); base.clear(); ['set', ...CLIENTS.map(c => 'c:' + c.id), ...SESSIONS.map(refOf)].forEach(keep); paint(); }
+  // auto: the app did it by itself, like working out a chart after a new birth date. It goes with the change that caused it.
+  function saved(ref, auto = false){ if (DB.locked) return; waiting.set(ref, auto && waiting.get(ref) !== false); clearTimeout(timer); timer = setTimeout(commit); }
+  function commit(){
+    clearTimeout(timer); const before = {};
+    for (const [ref, auto] of waiting){
+      const was = base.get(ref), is = keep(ref); if (!was && !is) continue;
+      const old = !was ? null : !is ? was : Object.fromEntries([...new Set([...Object.keys(was), ...Object.keys(is)])].filter(k => was[k] !== is[k] && (ref === 'set' || bare(was[k]) !== bare(is[k]))).map(k => [k, was[k]]));
+      if (old && !Object.keys(old).length) continue;
+      if (!auto){ before[ref] = old; continue; }
+      const mine = steps.filter(s => ref in s.before), s = mine.findLast(s => !s.before[ref] || ['birth', 'name', 'marriedName', 'numFull', 'family'].some(k => k in s.before[ref])) || mine.at(-1);
+      if (s && s.before[ref] && old) s.before[ref] = {...old, ...s.before[ref]};
+    }
+    waiting.clear(); const refs = Object.keys(before); if (!refs.length) return;
+    // Typing in Settings saves on every letter. It counts as one change until there's a pause.
+    const top = steps.at(-1), same = refs.join() === 'set' && top && Object.keys(top.before).join() === 'set' && Object.keys(before.set).join() === Object.keys(top.before.set).join();
+    const going = same && Date.now() - typed < 2000 && document.activeElement?.matches('textarea,input:not([type=checkbox],[type=radio])'); typed = Date.now();
+    if (!going){ steps.push({...about(before), before}); if (steps.length > MOST) steps.shift(); } paint();
+  }
+  // What a step was, for the button and the note. The menu never shows a name, because a client may be looking at the screen.
+  const did = (was, is) => !was ? 'Add' : !is ? 'Delete' : 'Edit', famOf = j => j ? JSON.parse(j) : [];
+  function about(before){
+    const refs = Object.keys(before), c = refs.find(r => r[0] === 'c'), s = refs.filter(r => r.startsWith('s:')).sort((a, b) => !!before[a] - !!before[b])[0], person = o => displayName({...o, name:o.name || ''}), all = r => Object.fromEntries(Object.entries(before[r] && !now(r) ? before[r] : now(r) || {}).map(([k, v]) => [k, JSON.parse(v)]));
+    if (c){ const old = before[c];
+      if (old && now(c) && Object.keys(old).join() === 'family'){ const a = famOf(old.family), b = famOf(now(c).family), x = b.find(f => !a.some(g => g.id === f.id)), y = a.find(f => !b.some(g => g.id === f.id)), z = b.find(f => JSON.stringify(f) !== JSON.stringify(a.find(g => g.id === f.id))), f = x || y || z; if (f) return {what:`${did(!x, !y)} Family Member`, name:person(f)}; }
+      return {what:`${did(old, now(c))} Person`, name:person(all(c))}; }
+    if (s){ const x = all(s), p = byId(x.c); return {what:`${did(before[s], now(s))} ${isAppt(x) ? 'Appointment' : 'Session'}`, name:p ? displayName(p) : ''}; }
+    return {what:'Change Settings', name:''};
+  }
+  const say = s => s.what + (s.name ? `, ${s.name}` : '');
+  const inner = () => { const s = steps.at(-1); return `${icon('undo')}<span>Undo</span>${s ? `<small>${s.what}</small>` : ''}`; };
+  const html = () => DB.locked ? '' : `<button type="button" class="nav-undo" data-undo ${steps.length ? '' : 'disabled'} title="${steps.length ? esc('Undo: ' + say(steps.at(-1))) : 'Nothing to Undo Yet'}">${inner()}</button>`;
+  function paint(){ const b = document.querySelector('[data-undo]'); if (b) b.outerHTML = html(); }
+
+  function press(){
+    commit(); const s = steps.at(-1); if (!s || DB.locked) return;
+    if (SP_DIRTY) return calcFlash('This session has changes that aren\u2019t saved. Save it first.');
+    if (/^Add (Person|Family Member|Session)$/.test(s.what)) return dialog(`<p><b>Undo this?</b></p><p>${esc(say(s))}</p><p class="mute">${s.what === 'Add Session' ? 'The session and its notes are deleted.' : 'Their page is deleted, with any forms and login they have.'}</p>`, [['Undo','yes',''],['Cancel','no','ghost']], v => { if (v === 'yes') back(s); }, 'Undo');
+    back(s);
+  }
+  function back(s){
+    steps.pop(); times++; if (CLOUD) DB.flush(); // anything still waiting is saved first, so it can't land on top of this
+    const refs = Object.keys(s.before).sort((a, b) => 'cs'.indexOf(a[0]) - 'cs'.indexOf(b[0]) || (a === 'set') - (b === 'set')), again = [];
+    let returned = false;
+    const put = (o, old) => Object.entries(old).forEach(([k, v]) => { if (v === undefined) delete o[k]; else o[k] = JSON.parse(v); });
+    for (const ref of refs){
+      const old = s.before[ref], id = ref.slice(2);
+      if (ref === 'set'){ put(SETTINGS, old); applyZone(); applyAccent(); document.title = SETTINGS.appName; TYPES.splice(0, TYPES.length, ...lines(SETTINGS.services)); MEDIUMS.splice(0, MEDIUMS.length, ...lines(SETTINGS.mediums)); LS.set('settings', SETTINGS); if ('forms' in old) Forms.freshLink(); }
+      else if (ref[0] === 'c'){ let c = CLIENTS.find(c => c.id === id);
+        if (!old){ if (c) removeClient(c); noOneDeleted(); continue; }
+        const had = c && (c.family || []).map(f => f.id); returned ||= !c || 'family' in old && famOf(old.family).some(f => !had.includes(f.id));
+        if (!c){ c = {id}; CLIENTS.push(c); noOneDeleted(); LS.set('deleted', LS.get('deleted', []).filter(x => x !== id)); }
+        const fam = famOf(base.get(ref)?.family); put(c, old); saveClient(c); again.push('family' in old && (c.family || []).find(f => JSON.stringify(f) !== JSON.stringify(fam.find(g => g.id === f.id))) || c); }
+      else { let x = findSession(id); if (!old){ if (x) deleteSession(x); continue; }
+        if (!x){ x = {}; SESSIONS.push(x); } put(x, old); saveSession(x); const open = document.querySelector('#main [data-sk]'); if (open?.dataset.sk === id) open.removeAttribute('data-sk'); } // drawn again, with the old words
+    }
+    [...waiting.keys(), ...refs].forEach(keep); waiting.clear();
+    // The page that's open may be about something that's gone now
+    const [, kind, key] = /^#(client|family|birthtime|s)-(.+)$/.exec(decodeURIComponent(location.hash)) || [], own = kind && key.split('~')[0];
+    if (kind === 's' ? !findSession(key) : kind && !(key.includes('~') ? fById(...key.split('~')) : byId(own))) location.hash = kind === 's' ? 'sessions' : key.includes('~') && byId(own) ? 'client-' + own : 'clients';
+    render(); document.querySelector('[data-undo]')?.focus({preventScroll:true});
+    calcFlash(`Undone: ${say(s)}.${returned && CLOUD ? ' Forms and logins don\u2019t come back.' : ''}`);
+    again.forEach(c => calcSoon(c, true)); // only works out a chart that no longer fits the birth details
+  }
+  document.addEventListener('click', e => { if (e.target.closest('[data-undo]')) press(); });
+  return {saved, reset, html, refOf, get times(){ return times; }};
+})();
 
 // Screensaver and auto logout. Both watch for a mouse, key or touch. Times and off switches are in Settings > Security, which only admins see.
 // The last sign of life is kept in this browser as {t, mins}, so every open tab agrees, and a login left behind in a closed tab has run out by the time it's opened again.
@@ -7405,8 +7498,9 @@ const HELP = [
       ['Add Your First Client', 'Open <b>Clients</b>, press <b>New Client</b>, and fill in their page the same way. Or send them a form from <b>Forms</b>, and it fills itself in.', {show:[['clients', '[data-newclient]']]}],
       ['Change Your Business Details', 'You added your business, what you offer and your zodiac when you first logged in. Change them any time in <b>Settings</b>.', {show:[['settings', '[data-stab=practice]']]}]
     ], next:['clients', 'forms', 'present']},
-    {id:'menu', title:'Find Your Way Around', about:'What each part of the menu is for.', words:'menu navigation collapse light dark theme screensaver full screen fullscreen home', steps:[
+    {id:'menu', title:'Find Your Way Around', about:'What each part of the menu is for.', words:'menu undo mistake take back restore navigation collapse light dark theme screensaver full screen fullscreen home', steps:[
       ['The Main Pages', '<b>Home</b> shows what\u2019s coming up. <b>Clients</b> and <b>Fam & Friends</b> hold your people. <b>Session Notes</b> holds your notes, <b>Calendar</b> shows your month, and <b>Forms</b> is where you send forms.', {pic:['menu', 'The menu on the left, with the main pages marked'], show:[['home', '.nav a[href="#home"]']]}],
+      ['Undo', 'Press <b>Undo</b> near the bottom of the menu to take back the last thing you saved: a person, a session, an appointment or a setting. The small words beside it say what it will undo. Press it again for the one before. It can\u2019t unsend an email, and it starts fresh when you refresh or log out.', {pic:['undo', 'The Undo button in the menu, saying Edit Person'], show:[['', '.nav-undo']]}],
       ['Make the Menu Smaller', 'Press the round button on the line beside the menu. Press it again to bring the menu back.', {show:[['', '.railtog']]}],
       ['Light or Dark', 'Choose <b>Light</b>, <b>Dark</b> or <b>Auto</b> at the bottom of the menu. Auto follows your computer.', {pic:['menulow', 'Light, Dark, Auto and the screensaver button at the bottom of the menu'], show:[['', '.railfoot .themesw']]}],
       ['Hide Your Screen', 'The icon beside it starts the screensaver. Click anywhere to come back.', {show:[['', '.railsaver']]}],
@@ -7473,7 +7567,7 @@ const HELP = [
       ['Add a Photo', 'In the same form, upload a photo or choose an avatar. You can zoom, rotate, brighten or darken a photo before you save it. Without one, you\u2019ll see their initials.'],
       ['Find Someone', 'Type in the search box above the list. Switch between <b>List</b> and <b>Cards</b> beside it. Click a column\u2019s name to sort by it, or use <b>Sort By</b>. The app remembers both.', {show:[['clients', '.search']]}],
       ['Share Their Chart', 'Press <b>Share</b> at the top of their page. <b>PDF Report</b> has what you ticked in Permissions. <b>Copy as Text</b> is for pasting into a note.', {show:[['', '[data-share]'], ['clients', '[data-person]']]}],
-      ['Delete Someone', 'Press <b>Edit Details</b>, then <b>Delete</b> at the bottom. It removes their sessions too, and can\u2019t be undone.']
+      ['Delete Someone', 'Press <b>Edit Details</b>, then <b>Delete</b> at the bottom. It removes their sessions, forms and login too. <b>Undo</b> brings back the person and their sessions, until you refresh or log out.']
     ], next:['forms', 'family', 'charts']},
     {id:'forms', on:() => Forms.on(), title:'Send an Intake or Permission Form', about:'They fill it in, and it lands on their page.', words:'message template text email mismatch match different birth time keep mine use theirs form forms intake permission consent agree agreement link questions birth info new client send onboarding', steps:[
       ['Send One', 'Open <b>Forms</b> and press <b>Send a Form</b>. Pick a client, or type a name for someone new. Then press <b>Email It</b>, or copy the message into a text. Replies go to your own email.', {pic:['forms', 'The Forms page with the Send a Form button marked'], show:[['forms', '[data-fm-send-to]']]}],
@@ -8354,11 +8448,11 @@ const Forms = (() => {
   async function place(r){
     const known = personOfRow(r); let p = known, i = r.intake; if (r.person_id && !p) return;
     if (!p){
-      p = newClient('Client'); delete p.isNew; Object.assign(p, {name:r.name || 'New Client', nick:firstWord(r.name || 'New'), status:'Active', email:r.email || '', cusps:{}, start:localDay()}); saveClient(p);
+      p = newClient('Client'); delete p.isNew; Object.assign(p, {name:r.name || 'New Client', nick:firstWord(r.name || 'New'), status:'Active', email:r.email || '', cusps:{}, start:localDay()}); saveClient(p, true);
       if (CLOUD) await DB.flush(); await FormStore.call('person', {p_id:r.id, p_person:personId(p)}); r.person_id = personId(p); }
     if (!i || known && p.birth?.date){ calcFlash(`${p.nick || displayName(p)} sent a form back.${differs(r) ? ' Their birth details don\u2019t match yours.' : ''}`); return again(); } // an existing birth date is never replaced
     if (known) decide(r); const a = i.answers || {}; if (a.goal && !p.goals) p.goals = a.goal; if (a.heard && !p.referral) p.referral = a.heard; if (a.fullname && !known) Object.assign(p, {display:displayName(p), name:a.fullname, numFull:true});
-    p.birth = {...p.birth, date:i.date, time:i.time, timeUnknown:!i.time, place:i.place}; saveClient(p);
+    p.birth = {...p.birth, date:i.date, time:i.time, timeUnknown:!i.time, place:i.place}; saveClient(p, true);
     const m = SETTINGS.modules; if (!m.astrology && !m.humanDesign && !m.numerology) return again();
     work[r.id] = 'work'; again(); try { work[r.id] = await chartNow(p) ? 'yes' : 'no'; } catch (e){ console.error('form chart', e); work[r.id] = 'no'; } again();
   }
@@ -8490,7 +8584,7 @@ const Forms = (() => {
   const table = () => [['Name','Form','Sent','Done','Born','Birth Time','Birth Place','Answers','Agreed To'], ...sent().map(r => { const p = personOfRow(r), i = r.intake; return [p ? displayName(p) : r.name, r.forms.map(f => FORM_NAME[f]).join(' and '), localDay(new Date(r.created_at)), r.done_at ? localDay(new Date(r.done_at)) : '', i?.date, i ? i.time || 'Unknown' : '', i?.place, i ? (r.asks.questions || []).filter(q => i.answers[q.id]).map(q => `${q.q} ${i.answers[q.id]}`).join('\n') : '', r.agreed ? r.agreed.points.join('\n') : '']; })];
   // Booking (in Demo Mode) sends the same forms
   const make = async (name, p) => { const id = await FormStore.call('send', {p_forms:openForms(), p_asks:asks(openForms()), p_name:p ? '' : name, p_person:p ? personId(p) : null}); await load(); return id; }, add = async id => { await load(); const r = byRow(id); if (r) await ACT.add(r); };
-  return {on, page, pane, badge, answers, make, add, tidy, table, load, rows:() => sent().map(({key, ...r}) => r), has:() => sent().length > 0, mount(){ if (on()) check(rows ? 6e4 : 0); }};
+  return {on, freshLink, page, pane, badge, answers, make, add, tidy, table, load, rows:() => sent().map(({key, ...r}) => r), has:() => sent().length > 0, mount(){ if (on()) check(rows ? 6e4 : 0); }};
 })();
 
 // Referrals: a practitioner's own link, the free months it has earned, and a message to send with it (#refer).
@@ -9358,6 +9452,7 @@ Object.assign(ICON, {
   trash:'<path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/>',
   info:'<circle cx="12" cy="12" r="8.5"/><path d="M12 11v5M12 7.6v.4"/>',
   shield:'<path d="M12 3.5 5 6v5.5c0 4.3 3 7.8 7 9 4-1.2 7-4.7 7-9V6z"/><path d="m9 12 2 2 4-4"/>',
+  undo:'<path d="M8.5 5 4.500 9l4 4"/><path d="M4.500 9h9.500a5.300 5.300 0 0 1 0 10.600H9"/>',
   log:'<path d="M7 4h10a2 2 0 0 1 2 2v14H7a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/><path d="M9 9h6M9 13h6M9 17h3"/>',
   swap:'<path d="M4 8h13l-3.5-3.5M20 16H7l3.5 3.5"/>',
   logout:'<path d="M14 4.5H7a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h7"/><path d="M10.5 12H20M16.5 8.5 20 12l-3.5 3.5"/>',
@@ -9443,7 +9538,7 @@ function rail(r){
   const cur = (r.v==='client'||r.v==='family'||r.v==='birthtime') ? pageOf(byId(r.id)) : r.v==='compare' ? cmpPage() : r.v==='session' ? (V.from.startsWith('#client-') ? pageOf(byId(findSession(r.k).c)) : V.from.slice(1)||'sessions') : ['privacy','terms'].includes(r.v) ? 'help' : r.v;
   $('rail').innerHTML = `${brandHTML()}
    <nav class="nav" aria-label="Main">${[['home','Home','home'],['clients',PAGE_NAME.clients,'users'],['friends',PAGE_NAME.friends,'heart'],...(usesNotes() ? [['sessions','Session Notes','note'],['calendar','Calendar','calendar']] : []),...(canBook() ? [['booking','Booking','booking']] : []),...(Forms.on() ? [['forms','Forms','forms']] : []),...(listingOn() ? [['my-listing','My Listing','pin']] : []),['admin','Admin','shield'],['settings','Settings','gear'],...(referOn() && SETTINGS.showRefer === true ? [['refer',REFER.name,'gift']] : []),...(listingOn() ? [['listings','Listings','cards']] : []),['backup','Backup','backup'],['import','Import & Export','swap']].filter(([h]) => mayOpen(h) && (h !== 'import' || SETTINGS.showImport !== false)).map(([h,l,ic],i,arr)=>`${NAV_SUB.includes(h) && !NAV_SUB.includes((arr[i-1]||[])[0]) ? '<hr class="nav-hr">' : ''}<a href="#${h}" class="${h==='admin'?'nav-admin':NAV_SUB.includes(h)?'nav-sub':''}${h==='refer'?' nav-gift':''}" aria-current="${cur===h?'page':'false'}" title="${esc(l)}">${icon(ic)}<span>${esc(l)}</span>${h==='home' ? Notices.badge() : h==='booking' ? Booking.badge() : h==='forms' ? Forms.badge() : h==='listings' ? Listings.badge() : ''}</a>`).join('')}${CLOUD && DB.user ? `<button type="button" class="nav-out" data-g-signout title="Log Out ${esc(DB.user.email)}">${icon('logout')}<span>Log Out</span></button>` : inDemo() ? `<a class="nav-out" href="index.html#admin" title="Log Out of the Demo">${icon('logout')}<span>Log Out</span></a>` : ''}</nav>
-   <div class="railend"><nav class="nav-low" aria-label="More">${LOW_MENU.filter(m => m[3]()).map(([h,l,ic]) => `<a href="#${h}" aria-current="${cur===h?'page':'false'}" title="${esc(l)}">${icon(ic)}<span>${esc(l)}</span>${h==='changelog' ? ` <small class="nav-ver">${APP_VERSION}</small>` : h==='tickets' ? Requests.badge() : ''}</a>`).join('')}</nav>
+   <div class="railend"><nav class="nav-low" aria-label="More">${Undo.html()}${LOW_MENU.filter(m => m[3]()).map(([h,l,ic]) => `<a href="#${h}" aria-current="${cur===h?'page':'false'}" title="${esc(l)}">${icon(ic)}<span>${esc(l)}</span>${h==='changelog' ? ` <small class="nav-ver">${APP_VERSION}</small>` : h==='tickets' ? Requests.badge() : ''}</a>`).join('')}</nav>
    <div class="railfoot">${themeSwitchHTML()}<button type="button" class="railsaver" data-saver-menu aria-label="Start the Screensaver" title="Start the Screensaver">${icon('saver')}</button></div></div>${practiceHTML(ownerPerson())}`;
   applyTheme(); document.querySelector('.app').classList.toggle('collapsed', !!V.collapsed);
   const tog = document.querySelector('[data-railtog]'), say = V.collapsed ? 'Expand Menu' : 'Collapse Menu'; tog.innerHTML = icon('panel'); tog.title = say; tog.setAttribute('aria-label', say); tog.setAttribute('aria-expanded', !V.collapsed);
@@ -9530,8 +9625,10 @@ function clients(page = 'clients'){
    <div class="seg" role="group" aria-label="Show People As"><button type="button" data-view="list" aria-pressed="${view==='list'}">${icon('list')}List</button><button type="button" data-view="cards" aria-pressed="${view==='cards'}">${icon('grid')}Cards</button></div><label class="lk-sort">Sort By<select data-sortpick>${sortsFor(fr).map(([k,l])=>`<option value="${k}" ${k===peopleSort(fr)?'selected':''}>${l}</option>`).join('')}</select></label>${!fr&&astro?`<div class="lk-key" role="note" aria-label="Colors show the element of each Sun sign">${Object.entries(Look.EL_LOOK).map(([k,c])=>`<span class="${c}"><i></i>${k[0].toUpperCase()+k.slice(1)}</span>`).join('')}</div>`:''}</div>
    <div id="clist">${body}</div>`;
 }
+function noOneDeleted(){ V.deletedName = null; } // the note on the list that says who was deleted (undo.js)
 function removeClient(c){
   if (!c) return;
+  Undo.saved('c:' + c.id); SESSIONS.filter(s => s.c === c.id).forEach(s => Undo.saved(Undo.refOf(s)));
   if (CLOUD) DB.deleteClient(c);
   const gone = LS.get('deleted', []); gone.push(c.id); LS.set('deleted', gone);
   let saved = {}; try { saved = JSON.parse(localStorage.getItem('ins.clients')||'{}'); } catch {}
@@ -9545,6 +9642,10 @@ function removeClient(c){
 
 // ---------- Changelog ----------
 const CHANGELOG = [
+  {v:'v4.04', date:'2026-12-30', title:'Undo', items:[
+    'Undo is in the menu. It takes back the last thing you saved: a person, a session, an appointment or a setting. Press it again for the one before.',
+    'It can\u2019t unsend an email. It starts fresh when you refresh or log out.'
+  ]},
   {v:'v4.03', date:'2026-12-30', title:'Fixes and Small Changes', items:[
     'Chart Alerts follow the zodiac on screen. Tropical alerts no longer show on the Vedic chart.',
     'The element counts include the Ascendant. Lilith, the Lots and the MC are left out of the counts and your alerts, unless you turn them on in Settings.',
@@ -10265,8 +10366,8 @@ function profileView(c){
 function deleteHTML(c){
   const n = heldSessions().filter(s=>s.c===c.id).length, nm = esc(displayName(c));
   return `<section class="delbox" aria-labelledby="delh"><h3 id="delh">Delete ${nm}?</h3>
-   <p>This removes ${nm} and everything attached to them: their profile, chart, Human Design, numerology, and <b>${n} session${n===1?'':'s'}</b> with every summary, note and transcript, plus any appointments. It can\u2019t be undone.</p>
-   <label class="st-check"><input type="checkbox" data-delok>I understand ${nm} and all ${n} of their sessions will be permanently deleted.</label>
+   <p>This removes ${nm} and everything attached to them: their profile, chart, Human Design, numerology, and <b>${n} session${n===1?'':'s'}</b> with every summary, note and transcript, plus any appointments. <b>Undo</b> in the menu brings them back until you refresh or log out, but not their forms or login.</p>
+   <label class="st-check"><input type="checkbox" data-delok>I understand ${nm} and all ${n} of their sessions will be deleted.</label>
    <label class="st-check"><input type="checkbox" data-delok>I have a backup of ${nm}\u2019s data.</label>
    <p class="small mute">No backup yet? <button type="button" class="linkbtn" data-backup>Download ${nm}\u2019s data</button> first.</p>
    <div id="del-out"></div>
@@ -10828,7 +10929,7 @@ function chartNow(c){ return calcInPlace(c, null, null, true, true); } // for a 
 function chartAgain(c){ return calcInPlace(c, null, null, true); } // after new birth details were chosen: shows what moved
 async function calcInPlace(c, est, btn, auto, quiet){
   if (!c || !calcReady({birth:{...c.birth, ...(est && {time:est.time})}})) return false;
-  const b = c.birth, label = btn && btn.innerHTML; if (btn){ btn.disabled = true; btn.textContent = 'Calculating\u2026'; }
+  const b = c.birth, undone = Undo.times, label = btn && btn.innerHTML; if (btn){ btn.disabled = true; btn.textContent = 'Calculating\u2026'; }
   const fail = t => { if (btn){ btn.disabled = false; btn.innerHTML = label; } if (quiet) calcFlash(`${c.nick || displayName(c)}\u2019s chart isn\u2019t ready yet. Open Edit Details and press Done to try again.`); else dialog(`<p>${esc(t)}</p>`, [['OK','ok','']], () => {}, 'Calculate Chart'); return false; };
   try {
     let pl = null, typed = false;
@@ -10837,7 +10938,8 @@ async function calcInPlace(c, est, btn, auto, quiet){
       pl = {...found[0], zone: await CALC.zoneAt(found[0].lat, found[0].lon)}; }
     catch { if (quiet) return fail(''); if (btn){ btn.disabled = false; btn.innerHTML = label; } pl = await calcAskPlace(b.place); if (!pl) return false; typed = true; if (btn){ btn.disabled = true; btn.textContent = 'Calculating\u2026'; } }
     const input = {date:b.date, time: est ? est.time : (b.timeUnknown ? '' : b.time || ''), place:b.place||'', name:c.name, full:!!c.numFull, married:c.marriedName || '', lat:pl.lat, lon:pl.lon, zone:pl.zone};
-    const t0 = performance.now(), res = await CALC.compute(input), R = calcToReview(res, input, c);
+    const t0 = performance.now(), res = await CALC.compute(input); if (Undo.times !== undone) return false; // these birth details were taken back meanwhile
+    const R = calcToReview(res, input, c);
     if (est){ R.estNote = est.note; R.checks.unshift('The birth time is an estimate. Saving adds that to their notes.'); }
     V.impWho = calcWho(c); V.imp = R; V.out = null;
     const box = document.createElement('div'); box.hidden = true; box.innerHTML = reviewHTML(); document.body.appendChild(box);
@@ -10845,8 +10947,8 @@ async function calcInPlace(c, est, btn, auto, quiet){
     next.calcFp = calcFp(next); Object.assign(next.birth, {lat:pl.lat, lon:pl.lon});
     const log = {input, R, next, est, typed, ms:performance.now() - t0};
     const save = () => { Trace.chart(next, 'saved', log); const own = ownerOf(c);
-      if (own){ const j = own.family.findIndex(x => x.id === c.id); own.family[j] = next; saveClient(own); }
-      else { const i = CLIENTS.findIndex(x => x.id === c.id); CLIENTS[i] = next; saveClient(next); }
+      if (own){ const j = own.family.findIndex(x => x.id === c.id); own.family[j] = next; saveClient(own, auto); }
+      else { const i = CLIENTS.findIndex(x => x.id === c.id); CLIENTS[i] = next; saveClient(next, auto); }
       render(); return true; };
     // A first chart just saves. Replacing one shows what changes first.
     const warn = R.checks.filter(t => !/^Calculated for /.test(t));
@@ -10877,7 +10979,7 @@ function calcFlush(){
 function calcClear(c){
   const why = c.birth.date ? 'birth place' : 'birth date';
   Object.assign(c, {placements:[], cusps:{}, hd:{type:'', defined:[], gifts:[]}, calcFp:'', ...(!c.birth.date && {num:{}})}); c.birth.phase = '';
-  saveClient(ownerOf(c) || c); render(); calcFlash(`${c.nick || displayName(c)}\u2019s chart is cleared. There\u2019s no ${why}.`);
+  saveClient(ownerOf(c) || c, true); render(); calcFlash(`${c.nick || displayName(c)}\u2019s chart is cleared. There\u2019s no ${why}.`);
 }
 // What a new birth date, time or place changed in a chart that was already there. The sign and house changes are listed; the small moves are only counted
 function calcMoved(c, next){
@@ -11061,7 +11163,7 @@ document.addEventListener('click', e => {
   if (e.target.closest('[data-saver-menu]')){ Idle.rest(); return; }
   if (e.target.closest('[data-railtog]')){ V.collapsed = !V.collapsed; LS.set('railCollapsed', V.collapsed); rail(route()); document.querySelector('[data-railtog]').focus(); return; }
   if (e.target.closest('[data-backup-all]')){ V.out = {where:'wipe', ...exportFile('json')}; $('wipe-out').innerHTML = outHTML(V.out); return; }
-  if (e.target.closest('[data-wipe]')){ if (!isAdmin()) return; if (CLOUD) DB.wipe(); const gone = LS.get('deleted', []); CLIENTS.forEach(c => gone.push(c.id)); LS.set('deleted', [...new Set(gone)]); try { localStorage.setItem('ins.clients', '{}'); } catch {} LS.set('added', []); LS.set('edits', {}); CLIENTS.splice(0); SESSIONS.splice(0); V.deletedName = 'Everyone'; location.hash = 'clients'; return; }
+  if (e.target.closest('[data-wipe]')){ if (!isAdmin()) return; if (CLOUD) DB.wipe(); const gone = LS.get('deleted', []); CLIENTS.forEach(c => gone.push(c.id)); LS.set('deleted', [...new Set(gone)]); try { localStorage.setItem('ins.clients', '{}'); } catch {} LS.set('added', []); LS.set('edits', {}); CLIENTS.splice(0); SESSIONS.splice(0); Undo.reset(); V.deletedName = 'Everyone'; location.hash = 'clients'; return; }
   if (e.target.closest('[data-dup]')){ const src = byId(route().id), c = JSON.parse(JSON.stringify(src)); c.id = newId('c'); c.name = displayName(src) + ' (copy)'; c.nick = src.nick; CLIENTS.push(c); saveClient(c); V.tab = 'Profile'; location.hash = 'client-' + c.id; setTimeout(() => { V.edit = 'profile'; render(); const f = document.querySelector('[name=name]'); f?.focus(); f?.select(); }); return; }
   if (e.target.closest('[data-backup]')){ const c = byId(route().id); V.out = {where:'del', name:`${fileSlug(c.name, 'client')}-backup.json`, type:'application/json', text: JSON.stringify({app:SETTINGS.appName, exported_at:new Date().toISOString(), client:c, sessions:SESSIONS.filter(s=>s.c===c.id)}, null, 2)}; $('del-out').innerHTML = outHTML(V.out); return; }
   if (e.target.closest('[data-delete]')){ removeClient(byId(route().id)); return; }
@@ -11075,7 +11177,7 @@ document.addEventListener('click', e => {
   if (e.target.closest('[data-fm-tab]')) V.tab = 'Forms';
   if (e.target.closest('[data-famback]')){ V.tab = 'Family'; }
   if (e.target.closest('[data-famdel]')){ const r = route(), o = byId(r.id), f = fById(r.id, r.fid);
-    dialog(`<p><b>Delete ${esc(f.name||'this family member')}?</b></p><p class="mute">Their chart and details are removed for good. ${esc(displayName(o))} and their sessions stay.</p>`, [['Yes, Delete','yes','dangerbtn'],['Cancel','no','ghost']], v => { if (v!=='yes') return; o.family = (o.family||[]).filter(x => x.id !== r.fid); saveClient(o); V.tab = 'Family'; location.hash = 'client-'+o.id; }, 'Delete Family Member');
+    dialog(`<p><b>Delete ${esc(f.name||'this family member')}?</b></p><p class="mute">Their chart and details are removed. ${esc(displayName(o))} and their sessions stay.</p>`, [['Yes, Delete','yes','dangerbtn'],['Cancel','no','ghost']], v => { if (v!=='yes') return; o.family = (o.family||[]).filter(x => x.id !== r.fid); saveClient(o); V.tab = 'Family'; location.hash = 'client-'+o.id; }, 'Delete Family Member');
     return; }
   const cvb = e.target.closest('[data-cmpview]'); if (cvb){ V.cmpView = cvb.dataset.cmpview; render(); return; }
   const cz = e.target.closest('[data-cmpzod]'); if (cz){ V.cmpZod = cz.dataset.cmpzod; render(); document.querySelector(`[data-cmpzod=${V.cmpZod}]`)?.focus(); return; }
@@ -11146,7 +11248,7 @@ addEventListener('scroll', hideTip, {passive:true});
 if (FORM_KEY) FormPage.start(); else {
 applyAccent(); document.title = SETTINGS.appName; Present.opening.start(SETTINGS.appName);
 const first = () => { render(); Present.opening.ready(); if (!DB.visit) TipBar.start(); };
-if (CLOUD) DB.boot(first); else useBuiltIn().then(async found => { if (found) return; DB.first = await Legal.check(); ungate(); first(); Idle.start('local'); News.afterLogin(DB.first); });
+if (CLOUD) DB.boot(first); else useBuiltIn().then(async found => { if (found) return; DB.first = await Legal.check(); ungate(); Undo.reset(); first(); Idle.start('local'); News.afterLogin(DB.first); });
 }
 
 }
