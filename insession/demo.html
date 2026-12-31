@@ -788,7 +788,7 @@ a.clink{color:var(--ink);text-decoration:underline;text-decoration-color:var(--l
 /* The two choices when Demo Mode opens */
 .leave-card .st-check:has([name=login],[name=first]){display:flex;gap:12px;align-items:flex-start;margin:0 0 14px;font-weight:600;cursor:pointer}.leave-card .st-check :is([name=login],[name=first]){width:20px;height:20px;margin:2px 0 0;flex:none;accent-color:var(--acc)}.leave-card .st-check small{display:block;font-weight:500;color:var(--mute)}
 /* the smaller links above Light, Dark and Auto */
-.railend{margin-top:auto;display:grid;gap:12px}.railend .railfoot{margin:0}
+.railend{margin-top:auto;display:grid;gap:min(26px,3.2vh)}.railend .railfoot{margin:0}
 .nav-low{display:flex;flex-wrap:wrap;font-size:12.5px;line-height:1.4}
 .nav-low a{flex:1 0 100%;display:flex;align-items:center;gap:9px;min-height:27px;padding:0 12px;border-radius:8px;color:var(--mute);font-weight:500;text-decoration:none}
 .nav-low .i{width:15px;height:15px}
@@ -3434,7 +3434,7 @@ const wipeHTML = () => `<section class="acard wide st-danger h-f"><h2>Delete All
      <label class="st-check"><input type="checkbox" data-wipeok>I understand all ${CLIENTS.length} clients and ${SESSIONS.length} sessions will be permanently deleted.</label>
      <label class="st-check"><input type="checkbox" data-wipeok>I have a backup of my data.</label>
      <button type="button" class="btn dangerbtn" data-wipe disabled>Delete All Data</button></div></section>`;
-const APP_VERSION = 'v4.15';
+const APP_VERSION = 'v4.16';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; });
@@ -9849,6 +9849,9 @@ function removeClient(c){
 
 // ---------- Changelog ----------
 const CHANGELOG = [
+  {v:'v4.16', date:'2026-12-30', title:'Room to Breathe', items:[
+    'More space above Light, Dark and Auto in the menu.'
+  ]},
   {v:'v4.15', date:'2026-12-30', title:'A Glowing Arrow', items:[
     'The arrow beside your photo glows, so it\u2019s easier to see that it opens.'
   ]},
