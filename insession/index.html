@@ -1385,6 +1385,35 @@ body:has(#book:not([hidden])) .cities{--bg:#fffaf9;--ink:#33222a;--mute:#75606a;
 .w-aline{stroke-width:1.5}.w-aline.as-sextile{stroke-dasharray:4 3}
 .w-asp{cursor:help}.w-asp.dim .w-aline{stroke-width:1;stroke-opacity:.42}.w-asp:hover .w-aline{stroke-width:2.5;stroke-opacity:1}
 .w-ahit{stroke:transparent;stroke-width:8}
+/* Transits: the sky around the wheel, the cards and the next 12 months (transits.js) */
+.tr-jupiter{--tr:light-dark(#a9586a,#e59aa9)}.tr-saturn{--tr:light-dark(#5b3a6a,#c3a0d6)}.tr-uranus{--tr:light-dark(#b87914,#eab65c)}.tr-neptune{--tr:light-dark(#2c6b86,#86c3dc)}.tr-pluto{--tr:light-dark(#7a2c40,#e38b9f)}
+.tr-line{stroke:var(--tr);stroke-width:2.6;stroke-dasharray:.1 5.4;stroke-linecap:round}.tr-line.dim{stroke-opacity:.4}
+.tr-p{cursor:pointer;outline:none}.tr-p circle{fill:var(--bg);stroke:var(--line);stroke-width:1.2}.tr-p text{font:600 15px "Noto Sans Symbols",sans-serif;fill:var(--ink);pointer-events:none}
+.tr-p.on circle{fill:var(--tr);stroke:var(--tr)}.tr-p.on text{fill:var(--bg)}.tr-p:is(:hover,:focus-visible,.sel) circle{stroke:var(--acc);stroke-width:2.5}
+.tr-cap{margin:4px 0 14px;text-align:center;font-size:14px;color:var(--mute)}
+.tr-top{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px 16px;margin-bottom:14px}.tr :is(.tr-top,.tr-year) h3{margin:0;font-size:19px}
+.tr-step{display:flex;align-items:center;border:1px solid var(--line);border-radius:99px}.tr-step button{height:44px;min-width:44px;border:0;background:none;color:var(--ink);font:inherit;font-size:15px;cursor:pointer;border-radius:99px}
+.tr-step .i{width:18px;height:18px;color:var(--acc)}.tr-step button:hover{background:color-mix(in srgb,var(--acc) 10%,transparent)}.tr-now{padding:0 6px}
+.tr-cards,.tr-days{list-style:none;margin:0;padding:0}.tr-card{display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;padding:18px 20px;border-radius:16px;background:var(--panel)}.tr-card+.tr-card{margin-top:12px}
+.tr-g{width:52px;height:52px;border-radius:50%;background:var(--tr);color:var(--bg);display:grid;place-items:center;font-size:26px}
+.tr-h{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 16px}.tr-h b{font-size:17px}.tr-h span{font-weight:700;font-size:14.5px;color:var(--acc)}.tr-card p{margin:5px 0 6px;font-size:15.5px;line-height:1.5}.tr-card small{font-size:14px;color:var(--mute)}
+.tr-year{margin-top:14px;border:1px solid var(--line);border-radius:16px;padding:20px}
+.tr-line-up{position:relative;margin:16px 0 10px}.tr-line-up>div{display:grid;grid-template-columns:84px minmax(0,1fr);align-items:center}.tr-m>div{display:grid;grid-template-columns:repeat(12,1fr);font-size:13px;color:var(--mute)}.tr-m i{font-style:normal}
+.tr-r{height:36px}.tr-r>span{font-size:15px}.tr-r>div{position:relative;height:100%;border-top:1px solid var(--line)}
+.tr-r :is(b,u){position:absolute;top:50%;translate:0 -50%}.tr-r b{height:12px;min-width:10px;border-radius:99px;background:var(--tr)}.tr-r u{width:12px;height:12px;margin-left:-6px;border-radius:50%;background:var(--bg);border:2.5px solid color-mix(in oklab,var(--tr) 80%,var(--ink))}
+.tr-line-up>.tr-today{position:absolute;inset:22px 0 0;pointer-events:none}.tr-today>div{position:relative;height:100%}.tr-today s{position:absolute;inset-block:0;border-left:2px dashed light-dark(#b87914,#eab65c)}
+.tr-days button{display:grid;grid-template-columns:84px minmax(0,1fr);width:100%;min-height:48px;align-items:center;padding:10px 0;border:0;border-top:1px solid var(--line);background:none;color:var(--ink);font:inherit;font-size:15px;line-height:1.4;text-align:left;cursor:pointer}.tr-days b{color:var(--acc)}.tr-days strong{font-weight:650}.tr-days button:hover strong{color:var(--acc)}
+.tr-year>.btn,.tr-more{margin-top:10px}
+@media(max-width:560px){.tr-card{padding:14px;gap:12px}.tr-g{width:40px;height:40px;font-size:20px}.tr-year{padding:16px 14px}.tr-line-up>div,.tr-days button{grid-template-columns:64px minmax(0,1fr)}.tr-m i:nth-child(even){visibility:hidden}.tr-r>span{font-size:14px}}
+/* Presentation Mode: the slider under the words */
+.pm-time{grid-area:read;align-self:end;position:relative;z-index:2;padding:0 32px 14px 8px;font-size:14px}.pm-time[hidden]{display:none}.pm-time label{display:block;font-weight:600;font-size:15px;color:var(--pm)}
+.pm-time input{appearance:none;width:100%;height:32px;margin:4px 0 0;background:none;cursor:pointer}.pm-time input::-webkit-slider-runnable-track{height:4px;border-radius:9px;background:#ffdce146}.pm-time input::-webkit-slider-thumb{appearance:none;width:22px;height:22px;margin-top:-9px;border-radius:50%;background:var(--pa);box-shadow:0 0 18px var(--pa)}
+.pm-time input::-moz-range-track{height:4px;border-radius:9px;background:#ffdce146}.pm-time input::-moz-range-thumb{width:22px;height:22px;border:0;border-radius:50%;background:var(--pa);box-shadow:0 0 18px var(--pa)}
+.pm-time p{display:flex;justify-content:space-between;align-items:center;margin:0;color:var(--pm)}.pm .pm-time button{min-height:44px;padding:0 12px 0 0;color:var(--pi);font-weight:600}.pm .pm-time button:disabled{color:var(--pm);cursor:default;font-weight:400}
+.pm[data-view=sky] .pm-read{max-height:calc(100% - 118px);margin-bottom:118px}.pm-game .pm-time{display:none}
+.pm-ready .pm-time{animation:pmfade 1s backwards}
+@media(max-width:940px){.pm-time{padding:0 20px 2px}.pm-time label{display:none}.pm .pm-time button{min-height:36px}.pm[data-view=sky] .pm-read{margin-bottom:70px;height:min(28dvh,240px);max-height:none}}
+@media(max-width:480px){.pm .pm-tabs{gap:0}.pm .pm-tabs button{padding:0 9px;font-size:14px}}
 /* Charts beside the session notes (chartdock.js) */
 #chartstab{position:fixed;z-index:29;right:0;top:50vh;translate:0 -50%;display:flex;align-items:center;gap:8px;width:36px;padding:16px 0;border:0;border-radius:14px 0 0 14px;background:var(--acc);color:var(--acc-ink);font:inherit;font-size:14px;font-weight:700;writing-mode:vertical-rl;cursor:pointer;transition:translate .26s cubic-bezier(.16,1,.3,1),width .18s}
 #chartstab:hover{width:40px}#chartstab .i{width:18px;height:18px}
@@ -1813,7 +1842,9 @@ function wheelSVG(c, o = {}) {
     if (o.degrees !== false && timed && hasDeg(x.p)) g += `<text x="${dx}" y="${dy}" class="w-deg" text-anchor="middle" dominant-baseline="central">${x.p[2]}\u00b0</text>`;
   });
   if (timed) { const [ax,ay] = pt(asc, rSign-4); if (c.sidereal){ const [bx,by] = pt(asc, rInner), [ex,ey] = pt(asc, rSign); g += `<line x1="${bx}" y1="${by}" x2="${ex}" y2="${ey}" class="w-axis"/>`; } g += `<text x="${ax+4}" y="${ay-6}" class="w-label" text-anchor="start">ASC</text>`; }
-  return `<svg class="wheel" viewBox="0 0 ${S} ${S}" role="img" aria-label="Natal chart wheel for ${esc(c.name)}">${g}</svg>`;
+  // o.sky: the planets in the sky on a day, on a ring outside the wheel (transits.js)
+  const M = o.sky ? R*.2 : 0; if (o.sky) g += Transits.ring(o.sky, {cx, cy, R, pt, rTo:rPlanet, spots:Object.fromEntries([...ps.map((x, i) => [x.p[0], pos[i]]), ['ASC', asc], ['MC', timed && place(c,'MC') ? lon(place(c,'MC')) : 0]])});
+  return `<svg class="wheel" viewBox="${-M} ${-M} ${S+2*M} ${S+2*M}" role="img" aria-label="Natal chart wheel for ${esc(c.name)}">${g}</svg>`;
 }
 
 // Human Design bodygraph, simplified: nine centers, defined ones filled
@@ -2400,7 +2431,9 @@ const CALC = (() => {
     const [s, zone] = await Promise.all([swe(), zoneAt(lat, lon)]), jd = julian(toUTC(date, time, zone).ms), x = s.eclipse(jd);
     return {solar:x.solar, days:Math.abs(x.jd - jd)};
   }
-  return { compute, ayanamsa, siderealSigns, span, clock, personalYear, findPlace, zoneAt, toUTC, offsetAt, gateOf, fromName, fromDate, eclipse, tzURL:'' };
+  // For transits (transits.js): gives a function that answers where the planets are at any moment, {name: {lon, rx}}. names: only these
+  async function sky(){ const s = await swe(); return (ms, names) => Object.fromEntries(PLANETS.filter(([n]) => !names || names.includes(n)).map(([n, id]) => [n, at(s, julian(ms), id)])); }
+  return { sky, compute, ayanamsa, siderealSigns, span, clock, personalYear, findPlace, zoneAt, toUTC, offsetAt, gateOf, fromName, fromDate, eclipse, tzURL:'' };
 })();
 
 // Descriptions for hovers, written to the practitioner about the client ("they"). The readers are healers and astrologers: open with the meaning itself ("Curious and quick."), never "This is" or "It shows", and keep the words plain. Say "tends to" or "may" where a chart suggests something, never a verdict.
@@ -3217,7 +3250,7 @@ const wipeHTML = () => `<section class="acard wide st-danger h-f"><h2>Delete All
      <label class="st-check"><input type="checkbox" data-wipeok>I understand all ${CLIENTS.length} clients and ${SESSIONS.length} sessions will be permanently deleted.</label>
      <label class="st-check"><input type="checkbox" data-wipeok>I have a backup of my data.</label>
      <button type="button" class="btn dangerbtn" data-wipe disabled>Delete All Data</button></div></section>`;
-const APP_VERSION = 'v4.16';
+const APP_VERSION = 'v4.17';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; });
@@ -5952,6 +5985,268 @@ const Aspects = (() => {
   return {of, forPage, lines, list};
 })();
 
+// What a transit may feel like, and what helps. TRANSIT_WORDS[planet in the sky][placement in their chart] is [conjunction, square or opposition, sextile or trine].
+// The first sentence also stands alone, on Home and in the list of what's ahead, so it has to make sense by itself. Written as "they": skySay() turns it into "you" for Presentation Mode.
+const TRANSIT_WORDS = {
+  Jupiter:{
+    Sun:['A bright, confident stretch. People notice them, and doors open more easily. A good time to ask for what they want.',
+      'Big energy and big plans. Their hope is real, and so are their limits. Picking one plan and leaving room to rest helps it grow.',
+      'Things tend to go their way. Help shows up when they ask for it. A good time to say yes to something they\u2019ve wanted.'],
+    Moon:['A warm, open heart. They may feel more loved and more at home in themselves. Time with family and good food goes a long way.',
+      'Big feelings, and a big heart. They may give more than they have right now. Checking in with themselves first keeps the giving sweet.',
+      'An easy time to feel cared for. They may find comfort in home, family and old friends. A good time to let people in.'],
+    ASC:['A fresh, hopeful start. They come across as warm and sure of themselves. A good time to be seen and meet new people.',
+      'Lots of energy for new people and plans. They may promise more than they can hold. A pause before each yes helps.',
+      'People respond well to them. Meeting someone new or trying something new comes easily. A good time to step out.'],
+    MC:['A strong time for their work. Their efforts may be seen and rewarded. A good time to apply, launch or ask for more.',
+      'A chance to grow in their work. Home and work may both want more of them. Choosing what matters most keeps it steady.',
+      'Support for their goals. The right people may help with their work. A good time to share what they\u2019re building.'],
+    Mercury:['Good news and big ideas. Their mind is open and curious. A good time to learn, write, teach or sign up for a class.',
+      'So many ideas at once. They see the big picture, and small details can slip by. Reading things twice helps.',
+      'Clear, hopeful thinking. Talks go well and learning comes easily. A good time to share an idea.'],
+    Venus:['Love and sweetness come easily. They may meet someone, grow closer, or enjoy more beauty and money. A good time to celebrate.',
+      'Generous with love and money. It\u2019s easy to overdo either one. A simple budget and honest talks keep it joyful.',
+      'A sweet time for love and friendship. People enjoy being around them. A good time for a date, a gift or a kind word.'],
+    Mars:['Energy and courage to start something. They may feel ready to move after waiting. A good time to begin, with rest built in.',
+      'A lot of drive. They can get a great deal done, and may move too fast. Moving their body and slowing down one step helps.',
+      'Steady energy to get things done. Effort tends to pay off now. A good time to train, build or finish something.'],
+    Jupiter:['A new 12-year chapter begins. This is their Jupiter Return, a time to grow in a new direction. Writing down what they want more of helps.',
+      'They may want to say yes to everything. Their hope is a gift, and it needs a direction. One bold step at a time suits them best.',
+      'Growth that feels natural. What they believe in and what they do line up. A good time to travel, study or teach.'],
+    Saturn:['Hard work starts to open up. Something they\u2019ve carried for a while may get lighter. A good time to grow what they\u2019ve built.',
+      'Wanting more, while duties call. They can have both, a little at a time. A slow, steady plan works better than a leap.',
+      'Patience pays off. They can grow and stay grounded at once. A good time for long plans and wise advice.']
+  },
+  Saturn:{
+    Sun:['A time to find out who they are now. They may feel tired or tested, and stronger for it. Fewer promises and more sleep help.',
+      'Slow steps, and real strength. They may feel they have to prove themselves. Being proud of the small wins helps.',
+      'Steady work pays off. People trust them with more. A good time to make a promise they can keep.'],
+    Moon:['A quiet, tender time. They may want more time alone, and feel things deeply. Rest, routine and one good friend help.',
+      'May need more rest and quiet than usual. Feelings can seem heavier than they are. Asking for help is a strength right now.',
+      'Calm, steady feelings. They know what they need and can say so. A good time to make home feel solid.'],
+    ASC:['A serious, honest new start. They may drop what doesn\u2019t fit and feel lighter for it. A good time to care for their body.',
+      'Learning where to say no. Someone may ask a lot of them. Clear, kind limits protect their energy.',
+      'People see them as steady. They can commit without feeling trapped. A good time to build a healthy habit.'],
+    MC:['Years of work come to a peak. They may take on more, and be known for it. Resting on purpose helps them carry it well.',
+      'A turning point at work or at home. They may outgrow a role. Talking it through before they decide helps.',
+      'Steady progress in their work. Someone with experience may help. A good time to plan the next few years.'],
+    Mercury:['A focused, serious mind. They can finish the paperwork and the hard reading. Quiet time to think helps, and so does writing it down.',
+      'Thoughts may feel heavy. Short lists, honest talks and extra rest help. What they decide now tends to last.',
+      'Clear, practical thinking. They can explain things well and stick to a plan. A good time to study or sign papers.'],
+    Venus:['Love gets honest. They see who is really there for them. A good time to commit, or to let something go gently.',
+      'They may feel less loved than they are. This is a time to learn what they\u2019re worth. Time with people who show up helps.',
+      'Love that lasts. Loyalty means more than excitement right now. A good time to deepen a bond or save money.'],
+    Mars:['Strong, slow energy. They can do hard things if they pace themselves. Stretching, breaks and patience keep them going.',
+      'It may feel like driving with the brakes on. Their strength is still there. Doing one thing at a time eases the frustration.',
+      'Effort with staying power. They can finish what they start. A good time for a long project or a training plan.'],
+    Jupiter:['Dreams get a real plan. They see what\u2019s possible and what it takes. A good time to pick one big goal.',
+      'Hope meets real life. A plan may need to be smaller, or slower. Adjusting it now makes it stronger.',
+      'Growth they can count on. Their plans have a solid base. A good time to invest in something that lasts.'],
+    Saturn:['A new 29-year chapter begins. This is their Saturn Return, a time to build a life that\u2019s truly theirs. Honest choices matter more than fast ones.',
+      'A check on what they\u2019ve built. Something may need repair or a clear ending. Taking responsibility, one piece at a time, brings relief.',
+      'What they\u2019ve built holds steady. They\u2019ve learned a lot, and it shows. A good time to share what they know.']
+  },
+  Uranus:{
+    Sun:['A brave new version of them. They may want freedom and change quickly. Small experiments help before the big leap.',
+      'Restless, and ready for change. Life may surprise them. Staying flexible, and sleeping on big choices, helps.',
+      'Fresh, exciting energy. Change feels good right now. A good time to try something they\u2019ve never done.'],
+    Moon:['Feelings change quickly. They may need more space, or a new kind of home. Letting people know what\u2019s going on helps.',
+      'Feelings may come out of nowhere. They\u2019re learning what they need now, not years ago. A calm daily routine helps.',
+      'Freer with their feelings. Old moods loosen up. A good time to change something at home.'],
+    ASC:['They may surprise people. A new look, new friends or a new way of living may call them. Being themselves draws in the right people.',
+      'They may want more freedom with others. Someone may surprise them. Honest talks work better than sudden exits.',
+      'Easy to be themselves. They meet unusual, interesting people. A good time to try a new look or group.'],
+    MC:['Their path may change direction. A new kind of work may show up suddenly. Staying open, with some savings, helps.',
+      'Work or home may shift suddenly. It can free them from something they\u2019ve outgrown. Keeping plans loose helps.',
+      'New chances at work. Their ideas stand out in a good way. A good time to try a new tool or role.'],
+    Mercury:['Sudden, brilliant ideas. Their mind moves fast and sees new answers. Writing ideas down, and resting their eyes, helps.',
+      'A racing, inventive mind. Plans and messages may change at the last minute. Slowing down before replying helps.',
+      'Fresh ideas come easily. They find a new way to say or do something. A good time to learn new skills.'],
+    Venus:['Love feels new and electric. They may meet someone unexpected, or want more freedom. Enjoying it slowly shows what\u2019s real.',
+      'They may want more space or spark in love. Their tastes are changing. Saying what they need, early and kindly, helps.',
+      'Fun, fresh energy in love. New friends and new styles suit them. A good time to do something different together.'],
+    Mars:['A burst of bold energy. They may act fast and want to do it their way. Moving their body and slowing down on the road help.',
+      'Impatient, with a lot of spark. They may snap at limits. Exercise and a deep breath give that energy a place to go.',
+      'Brave in new ways. They can break an old habit now. A good time to try a new sport or method.'],
+    Jupiter:['A lucky surprise may come. Life opens in a direction they didn\u2019t plan. Saying yes, with a little research, helps.',
+      'They may want to say yes to everything. One bold step at a time suits them best. The best chances will still be there tomorrow.',
+      'Happy surprises. A new belief, trip or teacher may open things up. A good time to take a small chance.'],
+    Saturn:['Old rules loosen. Something that felt fixed can finally change. Keeping what works and freeing the rest helps.',
+      'Part of them wants to stay, and part wants to go. Both have a point. Changing one piece at a time keeps them steady.',
+      'Change with a plan. They can update an old structure without breaking it. A good time to fix how they work.']
+  },
+  Neptune:{
+    Sun:['Softer, and more open to spirit. They may feel unsure who they are for a while. Prayer, art and time in water help.',
+      'Sensitive, creative and a little foggy. What they want may be hard to name right now. Giving it time brings the answer.',
+      'Creative and kind. Their intuition is easy to hear. A good time for art, prayer or helping someone.'],
+    Moon:['Deep feelings and vivid dreams. They pick up what other people feel. Time alone, water and gentle music help.',
+      'They may carry feelings that aren\u2019t theirs. Their heart is wide open. Asking "is this mine?" helps.',
+      'Tender and intuitive. They understand people without many words. A good time for healing and rest at home.'],
+    ASC:['They come across as gentle and hard to pin down. Some may see a dream instead of the real person. Being clear about who they are helps.',
+      'Others may be hard to read. It\u2019s easy to see only the best in people. Asking plain questions protects their heart.',
+      'A soft, magnetic presence. People open up to them. A good time for creative or healing work with others.'],
+    MC:['A calling may replace a career goal. They may want work with more meaning. Letting the picture form slowly helps.',
+      'Their direction may feel unclear. This is a time to dream before deciding. Keeping the basics steady helps.',
+      'Work with heart. Creative or healing work may grow. A good time to share something they\u2019ve made.'],
+    Mercury:['A dreamy, poetic mind. Imagination is strong and details can blur. Writing things down helps.',
+      'Easy to mishear or mix things up. Their imagination is a gift. Checking dates, money and contracts twice helps.',
+      'Imagination and words work together. A good time to write, listen to music or pray. They say things in a way people feel.'],
+    Venus:['Love feels like a dream. They may meet someone who moves them deeply. Enjoying it, with their eyes open, helps.',
+      'They may see love as they wish it were. Their tenderness is beautiful. Letting time show who someone is helps.',
+      'Tender, romantic and creative. Beauty feeds them right now. A good time for art, music and gentle love.'],
+    Mars:['Energy comes in waves. They do best when they act from the heart. Resting when it dips helps, and so does water.',
+      'Hard to push right now. Their energy may leak into things that aren\u2019t clear. Gentle movement and one simple goal help.',
+      'Inspired action. They can work for something they believe in. A good time for dance, swimming or helping a cause.'],
+    Jupiter:['Faith grows. They may feel closer to spirit, and more generous. Keeping one foot on the ground helps.',
+      'Big dreams, soft edges. Hope can make a plan look better than it is. A trusted second opinion helps.',
+      'Hope and kindness flow. Their faith carries them. A good time for a retreat, a class or giving back.'],
+    Saturn:['Old walls soften. A rule or fear they\u2019ve lived by may fade. Letting go slowly helps.',
+      'Something solid may feel less certain. They\u2019re learning to trust without proof. Small daily routines keep them steady.',
+      'Dreams take shape. They can give a vision a real form. A good time to build a spiritual practice.']
+  },
+  Pluto:{
+    Sun:['A deep change in who they are. An old self is making room for a stronger one. Going slowly, with good support, helps.',
+      'Finding their real power. Someone or something may push on it. Letting go of control in one place frees them.',
+      'Quiet, strong change. They know what they want and can go after it. A good time to lead.'],
+    Moon:['Deep feelings rise so they can heal. Old family stories may come up. A counselor or trusted friend can help hold it.',
+      'Strong feelings, and a chance to heal. Something old may be ready to leave. Feeling it without rushing it helps.',
+      'Healing that goes deep. They can talk about what used to be hard. A good time to clear out their home or their past.'],
+    ASC:['They\u2019re becoming someone new. People may notice a new strength in them. Letting go of old roles helps.',
+      'A relationship may change deeply. It can show them their own power. Honest, calm talks help.',
+      'People feel their strength. They can change how they show up, for good. A good time to begin again.'],
+    MC:['A deep change in their life\u2019s work. An old role may end so a truer one can start. Trusting the timing helps.',
+      'Work or family may ask for a big change. They have more power here than they think. Choosing their battles helps.',
+      'Growing influence. Their work can reach people deeply. A good time to take on something that matters.'],
+    Mercury:['A deep, searching mind. They want the truth and can find it. Resting from the same thought helps.',
+      'Thoughts may circle one thing. They\u2019re good at seeing what\u2019s hidden. Writing it out, then doing something light, helps.',
+      'Words with power. They can say the true thing kindly. A good time to research or have a real talk.'],
+    Venus:['Love goes deep. A bond may change them, or show what they truly value. Going at their own pace helps.',
+      'Intense love, and big lessons. They may hold on tightly. Loving with open hands brings peace.',
+      'Love that heals. Closeness feels safe and real. A good time to deepen a bond or rethink money.'],
+    Mars:['Powerful drive. They can do what once felt impossible. Using it to build, and resting well, helps.',
+      'A lot of power, and it needs a good outlet. They may feel pushed. Hard exercise and calm words help.',
+      'Strong, focused energy. They can finish something big. A good time to take on a real challenge.'],
+    Jupiter:['Growth on a big scale. A dream may get real power behind it. Staying humble and generous keeps it good.',
+      'A big hunger for more. Their beliefs may change deeply. Asking what is enough helps.',
+      'Quiet, lasting growth. The right people and resources may find them. A good time to think bigger.'],
+    Saturn:['An old structure is rebuilt. It may be hard work, and it lasts. Taking it one brick at a time helps.',
+      'Pressure that builds strength. Something may need to end before it can be rebuilt. Rest and patience carry them through.',
+      'Deep, steady rebuilding. They have the patience for real change. A good time to fix something at its root.']
+  }
+};
+// "They" as it's written, or "you" for Presentation Mode
+const skySay = (t, you) => !you ? t : t.replace(/\b(they|them|their|theirs|themselves)\b/gi, w => { const y = {they:'you', them:'you', their:'your', theirs:'yours', themselves:'yourself'}[w.toLowerCase()]; return w[0] < 'a' ? y[0].toUpperCase() + y.slice(1) : y; });
+
+// ---------- Transits: where the planets are on a day, and what they touch in someone's chart ----------
+// Worked out live, nothing is saved. Jupiter to Pluto, within 1 degree of the Sun, Moon, Rising, MC and Mercury to Saturn. The words are in skywords.js.
+// Without a birth time there are no exact degrees, so there are no transits either.
+const Transits = (() => {
+  const app = {}; // filled in by app/connect.js: V and render
+  const SLOW = ['Jupiter','Saturn','Uranus','Neptune','Pluto'], TOUCH = ['Sun','Moon','ASC','MC','Mercury','Venus','Mars','Jupiter','Saturn'], ALL = ['Sun','Moon','Mercury','Venus','Mars',...SLOW];
+  const ANGLES = [[0,'Conjunction'],[60,'Sextile'],[90,'Square'],[120,'Trine'],[180,'Opposition'],[240,'Trine'],[270,'Square'],[300,'Sextile']];
+  const VERB = {Conjunction:'conjunct', Sextile:'sextile', Square:'square', Trine:'trine', Opposition:'opposite'}, ORB = 1, YEAR = 365;
+  const wrap = x => ((x + 540) % 360 + 360) % 360 - 180, label = k => k === 'ASC' ? 'Rising' : k;
+
+  // ----- the sky, day by day. Day 0 is today at noon -----
+  let sky = null, state = ''; const slow = new Map();
+  const date = i => new Date(TODAY.getFullYear(), TODAY.getMonth(), TODAY.getDate() + i, 12);
+  // Loads the calculator once. True when it's ready; otherwise the page is drawn again when it is.
+  function ready(){ if (sky) return true; if (!state){ state = 'wait'; load().then(Sidereal.redraw); } return false; }
+  const load = () => sky ? Promise.resolve(true) : CALC.sky().then(f => { sky = f; state = ''; return true; }, () => { state = 'failed'; return false; });
+  const slowOn = i => { let v = slow.get(i); if (!v) slow.set(i, v = sky(date(i).getTime(), SLOW)); return v; };
+  const back = (c, i) => c.sidereal ? CALC.ayanamsa(ymd(date(i))) : 0, ymd = d => `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+  // Every planet on a day, in this person's zodiac: {n, L, rx, p}, with p as a placement
+  function skyOn(c, i){ const s = sky(date(i).getTime()), b = back(c, i); return ALL.map(n => { const L = ((s[n].lon - b) % 360 + 360) % 360, p = [n, SIGNS[Math.floor(L/30)], Math.floor(L % 30), Math.floor(L % 1 * 60), s[n].rx]; return {n, L, rx:s[n].rx, p}; }); }
+  const inHouse = (c, p) => houseOf(c, p);
+
+  // ----- what touches what -----
+  const spots = c => hasTime(c) ? TOUCH.map(k => [k, place(c, k)]).filter(x => hasDeg(x[1])).map(([k, p]) => [k, lon(p) + .5/60]) : []; // saved minutes are cut off, so start from the middle of the minute
+  // Every transit that is on at some point from day a to day b: {p, k, n, from, to, exact:[days]}. from and to can lie outside a to b.
+  function find(c, a, b){
+    const out = []; if (!sky) return out;
+    for (const [k, N] of spots(c)) for (const p of SLOW) for (const [deg, n] of ANGLES){
+      const f = i => wrap(slowOn(i)[p].lon - back(c, i) - N - deg), on = i => Math.abs(f(i)) <= ORB;
+      for (let i = a; i <= b; i++){ const x = Math.abs(f(i)); if (x > ORB){ i += Math.max(0, Math.floor((x - ORB)/.26) - 1); continue; } // nothing here moves faster than .26 degrees a day
+        let s = i, e = i; if (i === a) while (on(s-1)) s--; while (on(e+1)) e++;
+        const exact = []; for (let d = s-1; d <= e; d++){ const u = f(d), v = f(d+1); if (u*v <= 0 && u !== v) exact.push(d + Math.round(u/(u - v))); }
+        if (!exact.length){ let m = s; for (let d = s; d <= e; d++) if (Math.abs(f(d)) < Math.abs(f(m))) m = d; exact.close = m; }
+        out.push({p, k, n, from:s, to:e, exact, words:TRANSIT_WORDS[p][k][n === 'Conjunction' ? 0 : /Sq|Op/.test(n) ? 1 : 2]}); i = e; }
+    }
+    return out;
+  }
+  // The exact day that matters from a day on: the next one, or the last one if they've all passed
+  const peak = (t, day) => t.exact.length ? t.exact.find(d => d >= day) ?? t.exact[t.exact.length-1] : t.exact.close;
+  const now = (c, day) => find(c, day, day).sort((a, b) => Math.abs(peak(a, day) - day) - Math.abs(peak(b, day) - day));
+  const ahead = c => find(c, 0, YEAR);
+  const name = (t, you) => t.p === t.k && t.n === 'Conjunction' ? `${you ? 'Your ' : ''}${t.p} Return` : you ? `${t.p} ${VERB[t.n][0].toUpperCase()}${VERB[t.n].slice(1)} Your ${label(t.k)}` : `${t.p} ${VERB[t.n]} ${label(t.k)}`;
+  const first = t => t.words.split(/(?<=\.)\s/)[0];
+  const day = (i, o = {month:'long', day:'numeric'}) => date(i).toLocaleDateString('en-US', date(i).getFullYear() > TODAY.getFullYear() + 1 || date(i).getFullYear() < TODAY.getFullYear() ? {...o, year:'numeric'} : o);
+
+  // ----- on a person's page -----
+  const at = c => app.V.sky && app.V.sky.id === c.id ? app.V.sky : (app.V.sky = {id:c.id, day:0, pick:'', all:false});
+  const dayName = i => i === 0 ? `Today, ${day(0)}` : date(i).toLocaleDateString('en-US', {weekday:'short', month:'long', day:'numeric', ...(date(i).getFullYear() !== TODAY.getFullYear() ? {year:'numeric'} : {})});
+  const onDay = i => i ? `on ${day(i)}` : 'today', color = p => `tr-${p.toLowerCase()}`, glyph = n => `<span class="sym">${BODY_GLYPH[n]}${VS}</span>`;
+  const loading = () => `<p class="notice">${icon('info')}<span>${state === 'failed' ? 'The sky couldn\u2019t be worked out. Check your connection, then reload the page.' : 'Working out the sky\u2026'}</span></p>`;
+  const why = c => !c.placements.length ? 'No chart yet. Add the birth details in Edit Details, and transits fill in by themselves.' : !hasTime(c) ? `No birth time for ${esc(c.nick || displayName(c))}. Transits need exact degrees, so they show up once one is added.` : '';
+  // Pushes planets that sit together apart, in place. pos: degrees, in order around the wheel
+  function spread(pos, gap){ for (let k = 0; k < 40; k++) for (let i = 0; i < pos.length; i++){ const j = (i+1) % pos.length, d = wrap(pos[j] - pos[i]); if (d < gap && d > -90){ pos[i] -= (gap-d)/2; pos[j] += (gap-d)/2; } } }
+  // The outer ring, called by wheelSVG. o.spots is where each birth planet was drawn.
+  function ring(s, {cx, cy, R, pt, rTo, spots}){
+    const r = R*1.1, ps = s.planets.slice().sort((a, b) => a.L - b.L), pos = ps.map(x => x.L), GAP = 7;
+    spread(pos, GAP);
+    let g = `<circle cx="${cx}" cy="${cy}" r="${R*1.19}" class="w-ring w-thin"/>`;
+    s.on.forEach(t => { const x = ps.find(q => q.n === t.p), a = pt(x.L, R-2), b = pt(spots[t.k], t.k === 'ASC' || t.k === 'MC' ? R*.7 : rTo + R*.055); g += `<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" class="tr-line ${color(t.p)}${s.pick && s.pick !== t.p ? ' dim' : ''}"/>`; });
+    ps.forEach((x, i) => { const [px, py] = pt(pos[i], r), [ax, ay] = pt(x.L, R-2), [bx, by] = pt(x.L, R+4), on = s.on.some(t => t.p === x.n);
+      g += `<line x1="${ax}" y1="${ay}" x2="${bx}" y2="${by}" class="w-ptick"/><g class="tr-p${on ? ' on ' + color(x.n) : ''}${s.pick === x.n ? ' sel' : ''}" data-sky="${x.n}" tabindex="0" role="button" aria-label="${x.n} in ${x.p[1]} ${x.p[2]} degrees ${onDay(s.day)}"><circle cx="${px}" cy="${py}" r="${R*.055}"/><text x="${px}" y="${py}" text-anchor="middle" dominant-baseline="central">${BODY_GLYPH[x.n]}${VS}</text></g>`; });
+    return g;
+  }
+  function column(c){
+    const v = Sidereal.show(c), A = at(c), who = esc(c.nick || displayName(c).split(' ')[0]), ok = ready(), planets = ok ? skyOn(v, A.day) : null, on = ok ? now(v, A.day) : [];
+    const pick = ok ? A.pick || (on[0] ? on[0].p : 'Sun') : '', still = wheelSVG(v, {size:440, aspects:true, selected:'none', sky:ok ? {planets, on, pick, day:A.day} : null}).replace(/ data-body="[^"]*" tabindex="0" role="button"/g, '');
+    let ro = ''; if (ok && c.placements.length){ const x = planets.find(q => q.n === pick), h = hasTime(v) ? inHouse(v, x.p) : null;
+      ro = `<div class="ro"><span class="ro-g sym">${BODY_GLYPH[pick]}${VS}</span><div><b>${pick} at ${x.p[2]}\u00b0 ${x.p[1]} ${onDay(A.day)}${x.rx ? ' <span class="rx">\u211e retrograde</span>' : ''}</b>${h ? `<p class="ro-sign"><b>${ORD(h)} house:</b> Moving through the part of ${who}\u2019s chart that covers ${HOUSE_THEME[h-1]}.</p>` : `<p>${esc(BODY_MEANING[pick] || '')}</p>`}</div></div>`; }
+    return `${Sidereal.bar(c)}<div id="wheel" class="tr-wheel">${still}</div>${ok ? `<p class="tr-cap">Inside: ${who}\u2019s birth chart \u00b7 Outside: the sky ${onDay(A.day)}</p>` : ''}${ro}`;
+  }
+  const card = (t, i, you) => `<li class="tr-card"><span class="tr-g ${color(t.p)}">${glyph(t.p)}</span><div><div class="tr-h"><b>${name(t)}</b><span>${t.exact.length ? 'Exact' : 'Closest'} ${day(peak(t, i), {weekday:'short', month:'short', day:'numeric'})}</span></div><p>${esc(t.words)}</p><small>${day(t.from)} to ${day(t.to)}</small></div></li>`;
+  function pane(c){
+    const v = Sidereal.show(c), no = why(c); if (no) return `<p class="notice">${icon('info')}<span>${no}</span></p>`; if (!ready()) return loading();
+    const A = at(c), on = now(v, A.day), who = esc(c.nick || displayName(c).split(' ')[0]);
+    return `<div class="tr"><div class="tr-top"><h3>${A.day ? 'On This Day' : 'Right Now'}</h3><div class="tr-step"><button type="button" data-trday="${A.day-1}" aria-label="Day Before">${icon('arrow','i sp-back')}</button><button type="button" class="tr-now" data-trday="0"${A.day ? ' data-tip="Back to today"' : ''} aria-live="polite">${dayName(A.day)}</button><button type="button" data-trday="${A.day+1}" aria-label="Day After">${icon('arrow')}</button></div></div>
+     ${on.length ? `<ul class="tr-cards">${on.map(t => card(t, A.day)).join('')}</ul>` : `<p class="mute">Nothing exact ${A.day ? 'around this day' : 'right now'}. See what\u2019s ahead below.</p>`}
+     ${year(v, A, who)}</div>`;
+  }
+  // The next 12 months: a line for each planet with something to say, then the exact days
+  function year(c, A, who){
+    const l = ahead(c), start = -(TODAY.getDate() - 1), end = Math.round((new Date(TODAY.getFullYear(), TODAY.getMonth() + 12, 1, 12) - date(0))/864e5), X = d => Math.max(0, Math.min(100, (d - start)/(end - start)*100)), rows = SLOW.filter(p => l.some(t => t.p === p));
+    const months = Array.from({length:12}, (_, i) => new Date(TODAY.getFullYear(), TODAY.getMonth() + i, 1).toLocaleDateString('en-US', {month:'short'}));
+    const days = l.flatMap(t => t.exact.filter(d => d > 0 && d < end).map(d => ({t, d}))).sort((a, b) => a.d - b.d), FEW = 6, show = A.all ? days : days.slice(0, FEW);
+    return `<section class="tr-year"><h3>${who}\u2019s Next 12 Months</h3>${rows.length ? `<div class="tr-line-up" role="img" aria-label="When each planet is active over the next 12 months. The exact days are listed below."><div class="tr-m"><span></span><div>${months.map(m => `<i>${m}</i>`).join('')}</div></div>${rows.map(p => `<div class="tr-r"><span>${p}</span><div>${l.filter(t => t.p === p).map(t => `<b class="${color(p)}" style="left:${X(t.from).toFixed(1)}%;width:${(X(t.to+1) - X(t.from)).toFixed(1)}%"></b>`).join('')}${l.filter(t => t.p === p).flatMap(t => t.exact).filter(d => d >= start && d < end).map(d => `<u class="${color(p)}" style="left:${X(d).toFixed(1)}%"></u>`).join('')}</div></div>`).join('')}<div class="tr-today"><span></span><div><s style="left:${X(A.day).toFixed(1)}%"></s></div></div></div>` : ''}
+      ${days.length ? `<ul class="tr-days">${show.map(({t, d}) => `<li><button type="button" data-trday="${d}" data-trpick="${t.p}"><b>${day(d, {month:'short', day:'numeric'})}</b><span><strong>${name(t)}.</strong> ${esc(first(t))}</span></button></li>`).join('')}</ul>${days.length > FEW ? `<button type="button" class="btn ghost" data-trall>${A.all ? 'Show Less' : `Show All ${days.length}`}</button>` : ''}` : '<p class="mute">No exact days in the next 12 months.</p>'}</section>`;
+  }
+
+  // ----- Home: who has something exact in the next 7 days -----
+  const people = () => CLIENTS.filter(c => c.status !== 'Inactive' && !c.isNew && spots(c).length);
+  function week(){
+    if (!people().length) return ''; if (!ready()) return state === 'failed' ? '' : `<p class="mute">Working out the sky\u2026</p>`;
+    const out = people().map(c => { const v = Sidereal.usual(c), l = find(v, 0, 7).flatMap(t => t.exact.filter(d => d >= 0 && d <= 7).map(d => ({c, t, d}))).sort((a, b) => a.d - b.d); return l[0]; }).filter(Boolean).sort((a, b) => a.d - b.d), n = 5;
+    if (!out.length) return '<p class="mute">No big transits this week.</p>';
+    return `<div class="slist">${(app.V.weekAll ? out : out.slice(0, n)).map(({c, t, d}) => { const s = SESSIONS.filter(s => s.upcoming && s.c === c.id).sort((a, b) => parseDate(a.date) - parseDate(b.date))[0], in7 = s && parseDate(s.date) - TODAY <= 7*864e5;
+      return `<a class="hcard" href="#client-${c.id}" data-trgo="${c.id}">${avatarHTML(c)}<span class="hc-b"><b>${esc(displayName(c))}</b><span>${esc(first(t))}${in7 && usesNotes() ? ` You see ${esc(c.nick || displayName(c).split(' ')[0])} ${fmtDate(s.date, {weekday:'long'}) === fmtDate(ymd(TODAY), {weekday:'long'}) && parseDate(s.date) - TODAY < 864e5 ? 'today' : 'on ' + fmtDate(s.date, {weekday:'long'})}.` : ''}</span></span><span class="hc-d"><b>${d ? day(d, {weekday:'short', month:'short', day:'numeric'}) : 'Today'}</b><span>${name(t)}</span></span></a>`; }).join('')}</div>${out.length > n ? `<button type="button" class="btn ghost tr-more" data-trweek>${app.V.weekAll ? 'Show Less' : `Show All ${out.length}`}</button>` : ''}`;
+  }
+
+  // ----- clicks -----
+  const who = () => app.subj();
+  document.addEventListener('click', e => {
+    const go = e.target.closest('[data-trgo]'); if (go){ app.V.tab = 'Transits'; app.V.perms = false; return; }
+    if (e.target.closest('[data-trweek]')){ app.V.weekAll = !app.V.weekAll; app.render(); document.querySelector('[data-trweek]')?.focus(); return; }
+    const b = e.target.closest('[data-trday],[data-sky],[data-trall]'); if (!b || b.closest('.pm')) return; const c = who(); if (!c) return; const A = at(c), d = b.dataset;
+    if (d.sky) A.pick = d.sky; else if (d.trday != null){ A.day = +d.trday; A.pick = d.trpick || ''; } else A.all = !A.all;
+    const step = b.getAttribute('aria-label'), sel = d.sky ? `[data-sky="${d.sky}"]` : d.trpick ? '.tr-now' : d.trday != null ? (step ? `[aria-label="${step}"]` : '.tr-now') : '[data-trall]'; app.render(); const f = document.querySelector(sel); f?.focus({preventScroll:!d.trpick}); if (d.trpick) document.querySelector('.tr-top')?.scrollIntoView({block:'nearest'});
+  });
+  document.addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && e.target.matches?.('g[data-sky]')){ e.preventDefault(); e.target.dispatchEvent(new MouseEvent('click', {bubbles:true})); } });
+  return { app, spread, you:t => skySay(t, true), ready, load, loaded:() => !!sky, skyOn, find, now, ahead, peak, name, day, first, date, ring, column, pane, week, people, SLOW, YEAR };
+})();
+
 // Presentation Mode: a full-window, moving view of one person's chart, Human Design and numbers.
 // Open with Present.open(client, fromElement). Uses the app's own data helpers (data.js, astro.js, meanings.js).
 const Present = (() => {
@@ -6043,6 +6338,15 @@ const AS_COL = {Conjunction:'#ffe1c4', Sextile:'#9fd4e6', Trine:'#8fc6ee', Squar
 // Only when Aspects is ticked in Permissions. Covers the threads, the list, the PDF and the end of a game.
 const aspectsOf = c => see.includes('aspects') ? Aspects.of(c, false).filter(x => LOOK[x.a] && LOOK[x.b]) : [];
 const dms = p => hasDeg(p) ? `${p[2]}\u00b0${String(p[3]||0).padStart(2,'0')}\u2032` : '';
+// One planet with its glow and glyph
+function planet(n, i){
+    const [a,b,o,r] = LOOK[n], H = new T.Group(), node = /Node/.test(n), geo = node ? new T.TorusGeometry(r, r*.36, 12, 40) : n==='Chiron' ? new T.OctahedronGeometry(r*1.15) : /^Lot/.test(n) ? new T.TetrahedronGeometry(r*1.3) : new T.SphereGeometry(r, 40, 28);
+    const mat = planetMat(a, b, {...o, seed:i*3.7}), body = new T.Mesh(geo, mat); body.rotation.set(.35, 0, .2); H.add(body);
+    if (n==='Saturn'){ const rg = new T.Mesh(new T.RingGeometry(r*1.4, r*2.25, 90, 1), shader('varying vec3 vP;void main(){float d=length(vP.xy)/.23;float a=(.55+.45*sin(d*42.))*smoothstep(1.4,1.5,d)*smoothstep(2.25,2.1,d)*(1.-.8*smoothstep(.05,.0,abs(d-1.92)));gl_FragColor=vec4(vec3(.86,.68,.42)*.85,a*.85);}', {}, {alpha:true, side:T.DoubleSide})); rg.rotation.set(1.15,.25,0); H.add(rg); }
+    const gl = glow(n==='Sun' ? '#ff9d4a' : b, n==='Sun' ? 2.7 : r*4.4, n==='Sun' ? .85 : .2); H.add(gl); if (n==='Sun') H.add(glow('#ffdfa6', 1.3, .8));
+    const lab = sprite(BODY_GLYPH[n].length < 2 ? BODY_GLYPH[n]+VS : BODY_GLYPH[n], .46, CREAM, {k:1.25, depth:false}); lab.center.set(.5, -.28 - r*1.15); H.add(lab);
+  return {H, body, mat, gl, lab, b, r};
+}
 function buildChart(c){
   const G = new T.Group(), W = new T.Group(); G.add(W);
   const timed = hasTime(c), asc = timed ? lon(place(c,'ASC')) : 0, ang = L => Math.PI + (L - asc)*Math.PI/180, at = (L, r, z = 0) => v3(r*Math.cos(ang(L)), r*Math.sin(ang(L)), z);
@@ -6079,12 +6383,8 @@ function buildChart(c){
   const ps = chartBodies(c).filter(p => LOOK[p[0]] && SIGNS.includes(p[1])).map(p => ({p, L:lon(p)})).sort((a,b) => a.L-b.L), pos = ps.map(x => x.L), GAP = Math.min(14, 330/ps.length);
   for (let k = 0; k < 30; k++) for (let i = 0; i < pos.length && pos.length > 1; i++){ const j = (i+1)%pos.length, d = (pos[j]-pos[i]+360)%360; if (d < GAP || (d > 180 && pos.length > 2)){ const e = d > 180 ? GAP - d + 360 : GAP - d; pos[i] -= e/2; pos[j] += e/2; } }
   const by = {};
-  ps.forEach((x, i) => { const n = x.p[0], [a,b,o,r] = LOOK[n], H = new T.Group(), node = /Node/.test(n), geo = node ? new T.TorusGeometry(r, r*.36, 12, 40) : n==='Chiron' ? new T.OctahedronGeometry(r*1.15) : /^Lot/.test(n) ? new T.TetrahedronGeometry(r*1.3) : new T.SphereGeometry(r, 40, 28);
-    const mat = planetMat(a, b, {...o, seed:i*3.7}), body = new T.Mesh(geo, mat); body.rotation.set(.35, 0, .2); H.add(body);
-    if (n==='Saturn'){ const rg = new T.Mesh(new T.RingGeometry(r*1.4, r*2.25, 90, 1), shader('varying vec3 vP;void main(){float d=length(vP.xy)/.23;float a=(.55+.45*sin(d*42.))*smoothstep(1.4,1.5,d)*smoothstep(2.25,2.1,d)*(1.-.8*smoothstep(.05,.0,abs(d-1.92)));gl_FragColor=vec4(vec3(.86,.68,.42)*.85,a*.85);}', {}, {alpha:true, side:T.DoubleSide})); rg.rotation.set(1.15,.25,0); H.add(rg); }
-    const gl = glow(n==='Sun' ? '#ff9d4a' : b, n==='Sun' ? 2.7 : r*4.4, n==='Sun' ? .85 : .2); H.add(gl); if (n==='Sun') H.add(glow('#ffdfa6', 1.3, .8));
-    const lab = sprite(BODY_GLYPH[n].length < 2 ? BODY_GLYPH[n]+VS : BODY_GLYPH[n], .46, CREAM, {k:1.25, depth:false}); lab.center.set(.5, -.28 - r*1.15); H.add(lab);
-    W.add(H); const z = .5 + (i%3)*.24, base = at(pos[i], RP), stem = lines([v3(0,0,0), v3(0,0,1)], b, .4); stem.position.copy(base); W.add(stem);
+  ps.forEach((x, i) => { const n = x.p[0], {H, body, mat, gl, lab, b} = planet(n, i);
+     W.add(H); const z = .5 + (i%3)*.24, base = at(pos[i], RP), stem = lines([v3(0,0,0), v3(0,0,1)], b, .4); stem.position.copy(base); W.add(stem);
     const tie = lines([at(pos[i], RP, .01), at(x.L, R1-.02, .01)], b, .3); W.add(tie);
     const it = {id:'b:'+n, name:n, g:BODY_GLYPH[n].length<2 ? BODY_GLYPH[n]+VS : BODY_GLYPH[n], p:x.p, r:30, pts:() => [H], obj:W, mat, gl, H, body, base, z, i, lab, ang:ang(pos[i])}; items.push(it); by[n] = it; mats.push(mat);
     anim.push(g => { const k = ease(g*1.9 - .75 - i*.045), s = (1-k); it.k = k; it.sw = s; tie.material.opacity = .3*k; stem.material.opacity = .4*k; stem.scale.z = z; H.scale.setScalar(k||.001); });
@@ -6113,6 +6413,35 @@ function buildChart(c){
       if (kind==='h'){ floor.uniforms.h0.value = f.a0; floor.uniforms.h1.value = f.a1; } floor.uniforms.hot.value += ((kind==='h' ? 1 : 0) - floor.uniforms.hot.value)*.16; if (moon) moon.spinB.rotation.z = -S.spin; 
       if (by.Sun){ by.Sun.H.getWorldPosition(sunPos); sunPos.z += .5; } items.forEach(i => i.H && i.name!=='Sun' && i.mat.uniforms.L.value.copy(sunPos));
       arm[0].rotation.set(.34*Math.cos(t*.13), .34*Math.sin(t*.13), 0); arm[1].rotation.set(-.42*Math.cos(t*.09+1), -.42*Math.sin(t*.09+1), 0); } };
+}
+// ---------- 1b. transits: the same wheel dimmed, with the planets of a day around it ----------
+// Shown with the birth chart, so it follows the same tick in Permissions. Needs a birth time.
+const BEAM = {Jupiter:'#ffcfae', Saturn:'#ffc98a', Uranus:'#9bdcff', Neptune:'#9db8ff', Pluto:'#ff9db5'}, RS = 6.1;
+function buildTransits(c){
+  const V = buildChart(c), W = V.W, asc = lon(place(c,'ASC')), at = (L, r, z = 0) => { const a = Math.PI + (L - asc)*Math.PI/180; return v3(r*Math.cos(a), r*Math.sin(a), z); }, base = V.update, natal = {}, sky = {}, first = esc(c.nick || displayName(c).split(' ')[0]);
+  V.items.forEach(i => { if (i.id[0]==='b') natal[i.name==='Rising' ? 'ASC' : i.name==='Midheaven' ? 'MC' : i.name] = i; });
+  const veil = new T.Mesh(new T.CircleGeometry(4.1, 90), new T.MeshBasicMaterial({color:0x0b0508, transparent:true, opacity:0, depthWrite:false, depthTest:false, side:T.DoubleSide})); veil.position.z = .5; veil.renderOrder = 5; W.add(veil); V.anim.push(g => veil.material.opacity = .66*ease(g*2-1));
+  const orbit = ring(RS, .01, metalMat(GOLD, 1)); W.add(orbit); V.mats.push(orbit.material); V.anim.push(g => orbit.scale.setScalar(ease(g*1.6-.4)||.001));
+  const text = (t, h) => { const m = sprite(t, .44, h, {font:SANS, w:Math.ceil(t.length*.42 + .5), k:1.3, depth:false}); m.renderOrder = 8; return m; };
+  const lift = (i, on) => { i.up = on; const o = on ? 6 : 0; i.pts()[0].traverse(x => { x.renderOrder = o; }); if (i.mat) i.mat.transparent = on; if (i.lab) i.lab.renderOrder = on ? 7 : 0; }; // above the veil, so what's being touched stays bright
+  const items = Transits.skyOn(c, 0).map((x, i) => { const o = planet(x.n, i + 20); o.H.renderOrder = 6; o.lab.renderOrder = 7; o.gl.renderOrder = 6; W.add(o.H); V.mats.push(o.mat); V.anim.push(g => { o.k = ease(g*1.9 - .9 - i*.05); }); return sky[x.n] = {...o, id:'t:'+x.n, grp:'Today', name:x.n, g:BODY_GLYPH[x.n]+VS, r:30, pts:() => [o.H], obj:W, src:o, i}; });
+  const year = Transits.ahead(c).flatMap(t => t.exact.filter(d => d > 0 && d <= Transits.YEAR).map(d => ({id:`y:${d}:${t.p}:${t.k}:${t.n}`, grp:'This Year', name:Transits.name(t, true), sub:Transits.day(d, {weekday:'short', month:'short', day:'numeric'}), g:BODY_GLYPH[t.p]+VS, d, t}))).sort((a, b) => a.d - b.d);
+  let beams = [], tags = [];
+  // Moves everything to a day. The planets glide there.
+  function setDay(d){
+    V.day = d; const now = Transits.skyOn(c, d), ps = now.slice().sort((a, b) => a.L - b.L), pos = ps.map(x => x.L), GAP = 11;
+    Transits.spread(pos, GAP);
+    ps.forEach((x, i) => { const it = sky[x.n]; it.p = x.p; it.to = pos[i]; if (it.L == null) it.L = pos[i]; });
+    [...beams.map(b => b.mesh), ...tags].forEach(m => { m.parent.remove(m); m.geometry && m.geometry.dispose(); m.material.dispose(); }); Object.values(natal).forEach(n => lift(n, false)); items.forEach(i => { i.lab.visible = true; i.tag = null; }); tags = [];
+    V.on = Transits.now(c, d); const said = new Set(), say = (i, t, h) => { const g = i.pts()[0]; if (said.has(g)) return; said.add(g); const m = text(t, h); m.center.set(.5, 1.9); g.add(m); tags.push(m); i.tag = m; };
+    beams = V.on.filter(t => natal[t.k]).map(t => { const mat = flowMat(BEAM[t.p], {k:.5, sp:.12}), mesh = new T.Mesh(new T.BufferGeometry(), mat); mesh.renderOrder = 7; mat.uniforms.g.value = 1; mat.depthTest = false; W.add(mesh); const n = natal[t.k]; lift(n, true); say(sky[t.p], d ? t.p : t.p + ' Today', BEAM[t.p]); sky[t.p].lab.visible = false; if (n.H) say(n, 'Your ' + t.k, '#fff1ea'); return {t, mat, mesh}; });
+  }
+  Object.assign(V, {key:'sky', items:[...items, ...year], list:[...items, ...year], houseAt:null, fit:6.7, day:0, first, setDay, update(t, dt, f){
+    base(t, dt, null); const k = NOMOVE ? 1 : 1 - Math.exp(-dt*7), name = f && f.p ? f.name : f && f.t ? f.t.p : '', any = beams.some(b => b.t.p===name);
+    items.forEach(i => { i.L += (((i.to - i.L + 540)%360 + 360)%360 - 180)*k; const on = i.name===name, act = beams.some(b => b.t.p===i.name), o = i.src; i.hot = (i.hot||0) + ((on ? 1 : act ? .5 : 0) - (i.hot||0))*.14; o.H.position.copy(at(i.L, RS, .3)); o.H.scale.setScalar((o.k||.001)*(1 + i.hot*.3)); o.body.rotation.y = t*.25 + i.i; o.mat.uniforms.hot.value = i.hot; o.gl.material.opacity = o.gl.userData.op + i.hot*.5;
+      if (i.tag){ const a = Math.PI + (i.L - asc)*Math.PI/180, q = a + S.spin; i.tag.position.set(.62*Math.cos(a), .62*Math.sin(a), 0); i.tag.center.set(.5 - .5*Math.cos(q), .5 - .3*Math.sin(q)); } });
+    beams.forEach(b => { const A = sky[b.t.p].src.H.position, B = natal[b.t.k].pts()[0].position, m = A.clone().add(B).multiplyScalar(.5); m.x *= .72; m.y *= .72; m.z += .5; if (!b.a || b.a.distanceTo(A) + b.b.distanceTo(B) > .03){ b.a = A.clone(); b.b = B.clone(); b.mesh.geometry.dispose(); b.mesh.geometry = new T.TubeGeometry(new T.QuadraticBezierCurve3(b.a, m, b.b), 48, .022, 6); } b.mesh.visible = (S.view.grow||0) > .55; b.mat.uniforms.k.value += ((any ? b.t.p===name ? .8 : .1 : .5) - b.mat.uniforms.k.value)*.12; });
+  }}); setDay(0); return V;
 }
 const i2sign = f => f.p ? SIGNS.indexOf(f.p[1]) : -1;
 const pop = (s, k) => { k = ease(k); s.scale.set(s.userData.size*s.userData.w*k || .001, s.userData.size*k || .001, 1); };
@@ -6268,8 +6597,16 @@ function words(who){
       num:on('num') ? NORDER.filter(k => N[k] != null).map(k => ({v:N[k], key:k, label:NUM_LABEL[k][0], html:readNum({v:N[k], key:k})})) : [] };
   } finally { c = keep; }
 }
-const READ = {chart:readChart, hd:readHD, num:readNum, game:() => ''}, BUILD = {chart:buildChart, hd:buildHD, num:buildNum, game:c => Game.build({T, LOOK, EL_COL, AS_COL, GOLD, ROSE, NOMOVE, col, shader, planetMat, metalMat, flowMat, sprite, glow, ring, lines, v3, points, project, aspectsOf}, c, () => S)}, LABEL = {chart:'Chart', hd:'Human Design', num:'Numerology'};
-const HINT = {chart:'Move over a planet, house or sign. Click to bring it closer. Drag to turn the sky.', hd:'Move over a gift, a center or a glowing channel. Click to stay on it. Drag to turn.', num:'Move over a number to change the pattern. Drag to turn.', game:''};
+// What the side panel says about a day, a planet in the sky, or one exact day
+function touchHTML(t, d){ const p = Transits.peak(t, d); return `<h3 style="color:${BEAM[t.p]}">${Transits.name(t, true)}</h3>${P(skySay(t.words, true))}${P(`${t.exact.length ? p < d ? 'Was strongest' : 'Strongest' : 'Closest'} ${p===0 ? 'today' : Transits.day(p)}, easing by ${Transits.day(t.to)}`, 'where')}`; }
+function readTransits(it){
+  const V = S.view, d = V.day; if (it && it.t) return `<h2>${esc(it.name)}</h2>${P(Transits.day(it.d, {weekday:'long', month:'long', day:'numeric'}), 'where')}${P(skySay(it.t.words, true), 'lead')}${P(`From ${Transits.day(it.t.from)} to ${Transits.day(it.t.to)}`, 'where')}`;
+  const when = Transits.day(d, {weekday:'long', month:'long', day:'numeric'});
+  if (it){ const h = houseOf(c, it.p), on = V.on.filter(t => t.p===it.name); return `<h2>${it.name} in ${it.p[1]}</h2>${P(d ? when : 'Today', 'where')}${h ? P(`Moving through your ${ORD(h)} house, which covers ${HOUSE_THEME[h-1]}.`, 'lead') : ''}${on.map(t => touchHTML(t, d)).join('')}`; }
+  return `<h2>${V.first}\u2019s Sky${d ? '' : ' Today'}</h2>${P(when, 'where')}${P(V.on.length ? 'Where the planets are, and what they\u2019re touching in your chart.' : 'Where the planets are. They aren\u2019t touching your chart closely right now.', 'lead')}${V.on.map(t => touchHTML(t, d)).join('')}`;
+}
+const READ = {sky:readTransits, chart:readChart, hd:readHD, num:readNum, game:() => ''}, BUILD = {sky:buildTransits, chart:buildChart, hd:buildHD, num:buildNum, game:c => Game.build({T, LOOK, EL_COL, AS_COL, GOLD, ROSE, NOMOVE, col, shader, planetMat, metalMat, flowMat, sprite, glow, ring, lines, v3, points, project, aspectsOf}, c, () => S)}, LABEL = {chart:'Chart', sky:'Transits', hd:'Human Design', num:'Numerology'};
+const HINT = {sky:'Drag the date and watch the planets move. Move over a planet to read about it.', chart:'Move over a planet, house or sign. Click to bring it closer. Drag to turn the sky.', hd:'Move over a gift, a center or a glowing channel. Click to stay on it. Drag to turn.', num:'Move over a number to change the pattern. Drag to turn.', game:''};
 
 // ---------- stage ----------
 function makeStage(cv){
@@ -6302,7 +6639,7 @@ function frame(dt){
   if (s.spinTo != null){ const d = Math.atan2(Math.sin(s.spinTo - s.spin), Math.cos(s.spinTo - s.spin)); s.spin += d*sm(2.4); if (Math.abs(d) < .002) s.spinTo = null; } else if (V.spinning && !s.flatOn) s.spin += dt*.045*s.rate;
   s.sx = (s.sx||0) + (s.mx - (s.sx||0))*sm(3); s.sy = (s.sy||0) + (s.my - (s.sy||0))*sm(3); const A = 1 - s.flat, sway = s.paused ? 0 : 1; s.sw = (s.sw ?? 0) + (sway - (s.sw ?? 0))*sm(1.5);
   const tilt = (V.tilt + s.pit + Math.sin(t*.21)*.07*s.sw - s.sy*.14)*A;
-  if (V.key==='chart'){ V.W.rotation.z = s.spin; V.G.rotation.set(tilt, (s.sx*.2 + Math.sin(t*.16)*.05*s.sw)*A, 0); }
+  if (V.spinning){ V.W.rotation.z = s.spin; V.G.rotation.set(tilt, (s.sx*.2 + Math.sin(t*.16)*.05*s.sw)*A, 0); }
   else V.G.rotation.set(tilt, (s.yaw + s.sx*.3 + Math.sin(t*.24)*(V.key==='hd'?.3:.16)*s.sw)*A, 0);
   if (V.base) V.G.position.set(0, V.base.y, V.G.position.z);
   V.update(t, dt, f, !!still); V.mats.forEach(m => m.uniforms.t && (m.uniforms.t.value = t)); V.G.updateMatrixWorld(true);
@@ -6320,21 +6657,24 @@ function loop(now){ if (!S || !S.on) return; S.raf = requestAnimationFrame(loop)
   if (raw > 0 && raw < 400 && S.t > 1){ S.avg = (S.avg||16)*.95 + raw*.05; if (++S.slow > 50){ S.slow = 0; if (S.avg > 26 && S.pr > .8){ S.pr = Math.max(.75, S.pr*.78); S.size(); } } } }
 
 // ---------- behaviour ----------
-function show(key){
-  if (S.view && S.view.key===key) return; const v = S.views[key] ||= BUILD[key](c); if (S.old){ S.root.remove(S.old.G); S.old = null; } if (S.view){ S.old = S.view; S.old.out = 0; }
-  v.grow = 0; v.G.position.z = 0; v.G.scale.setScalar(1); S.root.add(v.G); S.view = v; Object.assign(S, {hover:null, lock:null, ghost:null, spinTo:null, yaw:0, pit:0, near:S.near, idx:-1}); if (key==='chart') S.spin = -.5;
+async function show(key){
+  if (S.view && S.view.key===key) return; if (key==='sky' && !Transits.loaded()){ const s = S; await Transits.load(); if (S!==s || play) return; if (!Transits.loaded()){ el.querySelector('.pm-hint').textContent = 'The sky couldn\u2019t be worked out. Check the internet connection and try again.'; return; } } const v = S.views[key] ||= BUILD[key](c); if (S.old){ S.root.remove(S.old.G); S.old = null; } if (S.view){ S.old = S.view; S.old.out = 0; }
+  v.grow = 0; v.G.position.z = 0; v.G.scale.setScalar(1); S.root.add(v.G); S.view = v; Object.assign(S, {hover:null, lock:null, ghost:null, spinTo:null, yaw:0, pit:0, near:S.near, idx:-1}); if (v.spinning) S.spin = key==='sky' ? 0 : -.5; const tm = el.querySelector('.pm-time'); if (tm){ tm.hidden = key!=='sky'; if (key==='sky') timeBar(); }
   el.querySelectorAll('[data-pmview]').forEach(b => b.setAttribute('aria-selected', b.dataset.pmview===key)); el.dataset.view = key; el.querySelector('.pm-hint').textContent = matchMedia('(pointer:coarse)').matches ? HINT[key].replace(/Move over/g,'Tap').replace(/ Click to [^.]*\./,'') : HINT[key];
   S.grp = null; group(v.list[0]?.grp); zodBar();
   read(null);
 }
 // Tropical or Sidereal, over the chart's list, for someone who may see both
-function zodBar(){ const z = el.querySelector('.pm-zod'); z.hidden = S.view.key!=='chart' || Sidereal.zodiacs(base, see).length < 2; z.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.zodiac===zod)); }
+function zodBar(){ const z = el.querySelector('.pm-zod'); z.hidden = !S.view.spinning || Sidereal.zodiacs(base, see).length < 2; z.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.zodiac===zod)); }
 async function setZodiac(z){ if (z===zod || !S) return; const s = S, p = base; if (z==='sidereal') await Sidereal.ready(p); if (S!==s || base!==p || play) return; zod = z; c = inZodiac(p); redraw(); zodBar(); }
 // the side list shows one group at a time: Placements, Houses, Signs and so on
-const GROUPS = {chart:['Placements','Houses','Signs'], hd:['Design','Gifts','Centers','Channels'], num:[], game:[]};
+// Transits: the slider under the words
+function timeBar(){ const r = el.querySelector('.pm-time input'); r.value = S.view.day; r.setAttribute('aria-valuetext', Transits.day(S.view.day)); el.querySelector('[data-pmday]').disabled = !S.view.day; }
+function goDay(d){ if (S.view.key!=='sky' || S.view.day===d) return; S.view.setDay(d); timeBar(); const g = S.grp; if (g==='Today'){ const L = el.querySelector('.pm-list'), y = L.scrollTop, x = L.scrollLeft; S.grp = null; group(g); L.scrollTo(x, y); } readKey = ''; const it = S.lock; read(it && !it.t ? it : null); }
+const GROUPS = {sky:['Today','This Year'], chart:['Placements','Houses','Signs'], hd:['Design','Gifts','Centers','Channels'], num:[], game:[]};
 function group(g){
   const v = S.view, key = v.key, box = el.querySelector('.pm-groups'), has = GROUPS[key].filter(x => v.list.some(i => i.grp===x)); if (S.grp===g && g) return; S.grp = g;
-  box.innerHTML = has.length > 1 ? has.map(x => `<button type="button" data-grp="${x}" aria-pressed="${x===g}">${x}</button>`).join('') : ''; box.hidden = has.length < 2;
+  box.innerHTML = has.length > 1 ? has.map(x => `<button type="button" data-grp="${x}" aria-pressed="${x===g}">${x==='Today' && v.day ? 'That Day' : x}</button>`).join('') : ''; box.hidden = has.length < 2;
   el.querySelector('.pm-list').innerHTML = v.list.filter(i => !has.length || i.grp===g).map(i => `<button type="button" data-go="${esc(i.id)}">${i.id==='p:phase' ? `<i>${moonIcon(i.v)}</i>` : i.num ? `<i class="n">${i.num}</i>` : i.g ? `<i class="sym">${esc(i.g)}</i>` : key==='num' ? `<i class="n">${i.v}</i>` : i.gift ? `<i class="dot on gift ${i.gift.imp?'imp':''}"></i>` : i.id[0]==='c' ? `<i class="dot ${i.on?'on':''}" style="--c:${CCOL[i.id.slice(2)]}"></i>` : ''}<span><b>${esc(i.name)}</b><small>${esc(i.p ? `${i.p[1]} ${hasTime(c)&&hasDeg(i.p) ? i.p[2]+'\u00b0' : ''}${i.p[4] ? ' \u211e' : ''}` : key==='num' ? (PM.num[i.v]||PM.num[reduce(i.v)]||[''])[0] : i.sub||'')}</small></span></button>`).join('');
   el.querySelector('.pm-list').scrollTo(0,0);
 }
@@ -6344,7 +6684,7 @@ function mark(it){ el.querySelectorAll('.pm-list [data-go]').forEach(b => { cons
 const find = id => S.view.items.find(i => i.id===id);
 function hover(it){ if (S.hover===it) return; S.hover = it; el.querySelector('.pm-cv').style.cursor = it ? 'pointer' : ''; if (it) read(it); else if (S.lock) read(S.lock); }
 let dwell; function hoverAt(x, y){ const it = pick(x, y); if (it===S.pend) return; S.pend = it; clearTimeout(dwell); dwell = setTimeout(() => { if (!S) return; if (it && it !== S.hover) Sound.hover(); hover(it); }, it ? 60 : 160); }
-function lock(it){ S.lock = it; S.hover = null; S.pend = null; S.ghost = null; if (!it){ S.idx = -1; read(null); return; } S.idx = S.view.items.indexOf(it); if (it.grp) group(it.grp); read(it); if (S.view.key==='chart' && it.pts && it.id!=='p:phase' && !S.flatOn){ const o = it.pts()[0]; S.spinTo = -Math.PI/2 - Math.atan2(o.position.y, o.position.x); } }
+function lock(it){ S.lock = it; S.hover = null; S.pend = null; S.ghost = null; if (!it){ S.idx = -1; read(null); return; } S.idx = S.view.items.indexOf(it); if (it.t) goDay(it.d); if (it.grp) group(it.grp); read(it); if (S.view.spinning && it.pts && it.id!=='p:phase' && !S.flatOn){ const o = it.pts()[0]; S.spinTo = -Math.PI/2 - Math.atan2(o.position.y, o.position.x); } }
 // ---------- Play and Learn: the same window with everything but the sky put away ----------
 let play = null;
 const gameC = () => c.sidereal ? {...c, id:c.id + ':sidereal'} : c; // what's been learned is kept apart for each zodiac
@@ -6367,7 +6707,7 @@ const full = () => document.fullscreenElement ? document.exitFullscreen() : (el.
 let see = Sidereal.sees(null), base = null, zod = 'tropical'; // base: the person as saved. c is the same person, or their sidereal chart
 const inZodiac = p => zod==='sidereal' ? Sidereal.showAny(p) : p;
 const zodFor = p => { const l = Sidereal.zodiacs(p, see); return l.includes(zod) ? zod : l[0] || 'tropical'; };
-const tabsOf = c => { const m = SETTINGS.modules; return [m.astrology && Sidereal.zodiacs(c, see).length && c.placements.some(p => SIGNS.includes(p[1])) && 'chart', m.humanDesign && see.includes('hd') && c.hd && (c.hd.type || (c.hd.gifts||[]).length) && 'hd', m.numerology && see.includes('num') && Object.values(numerology(c)).some(v => v != null) && 'num'].filter(Boolean); };
+const tabsOf = c => { const m = SETTINGS.modules; return [m.astrology && Sidereal.zodiacs(c, see).length && c.placements.some(p => SIGNS.includes(p[1])) && 'chart', m.astrology && Sidereal.zodiacs(c, see).length && hasTime(c) && place(c,'Sun') && hasDeg(place(c,'Sun')) && 'sky', m.humanDesign && see.includes('hd') && c.hd && (c.hd.type || (c.hd.gifts||[]).length) && 'hd', m.numerology && see.includes('num') && Object.values(numerology(c)).some(v => v != null) && 'num'].filter(Boolean); };
 const tabsHTML = tabs => tabs.map(t => `<button type="button" role="tab" data-pmview="${t}">${LABEL[t]}</button>`).join('');
 const bornParts = () => { const b = c.birth||{}, when = [b.date && fmtDate(b.date,{month:'long',day:'numeric',year:'numeric'}), b.time && fmtTime(b.time)].filter(Boolean).join(', '); return [when, b.place].filter(Boolean); };
 const bornHTML = () => { const b = c.birth||{}, [when] = b.date || b.time ? bornParts() : ['']; return `${when ? `<small>${esc(when)}</small>` : ''}${b.place ? `<small class="pm-city">${esc(b.place)}</small>` : ''}`; };
@@ -6379,6 +6719,7 @@ function shell(){
   d.innerHTML = `<canvas class="pm-cv" aria-hidden="true"></canvas><div class="pm-shade"></div><div class="pm-tag" hidden></div>
    <header class="pm-top"><div class="pm-brand${ownBranding() ? '' : ' pm-lotus'}">${ownBranding() ? clientBrandHTML() : `${lotusSVG('pm-logo')}<p class="pm-name">${esc(SETTINGS.appName)}</p>${SETTINGS.subtitle ? `<p class="pm-by">Presented by ${esc(SETTINGS.subtitle)}</p>` : ''}`}</div><div class="pm-tabs" role="tablist">${tabsHTML(tabs)}</div><div class="pm-right"><div class="pm-who">${people.length > 1 ? `<label class="pm-pick"><select aria-label="Whose Chart">${people.map((p, i) => `<option value="${i}" ${p===base?'selected':''}>${esc(displayName(p))}</option>`).join('')}</select>${ic('<path d="m7 10 5 5 5-5"/>')}</label>` : `<p>${esc(displayName(c))}</p>`}<div class="pm-born">${bornHTML()}</div></div><button type="button" class="pm-x" data-pm="close" aria-label="${portal ? 'Log Out' : 'Leave Presentation Mode'}">${ic(portal ? ICON.logout : '<path d="M6 6l12 12M18 6 6 18"/>')}<span>${portal ? 'Log Out' : 'Leave'}</span></button></div></header>
    <div class="pm-side"><div class="pm-zod" role="group" aria-label="Zodiac" hidden><button type="button" data-zodiac="tropical">Tropical</button><button type="button" data-zodiac="sidereal">Sidereal</button></div><div class="pm-groups" role="group" aria-label="What to List"></div><nav class="pm-list" aria-label="Details to Explore"></nav></div><div class="pm-free"></div><section class="pm-read" aria-live="polite"></section>
+   <div class="pm-time" hidden><label for="pm-day">Move Through Time</label><input type="range" id="pm-day" min="0" max="${Transits.YEAR}" step="1" value="0"><p><button type="button" data-pmday="0">Today</button><span>${Transits.day(Transits.YEAR, {month:'long', year:'numeric'})}</span></p></div>
    <footer class="pm-bar"><p class="pm-hint"></p><div><div class="pm-ways" ${tabs.includes('chart') ? '' : 'hidden'}><button type="button" class="pm-play" data-pm="play">${ic('<circle cx="12" cy="12" r="4.5"/><path d="M4.6 15.6c-1.7 1.7-2.4 3.1-1.8 3.7 1.2 1.2 6.3-1.9 11.3-6.9s8.1-10.1 6.9-11.3c-.6-.6-2 .1-3.7 1.8"/>')}<span>Play</span></button><button type="button" class="pm-play pm-study" data-pm="learn" >${ic('<path d="M12 6.5C10 5 7 4.5 3.5 4.8v13c3.5-.3 6.5.2 8.5 1.7 2-1.5 5-2 8.5-1.7v-13C17 4.5 14 5 12 6.5zM12 6.5v13"/>')}<span>Learn</span></button></div><button type="button" data-pm="prev" aria-label="Previous">${ic('<path d="M15 5l-7 7 7 7"/>')}</button><button type="button" data-pm="next" aria-label="Next">${ic('<path d="M9 5l7 7-7 7"/>')}</button><button type="button" data-pm="pause" aria-pressed="false">${ic('')}<span></span></button><button type="button" data-pm="flat" aria-pressed="false">${ic('<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="3"/>')}<span>Face On</span></button><button type="button" data-pm="mute" ${Sound.off ? 'hidden' : ''}>${ic('')}<span></span></button><button type="button" data-pm="full" aria-label="Full Screen" ${document.fullscreenEnabled ? '' : 'hidden'}>${ic('<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>')}<span>Full Screen</span></button><button type="button" data-pm="pdf" aria-label="Download a PDF Report" ${tabs.length && !see.includes('nopdf') ? '' : 'hidden'}>${ic('<path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 19.5h14"/>')}<span>PDF Report</span></button></div></footer>
    <div class="pm-title">${titleHTML()}</div>`;
   return [d, tabs];
@@ -6390,21 +6731,22 @@ async function pdf(){
 }
 function bind(){
   const cv = el.querySelector('.pm-cv'); let down = null;
-  el.addEventListener('click', e => { e.stopPropagation(); const b = e.target.closest('button'); if (!b) return; Sound.click(); if (b.dataset.pmview) return show(b.dataset.pmview); if (b.dataset.zodiac) return setZodiac(b.dataset.zodiac); if (b.dataset.grp){ group(b.dataset.grp); el.querySelector(`[data-grp="${b.dataset.grp}"]`)?.focus(); return; } if (b.dataset.go){ const it = find(b.dataset.go); return lock(it===S.lock && b.closest('.pm-list') ? null : it); }
+  el.addEventListener('click', e => { e.stopPropagation(); const b = e.target.closest('button'); if (!b) return; Sound.click(); if (b.dataset.pmview) return show(b.dataset.pmview); if (b.dataset.pmday){ if (S.lock) lock(null); return goDay(0); } if (b.dataset.zodiac) return setZodiac(b.dataset.zodiac); if (b.dataset.grp){ group(b.dataset.grp); el.querySelector(`[data-grp="${b.dataset.grp}"]`)?.focus(); return; } if (b.dataset.go){ const it = find(b.dataset.go); return lock(it===S.lock && b.closest('.pm-list') ? null : it); }
     ({close:leave, play:() => startGame('play'), learn:() => startGame('learn'), prev:() => step(-1), next:() => step(1), pause:() => setPause(!S.paused), flat:() => setFlat(!S.flatOn), mute:() => setSound(!Sound.on), pdf, full:() => full()?.catch?.(() => { el.querySelector('.pm-hint').textContent = 'Your browser blocked full screen here. The window view still works.'; })})[b.dataset.pm]?.(); });
+  el.querySelector('.pm-time input').addEventListener('input', e => { if (S.lock && S.lock.t) lock(null); goDay(+e.target.value); });
   let over = null; el.addEventListener('pointerover', e => { const b = e.target.closest('button'); if (b && b !== over && e.pointerType==='mouse') Sound.hover(); over = b; });
   el.querySelector('.pm-list').addEventListener('pointerover', e => { const b = e.target.closest('[data-go]'); if (b && e.pointerType==='mouse') hover(find(b.dataset.go)); });
   el.querySelector('.pm-list').addEventListener('pointerleave', () => hover(null));
   const xy = e => { const r = cv.getBoundingClientRect(); S.px = e.clientX - r.left; S.py = e.clientY - r.top; };
   cv.addEventListener('pointerdown', e => { xy(e); down = {x:S.px, y:S.py, far:false}; cv.setPointerCapture(e.pointerId); });
-  cv.addEventListener('pointermove', e => { const ox = S.px, oy = S.py; xy(e); if (e.pointerType==='mouse'){ S.mx = S.px/S.w*2-1; S.my = S.py/S.h*2-1; } if (down){ if (Math.hypot(S.px-down.x, S.py-down.y) > 6) down.far = S.drag = true; if (down.far){ const dx = (S.px-ox)/S.w, dy = (S.py-oy)/S.h; S.spinTo = null; if (S.flatOn) setFlat(false); if (S.view.key==='chart') S.spin += dx*3.4*(S.py > S.free.y+S.free.h/2 ? 1 : -1); else S.yaw += dx*4; S.pit = clamp(S.pit + dy*2.2, -.7, .9); } } else S.moved = e.pointerType==='mouse'; });
+  cv.addEventListener('pointermove', e => { const ox = S.px, oy = S.py; xy(e); if (e.pointerType==='mouse'){ S.mx = S.px/S.w*2-1; S.my = S.py/S.h*2-1; } if (down){ if (Math.hypot(S.px-down.x, S.py-down.y) > 6) down.far = S.drag = true; if (down.far){ const dx = (S.px-ox)/S.w, dy = (S.py-oy)/S.h; S.spinTo = null; if (S.flatOn) setFlat(false); if (S.view.spinning) S.spin += dx*3.4*(S.py > S.free.y+S.free.h/2 ? 1 : -1); else S.yaw += dx*4; S.pit = clamp(S.pit + dy*2.2, -.7, .9); } } else S.moved = e.pointerType==='mouse'; });
   const up = e => { if (down && !down.far && e.type==='pointerup'){ const it = pick(S.px, S.py); if (it) Sound.click(); lock(it && it!==S.lock ? it : null); } down = null; S.drag = false; }; cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up);
   cv.addEventListener('pointerleave', () => { S.mx = S.my = 0; S.pend = null; clearTimeout(dwell); hover(null); });
   cv.addEventListener('wheel', e => { e.preventDefault(); S.zoom = clamp((S.zoom||1)*(1 + e.deltaY*.0012), .55, 1.35); }, {passive:false});
 }
-function onKey(e){ if (!el) return; const k = e.key; if (k==='Escape'){ e.stopPropagation(); if (play) return endGame(); return portal && !portal.as ? undefined : close(); } if (k==='Tab'){ const f = [...(play ? play.d : el).querySelectorAll('button,select')].filter(b => b.offsetParent), i = f.indexOf(document.activeElement); if (e.shiftKey ? i <= 0 : i===f.length-1){ e.preventDefault(); f[e.shiftKey ? f.length-1 : 0].focus(); } return; } if (!S || e.metaKey || e.ctrlKey || e.altKey || e.target.matches?.('select')) return; const btn = document.activeElement?.matches?.('.pm button');
+function onKey(e){ if (!el) return; const k = e.key; if (k==='Escape'){ e.stopPropagation(); if (play) return endGame(); return portal && !portal.as ? undefined : close(); } if (k==='Tab'){ const f = [...(play ? play.d : el).querySelectorAll('button,select,input')].filter(b => b.offsetParent), i = f.indexOf(document.activeElement); if (e.shiftKey ? i <= 0 : i===f.length-1){ e.preventDefault(); f[e.shiftKey ? f.length-1 : 0].focus(); } return; } if (!S || e.metaKey || e.ctrlKey || e.altKey || e.target.matches?.('select,input')) return; const btn = document.activeElement?.matches?.('.pm button');
   if (play){ if (k==='m'){ setSound(!Sound.on); play.sound(); } else if (k==='f') full()?.catch?.(() => {}); else if (!play.key(k)) return; return e.preventDefault(); }
-  if (k==='ArrowRight' || k==='ArrowDown' || k==='PageDown') step(1); else if (k==='ArrowLeft' || k==='ArrowUp' || k==='PageUp') step(-1); else if (k===' ' && !btn) setPause(!S.paused); else if (k==='m') setSound(!Sound.on); else if (k==='f') full()?.catch?.(() => {}); else if ('123'.includes(k)) el.querySelectorAll('[data-pmview]')[k-1]?.click(); else return; e.preventDefault(); }
+  if (k==='ArrowRight' || k==='ArrowDown' || k==='PageDown') step(1); else if (k==='ArrowLeft' || k==='ArrowUp' || k==='PageUp') step(-1); else if (k===' ' && !btn) setPause(!S.paused); else if (k==='m') setSound(!Sound.on); else if (k==='f') full()?.catch?.(() => {}); else if ('1234'.includes(k)) el.querySelectorAll('[data-pmview]')[k-1]?.click(); else return; e.preventDefault(); }
 
 let ro, back, origin, viewer = null;
 const drop = s => { s.on = false; cancelAnimationFrame(s.raf); s.scene.traverse(o => { o.geometry?.dispose?.(); o.material?.dispose?.(); }); Object.values(texCache).forEach(t => t.dispose()); Object.keys(texCache).forEach(k => delete texCache[k]); glowTex = null; s.renderer.dispose(); s.renderer.forceContextLoss(); if (S===s) S = null; };
@@ -7477,7 +7819,7 @@ const HELP = [
       ['Open It', 'Go to anyone\u2019s page and press <b>Presentation Mode</b> at the top.', {pic:['present', 'A chart in Presentation Mode'], show:[['', '[data-present]'], ['clients', '[data-person]']]}],
       ['Show It to Your Client', 'Share your screen on a video call, or turn your laptop around.'],
       ['Move Around', 'Click a planet, house or number to read about it. Drag to turn the chart. The arrows go to the next one.'],
-      ['See More Than the Chart', 'Switch to <b>Human Design</b> or <b>Numerology</b> at the top, if you use them.'],
+      ['See More Than the Chart', 'Switch to <b>Transits</b>, <b>Human Design</b> or <b>Numerology</b> at the top.'],
       ['Switch to a Family Member', 'Use the name list at the top right. It shows when they have family charts.'],
       ['Mute, or Go Full Screen', 'Both buttons are along the bottom.'],
       ['Download a PDF', 'Press <b>PDF Report</b> at the bottom. Don\u2019t want your client to have it? Untick <b>PDF Report Download</b> in <b>Permissions</b>.'],
@@ -7566,6 +7908,15 @@ const HELP = [
       ['Something Looks Off?', 'Check their birth date, time and place in <b>Edit Details</b>. When you change them, the chart is worked out again and you see what moved.', {admin:'Admins also have a <b>Recalculate Chart</b> button there, under <b>Birth</b>.'}],
       ['No Birth Time?', 'Tick <b>Unknown</b>. The chart still shows the signs, without houses, degrees or a Rising sign. The Birth Time Finder can help you narrow it down.']
     ], next:['sidereal', 'birthtime', 'hd', 'compare', 'present']},
+    {id:'transits', on:() => SETTINGS.modules.astrology, title:'See Someone\u2019s Transits', about:'Where the planets are now, and what they touch in a chart.', words:'transits transit sky today now current planets saturn return jupiter return upcoming forecast year ahead blooming week', steps:[
+      ['Open Transits', 'On someone\u2019s page, open <b>Charts</b>, then <b>Transits</b>. Their birth chart is inside the wheel, and today\u2019s planets are outside. They need a birth time.', {pic:['transits', 'The Transits page, with the sky around the wheel'], show:[['', '[data-tab=Transits],[data-ftab=Transits]'], ['', '[data-charts]'], ['clients', '[data-person]']]}],
+      ['Read What\u2019s On', '<b>Right Now</b> lists what\u2019s active, the day it\u2019s exact, and when it starts and ends.'],
+      ['Move to Another Day', 'Use the arrows beside the date, or click a day in <b>Next 12 Months</b>. Click the date to come back to today.', {show:[['', '.tr-step']]}],
+      ['Look at One Planet', 'Click a planet outside the wheel to see its sign and house that day.'],
+      ['Who\u2019s Blooming This Week?', 'Home lists everyone with an exact transit in the next 7 days. Click a name to open theirs.', {show:[['home', '[data-trgo]']]}],
+      ['Show It in 3D', 'Open <b>Presentation Mode</b> and press <b>Transits</b> at the top. Drag the date and the planets move. Anyone who can see their chart can see their transits.', {pic:['transits3d', 'Transits in Presentation Mode'], show:[['', '[data-present]'], ['clients', '[data-person]']]}],
+      ['What Counts', 'Jupiter, Saturn, Uranus, Neptune and Pluto, within 1 degree of the Sun, Moon, Rising, MC, Mercury, Venus, Mars, Jupiter or Saturn.']
+    ], next:['charts', 'present']},
     {id:'sidereal', title:'Sidereal Charts', about:'The same chart, by the stars.', words:'sidereal vedic jyotish tropical lahiri nakshatra zodiac whole sign rahu ketu', steps:[
       ['Turn It On', 'In <b>Settings</b>, under <b>My Practice</b>, tick <b>Tropical</b>, <b>Sidereal</b> or both. The whole app follows it, the PDF included.', {pic:['zodiacs', 'Your Zodiac in Settings, with Tropical and Sidereal ticked'], show:[['settings', '[data-zuses]']]}],
       ['Switch Zodiacs', 'With both ticked, every page opens in tropical. Under <b>Charts</b>, <b>Astrology</b>, press <b>Sidereal</b> above the wheel. Press <b>Tropical</b> to go back.', {pic:['sidereal', 'A client\u2019s sidereal chart, with the Tropical and Sidereal switch marked'], show:[['', '[data-zod]'], ['clients', '[data-person]']]}],
@@ -9418,6 +9769,11 @@ function removeClient(c){
 
 // ---------- Changelog ----------
 const CHANGELOG = [
+  {v:'v4.17', date:'2026-12-31', title:'Transits', items:[
+    'See today\u2019s planets around anyone\u2019s birth chart: open Charts, then Transits. It shows what\u2019s active now and the next 12 months.',
+    'Presentation Mode has a Transits tab. Drag the date and watch the planets move.',
+    'Who\u2019s Blooming This Week? on Home lists everyone with an exact transit in the next 7 days.'
+  ]},
   {v:'v4.16', date:'2026-12-30', title:'Room to Breathe', items:[
     'More space above Light, Dark and Auto in the menu.'
   ]},
@@ -9880,10 +10236,11 @@ let hello = ''; // picked once, so it doesn't change every time Home is drawn
 const greeting = () => hello ||= (() => { const h = nowThere().getHours(), k = h<5?'night':h<12?'morning':h<17?'afternoon':h<22?'evening':'night'; const g = GREET[k]; return g[Math.floor(Math.random()*g.length)]; })();
 function home(){
   const up = SESSIONS.filter(s=>s.upcoming).sort(byStart), coming = up.map(s=>{const c=byId(s.c);return `<a class="hcard" ${apptLink(s)}>${avatarHTML(c)}<span class="hc-b"><b>${esc(displayName(c))}</b><span>${s.type?esc(s.type)+' \u00b7 ':''}${mediumIcon(s.medium)} ${esc(s.medium)}</span></span><span class="hc-d"><b>${fmtDate(s.date,{weekday:'short',month:'short',day:'numeric'})}</b><span>${fmtTime(s.start)}</span></span></a>`;}).join('');
-  const w = Home.writeUps(), {scene, next, moon} = Home.top();
+  const w = Home.writeUps(), {scene, next, moon} = Home.top(), bloom = SETTINGS.modules.astrology ? Transits.week() : '';
   return `${Look.hero('hm-hero h-a', scene, `<h1 class="greet">${esc((SETTINGS.greeting||'').trim() || greeting())}, ${esc(firstName())}</h1><p>${TODAY.toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'})}${moon}</p>${next}${usesNotes() ? `<span class="headbtns"><button class="btn" data-new>${icon('plus')}New Session</button><button class="btn ghost" data-apptnew>${icon('calendar')}New Appointment</button></span>` : ''}`)}
   ${Notices.html()}
   <div class="hm${usesNotes() ? '' : ' hm-one'}"><div>
+   ${bloom ? Look.panel('h-a', 'moon', 'Who\u2019s Blooming This Week?', bloom, '<span class="mute">Next 7 Days</span>') : ''}
    ${!usesNotes() ? '' : Look.panel('h-d', 'cal', 'Coming Up', `<div class="slist">${coming || '<p class="mute">Nothing booked. Add an appointment and it shows up here.</p>'}</div>`)}
    ${w && usesNotes() ? Look.panel('h-f', 'pen', 'Ready to Write Up', w) : ''}
    ${Look.panel('h-b', 'cake', 'Worth a Hello', Home.hello())}</div>
@@ -9897,10 +10254,12 @@ const saveSubj = x => saveClient(ownerOf(x) || x);
 const newFamily = id => ({ id, name:'', nick:'', relation:'', notes:'', birth:{date:'', time:'', place:'', phase:''}, placements:[], cusps:{}, hd:{type:'', strategy:'', authority:'', profile:'', definition:'', cross:'', defined:[], gifts:[]}, num:{}, isNew:true });
 const RELATIONS = ['Mother','Father','Partner','Spouse','Son','Daughter','Child','Sister','Brother','Grandmother','Grandfather','Aunt','Uncle','Cousin','Friend'];
 // The chart tabs that are switched on, then the page's own
-const chartTabs = (...more) => { const m = SETTINGS.modules; return [m.astrology&&'Chart', m.humanDesign&&'Human Design', m.numerology&&'Numerology', ...more].filter(Boolean); };
+const chartTabs = (...more) => { const m = SETTINGS.modules; return [m.astrology&&'Chart', m.astrology&&'Transits', m.humanDesign&&'Human Design', m.numerology&&'Numerology', ...more].filter(Boolean); };
+// On a person's page, with Transits open. Then the wheel has today's sky around it
+const onTransits = () => { const r = route().v; return !V.perms && (r === 'client' ? V.tab : r === 'family' ? V.ftab : '') === 'Transits'; };
 function familyTabs(){ return chartTabs('Details'); }
 // The menu on a person's page. Charts holds every healing system that's switched on, in a second row, so a new system never adds a tab up here. It opens on the one used last.
-const SYSTEMS = ['Chart', 'Human Design', 'Numerology'], SYSTEM_NAME = {Chart:'Astrology'}, TAB_NAME = {Profile:'Details'};
+const SYSTEMS = ['Chart', 'Transits', 'Human Design', 'Numerology'], SYSTEM_NAME = {Chart:'Astrology'}, TAB_NAME = {Profile:'Details'};
 const lastSystem = tabs => { const l = tabs.filter(t => SYSTEMS.includes(t)), k = LS.get('system', ''); return l.includes(k) ? k : l[0]; };
 function personTabs(tabs, now, attr){
   const sys = tabs.filter(t => SYSTEMS.includes(t)), inCharts = sys.includes(now), rest = tabs.filter(t => !sys.includes(t)), open = !V.perms;
@@ -9909,6 +10268,7 @@ function personTabs(tabs, now, attr){
   return `<div class="ctabs ptabs" role="tablist">${sys.length ? tab(inCharts ? now : lastSystem(tabs), 'Charts', inCharts) : ''}${rest.map(t => tab(t, TAB_NAME[t] || t, t === now)).join('')}</div>${inCharts && open && sys.length > 1 ? `<div class="systems" role="group" aria-label="Charts">${sys.map(t => `<button type="button" aria-pressed="${t === now}" ${attr}="${t}">${SYSTEM_NAME[t] || t}</button>`).join('')}</div>` : ''}`;
 }
 function chartColumn(c){
+  if (onTransits()) return Transits.column(c);
   const v = Sidereal.show(c);
   return `${Sidereal.bar(c)}<div id="wheel">${wheelSVG(v,{size:440,selected:V.body,lit:V.lit,pick:true,aspects:true})}</div>${coordsLine(c)}
    ${BirthTime.invite(c) || (!hasTime(c)&&c.birth.date?`<p class="notice">${icon('info')}<span>No birth time for ${esc(c.nick||displayName(c))}. Houses, degrees, the Ascendant and the MC stay blank until one is added. The wheel shows signs only.</span></p>`:'')}
@@ -10132,6 +10492,7 @@ function pane(c, tab = V.tab){
   if (tab==='Family') return familyPane(c);
   if (tab==='Session Notes'){ const ss = sessionsFor(c.id), ap = SESSIONS.filter(s => s.c===c.id && isAppt(s)).sort(byStart); return `${ap.length?`<h3 class="ap-h">Appointments</h3><div class="slist">${ap.map(s=>`<a class="scard up" ${apptLink(s)}><span class="scard-b"><b>${fmtDate(s.date,{weekday:'long',month:'long',day:'numeric',year:'numeric'})}</b><span>${fmtTime(s.start)} \u00b7 ${esc(s.medium)}${s.upcoming?'':' \u00b7 ready to write up'}</span></span></a>`).join('')}</div><h3 class="ap-h">Sessions</h3>`:''}<div class="slist">${ss.map(s=>sessionCard(s)).join('') || '<p class="mute">No sessions yet.</p>'}<button class="addsess" data-new="${c.id}">${icon('plus')}New Session With ${esc(c.nick||displayName(c))}</button><button class="addsess" data-apptnew data-with="${c.id}">${icon('calendar')}New Appointment With ${esc(c.nick||displayName(c))}</button></div>`; }
   if (tab==='Chart') return chartView(c);
+  if (tab==='Transits') return Transits.pane(c);
   if (tab==='Human Design') return hdView(c);
   if (tab==='Numerology') return numView(c);
 
@@ -10864,6 +11225,7 @@ Object.assign(Trace.app, {route, version:CHANGELOG[0].v});
 Object.assign(ChartDock.app, {chartColumn, chartView, hdView, numView, hideTip});
 Object.assign(BirthTime.app, {V, calcLocate, calcWhere, render, callThem, bornLine, kindLabel, saveSubj, keyOf, calcOpen:(key, est) => { const p = personOf(key); calcInPlace(p, est).then(done => { if (done) calcShowChart(p); }); }});
 Object.assign(Alerts.app, {V, alertsShut, setAlertsShut});
+Object.assign(Transits.app, {V, render, subj});
 Object.assign(Sidereal.app, {V, render, subj, saveSubj, isOwner});
 Object.assign(SameEmail.app, {subj, isOwner});
 document.addEventListener('submit', e => { const f = e.target.closest('[data-bt-form]'); if (!f) return; e.preventDefault(); e.stopImmediatePropagation(); BirthTime.run(subj(), f); }, true);
@@ -10967,7 +11329,7 @@ function leaveDialog(){
 addEventListener('hashchange', () => {
   if (location.hash !== last && SP_DIRTY){ leaveTo = location.hash; history.replaceState(null, '', last); leaveDialog(); return; }
   if (location.hash !== last && SP_NEW){ deleteSession(SP_NEW, false); SP_NEW = null; }
-  if (!['#clients','#friends'].includes(location.hash)) { V.deletedName = null; V.note = null; } V.edit = null; V.perms = false; V.lit = ''; V.body = 'Sun'; V.aspAll = false; hideTip(); render();
+  if (!['#clients','#friends'].includes(location.hash)) { V.deletedName = null; V.note = null; } V.edit = null; V.perms = false; V.lit = ''; V.body = 'Sun'; V.aspAll = false; V.sky = null; hideTip(); render();
   calcFlush(); });
 
 document.addEventListener('click', e => {
