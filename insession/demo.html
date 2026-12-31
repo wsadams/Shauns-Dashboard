@@ -2982,6 +2982,129 @@ function linkTip(c, a, b){
   return {on, text:`Connects the ${a} and ${b} centers.\n\n` + chs.map(k => `${mine.has(k) ? '\u2713 ' : ''}Channel ${k}, ${CHANNEL[k][0]}: ${CHANNEL[k][1]}`).join('\n') + (on ? '\n\n\u2713 In their chart.' : '')};
 }
 
+// What a child needs, for ages 0 to 5 and 6 to 12, picked by their birth date. Added under the usual description, on their page only.
+// Written to whoever is raising them: open with the strength, then say what helps. Each entry is [ages 0 to 5, ages 6 to 12]. Life Path has one line for both.
+const KIDS = {
+  type:{
+    'Generator':["Happy energy that keeps going when they love what they\u2019re doing. Follow what lights them up, and give them plenty of time to move and play before bed.",
+      "Can stay with something they love for hours. Let them try things and keep the ones that still excite them. Frustration usually means they need a break or a change."],
+    'Manifesting Generator':["Fast, busy and into everything. Keep a few things out to play with, give them room to move, and let them skip around. They learn by doing.",
+      "Loves many things at once and finds shortcuts. Let them switch when the excitement is gone, and help them pick the few things worth finishing."],
+    'Projector':["Watches people closely and notices a lot. Get down to their level and tell them what you see in them. They may tire before other kids do, so plan quiet time.",
+      "Sees what other people miss. Ask what they think, and tell them what they\u2019re good at. After a busy day, let them rest before the next thing."],
+    'Manifestor':["Loves to start things and do it alone. Tell them what\u2019s coming before you pick them up, change them or leave. Give them a safe space where they\u2019re free to explore.",
+      "Independent, with big ideas. Give them real choices and tell them the reason for a rule. When they\u2019re angry, give them room first and talk after."],
+    'Reflector':["Very open to the people and places around them. A calm home and familiar faces help most. If their mood changes suddenly, look at what is going on around them.",
+      "Picks up the mood of a room and shows it back. Ask how a school, a friend or a team feels to them. Changing from day to day is normal for them."]
+  },
+  strategy:{
+    'To respond':["Show them two things and see which one they reach for. Their body and their sounds answer before words do.",
+      "Ask yes or no questions instead of \"What do you want to do?\" It\u2019s easier for them to answer when there is something to respond to."],
+    'To respond, then inform':["Offer two things and see which one they go for. Say out loud what you\u2019re about to do, and they\u2019ll learn to do it too.",
+      "Ask yes or no questions. Then ask them to tell you before they run off to do it, and thank them when they do."],
+    'Wait for the invitation':["Invite them by name: \"Do you want to help me cook?\" A warm invitation makes it easy to join in.",
+      "Invite them to play, help or say what they think. Teach them to ask, \"Do you want to hear my idea?\" People listen better once they\u2019ve said yes."],
+    'To inform':["Tell them before you do something that affects them: \"I\u2019m going to put your shoes on now.\" They learn to do the same by hearing you do it.",
+      "Teach them to tell you before they act: \"I\u2019m going out back.\" Keep asking permission for what\u2019s about safety, and say yes to the rest when you can."],
+    'Wait a lunar cycle':["Let them take their time with new people, foods and places. Today\u2019s no may be a yes in a few weeks.",
+      "Give a big choice, like a new sport, about a month. Ask how they feel about it on different days."]
+  },
+  authority:{
+    'Sacral':["Listen to their sounds. \"Uh-huh\", \"uhn-uhn\" and a happy squeal are real answers.",
+      "Ask a yes or no question and listen for the first sound they make. When it\u2019s safe for them to say no, respect it."],
+    'Emotional':["Big feelings that come and go in waves. Stay close, and let the wave pass before you talk or ask them to choose.",
+      "What they want today may change by tomorrow. Let them sleep on a choice, and ask again when they\u2019re calm."],
+    'Splenic':["Quick instincts about people and places. If they pull back from someone, let them keep their distance.",
+      "Their first feeling is quiet and usually comes once. Ask, \"What did you feel first?\" and take the answer seriously."],
+    'Ego':["A strong will and a big heart. Let them want what they want, even when the answer is no. Notice when they try hard.",
+      "Ask, \"Do you really want to?\" Help them promise only what they want to do, and let them rest after a big effort."],
+    'Self-Projected':["Works things out by talking, or babbling. Listen, and say back what you heard.",
+      "Let them talk it out while you listen. Then ask, \"What did you hear yourself say?\""],
+    'Mental':["Where they are matters a lot. Notice the places where they\u2019re calm and happy, and go there often.",
+      "Let them talk a choice over with a few people they trust. If it\u2019s about a new place, visit it together first."],
+    'Lunar':["No need to rush. Give them a few weeks to get used to something new.",
+      "Give a big choice about 28 days. Talk about it a few times, and notice which answer stays the same."]
+  },
+  Moon:{
+    Aries:["Feelings come fast and pass fast. Let them stomp, run or yell it out somewhere safe, then hug.","Wants to handle feelings right away. Let them move first and talk second. They\u2019re usually over it quickly."],
+    Taurus:["Calmed by touch, food and routine. Keep a favorite blanket close, and tell them before you change activities.","Feels safe when home stays the same. Give them notice before a change, and time to get used to it."],
+    Gemini:["Soothed by your voice. Talk, sing or read to them when they\u2019re upset.","Feels better after talking about it. Ask questions, and let them tell the whole story."],
+    Cancer:["Needs to be held and stay close to you. A hug before and after every goodbye helps.","Remembers how things felt. Give them time alone with you, and let them know their feelings make sense."],
+    Leo:["Wants you to watch, and lights up when you do. Clap for them, and give them your full attention for a few minutes.","Needs to know you\u2019re proud of them. Tell them what you noticed, and correct them in private."],
+    Virgo:["Calmer when they know what comes next. Keep the day in the same order, and let them help with small jobs.","Notices every mistake they make. Tell them it\u2019s good enough, and show them how you handle your own mistakes."],
+    Libra:["Settles in a peaceful room with someone beside them. Keep your voice soft, even when you say no.","Wants everyone to get along. Remind them it\u2019s OK to disagree, and ask what they want for themselves."],
+    Scorpio:["Feels everything strongly, even when they\u2019re quiet. Stay close and tell them the truth in simple words.","Keeps feelings private. Say you\u2019re there when they\u2019re ready, and keep what they tell you between you."],
+    Sagittarius:["Cheers up outside, laughing and exploring. Go for a walk when the mood is heavy.","Needs space and something to look forward to. Use humor, and be honest with them."],
+    Capricorn:["Serious for their age, and may not ask for comfort. Offer the hug first.","Tries to be the grown-up. Thank them for helping, and make sure they still get to play."],
+    Aquarius:["Likes comfort in their own way. Sit nearby and let them come to you.","May need time alone before they can say how they feel. Give it to them, then ask what they think about it."],
+    Pisces:["Picks up everyone\u2019s feelings. When it\u2019s too much, go somewhere quiet with soft music and hold them.","Feels what other people feel. Help them tell what\u2019s theirs and what isn\u2019t, and leave time for art, music and rest."]
+  },
+  Mercury:{
+    Aries:["Learns by jumping in. Keep it short, and let them try first.","Thinks fast and says it straight. Make learning a challenge, and practice waiting for their turn to talk."],
+    Taurus:["Learns with their hands, a little at a time. Repeat things, and give them time to answer.","Takes their time, and then remembers it. Let them finish one thing before the next, and use real objects when you can."],
+    Gemini:["Loves words, songs and new things. Talk to them all day, and change the game often.","Asks a hundred questions. Answer what you can, look up the rest together, and help them finish one thing at a time."],
+    Cancer:["Learns best close to someone they love. Read together in your lap.","Remembers what they had a feeling about. Teach with stories, and make sure they feel safe asking for help."],
+    Leo:["Learns through play and pretend. Use big voices and let them perform.","Loves to tell and show. Let them teach you what they learned."],
+    Virgo:["Notices tiny things. Let them sort, match and ask why.","Likes clear steps and getting it right. Give simple directions, and praise the effort as much as the answer."],
+    Libra:["Learns with a partner. Play side by side and take turns.","Sees both sides, so choosing can take a while. Offer two choices, and let them talk it through with you."],
+    Scorpio:["Watches first and says little. Give them time, and let them find out for themselves.","Wants the real answer. Be honest, and let them go deep into what they love."],
+    Sagittarius:["Learns by moving and exploring. Go and see the real thing.","Wants to know the big why. Start with the big idea, then help with the details."],
+    Capricorn:["Likes to know how things work. Show them one step at a time.","Learns well with a plan and a goal. Show them how far they\u2019ve come, and keep some learning just for fun."],
+    Aquarius:["Figures things out in their own way. Let them use the toy \"wrong.\"","Comes up with ideas no one else had. Ask how they got there before you correct them."],
+    Pisces:["Learns through music, pictures and pretend. Sing it or draw it.","Thinks in pictures and may drift off. Use art and stories, and gently bring them back."]
+  },
+  Mars:{
+    Aries:["Big energy and quick anger that is soon over. Give them space to run, and stay calm until it passes.","Loves to win and go first. Sports help. Show them how to stop and breathe before they act."],
+    Taurus:["Easygoing until they\u2019re pushed. Go slowly, and give them a minute to come along.","Holds out when they feel rushed. Ask early, give them time, and leave them some say in how it gets done."],
+    Gemini:["Busy hands and busy words. Give them something to do with both.","Argues with words, and does it well. Let them say it, then help them say it kindly."],
+    Cancer:["Anger often comes out as tears. Hold them first and fix it after.","Goes quiet when they\u2019re hurt. Ask what hurt their feelings, and give them time to come out of their shell."],
+    Leo:["Gets loud when they feel ignored. Give them attention before they have to ask for it.","Proud and brave. Correct them in private, and give them something to lead."],
+    Virgo:["Gets upset when something isn\u2019t right. Help them fix it, or take a break and try again.","Gets angry at themselves first. Break the job into small steps, and remind them practice is allowed to be messy."],
+    Libra:["Would rather get along than fight. Help them say \"I don\u2019t like that.\"","Holds anger in to keep the peace. Tell them it\u2019s OK to be mad, and practice what to say."],
+    Scorpio:["Strong will and strong feelings. Give them a choice, and keep the promises you make.","Remembers when something was unfair. Listen to all of it, and say sorry when you\u2019re wrong."],
+    Sagittarius:["Needs room to run and climb. Get outside every day if you can.","Pushes back when they feel boxed in. Say what they can do, and tell them the reason for the limit."],
+    Capricorn:["Keeps trying until they get it. Let them do it alone, and be close by.","Works hard for a goal. Give them a real job, and remind them rest counts too."],
+    Aquarius:["Wants to do it differently. Let them, when it\u2019s safe.","Stands up for what\u2019s fair. Hear their reasons, and let them help make some of the rules."],
+    Pisces:["Gentle, and tires when there\u2019s too much going on. Water play, dancing and quiet time all help.","May pull away instead of fighting. Check on them, and give them a soft way to let it out, like music or swimming."]
+  },
+  ASC:{
+    Aries:["Walks right in. Stay close, and let them go first when it\u2019s safe.","Leaps into new things. Go over the rules before you get there, and let them take the lead sometimes."],
+    Taurus:["Warms up slowly. Arrive early, and let them watch from your lap.","Likes to know a place before joining in. Give them time, and bring something familiar."],
+    Gemini:["Curious about everyone. Name what they see, and let them look around.","Makes friends by talking. If a new place feels like too much, give them one question to ask someone."],
+    Cancer:["Stays near you until it feels safe. Let them hold on as long as they need.","Shy at first, then very caring. Going with a friend helps."],
+    Leo:["Smiles, and the room smiles back. Let them say hello in their own big way.","Looks confident, even when they\u2019re nervous. Ask how they feel, and cheer for them for trying."],
+    Virgo:["Studies a new place before touching anything. Let them look, and show them how it works.","Quiet and careful at first. Tell them what to expect, and give them a way to help."],
+    Libra:["Sweet and friendly, and looks for someone to play with. Introduce them to one child first.","Easy to like, and eager to please. Remind them they can say no and still be liked."],
+    Scorpio:["Watches closely before they trust. Don\u2019t rush a hug or a hello.","Reads people well. Let them warm up in their own time, and ask later what they noticed."],
+    Sagittarius:["Sees every new place as an adventure. Keep an eye on them and let them explore.","Friendly and honest with everyone. Help them notice how their words land."],
+    Capricorn:["Careful and serious at first. Show them what to do, and they\u2019ll try it.","Seems older than they are. Tell them they don\u2019t have to have it all figured out."],
+    Aquarius:["Friendly in their own way. Let them join in differently from the other kids.","Knows they\u2019re a little different. Tell them what you love about it, and help them find kids who get them."],
+    Pisces:["Soft and sensitive in new places. Keep first visits short and quiet.","Blends in with whoever is around. Ask what they liked, and give them quiet time afterward."]
+  },
+  lifePath:{
+    1:"Likes to go first. Give them something to be in charge of, and praise them for trying.",
+    2:"Tender and good with people. Listen to their feelings, and teach them it\u2019s OK to say no.",
+    3:"Full of stories, songs and jokes. Really listen, and keep crayons and costumes around.",
+    4:"Feels good with a routine. Break big jobs into small steps, and make time for silliness.",
+    5:"Wants to touch, taste and try everything. Give them freedom inside a few clear limits.",
+    6:"Loves to take care of people and pets. Remind them they\u2019re loved when they aren\u2019t helping, too.",
+    7:"Thinks deeply and asks big questions. Give them quiet time alone, books and nature.",
+    8:"A natural boss. Tell them the reason for a rule, and teach them to share the power.",
+    9:"A big heart for people, animals and the planet. Let them help, and show them how to rest too.",
+    11:"Very sensitive and tuned in. Keep life calm and simple, and take their feelings seriously.",
+    22:"Big dreams, and may take their time getting there. Be patient, and help with the first small step.",
+    33:"Feels for everyone. Protect their soft heart, and teach them to be as kind to themselves."
+  }
+};
+// 0 for ages 0 to 5, 1 for ages 6 to 12, and nothing for anyone else, or without a birth date
+const kidStage = c => { const a = ageOf(c); return !a || a.years > 12 ? null : a.years < 6 ? 0 : 1; };
+// part: type, strategy, authority, Moon, Mercury, Mars, ASC or lifePath. Gives [heading, words], or null when there's nothing for them.
+function kidNeed(c, part, value){
+  const s = kidStage(c), x = s == null ? null : KIDS[part]?.[value]; if (!x) return null;
+  return [`What They Need, Ages ${s ? '6 to 12' : '0 to 5'}`, Array.isArray(x) ? x[s] : x];
+}
+const kidTip = (c, part, value) => { const k = kidNeed(c, part, value); return k ? `\n\n${k[0]}: ${k[1]}` : ''; };
+
 // Shared by all prototypes: sample long notes, saving edits, the full session page, theme switch.
 const KEY = s => s.c + '-' + s.n;
 const LS = { get(k,d){ try{ const v = localStorage.getItem('ins.'+k); return v==null?d:JSON.parse(v); }catch{ return d; } }, set(k,v,auto){ if (CLOUD && ['added','edits','deleted'].includes(k)) return; if (k==='settings') Undo.saved('set', auto); if (CLOUD && k==='settings' && DB.role) DB.pushSettings(); try{ localStorage.setItem('ins.'+k, JSON.stringify(v)); if (k==='settings' && !CLOUD) savedNote(); }catch{} } };
@@ -3295,7 +3418,7 @@ const wipeHTML = () => `<section class="acard wide st-danger h-f"><h2>Delete All
      <label class="st-check"><input type="checkbox" data-wipeok>I understand all ${CLIENTS.length} clients and ${SESSIONS.length} sessions will be permanently deleted.</label>
      <label class="st-check"><input type="checkbox" data-wipeok>I have a backup of my data.</label>
      <button type="button" class="btn dangerbtn" data-wipe disabled>Delete All Data</button></div></section>`;
-const APP_VERSION = 'v4.08';
+const APP_VERSION = 'v4.09';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; });
@@ -7625,6 +7748,7 @@ const HELP = [
       ['Critical Degrees', 'A degree in bold red is a critical one. Hover over it to see why.'],
       ['See the Aspects', 'They\u2019re under the placements, the Sun\u2019s first. Click another planet for its own, or press <b>All</b>. They\u2019re closest first, and drawn across the wheel. Blue lines flow and red lines pull. Want them to see aspects too? Tick <b>Aspects</b> in <b>Permissions</b>.', {show:[['', '.asps'], ['clients', '[data-person]']]}],
       ['See What a Word Means', 'Hover over a word, or tap it on a phone.'],
+      ['Reading for a Child', 'For children up to 12, the words for their Moon, Mercury, Mars and Ascendant signs also say what they need. Human Design Type, Strategy and Authority do too, and so does Life Path. It changes with their age: 0 to 5, then 6 to 12.'],
       ['Something Looks Off?', 'Check their birth date, time and place in <b>Edit Details</b>. When you change them, the chart is worked out again and you see what moved.', {admin:'Admins also have a <b>Recalculate Chart</b> button there, under <b>Birth</b>.'}],
       ['No Birth Time?', 'Tick <b>Unknown</b>. The chart still shows the signs, without houses, degrees or a Rising sign. The Birth Time Finder can help you narrow it down.']
     ], next:['sidereal', 'birthtime', 'hd', 'compare', 'present']},
@@ -9671,6 +9795,10 @@ function removeClient(c){
 
 // ---------- Changelog ----------
 const CHANGELOG = [
+  {v:'v4.09', date:'2026-12-30', title:'What Kids Need', items:[
+    'For children up to 12, their page adds what they need from the people raising them. It changes with their age: 0 to 5, then 6 to 12.',
+    'Hover over their Type, Strategy, Authority, Life Path, or the sign of their Moon, Mercury, Mars or Ascendant.'
+  ]},
   {v:'v4.08', date:'2026-12-30', title:'Letting People Back In', items:[
     'Admins pick how long logging in locks after 3 wrong passwords, in Admin, under General. It starts at 1 hour.',
     'In Admin, under Practitioners, an admin can unlock a login, or turn off two-step sign-in for someone who lost their phone.'
@@ -10325,6 +10453,7 @@ function readoutHTML(c){
    <p>${esc(BODY_MEANING[p[0]]||'')}</p>
    ${h && !['ASC','MC'].includes(p[0])?`<p class="ro-sign"><b>${ORD(h)} house:</b> ${esc(HOUSE_MEANING[h-1])}</p>`:''}
    ${SIGN_MEANING[p[1]]?`<p class="ro-sign"><b>${esc(p[1])}:</b> ${esc(SIGN_MEANING[p[1]])}</p>`:''}
+   ${(k => k?`<p class="ro-sign"><b>${k[0]}:</b> ${esc(k[1])}</p>`:'')(kidNeed(c, p[0], p[1]))}
    ${rx?`<p class="ro-rx"><b>Retrograde ${esc(p[0])}:</b> ${esc(rx)}${RETRO_COMMON.includes(p[0])?` ${esc(p[0])} is retrograde for months every year, so many people have this.`:''}</p>`:''}</div></div>`;
 }
 function notesHTML(c){
@@ -10374,14 +10503,14 @@ function chartView(o){
   const how = sid ? `Lahiri ayanamsa${t?', whole sign houses':''}. ${esc(Sidereal.note(c))}` : t ? '' : 'Signs only until a birth time is added.';
   return `${how ? `<div class="panehead"><p class="mute">${how}</p></div>` : ''}
    <div class="els">${Object.entries(e).map(([k,v])=>`<button type="button" class="el el-${k}" data-lit="element:${k}" aria-pressed="${V.lit===`element:${k}`}" data-tip="${esc(ELEMENT_MEANING[k[0].toUpperCase()+k.slice(1)]||k)}"><span>${icon(k)}${k}</span><b>${v}</b></button>`).join('')}</div>
-   ${c.placements.length?`${V.lit ? `<p class="litbar" role="status"><span><b>${esc(litName[0].toUpperCase() + litName.slice(1))}:</b> ${lit.length ? esc(lit.map(p => p[0]).join(', ')) : 'nothing here in this chart'}</span><button type="button" class="linkbtn" data-lit="">Clear</button></p>` : ''}${Alerts.card(c, alertsKey(o))}<table class="ptab${sid?' sid':''}"><thead><tr><th>Body</th><th>Sign</th><th>Degree</th><th>House</th>${sid&&t?'<th>Nakshatra</th>':''}</tr></thead><tbody>${rows.map(p=>`<tr data-b="${esc(p[0])}" tabindex="0" class="${marks[p[0]]?'al ':''}${tint[p[0]]?.row?'al-hl ':''}${tint[p[0]]?.ink?'al-ink ':''}${tint[p[0]]?.num?'al-num ':''}${lit.includes(p)?'lit':!V.lit&&p[0]===V.body?'on':''}"${paint(p[0])}><td>${tip(esc(p[0]), (BODY_MEANING[p[0]]?p[0]+': '+BODY_MEANING[p[0]]:p[0])+(p[0]==='South Node'?' The app fills this in for you, opposite the North Node.':''), 'tip quiet')}${p[4]?' <span class="rx" title="Retrograde">\u211e</span>':''}${marks[p[0]]?`<span class="al-m" tabindex="0" role="img" aria-label="Chart Alert" data-tip="${esc('Chart Alert\n\n'+marks[p[0]].join('\n'))}">${icon('spark')}</span>`:''}${sid&&Sidereal.VEDIC_NAME[p[0]]?`<small>${Sidereal.VEDIC_NAME[p[0]]}</small>`:''}</td><td>${tip(`<span class="sym">${SIGN_GLYPH[p[1]]}${VS}</span> ${esc(p[1])}`, p[1]+': '+(SIGN_MEANING[p[1]]||''), 'tip quiet')}${sid?`<small>${esc((chartBodies(o).find(x=>x[0]===p[0])||[])[1]||'')} in tropical</small>`:''}</td><td>${t&&hasDeg(p)?deg(p):dash}</td><td>${houseOf(c,p)?tip(String(houseOf(c,p)), houseClientTip(c, houseOf(c,p)), 'tip quiet'):dash}</td>${sid&&t?`<td>${(k => k?tip(`${k.name} ${k.pada}`, Sidereal.nakTip(k), 'tip quiet'):dash)(Sidereal.nakshatra(p))}</td>`:''}</tr>`).join('')}</tbody></table>`:'<p class="mute">No placements yet.</p>'}${Aspects.list(c, V.body, !V.aspAll)}`;
+   ${c.placements.length?`${V.lit ? `<p class="litbar" role="status"><span><b>${esc(litName[0].toUpperCase() + litName.slice(1))}:</b> ${lit.length ? esc(lit.map(p => p[0]).join(', ')) : 'nothing here in this chart'}</span><button type="button" class="linkbtn" data-lit="">Clear</button></p>` : ''}${Alerts.card(c, alertsKey(o))}<table class="ptab${sid?' sid':''}"><thead><tr><th>Body</th><th>Sign</th><th>Degree</th><th>House</th>${sid&&t?'<th>Nakshatra</th>':''}</tr></thead><tbody>${rows.map(p=>`<tr data-b="${esc(p[0])}" tabindex="0" class="${marks[p[0]]?'al ':''}${tint[p[0]]?.row?'al-hl ':''}${tint[p[0]]?.ink?'al-ink ':''}${tint[p[0]]?.num?'al-num ':''}${lit.includes(p)?'lit':!V.lit&&p[0]===V.body?'on':''}"${paint(p[0])}><td>${tip(esc(p[0]), (BODY_MEANING[p[0]]?p[0]+': '+BODY_MEANING[p[0]]:p[0])+(p[0]==='South Node'?' The app fills this in for you, opposite the North Node.':''), 'tip quiet')}${p[4]?' <span class="rx" title="Retrograde">\u211e</span>':''}${marks[p[0]]?`<span class="al-m" tabindex="0" role="img" aria-label="Chart Alert" data-tip="${esc('Chart Alert\n\n'+marks[p[0]].join('\n'))}">${icon('spark')}</span>`:''}${sid&&Sidereal.VEDIC_NAME[p[0]]?`<small>${Sidereal.VEDIC_NAME[p[0]]}</small>`:''}</td><td>${tip(`<span class="sym">${SIGN_GLYPH[p[1]]}${VS}</span> ${esc(p[1])}`, p[1]+': '+(SIGN_MEANING[p[1]]||'')+kidTip(c, p[0], p[1]), 'tip quiet')}${sid?`<small>${esc((chartBodies(o).find(x=>x[0]===p[0])||[])[1]||'')} in tropical</small>`:''}</td><td>${t&&hasDeg(p)?deg(p):dash}</td><td>${houseOf(c,p)?tip(String(houseOf(c,p)), houseClientTip(c, houseOf(c,p)), 'tip quiet'):dash}</td>${sid&&t?`<td>${(k => k?tip(`${k.name} ${k.pada}`, Sidereal.nakTip(k), 'tip quiet'):dash)(Sidereal.nakshatra(p))}</td>`:''}</tr>`).join('')}</tbody></table>`:'<p class="mute">No placements yet.</p>'}${Aspects.list(c, V.body, !V.aspAll)}`;
 }
 function hdView(c){
   const h = c.hd||{}, gifts = h.gifts||[];
   const giftsHTML = `<section class="gifts"><h3>Gifts</h3>${gifts.length?`<ul>${gifts.map(g=>{ const n = (String(g).match(/(?:gift|gate)?\s*(\d{1,2})\b/i)||[])[1]; const bare = String(g).match(/^gift\s+(\d{1,2})(\s*\(most important\))?$/i); const shown = bare && GATE[bare[1]] ? `Gift ${bare[1]}: ${GATE[bare[1]][0]}${bare[2]||''}` : g; return `<li>${GATE[n]?tip(esc(shown), gateTip(+n)):esc(shown)}</li>`; }).join('')}</ul>`:'<p class="mute">No gifts yet.</p>'}</section>`;
   const est = !!h.type && !!(c.birth && c.birth.timeUnknown);
   if (!h.type) return `<div class="panehead"><p class="mute">No Human Design added yet.</p></div>${gifts.length?giftsHTML:''}`;
-  const row = (k, v) => filled([v]).length ? `<dt>${tip(esc(HD_LABEL[k][0]), HD_LABEL[k][0]+': '+HD_LABEL[k][1])}</dt><dd>${tip(esc(v), hdTip(k, v))}</dd>` : '';
+  const row = (k, v) => filled([v]).length ? `<dt>${tip(esc(HD_LABEL[k][0]), HD_LABEL[k][0]+': '+HD_LABEL[k][1])}</dt><dd>${tip(esc(v), hdTip(k, v)+kidTip(c, k, v))}</dd>` : '';
   return `<div class="panehead"><p class="mute">Hover or tap any word to see what it means.</p></div>
   ${est ? `<p class="numnote">${icon('info')}<span>Estimated: birth time unknown, so this is worked out for 12 noon. Type, authority and profile can change with the time. <a href="#birthtime-${esc(idOf(c))}">Find the birth time</a></span></p>` : ''}
   <div class="hd">${bodygraphSVG(c)}<dl>${HD_KEYS.map(k => row(k, hdShown(c, k))).join('')}
@@ -10391,7 +10520,7 @@ function hdView(c){
 }
 function numView(c){
   const N = numerology(c), any = NUM_KEYS.some(k => N[k]!=null);
-  const tile = k => { const v = N[k]; return `<div class="num ${MASTER.includes(v)?'master':''}" tabindex="0" data-tip="${esc(numTip(k,v))}"><b>${v}</b><span>${NUM_LABEL[k][0].replace(' (married name)','')}</span>${NUM_MEANING[reduce(v)]?`<small>${esc(NUM_SHORT[reduce(v)])}</small>`:''}</div>`; };
+  const tile = k => { const v = N[k]; return `<div class="num ${MASTER.includes(v)?'master':''}" tabindex="0" data-tip="${esc(numTip(k,v)+kidTip(c, k, reduce(v)))}"><b>${v}</b><span>${NUM_LABEL[k][0].replace(' (married name)','')}</span>${NUM_MEANING[reduce(v)]?`<small>${esc(NUM_SHORT[reduce(v)])}</small>`:''}</div>`; };
   const birth = NUM_BIRTH.filter(k => N[k]!=null), married = NUM_MARRIED.filter(k => N[k]!=null);
   return `<div class="panehead"><p class="mute">${any?'Hover or tap any number for its meaning.':'No numbers added yet.'}</p></div>
   <p class="numnote">${icon('info')}<span>${esc(PYTHAGOREAN_NOTE)}</span></p>
