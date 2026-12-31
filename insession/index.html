@@ -116,7 +116,7 @@ dt{color:var(--mute)}dd{margin:0;font-weight:600}
 .gifts{margin-top:22px}.gifts h3{margin:0 0 8px}.gifts ul{margin:0;padding-left:20px;display:grid;gap:4px}
 .app[hidden],#syncnote[hidden]{display:none!important}
 .gate-form{display:grid;gap:12px}.gate-form label{display:grid;gap:6px;font-weight:600;font-size:14px}
-.gate-form input,.addmem input,.addmem select{font:inherit;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+.gate-form input,.gate-form select,.addmem input,.addmem select{font:inherit;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
 .gate-row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 .gate-err{color:#a3362b;font-weight:600;margin:0}
 .linkbtn{background:none;border:0;padding:0;font:inherit;color:var(--acc);font-weight:600;cursor:pointer;text-decoration:underline;justify-self:start}
@@ -3019,7 +3019,7 @@ const ALERTS_DEFAULT = { houses:[], signs:[{s:'Scorpio', z:'tropical', row:'#ffe
 const SETTINGS_DEFAULT = { ...INTRO_DEFAULT, appName:'Akasha Charts', subtitle:'', owner:'', email:'', bookLink:'', timezone:'auto', clock24:false, tips:true, pointsCount:false, pointsAlerts:false, alerts:ALERTS_DEFAULT, currency:'USD', rate:'',
   services:'Birth Chart Reading\nHuman Design Reading\nNumerology Reading\nEnergy Healing\nCoaching\nFollow-Up Session', mediums:'In person\nZoom\nCall\nFaceTime',
   // Someone new starts with astrology, in tropical. The rest is one tap away on the setup page and in Settings
-  modules:{astrology:true, humanDesign:false, numerology:false, notes:true, forms:true, payments:true}, zodiac:'tropical', forms:null, theme:'impeccable', palette:'rose', font:'modern', accent:'', titleSize:24, taglineSize:13, openSize:56, menuSize:14, menuGap:12, presentSound:'star', presentVolume:60, logoTop:30, menuUnder:22, pageTop:44, saverOn:true, saverMins:5, logoutOn:true, logoutMins:15,
+  modules:{astrology:true, humanDesign:false, numerology:false, notes:true, forms:true, payments:true}, zodiac:'tropical', forms:null, theme:'impeccable', palette:'rose', font:'modern', accent:'', lockMins:60, titleSize:24, taglineSize:13, openSize:56, menuSize:14, menuGap:12, presentSound:'star', presentVolume:60, logoTop:30, menuUnder:22, pageTop:44, saverOn:true, saverMins:5, logoutOn:true, logoutMins:15,
   greeting:'', greetingSize:28, paymentOptions:'Paid\nNot paid\nOn plan\nComped\nRefunded', billingOptions:'Per session\nMonthly\nPackage', referralOptions:'Friend or client\nInstagram\nTikTok\nWebsite\nEvent or workshop\nOther' };
 // A theme is the drawings and layout of the everyday pages; palettes and fonts go on top of it. Impeccable is look.js and look.css.
 // The name of the one in use is on <html data-look>, so another theme's styles can go under its own name.
@@ -3032,7 +3032,7 @@ const SETTINGS = Object.assign({}, SETTINGS_DEFAULT, olderSettings(LS.get('setti
 const TAGLINE = 'Your Healing Practice, All in One Space';
 const tagline = () => (SETTINGS.tagline||'').trim() || TAGLINE; // Admin can change it: the menu, the login page and the screensaver
 // The settings that belong to the whole app, not to one practice. Admins change them; they're kept in clidash_app (clidash-v2.0.sql)
-const APP_KEYS = ['appName', 'tagline', 'showImport', 'showRefer', 'titleSize', 'taglineSize', 'openSize', 'menuSize', 'menuGap', 'greetingSize', 'logoTop', 'menuUnder', 'pageTop', 'calculator', 'legalSeen'];
+const APP_KEYS = ['appName', 'tagline', 'showImport', 'showRefer', 'titleSize', 'taglineSize', 'openSize', 'menuSize', 'menuGap', 'greetingSize', 'logoTop', 'menuUnder', 'pageTop', 'calculator', 'legalSeen', 'lockMins'];
 // Puts one practice's settings in place of whatever was there, so nothing is left over from another login on this computer
 function useSettings(own, app){
   Object.keys(SETTINGS).forEach(k => { delete SETTINGS[k]; }); Object.assign(SETTINGS, structuredClone(SETTINGS_DEFAULT), olderSettings(own), app);
@@ -3078,7 +3078,7 @@ const wipeHTML = () => `<section class="acard wide st-danger h-f"><h2>Delete All
      <label class="st-check"><input type="checkbox" data-wipeok>I understand all ${CLIENTS.length} clients and ${SESSIONS.length} sessions will be permanently deleted.</label>
      <label class="st-check"><input type="checkbox" data-wipeok>I have a backup of my data.</label>
      <button type="button" class="btn dangerbtn" data-wipe disabled>Delete All Data</button></div></section>`;
-const APP_VERSION = 'v4.07';
+const APP_VERSION = 'v4.08';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; });
@@ -3884,6 +3884,10 @@ const menuCardHTML = () => `<section class="acard h-c">${Look.head('place', 'Men
 // Admin > General: which calculator works out the charts, for everyone (engine.js). With only one in the app, there's nothing to pick
 const calculatorCardHTML = () => Object.keys(ENGINES).length < 2 ? '' : `<section class="acard wide h-h" id="calculator-card">${Look.head('planet', 'Chart Calculator')}<p>What works out the planets and houses, for every practitioner. Saved charts don\u2019t change when you switch.</p>
   <div role="radiogroup" aria-label="Chart Calculator">${Object.entries(ENGINES).map(([k, x]) => `<label class="st-check adm-check"><input type="radio" name="calculator" value="${k}" data-a-calculator ${k === engineKey() ? 'checked' : ''}>${x.name}<small>${x.about}</small></label>`).join('')}</div></section>`;
+// Admin > General: how long 3 wrong passwords lock someone out. The database reads it too (clidash_lock_mins)
+const LOCKS = {15:'15 minutes', 30:'30 minutes', 60:'1 hour', 120:'2 hours', 240:'4 hours', 720:'12 hours', 1440:'24 hours'}, lockTime = () => LOCKS[SETTINGS.lockMins] || LOCKS[60];
+const lockCardHTML = () => `<section class="acard h-g">${Look.head('lock', 'Login Lockout')}<div class="gate-form"><label>After 3 Wrong Passwords, Lock for<select data-a-lock>${Object.entries(LOCKS).map(([m, l]) => `<option value="${m}" ${l === lockTime() ? 'selected' : ''}>${l}</option>`).join('')}</select><small class="mute">It\u2019s for everyone, clients too. A new password from Forgot Password? opens it early.</small></label></div></section>`;
+document.addEventListener('change', e => { if (!e.target.matches('[data-a-lock]')) return; SETTINGS.lockMins = +e.target.value; LS.set('settings', SETTINGS); });
 // Admin's tabs: the name, the color and the drawing of each
 const AD_TABS = {today:['Today','h-a','bell'], people:['Practitioners','h-e','people'], todo:['To-Do','h-d','pen'], general:['General','h-b','shell'], news:['App News','h-c','letter'], legal:['Privacy & Terms','h-g','lock'], skills:['Specialties','h-e','moon'], size:['Size & Spacing','h-h','paint'], log:['Log','h-f','bars']};
 function adminPageHTML(){
@@ -3914,7 +3918,7 @@ function adminPageHTML(){
   ${panel('people')}${Practitioners.html()}</div>
   ${panel('log')}${historyHTML()}${Trace.html()}</div>
   ${panel('general')}
-   ${nameCardHTML()}${menuCardHTML()}${calculatorCardHTML()}
+   ${nameCardHTML()}${menuCardHTML()}${lockCardHTML()}${calculatorCardHTML()}
    <section class="acard h-a">${Look.head('people', 'Your Account')}
     <dl class="kv"><dt>Signed In As</dt><dd>${esc(DB.user?.email||'')}</dd><dt>Database</dt><dd>${esc(CLOUD.url.replace(/^https:\/\//,''))}</dd></dl>
     <div class="gate-row"><button class="btn ghost" data-g-signout>Log Out</button></div></section>
@@ -4457,17 +4461,18 @@ const SameEmail = {
 // ---------- Admin > Practitioners ----------
 const Practitioners = {
   rows:null, link:null, msg:'', busy:false, q:'', sort:'joined', page:1,
-  async load(){ if (!CLOUD || DB.role !== 'admin') return; try { this.rows = await DB.must(DB.sb.rpc('clidash_practitioners')); } catch (e){ this.rows ||= []; this.msg = e.message || String(e); } },
+  async load(){ if (!CLOUD || DB.role !== 'admin') return; try { const [rows, logins] = await Promise.all([DB.must(DB.sb.rpc('clidash_practitioners')), DB.sb.rpc('clidash_practitioner_logins')]); this.rows = rows.map(r => ({...r, ...(logins.data || {})[r.id]})); } catch (e){ this.rows ||= []; this.msg = e.message || String(e); } },
   who:r => r.practice || r.name || r.email,
   // What the pill says: [words, color]
   state(r){ return r.status === 'blocked' ? ['Suspended', 'off'] : r.status === 'paused' ? ['Paused', 'wait'] : r.joined ? ['Active', 'on'] : r.link_until && new Date(r.link_until) > new Date() ? ['Invited', 'wait'] : ['Link Expired', 'off']; },
   row(r){
     const day = t => t ? fmtDate(iso10(new Date(t)), {month:'short', day:'numeric', year:'numeric'}) : '\u2014', [word, tone] = this.state(r), b = (k, l, cls = 'ghost') => `<button type="button" class="btn sm ${cls}" data-pt="${k}" ${this.busy ? 'disabled' : ''} aria-label="${l}, ${esc(this.who(r))}">${l}</button>`;
     const acts = r.mine || r.role === 'admin' ? '' : !r.joined ? b('link', 'New Link') + b('uninvite', 'Cancel Invitation') : r.status === 'active' ? b('as', 'Log In As') + b('paused', 'Pause') + b('blocked', 'Suspend') + b('link', 'Reset Password') : b('as', 'Log In As') + b('active', 'Turn Back On') + (r.status === 'paused' ? b('blocked', 'Suspend') : b('delete', 'Delete Account', 'ghost danger'));
+    const help = r.mine || r.role === 'admin' ? '' : (r.locked ? b('unlock', 'Unlock Login') : '') + (r.two_step ? b('two_step', 'Turn Off Two-Step') : '');
     return `<li class="pt" data-pt-id="${esc(r.id)}"><div class="pt-who"><b>${esc(r.name || r.practice || r.email)}</b>${r.name && r.practice ? `<span>${esc(r.practice)}</span>` : ''}${r.name || r.practice ? `<span>${esc(r.email)}</span>` : ''}</div>
      <span class="pt-st pt-${tone}">${r.mine ? 'You' : word}</span>
      <dl><div><dt>${r.joined ? 'Joined' : 'Invited'}</dt><dd>${day(r.joined || r.invited)}</dd></div><div><dt>Last Login</dt><dd>${day(r.seen)}</dd></div><div><dt>People Added</dt><dd>${r.people}</dd></div></dl>
-     ${r.help ? `<p class="pt-help">${icon('shield')}<span><b>Gave You Permission</b> until ${esc(accWhen(r.help))}. Names and notes show when you log in as them.${r.help_note ? `<small>\u201c${esc(r.help_note)}\u201d</small>` : ''}</span></p>` : r.mine || !r.joined ? '' : '<p class="pt-hid">Names and notes are hidden from you.</p>'}${acts ? `<div class="fbtns">${acts}</div>` : ''}</li>`;
+     ${r.help ? `<p class="pt-help">${icon('shield')}<span><b>Gave You Permission</b> until ${esc(accWhen(r.help))}. Names and notes show when you log in as them.${r.help_note ? `<small>\u201c${esc(r.help_note)}\u201d</small>` : ''}</span></p>` : r.mine || !r.joined ? '' : '<p class="pt-hid">Names and notes are hidden from you.</p>'}${r.locked ? '<p class="pt-hid">Locked out after 3 wrong passwords.</p>' : ''}${acts ? `<div class="fbtns">${acts}${help}</div>` : ''}</li>`;
   },
   // Search, sort and pages. Newest first to start, and an invitation counts from the day it was sent
   SORTS:{joined:['Date Joined', r => -new Date(r.joined || r.invited || 0)], name:['Name', r => (r.name || r.practice || r.email).toLowerCase()], seen:['Last Login', r => -new Date(r.seen || 0)], people:['People Added', r => -r.people]},
@@ -4495,6 +4500,9 @@ const Practitioners = {
   ask(r, k){
     const who = esc(this.who(r)), go = (html, yes, fn, cls = '') => dialog(html, [[yes, 'yes', cls], ['Cancel', 'no', 'ghost']], v => { if (v === 'yes') this.act(fn); }, yes), set = s => () => DB.must(DB.sb.rpc('clidash_practitioner_set', {p_id:r.id, p_status:s}));
     if (k === 'as') return Visit.open(r.id);
+    const letIn = () => DB.must(DB.sb.rpc('clidash_practitioner_let_in', {p_id:r.id, p_what:k}));
+    if (k === 'unlock') return this.act(letIn);
+    if (k === 'two_step') return go(`<p><b>Turn off two-step sign-in for ${who}?</b></p><p class="mute">For someone who lost their phone. Make sure it\u2019s really them first. They log in with just their password, and can set it up again in Settings.</p>`, 'Turn Off Two-Step', letIn);
     if (k === 'active') return this.act(set('active'));
     if (k === 'paused') return go(`<p><b>Pause ${who}?</b></p><p class="mute">They can log in, look and download, but not add or change anything. Their clients can still see their charts.</p>`, 'Pause', set('paused'));
     if (k === 'blocked') return go(`<p><b>Suspend ${who}?</b></p><p class="mute">They and their clients can\u2019t get in until you turn the account back on. Nothing is deleted.</p>`, 'Suspend', set('blocked'), 'dangerbtn');
@@ -4523,7 +4531,7 @@ document.addEventListener('click', async e => {
 // the changes nobody has been told about: a notice on Home for most updates, or a new agreement for very important ones.
 // Before the app goes public: add the business email as LEGAL.contact, and confirm LEGAL.state once the business is registered. Add ", LLC" back to LEGAL.by then, not before.
 const LEGAL = { by:'11:11 Tribe Software', contact:'', state:'Maryland', changes:[
-  {v:'2026-12-30.2', doc:'privacy', what:'After a wrong password, we keep the email and a scrambled internet address for a short time, to stop guessing. Our name is now written 11:11 Tribe Software.'},
+  {v:'2026-12-30.2', doc:'privacy', what:'After a wrong password, we keep the email and a scrambled internet address for a few days, to stop guessing. Our name is now written 11:11 Tribe Software.'},
   {v:'2026-12-30.2', doc:'terms', what:'Our name is now written 11:11 Tribe Software.'},
   {v:'2026-12-30', doc:'privacy', what:'When you delete someone, we keep a copy of their forms and login for up to 24 hours, so Undo can bring them back.'},
   {v:'2026-12-28.2', doc:'privacy', what:'When you let us look at your account, it lasts 48 hours.'},
@@ -4555,7 +4563,7 @@ Object.assign(LEGAL, {
     parts:() => [
     ['Who We Are', `<p>${LEGAL.by} runs Akasha Charts. \u201cWe\u201d means us. This policy is for everyone who uses the app, including clients and family members with their own login.</p>`],
     ['What the App Keeps', `<ul>
-      <li><b>Your account:</b> your email, when you log in, and the dates you accepted these documents. Your password is stored scrambled, so we can\u2019t read it. If you log in with Google, Google gives us your name, email and a link to your photo, never your Google password. After a wrong password, we keep the email typed and a scrambled form of the internet address for a short time, to stop guessing.</li>
+      <li><b>Your account:</b> your email, when you log in, and the dates you accepted these documents. Your password is stored scrambled, so we can\u2019t read it. If you log in with Google, Google gives us your name, email and a link to your photo, never your Google password. After a wrong password, we keep the email typed and a scrambled form of the internet address for a few days, to stop guessing.</li>
       <li><b>People you add:</b> names, photos, contact details, birth date, time and place, and their astrology, Human Design and numerology.</li>
       <li><b>Your practice:</b> appointments, session notes, transcripts, goals, notes about people, rates and whether a session was paid. The app never asks for card numbers.</li>
       <li><b>Forms:</b> what someone fills in on an intake or permission form you send, the exact words they agreed to, and when. To stop spam, the open link also keeps a scrambled form of the sender\u2019s internet address for a short time.</li>
@@ -7476,7 +7484,7 @@ const HELP = [
     {id:'account', on:() => !!CLOUD, title:'Your Account and Login', about:'Google, your password, My Chart, and letting us help.', words:'google password change my chart choose account private help access paused cancel', steps:[
       ['Your Account Is Private', 'Your people, notes, forms and settings are only yours. Other practitioners never see them.'],
       ['Log In with Google', 'Press <b>Continue with Google</b> on the login page. It works with the email your invitation went to.'],
-      ['Change Your Password', 'Open <b>Settings</b>, then <b>Security</b>. If you forgot it, press <b>Forgot Password?</b> on the login page. After 3 wrong passwords, wait 15 minutes or use that link. If you only log in with Google, there\u2019s no password here to change.', {show:[['settings', '[data-stab=security]']]}],
+      ['Change Your Password', 'Open <b>Settings</b>, then <b>Security</b>. If you forgot it, press <b>Forgot Password?</b> on the login page. After 3 wrong passwords, logging in locks for a while. That link opens it. If you only log in with Google, there\u2019s no password here to change.', {show:[['settings', '[data-stab=security]']]}],
       ['See Your Own Chart', 'If another practitioner shares your chart with you, choose <b>My Chart</b> on the login page before you log in. To go back, log out and choose <b>My Practice</b>.'],
       ['Let Us Help', 'If something looks wrong, open <b>Settings</b>, then <b>Security</b>, and turn on <b>Let Akasha Charts Help</b>. We can look but not change anything. It turns off after 48 hours. A banner shows while we\u2019re in your account, and every visit is listed there.', {show:[['settings', '[data-stab=security]']]}]
     ], next:['privacy', 'settings']},
@@ -9232,9 +9240,13 @@ function removeClient(c){
 
 // ---------- Changelog ----------
 const CHANGELOG = [
+  {v:'v4.08', date:'2026-12-30', title:'Letting People Back In', items:[
+    'Admins pick how long logging in locks after 3 wrong passwords, in Admin, under General. It starts at 1 hour.',
+    'In Admin, under Practitioners, an admin can unlock a login, or turn off two-step sign-in for someone who lost their phone.'
+  ]},
   {v:'v4.07', date:'2026-12-30', title:'Safer Logins', items:[
     'Two-step sign-in asks for a code once every 24 hours on each device, not at every login. Turn it on or off in Settings, under Security.',
-    'After 3 wrong passwords, logging in locks for 15 minutes. Forgot Password? gets you back in right away.'
+    'After 3 wrong passwords, logging in locks for 1 hour. Forgot Password? gets you back in right away.'
   ]},
   {v:'v4.06', date:'2026-12-30', title:'Undo Brings Back Everything', items:[
     'When you undo deleting someone, their forms and login come back too.',
