@@ -828,6 +828,19 @@ a.clink{color:var(--ink);text-decoration:underline;text-decoration-color:var(--l
 @media(min-width:821px){.nav{--menu-row:max(27px,min(calc(var(--menu-size,14px)*1.5 + var(--menu-gap,12px)),3.55vh))}.rail{gap:min(22px,2vh)}.nav-low a{min-height:min(28px,3vh)}}
 @media(min-width:821px) and (max-height:829px){.nav{--menu-row:max(26px,min(calc(var(--menu-size,14px)*1.5 + var(--menu-gap,12px)),3.3vh))}.nav-low :is(a,.nav-undo){min-height:min(22px,3vh)}}
 @media(min-width:821px) and (max-height:749px){.nav{--menu-row:max(25px,3.4vh)}}
+
+/* What's New: News and Changelog */
+.newtabs{display:inline-flex;gap:4px;margin:0 0 22px;padding:4px;border-radius:99px;background:var(--panel)}
+.newtabs a{padding:8px 20px;border-radius:99px;color:var(--mute);font-weight:650;text-decoration:none}.newtabs a:hover{color:var(--ink)}.newtabs a[aria-current=page]{background:var(--bg);color:var(--ink);box-shadow:0 1px 5px rgb(80 40 50/.14)}
+/* the menu that opens from the photo */
+.nav-undo[hidden]{display:none}
+button.acct{width:auto;border-width:1px 0 0;border-radius:0;font:inherit;text-align:left;cursor:pointer;flex:none}.acct-t{flex:1}.acct b{font-size:12.8px}button.acct{gap:9px}.acct .acct-up{width:16px;height:16px;color:var(--mute);rotate:180deg}.acct.on{background:var(--panel)}
+.app.collapsed .acct-up{display:none}
+.photomenu:not(:popover-open){display:none}
+.photomenu:popover-open{display:flex;position:fixed;inset:auto auto 80px 10px;width:226px;margin:0;padding:8px;border:1px solid var(--line);border-radius:18px;background:var(--bg);color:var(--ink);box-shadow:0 14px 40px rgb(80 40 50/.2)}
+.app .photomenu.nav a:any-link{width:auto;height:40px;padding:0 12px;justify-content:flex-start;gap:11px}.app .photomenu.nav a:any-link span{display:inline}
+.adm-all{display:flex;flex-wrap:wrap;gap:8px}
+@media(max-width:820px){button.acct{border:0}.acct-up{display:none}.photomenu:popover-open{inset:calc(var(--logo-top,30px) + 46px) 12px auto auto;flex-direction:column}}
 /* Help: the page */
 .hp{max-width:1080px}.hp-one{max-width:860px}
 /* Each section has its own color, a few steps around the palette's highlight. Every drawing, title and number in it uses that color. */
@@ -921,9 +934,6 @@ a.clink{color:var(--ink);text-decoration:underline;text-decoration-color:var(--l
  .hp-head{flex-wrap:wrap;gap:12px 16px;padding:18px}.hp-head .hp-art{width:64px;height:64px}.hp-head>div{flex:1 1 180px}}
 /* Tickets */
 /* the number beside Tickets in the menu */
-.nav-low .nav-n{display:grid;place-items:center;min-width:19px;height:19px;margin-left:2px;padding:0 5px;border-radius:99px;background:var(--acc);color:var(--acc-ink);font-size:11.5px;font-weight:800;line-height:1;font-variant-numeric:tabular-nums}.nav-low .nav-n[hidden]{display:none}
-.app.collapsed .nav-low a{position:relative}.app.collapsed .nav-n{position:absolute;top:-3px;right:3px;min-width:17px;height:17px;padding:0 4px;font-size:10.5px}
-@media(max-width:820px){.app.collapsed .nav-low .nav-n{position:static;min-width:19px;height:19px}}
 .rq-list{list-style:none;margin:0;padding:0}
 .rq-btns{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;margin-top:12px}.rq-btns .btn,.rq .hp-head .btn{border-radius:99px}.rq [hidden]{display:none!important}
 .rq-all{color:var(--ht);font-weight:700;font-size:14.5px}
@@ -3155,7 +3165,7 @@ const SETTINGS = Object.assign({}, SETTINGS_DEFAULT, olderSettings(LS.get('setti
 const TAGLINE = 'Your Healing Practice, All in One Space';
 const tagline = () => (SETTINGS.tagline||'').trim() || TAGLINE; // Admin can change it: the menu, the login page and the screensaver
 // The settings that belong to the whole app, not to one practice. Admins change them; they're kept in clidash_app (clidash-v2.0.sql)
-const APP_KEYS = ['appName', 'tagline', 'showImport', 'showRefer', 'titleSize', 'taglineSize', 'openSize', 'menuSize', 'menuGap', 'greetingSize', 'logoTop', 'menuUnder', 'pageTop', 'calculator', 'legalSeen', 'lockMins'];
+const APP_KEYS = ['appName', 'tagline', 'showRefer', 'titleSize', 'taglineSize', 'openSize', 'menuSize', 'menuGap', 'greetingSize', 'logoTop', 'menuUnder', 'pageTop', 'calculator', 'legalSeen', 'lockMins'];
 // Puts one practice's settings in place of whatever was there, so nothing is left over from another login on this computer
 function useSettings(own, app){
   Object.keys(SETTINGS).forEach(k => { delete SETTINGS[k]; }); Object.assign(SETTINGS, structuredClone(SETTINGS_DEFAULT), olderSettings(own), app);
@@ -3191,7 +3201,7 @@ const BRAND_LOOP = 9000;
 // The practice at the bottom of the menu, with the owner's photo. It opens the owner's profile, or Settings when no one is marked as owner.
 function practiceHTML(o){
   const name = SETTINGS.subtitle || SETTINGS.owner || 'My Practice';
-  return `<a class="acct" href="${o ? '#client-'+o.id : '#settings'}" title="${esc(name)}">${avatarHTML(o || {name:SETTINGS.owner || name}, 'av')}<span class="acct-t"><b data-brand="subtitle">${esc(name)}</b></span></a>`;
+  return `<button type="button" class="acct" popovertarget="photomenu" title="${esc(name)}">${avatarHTML(o || {name:SETTINGS.owner || name}, 'av')}<span class="acct-t"><b data-brand="subtitle">${esc(name)}</b></span>${icon('down', 'i acct-up')}</button>`;
 }
 // On the Admin page
 const wipeHTML = () => `<section class="acard wide st-danger h-f"><h2>Delete All Data</h2>
@@ -3201,7 +3211,7 @@ const wipeHTML = () => `<section class="acard wide st-danger h-f"><h2>Delete All
      <label class="st-check"><input type="checkbox" data-wipeok>I understand all ${CLIENTS.length} clients and ${SESSIONS.length} sessions will be permanently deleted.</label>
      <label class="st-check"><input type="checkbox" data-wipeok>I have a backup of my data.</label>
      <button type="button" class="btn dangerbtn" data-wipe disabled>Delete All Data</button></div></section>`;
-const APP_VERSION = 'v4.13';
+const APP_VERSION = 'v4.14';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; });
@@ -3999,9 +4009,9 @@ document.addEventListener('click', e => { const a = e.target.closest?.('[data-de
 const nameCardHTML = () => `<section class="acard h-b">${Look.head('bloom', 'Name and Tagline')}<div class="gate-form"><label>App Name<input data-a-appname maxlength="60" value="${esc(SETTINGS.appName)}" autocomplete="off"></label><label>Tagline<input data-a-tagline maxlength="80" value="${esc(tagline())}" autocomplete="off"><small class="mute">Under the name in the menu, on the login page and on the screensaver.</small></label></div></section>`;
 document.addEventListener('input', e => { if (!e.target.matches('[data-a-tagline]')) return; SETTINGS.tagline = e.target.value; LS.set('settings', SETTINGS); document.querySelectorAll('[data-tagline]').forEach(el => { el.textContent = tagline(); }); });
 document.addEventListener('input', e => { if (!e.target.matches('[data-a-appname]')) return; SETTINGS.appName = e.target.value; LS.set('settings', SETTINGS); document.querySelectorAll('[data-brand=appName]').forEach(el => { el.textContent = SETTINGS.appName; }); document.title = SETTINGS.appName; });
-// Admin > General: show or hide Import & Export and the Referral page in the menu. Hidden, they still work at #import and #refer.
-const menuCardHTML = () => `<section class="acard h-c">${Look.head('place', 'Menu')}<label class="st-check adm-check"><input type="checkbox" data-a-showimport ${SETTINGS.showImport !== false ? 'checked' : ''}>Show Import & Export in the menu</label>
-  <p class="small mute">Charts are calculated on each person now, so you may not need it. Hiding it deletes nothing: backups and spreadsheets are still there at <a class="adm-link" href="#import">Import & Export</a>.</p>
+// Admin > General: Import & Export is only opened from here. The Referral page can be shown in the menu; hidden, it still works at #refer.
+const importCardHTML = () => `<section class="acard h-e">${Look.head('letter', 'Import & Export')}<p>Paste in a chart, or save everyone as a backup or spreadsheet.</p><a class="btn ghost sm" href="#import">Open Import & Export</a></section>`;
+const menuCardHTML = () => `${importCardHTML()}<section class="acard h-c">${Look.head('place', 'Menu')}
   <label class="st-check adm-check"><input type="checkbox" data-a-showrefer ${SETTINGS.showRefer === true ? 'checked' : ''}>Show ${REFER.name} in the menu</label>
   <p class="small mute">The <a class="adm-link" href="#refer">Referral page</a>. ${referOpen() ? 'Every practitioner sees it.' : 'Only admins see it until plans and payments are ready.'}</p></section>`;
 // Admin > General: which calculator works out the charts, for everyone (engine.js). With only one in the app, there's nothing to pick
@@ -4137,7 +4147,7 @@ const Undo = (() => {
   }
   const say = s => s.what + (s.name ? `, ${s.name}` : '');
   const inner = () => { const s = steps.at(-1); return `${icon('undo')}<span>Undo</span>${s ? `<small>${s.what}</small>` : ''}`; };
-  const html = () => DB.locked ? '' : `<button type="button" class="nav-undo" data-undo ${steps.length ? '' : 'disabled'} title="${steps.length ? esc('Undo: ' + say(steps.at(-1))) : 'Nothing to Undo Yet'}">${inner()}</button>`;
+  const html = () => DB.locked ? '' : `<button type="button" class="nav-undo" data-undo ${steps.length ? '' : 'hidden'} title="${steps.length ? esc('Undo: ' + say(steps.at(-1))) : 'Nothing to Undo Yet'}">${inner()}</button>`;
   function paint(){ const b = document.querySelector('[data-undo]'); if (b) b.outerHTML = html(); }
 
   // Something that isn't a person, session or setting, like a deleted form. back puts it there again, and is false when it can't
@@ -7131,6 +7141,8 @@ return {top, moonDays, stats, hello, writeUps, play, hoursOf, oddTimes, moonOn};
 
 // App News: the page everyone sees, the pop-up on Home after login, and the Admin tab where news is written.
 // Items: {id, title, body, published_at (null is a draft), popup, welcome, button_label, button_link}
+// What's New has two parts: the news (#news) and every change to the app (#changelog)
+const newTabs = on => `<nav class="newtabs" aria-label="What\u2019s New">${[['news','News'],['changelog','Changelog']].map(([h, l]) => `<a href="#${h}" aria-current="${h === on ? 'page' : 'false'}">${l}</a>`).join('')}</nav>`;
 const NEWS_TABLE = 'clidash_news';
 // The first item. The same one is added to the database by clidash-v1.7.sql.
 const NEWS_WELCOME = { id:'a11ce000-0000-4000-8000-000000000001', title:'Welcome to Akasha Charts', body:'Your healing practice, all in one space.\n\nStart with yourself. Add your profile and birth info, and see your own chart in a few minutes.', published_at:'2026-12-24T08:00:00Z', popup:true, welcome:true, button_label:'Get Started', button_link:'#help-start' };
@@ -7174,7 +7186,7 @@ const News = (() => {
   const day = i => fmtDate(iso10(new Date(i.published_at)), {month:'long', day:'numeric', year:'numeric'});
   function page(){
     const L = live();
-    return `${Look.hero('h-b', Look.scene.news(), '<h1>App News</h1><p>New features and announcements.</p>')}
+    return `${Look.hero('h-b', Look.scene.news(), '<h1>What\u2019s New</h1><p>New features and announcements.</p>')}${newTabs('news')}
      ${items === null ? '<p class="mute">Loading\u2026</p>' : !L.length ? `<p class="mute">${problem && problem !== 'missing' ? 'Couldn\u2019t load the news. Check your internet connection and refresh the page.' : 'No news yet.'}</p>`
       : `<div class="nws">${L.map((i, n) => { const [c, a] = NEWS_LOOK[(L.length-1-n)%NEWS_LOOK.length]; return `<article class="lk nw ${c}">${Look.draw(a)}<div><time datetime="${esc(i.published_at)}">${day(i)}</time><h2>${esc(i.title)}</h2>${body(i)}${button(i)}</div></article>`; }).join('')}</div>`}`;
   }
@@ -7264,7 +7276,7 @@ const News = (() => {
     else if (q('[data-nw-cancel]')){ edit = null; msg = ''; redraw('[data-nw-new]'); }
     else if (q('[data-nw-preview]')){ readForm(); pop([edit], true); }
     else if (b = q('[data-nw-del]')){ const i = items.find(x => x.id === b.dataset.nwDel);
-      dialog(`<p><b>Delete \u201c${esc(i.title)}\u201d?</b></p><p class="mute">It comes off the App News page for everyone. This can\u2019t be undone.</p>`, [['Delete','yes','dangerbtn'],['Cancel','no','ghost']], async v => { if (v !== 'yes') return; msg = ''; try { await remove(i); } catch (x) { msg = `Couldn\u2019t delete it. ${x.message || x}`; } redraw('[data-nw-new]'); }, 'Delete this news item?'); }
+      dialog(`<p><b>Delete \u201c${esc(i.title)}\u201d?</b></p><p class="mute">It comes off What\u2019s New for everyone. This can\u2019t be undone.</p>`, [['Delete','yes','dangerbtn'],['Cancel','no','ghost']], async v => { if (v !== 'yes') return; msg = ''; try { await remove(i); } catch (x) { msg = `Couldn\u2019t delete it. ${x.message || x}`; } redraw('[data-nw-new]'); }, 'Delete this news item?'); }
   });
   return {page, afterLogin, adminHTML, load, redraw, get loaded(){ return items !== null; }};
 })();
@@ -7446,7 +7458,8 @@ const HELP = [
     ], next:['clients', 'forms', 'present']},
     {id:'menu', title:'Find Your Way Around', about:'What each part of the menu is for.', words:'menu undo mistake take back restore navigation collapse light dark theme screensaver full screen fullscreen home', steps:[
       ['The Main Pages', '<b>Home</b> shows what\u2019s coming up. <b>Clients</b> and <b>Fam & Friends</b> hold your people. <b>Session Notes</b> holds your notes, <b>Calendar</b> shows your month, and <b>Forms</b> is where you send forms.', {pic:['menu', 'The menu on the left, with the main pages marked'], show:[['home', '.nav a[href="#home"]']]}],
-      ['Undo', 'Press <b>Undo</b> near the bottom of the menu to take back the last thing you saved: a person, a session, an appointment, a setting or a deleted form. The small words beside it say what it will undo. Press it again for the one before. It can\u2019t unsend an email, and it starts fresh when you refresh or log out.', {pic:['undo', 'The Undo button in the menu, saying Edit Person'], show:[['', '.nav-undo']]}],
+      ['Your Photo', 'Press your photo at the bottom of the menu for <b>My Profile</b>, <b>My Listing</b>, <b>Settings</b> and <b>Backup</b>.', {pic:['photomenu', 'The menu that opens from your photo, with My Profile, My Listing, Settings and Backup'], show:[['', '.acct']]}],
+      ['Undo', '<b>Undo</b> shows near the bottom of the menu after you save something. Press it to take back the last thing you saved: a person, a session, an appointment, a setting or a deleted form. The small words beside it say what it will undo. Press it again for the one before. It can\u2019t unsend an email, and it starts fresh when you refresh or log out.', {pic:['undo', 'The Undo button in the menu, saying Edit Person'], show:[['', '.nav-undo']]}],
       ['Make the Menu Smaller', 'Press the round button on the line beside the menu. Press it again to bring the menu back.', {show:[['', '.railtog']]}],
       ['Light or Dark', 'Choose <b>Light</b>, <b>Dark</b> or <b>Auto</b> at the bottom of the menu. Auto follows your computer.', {pic:['menulow', 'Light, Dark, Auto and the screensaver button at the bottom of the menu'], show:[['', '.railfoot .themesw']]}],
       ['Hide Your Screen', 'The icon beside it starts the screensaver. Click anywhere to come back.', {show:[['', '.railsaver']]}],
@@ -7590,7 +7603,7 @@ const HELP = [
   ]],
   ['The App', [
     {id:'settings', title:'Make It Yours', about:'Your practice name, colors, fonts and sizes.', words:'settings theme color palette font size practice name logo timezone turn off install app', steps:[
-      ['Your Practice', 'In <b>Settings</b>, open <b>My Practice</b> and add your own name and your practice name. Pick your time zone and 12 or 24-hour time. Add your <b>Booking Link</b> for the PDF.', {pic:['settings', 'The Look tab in Settings, with color palettes'], show:[['settings', '[data-stab=practice]']]}],
+      ['Your Practice', 'Press your photo in the menu, then <b>Settings</b>. Open <b>My Practice</b> and add your own name and your practice name. Pick your time zone and 12 or 24-hour time. Add your <b>Booking Link</b> for the PDF.', {pic:['settings', 'The Look tab in Settings, with color palettes'], show:[['settings', '[data-stab=practice]']]}],
       ['Choose What You Use', 'Also in <b>My Practice</b>. Turn on Human Design, Numerology, Session Notes, Forms and Payments, and pick your zodiac. Only astrology is on when you start.', {show:[['settings', '[data-mod=astrology]']]}],
       ['Theme, Colors and Fonts', 'Open the <b>Look</b> tab. Changes save as you make them.', {show:[['settings', '[data-stab=look]']]}],
       ['Text Too Small or Large?', 'Open <b>Admin</b>, then <b>Size & Spacing</b>.', {admin:'Only an admin can change this.', show:[['admin', '#adt-size']]}],
@@ -7601,13 +7614,13 @@ const HELP = [
       ['Put It on Your Computer', 'Open the <b>Install</b> tab. The app then opens in its own window.', {show:[['settings', '[data-stab=app]']]}]
     ], next:['privacy', 'menu']},
     {id:'listing', on:() => listingOn(), title:'Get Listed on Our Website', about:'Help people find you on Find an Astrologer.', words:'listing directory website publish unpublish public profile find an astrologer price logo city', steps:[
-      ['Fill It In', 'Open <b>My Listing</b> and add your picture, city, specialties, price and a link. The link can go to your website, Instagram, Linktree or booking page. It saves as you go, and only you can see it.', {pic:['listing', 'My Listing, with the picture, name and fun fact filled in'], show:[['my-listing', '.nav a[href="#my-listing"]']]}],
+      ['Fill It In', 'Press your photo in the menu, then <b>My Listing</b>. Add your picture, city, specialties, price and a link. The link can go to your website, Instagram, Linktree or booking page. It saves as you go, and only you can see it.', {pic:['listing', 'My Listing, with the picture, name and fun fact filled in'], show:[['', '.acct']]}],
       ['Publish It', 'Press <b>Publish</b>. We look at every listing first. Home tells you when it\u2019s approved.', {pic:['listpub', 'My Listing with the Publish button marked'], show:[['my-listing', '[data-ls-status]']]}],
       ['Change It Later', 'Edit it any time, then press <b>Publish Changes</b>. The approved version stays up until the new one is approved.'],
       ['Take It Down', 'Press <b>Unpublish</b>. It comes down right away, and what you wrote stays in the app.']
     ], next:['privacy']},
     {id:'backup', title:'Back Up Your Work', about:'Download everything and keep your own copy.', words:'backup export download excel spreadsheet csv pdf copy save data', steps:[
-      ['Download It', 'Open <b>Backup</b> and press <b>Download Everything</b>. You can do it any time.', {pic:['backup', 'The Backup page with the Download Everything button marked'], show:[['backup', '[data-bk=zip]']]}],
+      ['Download It', 'Press your photo in the menu, then <b>Backup</b>. Press <b>Download Everything</b>. You can do it any time.', {pic:['backup', 'The Backup page with the Download Everything button marked'], show:[['backup', '[data-bk=zip]']]}],
       ['Pick One Kind', '<b>Full Backup</b> has every detail. The <b>Excel Spreadsheet</b> and <b>CSV Files</b> open as tables. The <b>PDF</b> is for reading or printing.'],
       ['Keep It Private', 'These files have client details in them. Save them somewhere only you can open.']
     ], next:['privacy', 'settings']},
@@ -7632,9 +7645,9 @@ const HELP = [
       ['See Your Own Chart', 'If another practitioner shares your chart with you, choose <b>My Chart</b> on the login page before you log in. To go back, log out and choose <b>My Practice</b>.'],
       ['Let Us Help', 'If something looks wrong, open <b>Settings</b>, then <b>Security</b>, and turn on <b>Let Akasha Charts Help</b>. We can look but not change anything. It turns off after 48 hours. A banner shows while we\u2019re in your account, and every visit is listed there.', {show:[['settings', '[data-stab=security]']]}]
     ], next:['privacy', 'settings']},
-    {id:'news', title:'App News and the Changelog', about:'Where to see what\u2019s new.', words:'news announcement update changelog version new features coming', steps:[
-      ['App News', 'Announcements and new features. Big news also pops up on Home.', {pic:['news', 'The App News page'], show:[['', 'a[href="#news"]']]}],
-      ['Changelog', 'Every change to the app, newest first, with its version number.', {show:[['', 'a[href="#changelog"]']]}]
+    {id:'news', title:'See What\u2019s New', about:'News, and every change to the app.', words:'news announcement update changelog version new features coming', steps:[
+      ['News', 'Open <b>What\u2019s New</b> in the menu for announcements and new features. Big news also pops up on Home.', {pic:['news', 'The What\u2019s New page'], show:[['', 'a[href="#news"]']]}],
+      ['Changelog', 'The <b>Changelog</b> tab has every change to the app, newest first, with its version number.', {show:[['news', '.newtabs a[href="#changelog"]']]}]
     ], next:['menu']}
   ]]
 ];
@@ -7755,8 +7768,8 @@ const Help = (() => {
     ['.nav a[href="#sessions"]', 'Session Notes', 'Your notes from every session. You can search them all.'],
     ['.nav a[href="#calendar"]', 'Calendar', 'Your appointments, a month at a time.'],
     ['.nav a[href="#forms"]', 'Forms', 'Send an intake or permission form. The answers land on their page.'],
-    ['.nav a[href="#settings"]', 'Settings', 'Your practice name, colors, and what the app shows.'],
-    ['a[href="#news"]', 'App News', 'New features and announcements.'],
+    ['.acct', 'Your Photo', 'Press it for your profile, your listing, Settings and Backup.'],
+    ['a[href="#news"]', 'What\u2019s New', 'News, and every change to the app.'],
     ['a[href="#help"]', 'Help', 'Short guides to everything. You can take this tour again from there.'],
     ['.railfoot .themesw', 'Light or Dark', 'Pick a look. Auto follows your computer.']
   ];
@@ -7836,12 +7849,11 @@ const Requests = (() => {
   const done = i => i.status === 'done', shared = () => (items || []).filter(i => i.shared && !done(i)), waiting = () => (items || []).filter(i => i.asked && !done(i)), find = id => (items || []).find(i => i.id === id);
   const keep = () => { if (!CLOUD) LS.set('requests', items); };
 
-  // ----- the number beside Tickets, for admins -----
+  // ----- the number beside Admin -----
   // What's waiting for approval, plus tickets nobody has answered yet
   const unread = () => (items || []).filter(i => !i.shared && !i.asked && !i.mine && i.status === 'new');
   const todo = () => admin ? waiting().length + unread().length : 0;
-  const badge = () => { const n = todo(); return `<b class="nav-n" data-rq-n ${n ? '' : 'hidden'} aria-label="${n} ticket${n === 1 ? '' : 's'} to answer">${n > 99 ? '99+' : n}</b>`; };
-  const showBadge = () => { const b = document.querySelector('[data-rq-n]'); if (b) b.outerHTML = badge(); Waiting.draw(); };
+  const showBadge = () => { showAdminBadge(); Waiting.draw(); };
   // Looks for new ones after login, then while moving around the app, at most once a minute, and every 5 minutes on a page left open
   const check = ms => { if (on() && helpAdmin() && !busy.size && !document.hidden && Date.now() - checked > ms) load(); };
   setInterval(() => check(4 * 6e4), 5 * 6e4);
@@ -7951,7 +7963,7 @@ const Requests = (() => {
   });
 
   return {
-    on, badge, get todo(){ return todo(); },
+    on, get todo(){ return todo(); },
     page(isNew){ if (isNew) form ||= {kind:'question', title:'', details:'', shared:false}; msg = '';
       return `<article class="hp hp-one rq h-a"><nav class="sp-crumbs">${isNew ? `<a href="#tickets">${icon('arrow', 'i sp-back')}Tickets</a>` : ''}</nav>
       <div class="pagehead hp-head">${helpArt('Tickets')}<div><h1>${isNew ? 'New Ticket' : 'Tickets'}</h1><p>${isNew ? 'Tell us what\u2019s on your mind.' : 'Ask a question, tell us about a problem, or share an idea.'}</p></div>${isNew ? '' : `<a class="btn" href="#tickets-new" data-rq-new>${icon('plus')}New Ticket</a>`}</div><div data-rq-page>${bodyHTML()}</div></article>`; },
@@ -8154,11 +8166,10 @@ const Listings = (() => {
   let items = null, problem = '', msg = '', checked = 0, busy = false, turn = 0;
   const WORDS = {name:'name', practice:'practice', city:'city', how:'how they meet', skills:'specialties', services:'services', price:'price', link:'link', fact:'fun fact', photo:'picture'};
   const waiting = () => (items || []).filter(i => i.sent), live = () => (items || []).filter(i => i.live), find = id => items.find(i => i.id === id);
-  const badge = () => navCount('data-ls-n', helpAdmin() ? waiting().length : 0, 'waiting for approval');
   async function load(){
     const mine = ++turn; checked = Date.now();
     try { const r = await listingCall('listings_all'); if (mine !== turn) return; items = r || []; problem = ''; } catch (e) { if (mine !== turn) return; problem = listingProblem(e); }
-    draw(); const b = document.querySelector('[data-ls-n]'); if (b) b.outerHTML = badge(); Waiting.draw();
+    draw(); showAdminBadge(); Waiting.draw();
   }
   const check = ms => { if (listingOn() && helpAdmin() && !busy && !document.hidden && Date.now() - checked > ms) load(); };
   setInterval(() => check(4 * 6e4), 5 * 6e4);
@@ -8189,7 +8200,7 @@ const Listings = (() => {
       [[down ? 'Take Down' : 'Send Back', 'yes'], ['Cancel', 'no', 'ghost']], (v, box) => { if (v === 'yes') decide(i, what, box.querySelector('[data-ls-why]')?.value.trim() || '', down ? 'Taken down' : 'Sent back'); }, down ? 'Take down' : 'Send back');
     document.querySelector('[data-ls-why]')?.focus();
   });
-  return { badge, check, get waiting(){ return helpAdmin() ? waiting().length : 0; },
+  return { check, get waiting(){ return helpAdmin() ? waiting().length : 0; },
     page(){ msg = ''; return `<div class="ls"><div class="pagehead"><div><h1>Listings</h1><p>Approve each one before it goes on ${LISTING_NAME}.</p></div></div><div data-ls-all>${bodyHTML()}</div></div>`; },
     mount(){ if (document.querySelector('[data-ls-all]')) load(); else check(6e4); } };
 })();
@@ -8843,6 +8854,10 @@ const Todo = (() => {
   return {html, load};
 })();
 
+// Admin's number in the menu: listings to approve and tickets to answer
+const adminBadge = () => navCount('data-adm-n', Listings.waiting + Requests.todo, 'waiting for you');
+const showAdminBadge = () => { const b = document.querySelector('[data-adm-n]'); if (b) b.outerHTML = adminBadge(); };
+
 // ---------- What needs an admin: at the top of the Admin page ----------
 const Waiting = (() => {
   const many = (n, one, more) => `${n} ${n === 1 ? one : more}`;
@@ -8853,7 +8868,7 @@ const Waiting = (() => {
   }
   const draw = () => { const p = document.querySelector('[data-waiting]'); if (p) p.innerHTML = inner(); };
   document.addEventListener('click', e => { const b = e.target.closest('[data-w-tab]'); if (b){ const t = document.getElementById('adt-' + b.dataset.wTab); t.click(); t.focus(); } });
-  return {draw, html:() => `${Notices.html()}<section class="acard wide">${Look.head('bell', 'Waiting for You')}<div data-waiting>${inner()}</div></section>`};
+  return {draw, html:() => `${Notices.html()}<section class="acard wide">${Look.head('bell', 'Waiting for You')}<div data-waiting>${inner()}</div><p class="adm-all">${listingOn() ? '<a class="btn ghost sm" href="#listings">All Listings</a>' : ''}${Requests.on() ? '<a class="btn ghost sm" href="#tickets">All Tickets</a>' : ''}</p></section>`};
 })();
 
 // Chart Alerts: what the practitioner always wants pointed out in a chart. Picked in Settings, kept in SETTINGS.alerts, and shown above the
@@ -9275,15 +9290,24 @@ const ADMIN_ONLY = ['admin','listings'];
 const isAdmin = () => !CLOUD && !inDemo() || DB.role === 'admin';
 const canBook = () => inDemo() && usesNotes(); // Booking is only in Demo Mode for now (src/demo/booking.js)
 const mayOpen = h => !ADMIN_ONLY.includes(h) || isAdmin();
-const NAV_SUB = ['admin','settings','refer','listings','backup','import'];
-// The smaller links at the bottom of the menu: [page, name, icon, whether it exists]
-const LOW_MENU = [['news','App News','news',() => true], ['tickets','Tickets','ticket',() => Requests.on()], ['changelog','Changelog','log',() => true], ['help','Help','help',() => typeof Help !== 'undefined']];
+// The menu: [page, name, icon, whether it exists, its number]. The photo at the bottom opens the pages used less often.
+const MENU = () => [['home','Home','home',() => true,() => Notices.badge()], ['clients',PAGE_NAME.clients,'users',() => true], ['friends',PAGE_NAME.friends,'heart',() => true], ['sessions','Session Notes','note',() => usesNotes()], ['calendar','Calendar','calendar',() => usesNotes()],
+  ['booking','Booking','booking',canBook,() => Booking.badge()], ['forms','Forms','forms',() => Forms.on(),() => Forms.badge()], ['refer',REFER.name,'gift',() => referOn() && SETTINGS.showRefer === true], ['admin','Admin','shield',isAdmin,() => adminBadge()]];
+const LOW_MENU = [['help','Help','help',() => typeof Help !== 'undefined'], ['news','What\u2019s New','news',() => true]];
+const PHOTO_MENU = [['my-listing','My Listing','pin',() => listingOn()], ['settings','Settings','gear',() => true], ['backup','Backup','backup',() => true]];
+// The page in the menu that a page without its own link belongs to
+const MENU_HOME = {changelog:'news', privacy:'help', terms:'help', listings:'admin', import:'admin'};
 function rail(r){
-  const cur = (r.v==='client'||r.v==='family'||r.v==='birthtime') ? pageOf(byId(r.id)) : r.v==='compare' ? cmpPage() : r.v==='session' ? (V.from.startsWith('#client-') ? pageOf(byId(findSession(r.k).c)) : V.from.slice(1)||'sessions') : ['privacy','terms'].includes(r.v) ? 'help' : r.v;
+  let cur = (r.v==='client'||r.v==='family'||r.v==='birthtime') ? pageOf(byId(r.id)) : r.v==='compare' ? cmpPage() : r.v==='session' ? (V.from.startsWith('#client-') ? pageOf(byId(findSession(r.k).c)) : V.from.slice(1)||'sessions') : r.v;
+  cur = cur==='tickets' ? (isAdmin() ? 'admin' : 'help') : MENU_HOME[cur] || cur;
+  const link = ([h,l,ic,,n], more='') => `<a href="#${h}"${h==='refer'?' class="nav-gift"':''} aria-current="${cur===h?'page':'false'}" title="${esc(l)}">${icon(ic)}<span>${esc(l)}</span>${n ? n() : ''}${more}</a>`, on = L => L.filter(m => m[3]()), me = ownerPerson();
+  const out = CLOUD && DB.user ? `<button type="button" class="nav-out" data-g-signout title="Log Out ${esc(DB.user.email)}">${icon('logout')}<span>Log Out</span></button>` : inDemo() ? `<a class="nav-out" href="index.html#admin" title="Log Out of the Demo">${icon('logout')}<span>Log Out</span></a>` : '';
   $('rail').innerHTML = `${brandHTML()}
-   <nav class="nav" aria-label="Main">${[['home','Home','home'],['clients',PAGE_NAME.clients,'users'],['friends',PAGE_NAME.friends,'heart'],...(usesNotes() ? [['sessions','Session Notes','note'],['calendar','Calendar','calendar']] : []),...(canBook() ? [['booking','Booking','booking']] : []),...(Forms.on() ? [['forms','Forms','forms']] : []),...(listingOn() ? [['my-listing','My Listing','pin']] : []),['admin','Admin','shield'],['settings','Settings','gear'],...(referOn() && SETTINGS.showRefer === true ? [['refer',REFER.name,'gift']] : []),...(listingOn() ? [['listings','Listings','cards']] : []),['backup','Backup','backup'],['import','Import & Export','swap']].filter(([h]) => mayOpen(h) && (h !== 'import' || SETTINGS.showImport !== false)).map(([h,l,ic],i,arr)=>`${NAV_SUB.includes(h) && !NAV_SUB.includes((arr[i-1]||[])[0]) ? '<hr class="nav-hr">' : ''}<a href="#${h}" class="${h==='admin'?'nav-admin':NAV_SUB.includes(h)?'nav-sub':''}${h==='refer'?' nav-gift':''}" aria-current="${cur===h?'page':'false'}" title="${esc(l)}">${icon(ic)}<span>${esc(l)}</span>${h==='home' ? Notices.badge() : h==='booking' ? Booking.badge() : h==='forms' ? Forms.badge() : h==='listings' ? Listings.badge() : ''}</a>`).join('')}${CLOUD && DB.user ? `<button type="button" class="nav-out" data-g-signout title="Log Out ${esc(DB.user.email)}">${icon('logout')}<span>Log Out</span></button>` : inDemo() ? `<a class="nav-out" href="index.html#admin" title="Log Out of the Demo">${icon('logout')}<span>Log Out</span></a>` : ''}</nav>
-   <div class="railend"><nav class="nav-low" aria-label="More">${Undo.html()}${LOW_MENU.filter(m => m[3]()).map(([h,l,ic]) => `<a href="#${h}" aria-current="${cur===h?'page':'false'}" title="${esc(l)}">${icon(ic)}<span>${esc(l)}</span>${h==='changelog' ? ` <small class="nav-ver">${APP_VERSION}</small>` : h==='tickets' ? Requests.badge() : ''}</a>`).join('')}</nav>
-   <div class="railfoot">${themeSwitchHTML()}<button type="button" class="railsaver" data-saver-menu aria-label="Start the Screensaver" title="Start the Screensaver">${icon('saver')}</button></div></div>${practiceHTML(ownerPerson())}`;
+   <nav class="nav" aria-label="Main">${on(MENU()).map(m => (m[0]==='admin' ? '<hr class="nav-hr">' : '') + link(m)).join('')}${isAdmin() ? '' : '<hr class="nav-hr">'}${out}</nav>
+   <div class="railend"><nav class="nav-low" aria-label="More">${Undo.html()}${on(LOW_MENU).map(m => link(m, m[0]==='news' ? ` <small class="nav-ver">${APP_VERSION}</small>` : '')).join('')}</nav>
+   <div class="railfoot">${themeSwitchHTML()}<button type="button" class="railsaver" data-saver-menu aria-label="Start the Screensaver" title="Start the Screensaver">${icon('saver')}</button></div></div>${practiceHTML(me)}
+   <nav class="nav photomenu" id="photomenu" aria-label="Your Account" popover>${me ? `<a href="#client-${me.id}">${icon('person')}<span>My Profile</span></a>` : ''}${on(PHOTO_MENU).map(m => link(m)).join('')}</nav>`;
+  document.querySelector('.acct').classList.toggle('on', PHOTO_MENU.some(m => m[0]===cur));
   applyTheme(); document.querySelector('.app').classList.toggle('collapsed', !!V.collapsed);
   const tog = document.querySelector('[data-railtog]'), say = V.collapsed ? 'Expand Menu' : 'Collapse Menu'; tog.innerHTML = icon('panel'); tog.title = say; tog.setAttribute('aria-label', say); tog.setAttribute('aria-expanded', !V.collapsed);
 }
@@ -9294,6 +9318,8 @@ const fullPaint = () => { const b = document.querySelector('[data-full]'), on = 
   b.hidden = !document.documentElement.requestFullscreen; b.innerHTML = icon(on ? 'unfull' : 'full'); b.title = say; b.setAttribute('aria-label', say); };
 document.addEventListener('fullscreenchange', fullPaint); fullPaint();
 document.querySelector('[data-full]').addEventListener('click', () => { (document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen()).catch(() => {}); });
+// A choice in the photo's menu closes it, even one for the page already open
+document.addEventListener('click', e => { if (e.target.closest('.photomenu a')) $('photomenu').hidePopover(); });
 
 const KINDS = ['Client','Family','Friend','Other'], LOVED = KINDS.slice(1); // LOVED: the types on Fam & Friends
 const kindOf = c => KINDS.includes(c.kind) ? c.kind : 'Client';
@@ -9386,6 +9412,12 @@ function removeClient(c){
 
 // ---------- Changelog ----------
 const CHANGELOG = [
+  {v:'v4.14', date:'2026-12-30', title:'A Simpler Menu', items:[
+    'The menu keeps the pages you use most. Press your photo at the bottom for My Profile, My Listing, Settings and Backup.',
+    'App News and the Changelog are one page now, What\u2019s New.',
+    'Tickets are in Help.',
+    'Undo shows in the menu once there\u2019s something to undo.'
+  ]},
   {v:'v4.13', date:'2026-12-30', title:'Clearer Words for Kids', items:[
     'The descriptions for children are easier to understand.'
   ]},
@@ -9825,7 +9857,7 @@ const logPages = () => Array.from({length: Math.ceil(CHANGELOG.length/LOG_SIZE)}
 function changelog(page = 1){
   const ps = logPages(), p = Math.min(Math.max(page, 1), ps.length), href = n => n === 1 ? '#changelog' : '#changelog-'+n;
   const step = (n, l, rel) => n < 1 || n > ps.length ? `<span class="pg-step" aria-hidden="true"></span>` : `<a class="pg-step" rel="${rel}" href="${href(n)}">${l}</a>`;
-  return `${Look.hero('h-e', Look.scene.growth(), `<h1>Changelog</h1><p>What changed in ${esc(SETTINGS.appName)}, newest first.</p>`)}
+  return `${Look.hero('h-e', Look.scene.growth(), `<h1>What\u2019s New</h1><p>Every change to ${esc(SETTINGS.appName)}, newest first.</p>`)}${newTabs('changelog')}
   <div class="vine">${ps[p-1].map((e, i) => `<section class="${['h-a','h-d','h-c','h-b','h-g'][(ps.length*LOG_SIZE - i)%5]}${p === 1 && !i ? ' new' : ''}">${Look.bloomDot('k1')}<header><span class="ver">${esc(e.v)}</span><h2>${esc(e.title)}</h2><time datetime="${e.date}">${fmtDate(e.date,{month:'long',day:'numeric',year:'numeric'})}</time></header><ul>${e.items.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></section>`).join('')}</div>
   ${ps.length > 1 ? `<nav class="pager" aria-label="Changelog Pages">${step(p-1,'Newer','prev')}<span class="pg-nums">${ps.map((_,i) => `<a href="${href(i+1)}" aria-label="Page ${i+1}"${i+1===p?' aria-current="page"':''}>${i+1}</a>`).join('')}</span><span class="pg-of">Page ${p} of ${ps.length}</span>${step(p+1,'Older','next')}</nav>` : ''}`;
 }
@@ -10805,8 +10837,7 @@ function calcAfterRender(){
 
 // Admin > General > Menu
 document.addEventListener('change', e => {
-  if (e.target.matches('[data-a-showimport]')) SETTINGS.showImport = e.target.checked;
-  else if (e.target.matches('[data-a-showrefer]')) SETTINGS.showRefer = e.target.checked;
+  if (e.target.matches('[data-a-showrefer]')) SETTINGS.showRefer = e.target.checked;
   else return;
   LS.set('settings', SETTINGS); rail(route());
 });
