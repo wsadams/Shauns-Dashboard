@@ -3295,7 +3295,7 @@ const wipeHTML = () => `<section class="acard wide st-danger h-f"><h2>Delete All
      <label class="st-check"><input type="checkbox" data-wipeok>I understand all ${CLIENTS.length} clients and ${SESSIONS.length} sessions will be permanently deleted.</label>
      <label class="st-check"><input type="checkbox" data-wipeok>I have a backup of my data.</label>
      <button type="button" class="btn dangerbtn" data-wipe disabled>Delete All Data</button></div></section>`;
-const APP_VERSION = 'v4.08';
+const APP_VERSION = 'v4.09';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; });
@@ -4184,7 +4184,7 @@ document.addEventListener('click', async e => {
 });
 
 // ---------- Undo: the button in the menu ----------
-// It takes back the last thing that was saved: a person, their family, a session, an appointment or a setting. Press it again for the one before.
+// It takes back the last thing that was saved: a person, their family, a session, an appointment, a setting or a deleted form. Press it again for the one before.
 // saveClient, saveSession, deleteSession, removeClient and LS.set('settings') say what they saved. That's compared with a copy from before, and
 // only the parts that changed are kept. It all stays in this page, so it's gone after a refresh or a log out.
 const Undo = (() => {
@@ -4234,13 +4234,21 @@ const Undo = (() => {
   const html = () => DB.locked ? '' : `<button type="button" class="nav-undo" data-undo ${steps.length ? '' : 'disabled'} title="${steps.length ? esc('Undo: ' + say(steps.at(-1))) : 'Nothing to Undo Yet'}">${inner()}</button>`;
   function paint(){ const b = document.querySelector('[data-undo]'); if (b) b.outerHTML = html(); }
 
+  // Something that isn't a person, session or setting, like a deleted form. back puts it there again, and is false when it can't
+  function add(what, name, back){ commit(); steps.push({what, name, before:{}, back}); if (steps.length > MOST) steps.shift(); paint(); }
   function press(){
     commit(); const s = steps.at(-1); if (!s || DB.locked) return;
     if (SP_DIRTY) return calcFlash('This session has changes that aren\u2019t saved. Save it first.');
     if (/^Add (Person|Family Member|Session)$/.test(s.what)) return dialog(`<p><b>Undo this?</b></p><p>${esc(say(s))}</p><p class="mute">${s.what === 'Add Session' ? 'The session and its notes are deleted.' : 'Their page is deleted, with any forms and login they have.'}</p>`, [['Undo','yes',''],['Cancel','no','ghost']], v => { if (v === 'yes') back(s); }, 'Undo');
     back(s);
   }
+  async function putBack(s){
+    steps.pop(); paint(); document.querySelector('[data-undo]')?.focus({preventScroll:true});
+    try { calcFlash(await s.back() ? `Undone: ${say(s)}.` : 'That can\u2019t come back anymore.'); }
+    catch (e){ console.error('undo', e); steps.push(s); paint(); calcFlash('That didn\u2019t work. Check your internet connection and try again.'); }
+  }
   function back(s){
+    if (s.back) return putBack(s);
     steps.pop(); times++; if (CLOUD) DB.flush(); // anything still waiting is saved first, so it can't land on top of this
     const refs = Object.keys(s.before).sort((a, b) => 'cs'.indexOf(a[0]) - 'cs'.indexOf(b[0]) || (a === 'set') - (b === 'set')), again = [];
     const returned = [];
@@ -4265,7 +4273,7 @@ const Undo = (() => {
     again.forEach(c => calcSoon(c, true)); // only works out a chart that no longer fits the birth details
   }
   document.addEventListener('click', e => { if (e.target.closest('[data-undo]')) press(); });
-  return {saved, reset, html, refOf, get times(){ return times; }};
+  return {saved, add, reset, html, refOf, get times(){ return times; }};
 })();
 
 // Screensaver and auto logout. Both watch for a mouse, key or touch. Times and off switches are in Settings > Security, which only admins see.
@@ -4748,6 +4756,7 @@ document.addEventListener('click', async e => {
 // the changes nobody has been told about: a notice on Home for most updates, or a new agreement for very important ones.
 // Before the app goes public: add the business email as LEGAL.contact, and confirm LEGAL.state once the business is registered. Add ", LLC" back to LEGAL.by then, not before.
 const LEGAL = { by:'11:11 Tribe Software', contact:'', state:'Maryland', changes:[
+  {v:'2026-12-30.3', doc:'privacy', what:'When you delete a form, we keep a copy for up to 24 hours, so Undo can bring it back.'},
   {v:'2026-12-30.2', doc:'privacy', what:'After a wrong password, we keep the email and a scrambled internet address for a few days, to stop guessing. Our name is now written 11:11 Tribe Software.'},
   {v:'2026-12-30.2', doc:'terms', what:'Our name is now written 11:11 Tribe Software.'},
   {v:'2026-12-30', doc:'privacy', what:'When you delete someone, we keep a copy of their forms and login for up to 24 hours, so Undo can bring them back.'},
@@ -4810,7 +4819,7 @@ Object.assign(LEGAL, {
       <p>Like any website, these companies can see your device\u2019s internet address. Links to other sites, such as Astro-Seek, follow their own policies.</p>`],
     ['On Your Device', `<p>Your browser keeps you logged in and remembers a few settings. We don\u2019t use advertising cookies or follow you to other websites, so nothing changes if your browser sends a Do Not Track signal.</p>`],
     ['Keeping It Safe', `<p>Everything is behind a login, except a blank form for the person you send it to. Practitioners can add two-step sign-in, and we suggest you do. No app can promise perfect security. If your information is ever exposed, we\u2019ll tell you promptly.</p>`],
-    ['Changing or Deleting Information', `<p>You can edit or delete anyone you\u2019ve added, at any time. Deleting a person also deletes their chart, sessions, forms and login. So that Undo can bring them back, we keep a copy of their forms and login for up to 24 hours. Then it\u2019s deleted. Copies can stay in backups for a while.</p>
+    ['Changing or Deleting Information', `<p>You can edit or delete anyone you\u2019ve added, at any time. Deleting a person also deletes their chart, sessions, forms and login. So that Undo can bring them back, we keep a copy of their forms and login for up to 24 hours. We do the same with a form you delete by itself. Then it\u2019s deleted. Copies can stay in backups for a while.</p>
       <p>Practitioners can download everything under Backup, and delete their account under Settings. If you\u2019re a client or family member, ask your practitioner first.</p>`],
     ['Children', `<p>The full app is for adults. Add a child\u2019s chart only if you\u2019re their parent or guardian, or have that person\u2019s permission. Children under 13 shouldn\u2019t have their own login.</p>`],
     ['Changes to This Policy', `<p>We\u2019ll update the date at the top. For most updates, practitioners will see a notice in the app. If something important changes, they\u2019ll be asked to accept the new version when they log in.</p>`],
@@ -7529,7 +7538,7 @@ const HELP = [
     ], next:['clients', 'forms', 'present']},
     {id:'menu', title:'Find Your Way Around', about:'What each part of the menu is for.', words:'menu undo mistake take back restore navigation collapse light dark theme screensaver full screen fullscreen home', steps:[
       ['The Main Pages', '<b>Home</b> shows what\u2019s coming up. <b>Clients</b> and <b>Fam & Friends</b> hold your people. <b>Session Notes</b> holds your notes, <b>Calendar</b> shows your month, and <b>Forms</b> is where you send forms.', {pic:['menu', 'The menu on the left, with the main pages marked'], show:[['home', '.nav a[href="#home"]']]}],
-      ['Undo', 'Press <b>Undo</b> near the bottom of the menu to take back the last thing you saved: a person, a session, an appointment or a setting. The small words beside it say what it will undo. Press it again for the one before. It can\u2019t unsend an email, and it starts fresh when you refresh or log out.', {pic:['undo', 'The Undo button in the menu, saying Edit Person'], show:[['', '.nav-undo']]}],
+      ['Undo', 'Press <b>Undo</b> near the bottom of the menu to take back the last thing you saved: a person, a session, an appointment, a setting or a deleted form. The small words beside it say what it will undo. Press it again for the one before. It can\u2019t unsend an email, and it starts fresh when you refresh or log out.', {pic:['undo', 'The Undo button in the menu, saying Edit Person'], show:[['', '.nav-undo']]}],
       ['Make the Menu Smaller', 'Press the round button on the line beside the menu. Press it again to bring the menu back.', {show:[['', '.railtog']]}],
       ['Light or Dark', 'Choose <b>Light</b>, <b>Dark</b> or <b>Auto</b> at the bottom of the menu. Auto follows your computer.', {pic:['menulow', 'Light, Dark, Auto and the screensaver button at the bottom of the menu'], show:[['', '.railfoot .themesw']]}],
       ['Hide Your Screen', 'The icon beside it starts the screensaver. Click anywhere to come back.', {show:[['', '.railsaver']]}],
@@ -8330,7 +8339,9 @@ const FormStore = (() => {
       if (f !== 'list') return DB.must(DB.sb.rpc('clidash_form_' + f, a));
       if (DB.visit) return structuredClone(DB.visit.forms); const out = []; for (let i = 0; ; i += 1000){ const l = await DB.must(DB.sb.from('clidash_forms').select(COLS).order('created_at').range(i, i + 999)); out.push(...l); if (l.length < 1000) return out; }
     },
-    async remove(id){ if (CLOUD) await DB.must(DB.sb.from('clidash_forms').delete().eq('id', id)); else keep(local().filter(r => r.id !== id)); }
+    async remove(id){ if (CLOUD) await DB.must(DB.sb.from('clidash_forms').delete().eq('id', id)); else keep(local().filter(r => r.id !== id)); },
+    // Undo: the database has its own copy (clidash-v2.4.sql). Without one, the form itself goes back. False when it can't
+    async restore(r){ if (CLOUD) return DB.must(DB.sb.rpc('clidash_form_back', {p_id:r.id})); if (r.open && local().some(x => x.open)) return false; keep([...local(), r]); return true; }
   };
 })();
 
@@ -8581,7 +8592,7 @@ const Forms = (() => {
     async theirs(r){ const p = personOfRow(r), d = differs(r); if (!d) return; const has = k => d.some(x => x[0] === k), i = r.intake, b = p.birth = {...p.birth};
       if (has('date')) b.date = i.date; if (has('time')) Object.assign(b, {time:i.time, timeUnknown:false}); if (has('place')){ b.place = i.place; delete b.lat; delete b.lon; delete b.exact; }
       decide(r); saveClient(p); redraw(); const m = SETTINGS.modules; if (m.astrology || m.humanDesign || m.numerology) await chartAgain(p); else calcFlash(`${p.nick || displayName(p)}\u2019s birth details are updated.`); },
-    remove(r){ const p = personOfRow(r), nm = p ? displayName(p) : r.name; dialog(r.open ? '<p><b>Turn off your open link?</b></p><p class="mute">It stops working everywhere you\u2019ve put it.</p>' : r.done_at ? `<p><b>Delete ${esc(nm)}\u2019s answers?</b></p><p class="mute">This can\u2019t be undone.</p>` : `<p><b>Remove this form?</b></p><p class="mute">${esc(nm)}\u2019s link stops working.</p>`, [[r.open ? 'Turn It Off' : r.done_at ? 'Delete' : 'Remove','yes',''],['Cancel','no','ghost']], v => { if (v === 'yes') FormStore.remove(r.id).then(load).then(redraw).catch(e => { console.error('form', e); calcFlash('That didn\u2019t work. Check your internet connection and try again.'); }); }, 'Remove'); }
+    remove(r){ const p = personOfRow(r), nm = p ? displayName(p) : r.name; dialog(r.open ? '<p><b>Turn off your open link?</b></p><p class="mute">It stops working everywhere you\u2019ve put it.</p>' : r.done_at ? `<p><b>Delete ${esc(nm)}\u2019s answers?</b></p><p class="mute"><b>Undo</b> in the menu brings them back until you refresh or log out.</p>` : `<p><b>Remove this form?</b></p><p class="mute">${esc(nm)}\u2019s link stops working.</p>`, [[r.open ? 'Turn It Off' : r.done_at ? 'Delete' : 'Remove','yes',''],['Cancel','no','ghost']], v => { if (v === 'yes') FormStore.remove(r.id).then(() => Undo.add(r.open ? 'Turn Off Link' : 'Delete Form', r.open ? '' : nm, async () => { const ok = await FormStore.restore(r); await load(); redraw(); return ok; })).then(load).then(redraw).catch(e => { console.error('form', e); calcFlash('That didn\u2019t work. Check your internet connection and try again.'); }); }, 'Remove'); }
   };
   document.addEventListener('click', e => { const q = s => e.target.closest(s); let b; if (!q('.bkp')) return;
     if (b = q('[data-fm-ftab]')){ tab = b.dataset.fmFtab; render(); const t = document.querySelector(`[data-fm-ftab=${tab}]`); t.focus(); t.scrollIntoView({block:'nearest', inline:'center'}); }
@@ -9671,6 +9682,10 @@ function removeClient(c){
 
 // ---------- Changelog ----------
 const CHANGELOG = [
+  {v:'v4.09', date:'2026-12-30', title:'Undo Brings Back Forms', items:[
+    'Undo works on a form you delete, and on turning off your open link. The same link works again.',
+    'We keep a copy of a deleted form for up to 24 hours. The Privacy Policy says so.'
+  ]},
   {v:'v4.08', date:'2026-12-30', title:'Letting People Back In', items:[
     'Admins pick how long logging in locks after 3 wrong passwords, in Admin, under General. It starts at 1 hour.',
     'In Admin, under Practitioners, an admin can unlock a login, or turn off two-step sign-in for someone who lost their phone.'
