@@ -666,7 +666,7 @@ a.clink{color:var(--ink);text-decoration:underline;text-decoration-color:var(--l
 .st .pagehead{margin-bottom:10px}
 .st-panel{padding-top:8px}.st-panel[hidden]{display:none}
 .st-sec+.st-sec{margin-top:40px}
-.st-sec>h2{margin:24px 0 4px;font-size:19px}
+.st-sec>h2,.st-sec>.lg-head h2{margin:24px 0 4px;font-size:19px}
 .st-sec>p{margin:0 0 6px;color:var(--mute);max-width:66ch}
 .st-item{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,400px);gap:8px 48px;align-items:center;padding:18px 0;border-bottom:1px solid var(--line)}
 .st-item:last-child{border-bottom:0}
@@ -1522,7 +1522,7 @@ body:has(#book:not([hidden])) .cities{--bg:#fffaf9;--ink:#33222a;--mute:#75606a;
 .st-look .ctabs button{display:flex;align-items:center;gap:12px;height:auto;margin:0;padding:8px 14px 8px 10px;border:0;border-radius:18px;background:none;color:var(--ink);font-size:15.5px;font-weight:650;text-align:left;white-space:normal}.st-look .ctabs .hp-art{width:42px;height:42px}
 .st-look .ctabs button:hover{background:color-mix(in oklab,var(--hp) 60%,var(--bg))}.st-look .ctabs button[aria-selected=true]{background:color-mix(in oklab,var(--hc) 24%,var(--bg));color:var(--ht)}
 .st-look .st-panel{padding:0}.st-look .st-sec{padding:20px 26px 12px;border-radius:22px;background:var(--hp)}.st-look .st-sec+.st-sec{margin-top:22px}
-.st-look .st-sec>h2{margin:0 0 2px;color:var(--ht);font-size:22px}.st-look .st-sec>p,.st-look .st-txt small{color:color-mix(in oklab,var(--mute) 50%,var(--ink))}
+.st-look .st-sec>h2,.st-look .st-sec>.lg-head h2{margin:0 0 2px;color:var(--ht);font-size:22px}.st-look .st-sec>p,.st-look .st-txt small{color:color-mix(in oklab,var(--mute) 50%,var(--ink))}
 .st-look .st-item{border-color:color-mix(in oklab,var(--hc) 24%,transparent)}.st-look :is(input:not([type]),textarea,select){border-color:color-mix(in oklab,var(--hc) 34%,var(--bg));border-radius:14px}
 .st-look .st-switch input:checked{background:var(--ht)}.st-look .btn{border-radius:99px}
 @media(max-width:1180px){.hm{grid-template-columns:minmax(0,1fr)}}
@@ -3418,7 +3418,7 @@ const wipeHTML = () => `<section class="acard wide st-danger h-f"><h2>Delete All
      <label class="st-check"><input type="checkbox" data-wipeok>I understand all ${CLIENTS.length} clients and ${SESSIONS.length} sessions will be permanently deleted.</label>
      <label class="st-check"><input type="checkbox" data-wipeok>I have a backup of my data.</label>
      <button type="button" class="btn dangerbtn" data-wipe disabled>Delete All Data</button></div></section>`;
-const APP_VERSION = 'v4.10';
+const APP_VERSION = 'v4.11';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; });
@@ -4183,7 +4183,7 @@ document.addEventListener('submit', async e => {
     const r = await DB.passwordIn(f.email.value.trim(), f.password.value);
     if (r.error){ const m = r.error.message || ''; if (/api key/i.test(m)) return DB.signInForm('The saved Supabase key isn\u2019t working.', true);
       if (/fetch|network|load failed|couldn\u2019t reach/i.test(m)) return DB.signInForm('Couldn\u2019t reach your database. Check your internet connection and try again.', true);
-      return DB.signInForm(/^invalid/i.test(m) ? 'Incorrect email or password.' : m); }
+      return DB.signInForm((/^invalid/i.test(m) ? 'Incorrect email or password.' : m) + (/^(invalid|incorrect)/i.test(m) && Google.on ? ' If you use Google, press Continue with Google.' : '')); }
     DB.goHome(); DB.afterSignIn(r.data.user); }
   if (f.matches('[data-g-code]')){ e.preventDefault(); DB.verifyCode(f.code.value.trim()); }
   if (f.matches('[data-g-connect]')){ e.preventDefault(); const p = saveConnection(f); if (p) { const host = f.closest('.op-gate') ? 'gate' : 'admin'; if (host === 'gate') gate(connectForm(p, true)); else { V_ADMIN.connMsg = p; adminRerender(); } } }
@@ -4499,7 +4499,7 @@ async function loginCall(body){
 
 const SPAM = 'If they don\u2019t see it, ask them to check their spam or junk folder.';
 // What to say once the app has tried to email a link. who: their name, ready for the page
-const mailed = (L, who) => `<p><b>${L.sent ? `Email sent to ${esc(L.email)}.` : L.madeUp ? 'That\u2019s a made-up address, so no email was sent.' : L.emailFailed ? 'The email didn\u2019t go out.' : `Send this link to ${who}.`}</b> ${L.sent ? `${SPAM} You can also share the link yourself.` : L.emailFailed ? `Send this link to ${who} yourself.` : ''} It\u2019s private, works once, and lasts 7 days.</p>`;
+const mailed = (L, who) => `<p><b>${L.sent ? `Email sent to ${esc(L.email)}.` : L.madeUp ? 'That\u2019s a made-up address, so no email was sent.' : L.emailFailed ? 'The email didn\u2019t go out.' : `Send this link to ${who}.`}</b> ${L.sent ? `${SPAM} You can also share the link yourself.` : L.emailFailed ? `Send this link to ${who} yourself.` : ''} It\u2019s private. They use it once, within 7 days, to choose a password. After that, they log in anytime at ${esc((location.host + location.pathname).replace(/\/$/, ''))}.</p>`;
 
 // ---------- Forgot Password ----------
 const Forgot = {
@@ -4585,7 +4585,9 @@ const Logins = {
   // The email as it stands, while it's being typed too
   typed(){ const i = document.querySelector('.perm-mail [name=email]'); return i && i.value.trim() && i.checkValidity() ? i.value.trim() : ''; },
   box:() => document.getElementById('login-box'),
-  mount(){ const b = this.box(); if (!b) return; const w = loginOf(b.dataset.login); this.paint(); if (CLOUD && !(w.key in this.row)) this.load(w); },
+  mount(){ const b = this.box() || document.querySelector('[data-seen]'); if (!b) return; const w = loginOf(b.dataset.login || b.dataset.seen); this.paint(); if (CLOUD && w.x && !w.x.isNew && !(w.key in this.row)) this.load(w); },
+  // At the top of their page: the last time they opened their chart
+  seen(){ const s = document.querySelector('[data-seen]'); if (!s) return; const r = this.row[s.dataset.seen]; s.textContent = r && r.enabled && r.last_seen_at ? `Last logged in ${fmtDate(iso10(new Date(r.last_seen_at)), {month:'long', day:'numeric', year:'numeric'})}` : ''; s.hidden = !s.textContent; },
   async load(w){
     try {
       const [rows, shares, conn] = await Promise.all([DB.must(DB.sb.from('clidash_client_logins').select('email,enabled,token_expires,accepted_at,last_seen_at').eq(w.col, w.id)), w.fam ? [] : DB.must(DB.sb.from('clidash_client_shares').select('person_id').eq('client_id', w.id)), this.ready === null ? builtInConnection() : null]);
@@ -4600,7 +4602,7 @@ const Logins = {
     if (this.missing) return wrap('<p class="mute">Client logins aren\u2019t set up in your database yet.</p>');
     if (!(w.key in this.row)) return wrap(this.msg[w.key] ? `<p class="gate-err" role="alert">${esc(this.msg[w.key])}</p>` : '<p class="mute">Checking\u2026</p>');
     const email = (this.box() && document.querySelector('.perm-mail') ? this.typed() : c.email||'').trim().toLowerCase(), moved = on && email && r.email !== email;
-    const state = !on ? '' : r.accepted_at ? `Logs in as ${esc(r.email)}. ${r.last_seen_at ? 'Last seen ' + day(r.last_seen_at) + '.' : ''}` : r.token_expires && new Date(r.token_expires) > new Date() ? `Invited as ${esc(r.email)}. The link works until ${day(r.token_expires)}.` : `Invited as ${esc(r.email)}. The link has expired.`;
+    const state = !on ? '' : r.accepted_at ? `Logs in as ${esc(r.email)}. ${r.last_seen_at ? 'Last logged in ' + day(r.last_seen_at) + '.' : ''}` : r.token_expires && new Date(r.token_expires) > new Date() ? `Invited as ${esc(r.email)}. The link works until ${day(r.token_expires)}.` : `Invited as ${esc(r.email)}. The link has expired.`;
     return wrap(`<label class="st-check lg-on"><input type="checkbox" data-lg-on ${on ? 'checked' : ''} ${busy || (!on && !email) ? 'disabled' : ''}><span>Can Log In<small>${!on && !email ? 'Add their email first.' : w.fam ? `${who} sees only their own chart, in Presentation Mode.` : `${who} sees only Presentation Mode.`}</small></span></label>
      ${on ? `<p class="lg-state" role="status">${state}</p>` : ''}
      ${moved ? `<p class="notice">${icon('info')}<span>Their email is now ${esc(email)}. Send a new link to switch the login to it.</span></p>` : ''}
@@ -4611,8 +4613,8 @@ const Logins = {
      ${busy ? '<p class="mute" role="status">One moment\u2026</p>' : ''}${this.msg[w.key] ? `<p class="gate-err" role="alert">${esc(this.msg[w.key])}</p>` : ''}
 `, on && fam.length ? `<fieldset class="lg-fam"><legend>Family charts ${who} can see</legend>${fam.map(f => `<label class="st-check"><input type="checkbox" data-lg-share="${esc(personId(f))}" ${(this.shares[w.key]||[]).includes(personId(f)) ? 'checked' : ''}><span>${esc(f.name)}${f.relation ? `<small>${esc(f.relation)}</small>` : ''}</span></label>`).join('')}<p class="small mute">What\u2019s ticked under What ${who} Can See applies to these charts too. Ask adults before you share their chart.</p></fieldset>` : '');
   },
-  mail(c, L){ return `mailto:${encodeURIComponent(L.email)}?subject=${encodeURIComponent('Your chart is ready')}&body=${encodeURIComponent(`Hi ${c.nick || displayName(c)},\n\nYour chart is ready to see. Choose a password here:\n\n${L.link}\n\nThis link is private and works once, for 7 days.\n\n${SETTINGS.owner || SETTINGS.subtitle || ''}`)}`; },
-  paint(){ const b = this.box(); if (!b) return; const a = document.activeElement, key = b.contains(a) ? ['data-lg-on','data-lg-new','data-lg-copy','data-lg-share'].find(k => a.hasAttribute(k)) : '', val = key && a.getAttribute(key); b.innerHTML = this.html(loginOf(b.dataset.login)); if (key) b.querySelector(val ? `[${key}="${val}"]` : `[${key}]`)?.focus(); },
+  mail(c, L){ return `mailto:${encodeURIComponent(L.email)}?subject=${encodeURIComponent('Your chart is ready')}&body=${encodeURIComponent(`Hi ${c.nick || displayName(c)},\n\nYour chart is ready to see. Choose a password here:\n\n${L.link}\n\nThis link is private, and only for choosing your password. Use it within 7 days. After that, log in anytime at ${location.origin + location.pathname}\n\n${SETTINGS.owner || SETTINGS.subtitle || ''}`)}`; },
+  paint(){ this.seen(); const b = this.box(); if (!b) return; const a = document.activeElement, key = b.contains(a) ? ['data-lg-on','data-lg-new','data-lg-copy','data-lg-share'].find(k => a.hasAttribute(k)) : '', val = key && a.getAttribute(key); b.innerHTML = this.html(loginOf(b.dataset.login)); if (key) b.querySelector(val ? `[${key}="${val}"]` : `[${key}]`)?.focus(); },
   async act(w, fn){ if (this.busy) return; this.busy = w.key; this.msg[w.key] = ''; this.paint(); try { await fn(); } catch (e){ this.msg[w.key] = e.message || String(e); } this.busy = ''; await this.load(w); },
   keepEmail(w){ const t = this.typed(); if (t && t !== w.x.email){ w.x.email = t; saveClient(ownerOf(w.x) || w.x); } },
   invite(w){ this.keepEmail(w); return this.act(w, async () => { delete this.link[w.key]; await DB.flush(); if (DB.status) throw new Error(DB.status); this.link[w.key] = await loginCall({action:'invite', [w.col]:w.id, app:location.origin + location.pathname}); }); },
@@ -4751,9 +4753,9 @@ setInterval(() => { if (HelpAccess.data && !document.hidden && DB.role !== 'admi
 const loginCardsHTML = () => !CLOUD || inDemo() || DB.visit ? '' : `<div data-login-cards>${LoginCards.html()}</div>`;
 const LoginCards = {
   html(){
-    const f = V_ADMIN.mfa, by = DB.user?.app_metadata?.providers || [], google = by.includes('google') && !by.includes('email'), note = t => t ? `<p class="st-note" role="status">${esc(t)}</p>` : '';
+    const f = V_ADMIN.mfa, by = DB.user?.app_metadata?.providers || [], google = by.includes('google'), note = t => t ? `<p class="st-note" role="status">${esc(t)}</p>` : '';
     return `${google ? '' : `<div class="st-sec"><h2>Change Password</h2><form class="gate-form ha-ask" data-a-pw><label>New Password<input type="password" name="pw" autocomplete="new-password" minlength="10" required></label><label>Type It Again<input type="password" name="pw2" autocomplete="new-password" minlength="10" required></label>${note(V_ADMIN.pwMsg)}<button class="btn" type="submit">Change Password</button></form></div>`}
-    <div class="st-sec"><h2>Two-Step Sign-In</h2>${f === null ? '<p class="mute">Checking\u2026</p>' : f.on ? '<p>On. We\u2019ll ask for a 6-digit code from your authenticator app once every 24 hours on each device.</p><p class="st-reset"><button type="button" class="btn ghost" data-a-mfaoff>Turn Off</button></p>'
+    <div class="st-sec"><div class="lg-head"><h2>Two-Step Sign-In</h2><button type="button" class="linkbtn" data-help-open="twostep">How This Works</button></div>${f === null ? '<p class="mute">Checking\u2026</p>' : f.on ? '<p>On. We\u2019ll ask for a 6-digit code from your authenticator app once every 24 hours on each device.</p><p class="st-reset"><button type="button" class="btn ghost" data-a-mfaoff>Turn Off</button></p>'
      : f.qr ? `<p>Scan this with Google Authenticator, 1Password or another authenticator app. Then type the 6-digit code it shows.</p><img class="qr" src="${esc(f.qr)}" alt="QR code for your authenticator app"><p class="small mute">Can\u2019t scan? Enter this key: <code>${esc(f.secret)}</code></p><form class="gate-form ha-ask" data-a-mfacode><label>6-digit Code<input name="code" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" autocomplete="one-time-code" required></label><button class="btn" type="submit">Turn On</button></form>`
      : '<p>Off. Turn it on so a stolen password isn\u2019t enough to see your clients.</p><p class="st-reset"><button type="button" class="btn ghost" data-a-mfaon>Set Up Two-Step Sign-In</button></p>'}${note(V_ADMIN.mfaMsg)}</div>`;
   },
@@ -4841,7 +4843,7 @@ const Practitioners = {
      <section class="acard wide">${Look.head('people', 'Practitioners')}${this.rows === null ? '<p class="mute">Loading\u2026</p>' : `<p class="small mute">${n} ${n === 1 ? 'account' : 'accounts'}. <b>Pause</b> lets them see and download, but not change anything. <b>Suspend</b> keeps them and their clients out. Neither deletes anything. You can delete an account after you suspend it.</p>
       <div class="toolbar pt-bar"><label class="search">${icon('search')}<input type="search" data-pt-q placeholder="Search name, email or practice" aria-label="Search name, email or practice" value="${esc(this.q)}"></label><label class="lk-sort">Sort By<select data-pt-sort>${Object.entries(this.SORTS).map(([k, [l]]) => `<option value="${k}" ${k === this.sort ? 'selected' : ''}>${l}</option>`).join('')}</select></label></div><div data-pt-list>${this.listHTML()}</div>`}</section>`;
   },
-  mail:L => `mailto:${encodeURIComponent(L.email)}?subject=${encodeURIComponent(`Your ${SETTINGS.appName} account`)}&body=${encodeURIComponent(`Hi${L.name ? ' ' + L.name : ''},\n\nYour ${SETTINGS.appName} account is ready. Open this link to get in:\n\n${L.link}\n\nThis link is private and works once, for 7 days.`)}`,
+  mail:L => `mailto:${encodeURIComponent(L.email)}?subject=${encodeURIComponent(`Your ${SETTINGS.appName} account`)}&body=${encodeURIComponent(`Hi${L.name ? ' ' + L.name : ''},\n\nYour ${SETTINGS.appName} account is ready. Open this link to get in:\n\n${L.link}\n\nThis link is private, and only for choosing your password. Use it within 7 days. After that, log in anytime at ${location.origin + location.pathname}`)}`,
   paint(){ const d = document.getElementById('adp-people'); if (d) d.innerHTML = this.html(); },
   async act(fn){ if (this.busy) return; this.busy = true; this.msg = ''; this.paint(); try { await fn(); } catch (e){ this.msg = e.message || String(e); } await this.load(); this.busy = false; this.paint(); },
   invite(email, name){ return this.act(async () => { if (this.rows.some(r => r.email === email.toLowerCase() && r.status === 'blocked')) throw new Error('This person is suspended. Turn their account back on first.'); this.link = null; this.link = {...await loginCall({action:'invite_practitioner', email, name, app:location.origin + location.pathname}), name}; }); },
@@ -7701,7 +7703,8 @@ const HELP = [
       ['Open Permissions', 'Go to the client\u2019s page and press <b>Permissions</b>. It opens right there. Add their email if it isn\u2019t there.', {show:[['', '.perm-mail'], ['', '[data-perms]'], ['clients', '[data-person]']]}],
       ['Tick Can Log In', 'A private link appears.', {pic:['login', 'Can log in is ticked, with the private link and the Write the email button'], show:[['', '#login-box .lg-on']]}],
       ['Send the Link', 'The app emails it to them. You can also copy the link and text it.', {show:[['', '.lg-link .fbtns']]}],
-      ['They Pick a Password', 'That\u2019s it. They go straight to their chart. The link works once, for 7 days. If it runs out, press <b>New Link</b>.'],
+      ['They Pick a Password', 'That\u2019s it. They go straight to their chart. The link is only for this step, within 7 days. If it runs out, press <b>New Link</b>.'],
+      ['They Log In Anytime', 'After that, they log in on the login page with their email and password, as often as they like. The top of their page shows when they last logged in.'],
       ['Share Family Charts', 'Tick the family members they can see. A family member can have their own login too, from <b>Permissions</b> on their page.'],
       ['Turn It Off', 'Untick <b>Can Log In</b> anytime.']
     ], next:['permissions', 'clientview', 'games']},
@@ -7828,13 +7831,21 @@ const HELP = [
     {id:'privacy', title:'Keep Client Details Private', about:'Screensaver, auto logout and two-step sign-in.', words:'security privacy password logout two-step mfa authenticator screensaver terms log out', steps:[
       ['Step Away Safely', 'The screensaver hides your screen after 5 minutes. After longer, the app logs out and saves your work first. Change the times under <b>Settings</b>, in <b>Security</b>.', {pic:['security', 'The Screensaver and Auto Logout settings']}],
       ['Get Their Permission', 'Send the permission form from <b>Forms</b>. The date they agreed is saved on their page.', {show:[['forms', '[data-fm-send-to]']]}],
-      ['Use Two-Step Sign-In', 'Turn it on in <b>Settings</b>, under <b>Security</b>. Logging in then takes a code from your phone too, once every 24 hours on each device.', {show:[['settings', '[data-stab=security]']]}],
+      ['Use Two-Step Sign-In', 'Turn it on in <b>Settings</b>, under <b>Security</b>. Logging in then takes a code from your phone too, once every 24 hours on each device. The guide <b>Set Up Two-Step Sign-In</b> has every step.', {show:[['settings', '[data-stab=security]']]}],
       ['Log Out', '<b>Log Out</b> is in the menu. Use it on any computer you share.']
-    ], next:['forms', 'settings']},
+    ], next:['twostep', 'forms']},
+    {id:'twostep', on:() => !!CLOUD, title:'Set Up Two-Step Sign-In', about:'A code from your phone, so a stolen password isn\u2019t enough.', words:'two-step 2-step 2fa two-factor 2-factor mfa code authenticator phone lost new phone security', steps:[
+      ['Get an Authenticator App', 'Put Google Authenticator, 1Password or another authenticator app on your phone.'],
+      ['Scan the Square', 'Open <b>Settings</b>, then <b>Security</b>. Press <b>Set Up Two-Step Sign-In</b> and scan the square with that app.', {show:[['', '[data-a-mfaon]'], ['settings', '[data-stab=security]']]}],
+      ['Type the Code', 'The app shows 6 numbers. Type them in and press <b>Turn On</b>.', {show:[['', '[data-a-mfacode]'], ['settings', '[data-stab=security]']]}],
+      ['When It Asks', 'After your password or Google, once every 24 hours on each device. The code you typed to turn it on counts, so this device asks again after 24 hours. Logging out doesn\u2019t change that.'],
+      ['Getting a New Phone', 'Press <b>Turn Off</b> before you give up the old one. Then set it up again on the new one.'],
+      ['If You Lose Your Phone', 'Contact Akasha Charts. We make sure it\u2019s you, then turn it off so you can log in.']
+    ], next:['privacy', 'account']},
     {id:'account', on:() => !!CLOUD, title:'Your Account and Login', about:'Google, your password, My Chart, and letting us help.', words:'google password change my chart choose account private help access paused cancel', steps:[
       ['Your Account Is Private', 'Your people, notes, forms and settings are only yours. Other practitioners never see them.'],
-      ['Log In with Google', 'Press <b>Continue with Google</b> on the login page. It works with the email your invitation went to.'],
-      ['Change Your Password', 'Open <b>Settings</b>, then <b>Security</b>. If you forgot it, press <b>Forgot Password?</b> on the login page. After 3 wrong passwords, logging in locks for a while. That link opens it. If you only log in with Google, there\u2019s no password here to change.', {show:[['settings', '[data-stab=security]']]}],
+      ['Log In with Google', 'Press <b>Continue with Google</b> on the login page. It works with the email your invitation went to. After that, Google is the only way in, and your password stops working.'],
+      ['Change Your Password', 'Open <b>Settings</b>, then <b>Security</b>. If you forgot it, press <b>Forgot Password?</b> on the login page. After 3 wrong passwords, logging in locks for a while. That link opens it. If you log in with Google, there\u2019s no password to change.', {show:[['settings', '[data-stab=security]']]}],
       ['See Your Own Chart', 'If another practitioner shares your chart with you, choose <b>My Chart</b> on the login page before you log in. To go back, log out and choose <b>My Practice</b>.'],
       ['Let Us Help', 'If something looks wrong, open <b>Settings</b>, then <b>Security</b>, and turn on <b>Let Akasha Charts Help</b>. We can look but not change anything. It turns off after 48 hours. A banner shows while we\u2019re in your account, and every visit is listed there.', {show:[['settings', '[data-stab=security]']]}]
     ], next:['privacy', 'settings']},
@@ -9806,6 +9817,12 @@ function removeClient(c){
 
 // ---------- Changelog ----------
 const CHANGELOG = [
+  {v:'v4.11', date:'2026-12-30', title:'Clearer Logins', items:[
+    'Once you log in with Google, Google is the only way in. If you type a password, the app tells you to use Google.',
+    'When someone has a login, the top of their page shows when they last logged in.',
+    'Invitations say the link is only for choosing a password. After that, people log in anytime.',
+    'Help has a full guide to two-step sign-in.'
+  ]},
   {v:'v4.10', date:'2026-12-30', title:'Undo Brings Back Forms', items:[
     'Undo works on a form you delete, and on turning off your open link. The same link works again.',
     'We keep a copy of a deleted form for up to 24 hours. The Privacy Policy says so.'
@@ -10331,7 +10348,7 @@ const editKind = x => ownerOf(x) ? 'fam' : 'profile';
 
 function personHead(x, lines){
   const editing = !V.perms && V.edit === editKind(x), act = (attr, ic, label, more = '') => `<button type="button" class="pact" ${attr} ${more}><span class="pact-i">${icon(ic)}</span><span>${label}</span></button>`;
-  return `<header class="phead"><div class="phead-in"><div class="c-id">${avatarHTML(x,'av xl')}<div><h1>${esc(displayName(x) || x.name || 'New Family Member')}</h1>${filled(lines).map(l => `<p>${esc(l)}</p>`).join('')}${bornLine(x)?`<p class="born">${bornLine(x)}</p>`:''}</div></div>
+  return `<header class="phead"><div class="phead-in"><div class="c-id">${avatarHTML(x,'av xl')}<div><h1>${esc(displayName(x) || x.name || 'New Family Member')}</h1>${filled(lines).map(l => `<p>${esc(l)}</p>`).join('')}${bornLine(x)?`<p class="born">${bornLine(x)}</p>`:''}${x.isNew || inDemo() || DB.visit ? '' : `<p class="born" data-seen="${esc(idOf(x))}" hidden></p>`}</div></div>
    ${x.isNew ? '' : `<div class="ptools"><div class="pacts" role="group" aria-label="More for ${esc(callThem(x))}">
      ${act(`data-edit="${editKind(x)}"`, 'edit', 'Edit Details', editing ? 'aria-current="true"' : '')}
      ${!anyChart() ? '' : act(`data-perms="${permsOf(x)}"`, 'shield', 'Permissions', V.perms ? 'aria-current="true"' : '')}
